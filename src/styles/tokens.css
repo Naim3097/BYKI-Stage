@@ -1,0 +1,80 @@
+/* BYKI's kit, as the app has it (lib/ui/byki_tokens.dart, byki_plain.dart):
+   one soft blue-grey field, ink words, hairlines, one green. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* The field behind every page. */
+  --field-top: #eaeffb;
+  --field: #e3eafa;
+  --field-deep: #d9e3f6;
+  --sheet: #eff3fc;
+
+  /* Words. */
+  --ink: #101318;
+  --body: #555d6f;
+  --light: #6b7486;
+  --faint: #8d95a5;
+  --hair: #c9d3e4;
+  --tick: #9aa6ba;
+  --track: #c3cedf;
+  --ring: #7b8496;
+
+  /* The one green. */
+  --green: #0ea54a;
+  --green-ink: #0b6b32;
+  --brand: #28b55f;
+  --button: linear-gradient(135deg, #0c8444 0%, #056c3a 100%);
+  --button-shade: rgba(5, 108, 58, 0.28);
+
+  /* Tones: shown only where something is off. */
+  --amber: #f08a0b;
+  --amber-ink: #99570a;
+  --red: #e02d43;
+  --red-ink: #be1f37;
+
+  /* Glass: the one raised surface. */
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.5));
+  --glass-rim: rgba(255, 255, 255, 0.9);
+  --shade: 59, 77, 104;
+
+  --press: rgba(255, 255, 255, 0.4);
+
+  /* Layout. */
+  --wide: 1200px;
+  --pad: clamp(22px, 5vw, 64px);
+  --gap: clamp(72px, 10.5vw, 148px);
+  --head: 68px;
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* The same parts at night (the app's Drive Mode). */
+.night {
+  --ink: #f3f6fa;
+  --body: #a3adba;
+  --light: #8d97a5;
+  --faint: #6e7886;
+  --hair: #262d35;
+  --tick: #566170;
+  --track: #39424d;
+  --ring: #77818f;
+  --green: #28c76f;
+  --green-ink: #3dd884;
+  --amber-ink: #ffb648;
+  --red: #ff5a64;
+  --red-ink: #ff8088;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-rim: rgba(255, 255, 255, 0.18);
+  --press: rgba(255, 255, 255, 0.08);
+  --shade: 0, 0, 0;
+  background: #05080b;
+  color: var(--ink);
+}

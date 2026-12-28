@@ -1,0 +1,636 @@
+/* What single pages add to the kit. */
+
+/* ───────── Home: the hero ───────── */
+
+.hero {
+  padding: clamp(28px, 4vw, 56px) 0 var(--gap);
+  overflow: hidden;
+}
+
+.hero__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.hero__copy .lead {
+  max-width: 27em;
+}
+
+/* The adapter in front of BYKI's mark, the app beside it. */
+.hero__stage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.hero__stage .phone {
+  --pw: clamp(232px, 22.4vw, 306px);
+}
+
+.hero__unit {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: clamp(124px, 13.4vw, 186px);
+  margin: 0 -20px 22px 0;
+}
+
+.hero__unit .chevrons {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 74%;
+  width: 80%;
+}
+
+.hero__unit img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 22px rgba(var(--shade), 0.3)) drop-shadow(0 2px 3px rgba(var(--shade), 0.18));
+}
+
+@media (max-width: 880px) {
+  .hero__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .hero__stage {
+    justify-content: center;
+  }
+
+  .hero__stage .phone {
+    --pw: min(60vw, 280px);
+  }
+
+  .hero__unit {
+    width: min(33vw, 160px);
+    margin-right: -26px;
+  }
+}
+
+/* ───────── Home: the parts ───────── */
+
+.home__figures {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.live,
+.start,
+.band,
+.order {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(40px, 8vw, 120px);
+  row-gap: 48px;
+  align-items: center;
+}
+
+.start,
+.band,
+.order {
+  align-items: start;
+}
+
+.band__main > * + * {
+  margin-top: 28px;
+}
+
+.band__main > .label + * {
+  margin-top: 12px;
+}
+
+.start__link {
+  margin-top: 26px;
+}
+
+@media (max-width: 880px) {
+  .live,
+  .start,
+  .band,
+  .order {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The instrument: a reading on its scale. */
+.instrument {
+  margin: 0;
+  padding: clamp(24px, 3vw, 40px) clamp(22px, 3vw, 40px) clamp(18px, 2.4vw, 28px);
+}
+
+.instrument__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.instrument__hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 6px 0 14px;
+}
+
+.instrument__hero .numeral__n {
+  font-size: clamp(76px, 9vw, 120px);
+}
+
+.instrument__hero .state {
+  margin-bottom: 0.9em;
+}
+
+.instrument__rows {
+  margin-top: 14px;
+  border-bottom: 0;
+}
+
+.instrument__rows .row {
+  min-height: 56px;
+  padding: 6px 0;
+}
+
+.instrument__rows .mini {
+  width: clamp(72px, 12vw, 132px);
+}
+
+.instrument__rows .row__value {
+  min-width: 92px;
+  text-align: right;
+}
+
+.instrument__note {
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+  color: var(--light);
+}
+
+/* Drive Mode: the one page at night. */
+.drive {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.drive__road {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 72%;
+  width: min(1080px, 150%);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 56%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 82%);
+  mask-image: radial-gradient(ellipse 50% 62% at 50% 56%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 82%);
+}
+
+.drive--left .drive__road {
+  left: 26%;
+}
+
+@media (max-width: 880px) {
+  .drive__road,
+  .drive--left .drive__road {
+    left: 50%;
+    top: 68%;
+    height: 70%;
+  }
+}
+
+.drive .lead,
+.drive .row__note,
+.drive .small {
+  color: var(--body);
+}
+
+/* The doors: the row in turn shows its screen. */
+.row.is-on .row__name {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .rows:has(.row.is-on) .row:not(.is-on) .row__name {
+    color: var(--body);
+  }
+
+  .row .row__name {
+    transition: color 0.25s;
+  }
+}
+
+/* The adapter, standing in front of BYKI's mark. */
+.adapter-stage {
+  position: relative;
+  align-items: flex-end;
+  min-height: clamp(340px, 34vw, 460px);
+}
+
+.adapter-stage img {
+  position: relative;
+  z-index: 1;
+  width: clamp(200px, 22vw, 292px);
+  height: auto;
+  filter: drop-shadow(0 26px 26px rgba(var(--shade), 0.3)) drop-shadow(0 2px 3px rgba(var(--shade), 0.18));
+}
+
+.adapter-stage__chevrons {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(120px, 13vw, 176px);
+  margin-left: clamp(40px, 6vw, 96px);
+}
+
+/* The close of a page. */
+.close__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+}
+
+/* ───────── Order ───────── */
+
+.order__price {
+  align-items: flex-start;
+}
+
+.order__price .order__rm {
+  margin: 0.5em 0.3em 0 0;
+}
+
+.order__soon {
+  font-size: 17px;
+  line-height: 52px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ───────── OBD2: the socket and the code ───────── */
+
+.socket {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 24px clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.connector {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.connector text {
+  font-family: var(--font);
+}
+
+.socket .rows .row {
+  min-height: 54px;
+  padding: 8px 0;
+  cursor: default;
+}
+
+.socket .row__name small {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--body);
+}
+
+.socket .row.is-on .row__name {
+  color: var(--green-ink);
+}
+
+@media (max-width: 640px) {
+  .socket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .connector {
+    max-width: 340px;
+  }
+}
+
+.decoder__field {
+  max-width: 280px;
+}
+
+.decoder__field input {
+  font-size: 27px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 32;
+  text-transform: uppercase;
+}
+
+.decoder__try {
+  margin-top: 12px;
+}
+
+.decoder__try button {
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.decoder__try button:hover {
+  color: var(--green-ink);
+}
+
+.decoder__out {
+  margin-top: 36px;
+  min-height: 250px;
+}
+
+.decoder__parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.decoder__parts li {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px 22px 0;
+}
+
+.decoder__parts li + li {
+  padding-left: 20px;
+  border-left: 1px solid var(--hair);
+}
+
+.decoder__char {
+  font-size: clamp(52px, 7vw, 76px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variation-settings: 'opsz' 32;
+  margin-bottom: 16px;
+}
+
+.decoder__value {
+  margin-top: 6px;
+  font-size: 15.5px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.decoder__more {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--body);
+}
+
+.decoder__title {
+  margin-top: 20px;
+  font-size: 15.5px;
+  line-height: 24px;
+  color: var(--body);
+  max-width: 40em;
+}
+
+.decoder__title strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .decoder__parts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .decoder__parts li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .decoder__parts li:nth-child(n + 3) {
+    border-top: 1px solid var(--hair);
+  }
+}
+
+/* ───────── The app page: one feature, one screen ───────── */
+
+.feature + .feature {
+  border-top: 1px solid var(--hair);
+}
+
+.feature.night + .feature,
+.feature + .feature.night {
+  border-top: 0;
+}
+
+.pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+.pair .phone {
+  --pw: clamp(150px, 19vw, 262px);
+}
+
+.pair .phone:last-child {
+  margin-top: clamp(32px, 5vw, 72px);
+}
+
+.split__media .phone {
+  --pw: clamp(250px, 24vw, 310px);
+}
+
+.split__media .pair .phone {
+  --pw: clamp(150px, 17.5vw, 240px);
+}
+
+@media (max-width: 880px) {
+  .split__media .phone {
+    --pw: min(70vw, 300px);
+  }
+
+  .split__media .pair .phone {
+    --pw: min(41vw, 220px);
+  }
+}
+
+/* A list of what is, and what is not. */
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px clamp(32px, 6vw, 96px);
+}
+
+.two .label {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 760px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.plain {
+  border-bottom: 1px solid var(--hair);
+}
+
+.plain li {
+  position: relative;
+  padding: 14px 0 14px 22px;
+  border-top: 1px solid var(--hair);
+  font-size: 15.5px;
+  line-height: 24px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.plain li::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 22px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.plain--no li::before {
+  background: none;
+  border: 1.5px solid var(--ring);
+}
+
+/* ───────── The page that is not there ───────── */
+
+.lost {
+  padding: clamp(72px, 12vw, 168px) 0 var(--gap);
+}
+
+.lost .numeral__n {
+  font-size: clamp(96px, 16vw, 200px);
+  color: var(--ink);
+}
+
+.lost .statement {
+  margin-top: 16px;
+}
+
+.lost .actions {
+  margin-top: 36px;
+}
+
+/* ───────── Inner pages ───────── */
+
+.page-head .pair .phone {
+  --pw: clamp(150px, 16.5vw, 232px);
+}
+
+@media (max-width: 880px) {
+  .page-head .pair .phone {
+    --pw: min(41vw, 220px);
+  }
+}
+
+.adapter-stage--head {
+  display: flex;
+  justify-content: center;
+}
+
+.scope {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.scope__note {
+  margin-top: 28px;
+  max-width: 40em;
+}
+
+.port .connector {
+  max-width: 420px;
+}
+
+.port .small {
+  margin-top: 18px;
+  max-width: 32em;
+}
+
+.socket__pins {
+  margin-top: 14px;
+}
+
+.socket .rows button.row {
+  cursor: pointer;
+}
+
+.table--wide {
+  min-width: 720px;
+}
+
+a.inline {
+  font-weight: 600;
+  color: var(--green-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.doc__part > .fold + .link,
+.doc__part > .plain + .link {
+  margin-top: 24px;
+}
+
+.doc__part > .socket + .text,
+.doc__part > .decoder + .text {
+  margin-top: 28px;
+}
+
+/* The company page: BYKI's mark, alone. */
+.about__mark {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.about__mark .chevrons {
+  width: clamp(120px, 15vw, 200px);
+}
+
+@media (max-width: 880px) {
+  .about__mark {
+    display: none;
+  }
+}
+
+.socket .row__name {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.socket .row__note {
+  flex: none;
+  max-width: none;
+}
+
+/* ───────── A closing band: what it offers on the left, what to do on the right ───────── */
+
+.close__in > .copy {
+  flex: 1 1 26em;
+  max-width: 40em;
+}
+
+.lost .lead {
+  margin-top: 18px;
+}
