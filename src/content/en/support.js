@@ -121,8 +121,8 @@ export default {
     order: {
       id: 'order',
       q: 'How do I order BYKI OBD?',
-      a: 'Orders open soon. Until then, join the [BYKI Community](/community) on WhatsApp for faster updates and early release.',
-      before: 'Orders open at {time}\u00A0MYT on {date}. Until then, join the [BYKI Community](/community) on WhatsApp for faster updates and early release.', // [new] before_open, {time} and {date} from opensAt, as /community writes them
+      a: 'Orders open soon. Until then, join the [BYKI Community](/community) on WhatsApp for faster updates.',
+      before: 'Orders open at {time}\u00A0MYT on {date}. Until then, join the [BYKI Community](/community) on WhatsApp for faster updates.', // [new] before_open, {time} and {date} from opensAt, as /community writes them
     },
     // [open] The price from /api/store; the launch wording follows 03b §2.5 (dated, never a struck-through price).
     price: {

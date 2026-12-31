@@ -28,12 +28,12 @@
 // To publish a page: the lawyer approves both languages, the owner sets approval 'approved', the effective
 // date and a new change entry (for example version '1.0'), then published: true. Publish terms, shipping,
 // returns and privacy together: they link to each other. promotion_launch stays unpublished: with one price
-// (the owner, 31 December 2026) there is no launch window, and terms section 10 holds early access
+// (the owner, 31 December 2026) there is no launch window, and, since terms 1.1, no early access
 // (docs/revamp/build/price-rm89.md). Before approval, check:
 //   - all pages: the company's registration number, address, email and phone are set (src/site.config.js),
 //     because the texts send people to /support#contact;
 //   - terms: "up to 3 adapters" per order still matches maxQtyPerOrder in server/config/commerce.js;
-//   - terms section 10: early access from 7 am to 9 am (ruling C30; sale.earlyAccessAt);
+//   - terms section 10: no early access (the owner, 31 December 2026: "No such thing as early access now.");
 //   - privacy: the providers named (LeanX, Vercel, Neon in Singapore), the email provider and courier, the
 //     retention (90 days unpaid, 7 years paid: server/storage/common.js), what the checkout keeps in the
 //     browser, and the app section against the Play Data safety form and the app that ships (location);
@@ -51,8 +51,12 @@
 // early access code, and returns section 3 with no change-of-mind returns (the owner's answer at about 13:20:
 // "No change-of-mind").
 // The lawyer reviews the five later; any change the lawyer asks for becomes a new version with its own
-// effective date and change entry. Effective 1 January 2027, the day sales start. accessibility and
-// promotion_launch stay unpublished.
+// effective date and change entry. Effective 1 January 2027. accessibility and promotion_launch stay unpublished.
+// Version 1.1 of terms and privacy: the owner's decision, Thursday 31 December 2026 at about 21:25 MYT. Shown terms
+// section 10's early access lines (7 am to 9 am on Friday 1 January) and asked to approve date-free wording, the
+// owner answered "No such thing as early access now." So terms 1.1 drops early access (the code line in section 5
+// and the early access block in section 10), and privacy 1.1 drops the early access code from the BYKI Community
+// Group line. Both in force from 1 January 2027, as 1.0 was. Nothing else changed.
 export const legal = {
   warranty: {
     published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
@@ -62,15 +66,17 @@ export const legal = {
     ],
   },
   privacy: {
-    published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
+    published: true, version: '1.1', approval: 'approved', effective: '2027-01-01',
     changes: [
+      { version: '1.1', date: '2027-01-01', summary: { en: 'The BYKI Community Group: no early access code.', ms: 'Kumpulan Komuniti BYKI: tiada kod akses awal.' } },
       { version: '1.0', date: '2027-01-01', summary: { en: 'First version in force.', ms: 'Versi pertama yang berkuat kuasa.' } },
       { version: '0.1', date: '2026-12-30', summary: { en: 'Draft for review, covering orders, payment, emails and the BYKI Community Group.', ms: 'Draf untuk semakan, merangkumi pesanan, pembayaran, e-mel dan Kumpulan Komuniti BYKI.' } },
     ],
   },
   terms: {
-    published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
+    published: true, version: '1.1', approval: 'approved', effective: '2027-01-01',
     changes: [
+      { version: '1.1', date: '2027-01-01', summary: { en: 'No early access: removed from sections 5 and 10.', ms: 'Tiada akses awal: dibuang daripada bahagian 5 dan 10.' } },
       { version: '1.0', date: '2027-01-01', summary: { en: 'First version in force.', ms: 'Versi pertama yang berkuat kuasa.' } },
       { version: '0.1', date: '2026-12-30', summary: { en: 'Draft for review.', ms: 'Draf untuk semakan.' } },
     ],

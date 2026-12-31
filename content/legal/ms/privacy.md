@@ -43,7 +43,7 @@ Kami menggunakan butiran ini hanya untuk membantu anda, dan menyimpannya selama 
 
 ## Kumpulan Komuniti BYKI {#community}
 
-[Kumpulan Komuniti BYKI](/ms/community) ialah kumpulan WhatsApp tempat kami berkongsi kemas kini tentang BYKI, termasuk kod akses awal untuk pelancaran. Anda bebas memilih untuk menyertainya, dan anda boleh keluar pada bila-bila masa.
+[Kumpulan Komuniti BYKI](/ms/community) ialah kumpulan WhatsApp tempat kami berkongsi kemas kini tentang BYKI. Anda bebas memilih untuk menyertainya, dan anda boleh keluar pada bila-bila masa.
 
 Jika anda menyertainya, ahli lain dan pentadbir kumpulan, termasuk kami, mungkin dapat melihat nombor telefon anda. WhatsApp dikendalikan oleh Meta, yang mempunyai dasar privasinya sendiri.
 

@@ -46,8 +46,6 @@ If a price was shown wrongly by mistake, we tell you, and you choose whether to 
 
 The contract between you and us is made when your payment is confirmed and we send you that email. Keep it: it is your proof of purchase, for example for a [warranty claim](/warranty#claim).
 
-During early access, you also need the early access code described in section 10.
-
 ## 6. Order limits {#limits}
 
 You can buy up to 3 adapters in one order, for personal use, including as gifts.
@@ -70,14 +68,7 @@ The adapter becomes yours, and is at your risk, when it is delivered to you.
 
 ## 10. Promotions {#promotions}
 
-The following applies to early access for the BYKI Community:
-
-- **Who qualifies:** anyone with the early access code shared in the [BYKI Community Group](/community) on WhatsApp.
-- **What you get:** you can order from 7 am, before ordering opens to everyone, at the same price and with the same limits as everyone.
-- **When:** from 7 am to 9 am on Friday 1 January 2027, Malaysia time. From 9 am, everyone can order, and no code is needed.
-- **Changes:** the code may change, or early access may be withdrawn, before it starts. If the code is shared outside the group during early access, we may replace it and share the new code in the group.
-
-Any other offer has its own terms, which we publish on this website before it starts.
+Any offer has its own terms, which we publish on this website before it starts.
 
 ## 11. Warranty and your statutory rights {#warranty}
 

@@ -46,8 +46,6 @@ Jika harga tersilap dipaparkan, kami akan memberitahu anda, dan anda boleh memil
 
 Kontrak antara anda dan kami terbentuk apabila bayaran anda disahkan dan kami menghantar e-mel itu kepada anda. Simpan e-mel itu kerana ia bukti pembelian anda, contohnya untuk [tuntutan waranti](/ms/warranty#claim).
 
-Semasa akses awal, anda juga memerlukan kod akses awal yang diterangkan dalam bahagian 10.
-
 ## 6. Had pesanan {#limits}
 
 Anda boleh membeli sehingga 3 penyesuai dalam satu pesanan, untuk kegunaan peribadi, termasuk sebagai hadiah.
@@ -70,14 +68,7 @@ Penyesuai menjadi milik anda, dan risikonya berpindah kepada anda, apabila ia di
 
 ## 10. Promosi {#promotions}
 
-Perkara berikut terpakai pada akses awal untuk Komuniti BYKI:
-
-- **Siapa yang layak:** sesiapa yang mempunyai kod akses awal yang dikongsi dalam [Kumpulan Komuniti BYKI](/ms/community) di WhatsApp.
-- **Apa yang anda dapat:** anda boleh membuat pesanan mulai 7 pagi, sebelum pesanan dibuka kepada semua orang, pada harga yang sama dan dengan had yang sama seperti orang lain.
-- **Bila:** dari 7 pagi hingga 9 pagi, Jumaat 1 Januari 2027, waktu Malaysia. Mulai 9 pagi, semua orang boleh membuat pesanan tanpa kod.
-- **Perubahan:** kod itu mungkin berubah, atau akses awal mungkin ditarik balik, sebelum ia bermula. Jika kod itu dikongsi di luar kumpulan semasa akses awal, kami mungkin menggantikannya dan berkongsi kod baharu dalam kumpulan itu.
-
-Sebarang tawaran lain mempunyai termanya sendiri, yang kami terbitkan di laman web ini sebelum tawaran itu bermula.
+Sebarang tawaran mempunyai termanya sendiri, yang kami terbitkan di laman web ini sebelum tawaran itu bermula.
 
 ## 11. Waranti dan hak statutori anda {#warranty}
 

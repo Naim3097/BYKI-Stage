@@ -11,7 +11,7 @@
 export default {
   meta: {
     title: 'Join the BYKI Community on WhatsApp | BYKI', // [new] ruling C8
-    description: 'Join the BYKI Community Group on WhatsApp for faster updates and early release. The link opens the group in WhatsApp.', // [new] ruling C8
+    description: 'Join the BYKI Community Group on WhatsApp for faster updates. The link opens the group in WhatsApp.', // [new] ruling C8
     ogAlt: 'BYKI. Kereta anda ada suara. (Your car has a voice.) A green light arrow on black.',
     ogLine: 'Join the BYKI Community',
     ogLit: 'BYKI Community',
@@ -28,7 +28,7 @@ export default {
   },
   // The join line, in every state: the purchase section below says when orders open, so there is no "Until then".
   after: 'Join the BYKI Community Group on WhatsApp.', // [new]
-  reasons: ['Faster updates.', 'Early release.'],
+  reasons: ['Faster updates.'], // 'Early release.' dropped: no early access (the owner, 31 December 2026)
   join: {
     label: 'Join on WhatsApp',
     href: '{fact:community.whatsappUrl}',

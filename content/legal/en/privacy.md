@@ -43,7 +43,7 @@ We use these details only to help you, and keep them for as long as needed to he
 
 ## BYKI Community Group {#community}
 
-The [BYKI Community Group](/community) is a WhatsApp group where we post updates about BYKI, including the early access code for the launch. Joining is your choice, and you can leave at any time.
+The [BYKI Community Group](/community) is a WhatsApp group where we post updates about BYKI. Joining is your choice, and you can leave at any time.
 
 If you join, the other members and the group’s admins, including us, may see your phone number. WhatsApp is run by Meta, which has its own privacy policy.
 

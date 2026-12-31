@@ -21,7 +21,7 @@ export default {
     heading: 'Checkout is not open',
     text: 'You cannot buy BYKI OBD on this website yet. You have not been charged for anything.',
     // C29's two reasons and its secondary action, under the opening line (moved here from commerce.js: only this page uses it).
-    note: 'Until then, join the BYKI Community for faster updates and early release, or check whether BYKI works with your car.', // [new]
+    note: 'Until then, join the BYKI Community for faster updates, or check whether BYKI works with your car.', // [new]
   },
   // Paused, sold out and all reserved add this to the state's words (05 §3.1: "Same text; no form").
   notCharged: 'You have not been charged for anything.', // [new]

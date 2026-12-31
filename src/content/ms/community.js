@@ -11,7 +11,7 @@
 export default {
   meta: {
     title: 'Sertai Komuniti BYKI di WhatsApp | BYKI', // [NR] [new] ruling C8
-    description: 'Sertai Kumpulan Komuniti BYKI di WhatsApp untuk kemas kini lebih cepat dan keluaran awal. Pautan ini membuka kumpulan itu dalam WhatsApp.', // [NR] [new] ruling C8
+    description: 'Sertai Kumpulan Komuniti BYKI di WhatsApp untuk kemas kini lebih cepat. Pautan ini membuka kumpulan itu dalam WhatsApp.', // [NR] [new] ruling C8
     ogAlt: 'BYKI. Kereta anda ada suara. Anak panah cahaya hijau di atas latar hitam.', // [NR]
     ogLine: 'Sertai Komuniti BYKI', // [NR]
     ogLit: 'Komuniti BYKI', // [NR]
@@ -28,7 +28,7 @@ export default {
   },
   // The join line, in every state: the purchase section below says when orders open, so there is no "Sebelum itu".
   after: 'Sertai Kumpulan Komuniti BYKI di WhatsApp.', // [NR] [new]
-  reasons: ['Kemas kini lebih cepat.', 'Keluaran awal.'], // [NR]
+  reasons: ['Kemas kini lebih cepat.'], // [NR] 'Keluaran awal.' dropped: no early access (the owner, 31 December 2026)
   join: {
     label: 'Sertai di WhatsApp', // [NR]
     href: '{fact:community.whatsappUrl}',

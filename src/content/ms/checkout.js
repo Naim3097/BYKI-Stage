@@ -19,7 +19,7 @@ export default {
   closed: {
     heading: 'Pembayaran belum dibuka', // [NR]
     text: 'BYKI OBD belum boleh dibeli di laman web ini. Anda tidak dikenakan sebarang bayaran.', // [NR]
-    note: 'Sebelum itu, sertai Komuniti BYKI untuk kemas kini lebih cepat dan keluaran awal, atau semak sama ada BYKI berfungsi dengan kereta anda.', // [NR] [new] moved from commerce.js
+    note: 'Sebelum itu, sertai Komuniti BYKI untuk kemas kini lebih cepat, atau semak sama ada BYKI berfungsi dengan kereta anda.', // [NR] [new] moved from commerce.js
   },
   notCharged: 'Anda tidak dikenakan sebarang bayaran.', // [NR] [new]
   inProgress: 'Anda mempunyai pesanan yang sedang diproses: {orderNo}.', // [NR]

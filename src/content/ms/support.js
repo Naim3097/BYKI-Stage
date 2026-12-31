@@ -109,8 +109,8 @@ export default {
     order: {
       id: 'order',
       q: 'Bagaimana cara memesan BYKI OBD?',
-      a: 'Pesanan akan dibuka dalam masa terdekat. Sebelum itu, sertai [Komuniti BYKI](/community) di WhatsApp untuk kemas kini lebih cepat dan keluaran awal.', // [NR] [new] ruling C29
-      before: 'Pesanan dibuka pada {date}, pukul {time}\u00A0MYT. Sebelum itu, sertai [Komuniti BYKI](/community) di WhatsApp untuk kemas kini lebih cepat dan keluaran awal.', // [NR] [new] before_open, as /ms/community writes the time
+      a: 'Pesanan akan dibuka dalam masa terdekat. Sebelum itu, sertai [Komuniti BYKI](/community) di WhatsApp untuk kemas kini lebih cepat.', // [NR] [new] ruling C29
+      before: 'Pesanan dibuka pada {date}, pukul {time}\u00A0MYT. Sebelum itu, sertai [Komuniti BYKI](/community) di WhatsApp untuk kemas kini lebih cepat.', // [NR] [new] before_open, as /ms/community writes the time
     },
     price: {
       id: 'price',
