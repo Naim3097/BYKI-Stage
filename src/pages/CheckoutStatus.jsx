@@ -37,7 +37,7 @@ import { useHydrated } from '../lib/hydrated.js';
 import { useLocation } from '../router/index.jsx';
 import { track } from '../lib/track.js';
 import { whatsappLink } from '../site.config.js';
-import { rm, ringgit, instant, dateMY, timeMY, uuid } from '../commerce/format.js';
+import { rm, ringgit, instant, dateMY, timeMY, uuid, dayRange } from '../commerce/format.js';
 import { readOrder, clearOrder, clearForm } from '../commerce/session.js';
 import { readStatusQuery } from '../commerce/status-link.js';
 
@@ -461,7 +461,10 @@ export default function CheckoutStatus() {
   const resume = d.kind === 'slow' ? https(body.actions?.resumeUrl) : null;
   const restart = ['failed', 'expired', 'cancelled'].includes(d.kind) && !canRetry;
   const wa = whatsappLink(fill(w.whatsappText, { orderNo: body.orderNo }) ?? '');
-  const dispatch = Number.isInteger(body.dispatchWorkingDays) ? fill(w.paid.dispatch, { days: body.dispatchWorkingDays }) : null;
+  // The server sends dispatchWorkingDays as [min, max] or null (server/commerce/config.js): "1 to 2", or "2" when both
+  // ends agree; no line until the owner sets it (F5, the purchase review).
+  const dispatchDays = dayRange(body.dispatchWorkingDays, w.paid.range);
+  const dispatch = dispatchDays ? fill(w.paid.dispatch, { days: dispatchDays }) : null;
   const partial = d.kind === 'paid' && body.refundedSen > 0
     ? fill(w.paid.partial, { amount: rm(body.refundedSen, { cents: true }), date: dateMY(instant(body.refundedAt), lang) })
     : null;

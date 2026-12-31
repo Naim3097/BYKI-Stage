@@ -1,0 +1,22 @@
+{
+  "id": "buy-studio",
+  "kind": "device-scene",
+  "source": "generated",
+  "status": "owner-supplied",
+  "statusNote": "The owner supplied this image on 31 December 2026 (about 19:30) for the listing and purchase section ('Get BYKI OBD'): shown at its own proportions (about 3:4 portrait), with proper scaling and positioning, never stretched or awkwardly cropped. Owner's file: BYKI-OBD-floating-studio-v2.png (Downloads/ASSETS BYKI FROM CHATGPT), 1083 x 1452.",
+  "job": "The purchase section's picture on every page that shows it (Home #get, /adapter #order, /community #order): the BYKI OBD adapter floating between two soft hands on a warm studio backdrop.",
+  "usedOn": ["/ #get", "/adapter #order", "/community #order", "and their /ms twins"],
+  "importVia": "src/data/media.js (buyStudio)",
+  "alt": { "en": "The BYKI OBD adapter", "ms": "Penyesuai BYKI OBD" },
+  "prep": { "crop": null, "lift": null, "feather": null, "alphaClean": 0 },
+  "provenance": {
+    "tool": "ChatGPT (made and supplied by the owner)",
+    "model": "not recorded by the owner",
+    "date": "2026-12-31 (received from the owner)",
+    "prompt": "not recorded: the owner made the image and supplied the file",
+    "negativePrompt": "not recorded",
+    "seed": "not recorded",
+    "settings": "not recorded; master sha256 e99c11a6d35647ff16bd12bc60469f1a47b351d9f375962205dfe311b660bb16"
+  },
+  "notes": "Backdrop colours (sampled): top #E7DDD2 to #EBE0D6, middle #EDE3DB to #F0E7DE, right edge #BBAEA1 to #D4C9BF, bottom #DBD0C7 to #E2D7CF. The arms enter from the left edge. No feather baked in: CSS masks blend the right and lower edges into the section's matching warm surface."
+}

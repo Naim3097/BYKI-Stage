@@ -1,32 +1,32 @@
-// / and /ms: Home, the launch Home (R1+, refinement plan §4.1; rulings C51 to C53, C59). Owner: the Home page
-// builder. Contract: docs/revamp/build/contracts.md.
+// / and /ms: Home. Owner: HOME. The launch Home (R1+, rulings C51 to C53) after the visual pass of 31 December
+// 2026 (DIRECTION sections 1, 2 and 4): one light surface sequence with soft ramps, nothing crossing a section's
+// edge, one type hierarchy, one front-on phone.
 //
-// Seven blocks (C51): the hero (stage); #why (graphite); the story "Plug in. Scan. Understand." (paper; the old
-// #plug-in, #scan and #understand ids are its three columns); the band (Ask a mechanic, its MessageCard crossing
-// into #fits); #fits (mist, the quick check); #get (paper, the purchase section with the two limits in every
-// state and the old #limits id); the footer. The ledger is gone: /adapter#reads and /how-it-works#limits keep it.
-// - The hero: K1 full frame through src/data/media.js (ruling 18: no render note), and in its picture box a
-//   PhoneFrame with the results-open design screen and one FloatChip repeating that screen's "Cooling" row; the
-//   app.screens note closes the words (C41, C53). K1 keeps the hero's preload (the LCP); the screen is eager
-//   without priority.
-// - The hero's primary is the header action for the build's commerce state (03b §6.14): "Check compatibility"
-//   until the store opens, "Buy BYKI OBD" after.
-// - The story keeps the demo's Teaser in the site font (C6, C51); the page adds the limit line after the card.
-// - #get is the buy module, compact, with bridge (contracts §6; C59). Every commerce state, and C29's pre-launch
-//   block with its BYKI Community primary, is the buy module's own; no price is ever typed here. The next-action
-//   bar steps aside while it is in view.
+// Six blocks, then the footer:
+// 1. The hero (hero mint): the owner's photo of the hand holding BYKI OBD, full bleed (HomeHero); the words on
+//    the left in ink. The hero's primary is the header action for the build's commerce state (03b §6.14):
+//    "Check compatibility" until the store opens, "Buy BYKI OBD" after.
+// 2. #why (mist): the problem, answer first, the four systems a check covers, and the app: one front-on phone
+//    with the results design screen and the app.screens note (it left the hero with the K1 render). Its ramp
+//    continues the hero's lower edge (data-from="hero" with the hero's own bottom row, home.css).
+// 3. The story (paper): "Plug in. Scan. Understand." as three cards, each an H3 kicker, its line and its proof (the
+//    port drawing, the demo teaser's example check, the code card with the limit line): three columns from 1024 px,
+//    a scroll-snap row below (one card per view, the next one peeking), so the phone page stays short without
+//    losing a word. The old #plug-in, #scan and #understand ids are the cards, so deep links still land.
+// 4. The band (Ask a mechanic): its line is the H2, the MessageCard inside the band.
+// 5. #fits (mist): the question, the honest rule, the guide link and the quick check.
+// 6. #get (studio): SYSTEM's purchase section in every commerce state (no bridge). The section shows the two
+//    limits itself, inside its words column, in every state (H-S2, 20:38), so Home no longer adds its own copy
+//    (and drops the old #limits id: no link in the tree used it). The next-action bar steps aside while it is in view.
 // - The quick check (#fits) sends make, year and fuel to /compatibility as query parameters (03 §3.2). On the
 //   page it answers only what 03b §6.3 decides from the fuel or an unknown year; the threshold year and the
 //   tested cars live with the full checker (rulings C10 and C20), so no year rule is printed here.
-// - Edges (C59, CSS only): a ramp from the stage into #why, the port drawing crossing up into #why, the card
-//   crossing into #fits, the product tile crossing into #fits.
-// - Motion: M1 (the hero picture), M2 (the port's pins), M3 (the example check's scan pass), once each.
-// - JavaScript budget (07 §14: 75,000 B gzip; Home is the heaviest content page): the quick check's three
-//   selects are written here with the exact markup of Form.jsx's <Field as="select">, so Home does not load
-//   the whole form kit (radios, checkbox, error summary, notice) for three selects. See request home-004.
+// - JavaScript budget (Home is the heaviest content page): the quick check's three selects are written here
+//   with the exact markup of Form.jsx's <Field as="select">, so Home does not load the whole form kit. See
+//   request home-004.
 import '../styles/pages/home.css';
 import { useState } from 'react';
-import { Hero } from '../components/Hero.jsx';
+import { HomeHero } from '../components/home/HomeHero.jsx';
 import { Chapter, Ledger } from '../components/Sections.jsx';
 import { Band } from '../components/Band.jsx';
 import { Connector } from '../components/Connector.jsx';
@@ -37,19 +37,15 @@ import { Text } from '../components/Text.jsx';
 import { Link, localize, navigate } from '../components/Link.jsx';
 import { useAction } from '../components/Header.jsx';
 import { PhoneFrame } from '../components/PhoneFrame.jsx';
-import { FloatChip } from '../components/FloatChip.jsx';
 import { MessageCard } from '../components/MessageCard.jsx';
 import { Teaser } from '../demo/Teaser.jsx';
-import { BuyModule, Limits } from '../commerce/BuyModule.jsx';
-import { device } from '../data/media.js';
+import { BuyModule } from '../commerce/BuyModule.jsx';
+import heroHand from '../assets/img/home/hero-hand.js';
+import heroHandNarrow from '../assets/img/home/hero-hand-narrow.js';
 import screenEn from '../assets/img/app/screen-results-open.js';
 import screenMs from '../assets/img/app/screen-ms-results-open.js';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
-
-/** 06 §3.2, slot H1: K1's rendered width. Below 1024 px the picture block is 92vw tall (at most 440 px, see
-    home.css) and K1 covers it at 16:9; from 1024 px K1 is full frame, right-aligned, 56vw wide. */
-const HERO_SIZES = '(max-width: 478px) 164vw, (max-width: 781px) 782px, (max-width: 1023px) 100vw, 56vw';
 
 /** The story's columns keep the old chapters' ids, so deep links still land (plan §4.1, C51). */
 const STORY = ['plug-in', 'scan', 'understand'];
@@ -64,7 +60,7 @@ function keepHyphens(text) {
   return text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="u-nowrap">{part}</span> : part));
 }
 
-/** The H1: the line with its lit phrase (one per view). */
+/** The H1: the line with its lit phrase (one per view; ink on the hero, so it stays one line). */
 function LitLine({ title, lit }) {
   const at = lit ? title.indexOf(lit) : -1;
   if (at < 0) return title;
@@ -157,80 +153,73 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Hero: claim, conditions, action (02 §9.4); K1 with the phone and its chip in the picture box (plan
-          §4.1 §1). The app.screens note closes the words (columns 1 to 5 from 1024 px), in .hero__note: in the
-          picture box it would cover K1 or the phone on phones (Malay at 360 px). */}
-      <Hero
-        image={device.image} alt={device.alt[lang]} sizes={HERO_SIZES} labelledBy="hero-h"
-        aside={(
-          <>
-            <PhoneFrame
-              screen={lang === 'ms' ? screenMs : screenEn} alt={w.hero.screen} tilt={-12} size="lg" eager
-              className="hero__phone"
-            />
-            <FloatChip tone="ok" className="hero__chip">{w.hero.chip}</FloatChip>
-          </>
-        )}
-      >
-        <h1 className="hero__title" id="hero-h" lang="ms"><LitLine title={w.hero.title} lit={w.hero.lit} /></h1>
-        {w.hero.lead ? <p className="hero__lead t-lead">{keepHyphens(w.hero.lead)}</p> : null}
-        <Text as="p" className="hero__req" text={w.hero.req} />
-        <Actions stack className="hero__actions">
+      {/* 1. The hero: claim, conditions, action, over the owner's photo (DIRECTION section 2). */}
+      <HomeHero image={heroHand} narrow={heroHandNarrow} alt={w.hero.alt} labelledBy="hero-h">
+        <h1 className="t-hero mhero__title" id="hero-h" lang="ms"><LitLine title={w.hero.title} lit={w.hero.lit} /></h1>
+        {w.hero.lead ? <p className="t-lead mhero__lead">{keepHyphens(w.hero.lead)}</p> : null}
+        <Text as="p" className="t-note mhero__req" text={w.hero.req} />
+        <Actions stack className="mhero__actions">
           <ButtonLink to={action.to}>{action.label}</ButtonLink>
           <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
         </Actions>
-        {w.hero.note ? <p className="hero__note">{w.hero.note}</p> : null}
-      </Hero>
+      </HomeHero>
 
-      {/* 2. #why (graphite): the problem, answer first, and the four systems a check covers as HTML pins. */}
-      <Chapter id="why" surface="graphite" end labelledBy="why-h">
+      {/* 2. #why (mist): the H2 and its line, the four systems as HTML beside the one phone that shows them (its
+          rows are the same four), and the app.screens note under them. */}
+      <Chapter id="why" surface="mist" end labelledBy="why-h" data-from="hero">
         <div className="why">
-          <div className="flow">
-            <h2 className="t-head" id="why-h">{w.why.title}</h2>
-            <Text as="p" className="u-t2" text={w.why.text} />
+          <div className="why__words">
+            <h2 id="why-h">{w.why.title}</h2>
+            <Text as="p" className="t-lead" text={w.why.text} />
           </div>
           {w.why.pins ? <ul className="why__pins">{w.why.pins.split(' · ').map((p) => <li key={p}>{p}</li>)}</ul> : null}
+          <PhoneFrame className="why__phone" screen={lang === 'ms' ? screenMs : screenEn} alt={w.why.screen} size="md" />
+          {w.why.note ? <p className="t-note why__note">{w.why.note}</p> : null}
         </div>
       </Chapter>
 
-      {/* 3. The story (paper): the method line as three columns, each a heading of the method (English on both
-          versions until the owner approves the Malay, 03b §3), one line and its proof: the port drawing (M2),
-          the teaser's example check (M3) and its code card with the limit line. */}
-      <Chapter surface="paper" end className="story">
-        <ol className="story__cols">
-          {w.story.map((c, i) => (
-            <li key={STORY[i]} className="story__col" id={STORY[i]}>
-              <h2 className="story__h" lang="en">{c.title}</h2>
-              <Text as="p" className="u-t2" text={c.text} />
-              <div className="story__fig">
-                {i === 0 ? <Connector title={c.port} /> : null}
-                {i === 1 ? <Teaser extract="scan" /> : null}
-                {i === 2 ? <><Teaser extract="understand" />{c.limit ? <Limit className="code__limit">{c.limit}</Limit> : null}</> : null}
-              </div>
-            </li>
-          ))}
-        </ol>
+      {/* 3. The story (paper): three cards, each a kicker of the method (English on both versions until the owner
+          approves the Malay, 03b §3), one line and its proof. Below 1024 px the cards scroll sideways inside their
+          row (keyboard reachable), never the page. The section's heading is the site's How it works label, for
+          screen readers only (the kickers are its H3s; nothing new to read on screen). */}
+      <Chapter surface="paper" end className="story" labelledBy="story-h" data-from="mist">
+        <h2 className="u-sr" id="story-h">{s.pages['how-it-works']}</h2>
+        <div className="story__rail" role="group" aria-labelledby="story-h" tabIndex={0}>
+          <ol className="story__cols">
+            {w.story.map((c, i) => (
+              <li key={STORY[i]} className="story__col mist" id={STORY[i]}>
+                <h3 className="t-sub" lang="en">{c.title}</h3>
+                <Text as="p" className="u-t2" text={c.text} />
+                <div className="story__fig">
+                  {i === 0 ? <Connector title={c.port} /> : null}
+                  {i === 1 ? <Teaser extract="scan" /> : null}
+                  {i === 2 ? <><Teaser extract="understand" />{c.limit ? <Limit className="code__limit">{c.limit}</Limit> : null}</> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Chapter>
 
-      {/* 4. Ask a mechanic: the page's one band (02 §7.4, §9.18), no buttons on it, and on its bright half the
-          MessageCard, crossing its lower edge into #fits (C52, C59). The Malay line is ruling 15's sentence in the
-          same element (C16), set as a sentence (long). */}
+      {/* 4. Ask a mechanic: the page's one band; its line is the section's H2 at the H2 role's size (long: the
+          head step, DIRECTION 1.3), in both languages (the Malay line is ruling 15's sentence in the same element,
+          C16). The card stays inside the band. */}
       <Band
-        line={w.ask.line} long={w.ask.line.split(' ').length > 5} labelledBy="ask-h"
-        aside={<MessageCard words={w.ask.card} className="ask__card" />}
+        line={w.ask.line} lineAs="h2" lineId="ask-h" long labelledBy="ask-h"
+        data-from="paper" aside={<MessageCard words={w.ask.card} className="ask__card" />}
       >
-        <h2 className="t-sub" id="ask-h">{keepHyphens(w.ask.title)}</h2>
+        <h3 className="t-sub">{keepHyphens(w.ask.title)}</h3>
         <Text as="p" text={w.ask.text} />
       </Band>
 
-      {/* 5. Will it work: the question, the honest rule, the old site's guide link (03 §5.2 keeps
+      {/* 5. Will it work (mist): the question, the honest rule, the old site's guide link (03 §5.2 keeps
           home.start.link, ruling 4) and the quick check. */}
-      <Chapter id="fits" surface="mist" end labelledBy="fits-h">
+      <Chapter id="fits" surface="mist" end labelledBy="fits-h" data-from="band">
         <Ledger
           a={(
             <div className="flow">
-              <h2 className="t-head" id="fits-h">{keepHyphens(w.fit.title)}</h2>
-              <Text as="p" className="u-t2" text={w.fit.text} />
+              <h2 id="fits-h">{keepHyphens(w.fit.title)}</h2>
+              <Text as="p" className="t-lead" text={w.fit.text} />
               <p><Link className="link link--standalone" to="/guide">{w.fit.guide}</Link></p>
             </div>
           )}
@@ -238,11 +227,10 @@ export default function Home() {
         />
       </Chapter>
 
-      {/* 6. Buy: the compact buy module on paper, its tile crossing up into #fits (bridge, C59), every commerce state (02 §9.10; C29 until the store opens), then
-          the two limits in every state (C51, amending C19), which also hold the old #limits id. */}
-      <Chapter id="get" surface="paper" end data-aside="">
-        <BuyModule variant="compact" bridge />
-        <div className="get__limits" id="limits"><Limits /></div>
+      {/* 6. Buy (studio): SYSTEM's purchase section in every commerce state (02 §9.10; C29 until the store opens),
+          with the two limits inside it in every state (C51, amending C19). */}
+      <Chapter id="get" surface="studio" end data-aside="" data-from="mist">
+        <BuyModule variant="compact" />
       </Chapter>
 
       <NextBar />

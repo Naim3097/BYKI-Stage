@@ -13,9 +13,12 @@
 //     on the stage), the proof staying first in the DOM; `middle` centres them vertically.
 //   <Beat reading={<Readout ... />}>sentence</Beat>     a short reading (1 to 4) beside a sentence (6 to 12)
 //   <Ledger a={rows} b={rows} />                        two lists of rows side by side on paper (1 to 6, 8 to 12)
-//   <PageHead title="Support" lead="..." read />        a paper page head: the H1 and its lead, nothing above
+//   <PageHead title="Support" lead="..." read titleClassName="t-page" />
+//                                                       a paper page head: the H1 and its lead, nothing above
 //                                                       (no eyebrow); `read` narrows it to the reading column;
-//                                                       `as` changes the heading level (the H1 by default)
+//                                                       `as` changes the heading level (the H1 by default);
+//                                                       titleClassName puts a type role on the heading (t-page on
+//                                                       reading pages, DIRECTION 1.3; the plain h1 is t-display)
 export function Chapter({ surface, take = false, end = false, labelledBy, className, children, ...rest }) {
   const cls = [surface, take ? 'sec--take' : 'sec', end && 'sec--end', className].filter(Boolean).join(' ');
   return (
@@ -52,11 +55,11 @@ export function Ledger({ a, b, className }) {
   );
 }
 
-export function PageHead({ title, lead, read = false, as: H = 'h1', id, className, children }) {
+export function PageHead({ title, lead, read = false, as: H = 'h1', id, className, titleClassName, children }) {
   return (
     <div className={['head', className].filter(Boolean).join(' ')}>
       <div className={read ? 'wrap wrap--read' : 'wrap'}>
-        <H id={id}>{title}</H>
+        <H id={id} className={titleClassName}>{title}</H>
         {lead ? <p className="head__lead t-lead">{lead}</p> : null}
         {children}
       </div>

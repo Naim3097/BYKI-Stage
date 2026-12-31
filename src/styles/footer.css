@@ -9,27 +9,74 @@
 /* ================================================================== components */
 @layer components {
 
-  /* ---------------------------------------------------------------- Footer (ruling C54, plan 3.5): raised; the brand column, four groups, the base row.
-     The seam (C59): a 1 px hairline on top where the page ends on a light surface (every page but two), and a
-     64 px ramp from the stage's black into raised where it ends dark (/community's last section and /demo), with
-     no text inside the ramp. Static CSS. The two pages are named, not found with :has(), to keep the CSS small;
-     R2 brings the edges of every page. */
-  .ftr { padding-block: clamp(3rem, 2rem + 3vw, 4.5rem) var(--space-5); border-block-start: var(--hairline) solid var(--hair); background: var(--surface); color: var(--t1); }
-  .p-community .ftr,
-  .p-demo .ftr { padding-block-start: var(--space-8); border-block-start: 0; background-image: linear-gradient(var(--black), var(--surface) 4rem); }
+  /* ---------------------------------------------------------------- Footer (ruling C54, plan 3.5): the brand column, four groups, the base row.
+     Its tone and its seam (visual pass, 31 December; DIRECTION rule T3, chosen from screenshots of both): the
+     footer continues the page's last section, so the page never flips at its end. Mist (Footer.jsx's class: a
+     calm light footer with paper's roles) under a page that ends light, which is almost every page; raised, the
+     dark one, under a page whose last section is dark (/demo, /how-it-works). No hairline: the top eases out of
+     the last section's colour (--rf: paper white, studio's bottom colour, black; a closing band's own lower edge)
+     into the footer's over the short ramp, with SYSTEM's eased stops (base.css), and the first line of text starts
+     below it. :has() finds the last section: a dark surface last, or just before
+     the phone bar (.nextbar and .paybar are fixed, so they are not sections), or no surface of its own on a dark
+     page (/demo). Without :has() (Firefox before 121) every footer is the light one. */
+  .ftr {
+    --rf: var(--white);
+    padding-block: max(clamp(3rem, 2rem + 3vw, 4.5rem), var(--ramp-short)) var(--space-5);
+    background-color: var(--surface);
+    background-image: linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--surface) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--surface) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--surface) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--surface)) 50%, color-mix(in oklab, var(--rf), var(--surface) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--surface) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--surface) 95.7%) 87.5%, var(--surface));
+    background-repeat: no-repeat;
+    background-size: 100% var(--ramp-short);
+    color: var(--t1);
+  }
+  .site:has(> main > .studio:last-child) > .ftr,
+  .site:has(> main > .studio + :is(.nextbar, .paybar):last-child) > .ftr { --rf: var(--studio-low); }
+  .site:has(> main > .mist:last-child) > .ftr,
+  .site:has(> main > .mist + :is(.nextbar, .paybar):last-child) > .ftr { --rf: var(--surface); }   /* mist into mist: no ramp */
+  .site:has(> main > :is(.stage, .graphite, .forest):last-child) > .ftr,
+  .site:has(> main > :is(.stage, .graphite, .forest) + :is(.nextbar, .paybar):last-child) > .ftr,
+  .site.stage:has(> main > :not(.paper, .mist, .studio, .nextbar, .paybar):last-child) > .ftr {
+    --rf: var(--black);
+    /* .raised's roles (tokens.css), from the kit's tokens */
+    --surface: var(--raised);
+    --t1: var(--white); --t2: var(--grey-body); --t3: var(--grey-meta); --hair: var(--hair-on-black); --ring: var(--grey-meta);
+    --focus: var(--green); --lit: var(--green);
+    --act: var(--green); --act-ink: var(--black); --act-hover: var(--green-bright); --act-press: var(--green-press);
+    --edge: var(--grey-meta); --edge-hover: var(--white); --edge-off: var(--grey-ink);
+    color-scheme: dark;
+  }
+  /* A band as the page's last section (/demo at its last step; JOURNEY's J-R2): from 768 px its lower edge is its own
+     left-to-right gradient (--deep to --green-dark, as base.css [data-from="band"]), so the dark footer fades in over
+     that edge instead of starting from black. Below 768 px a plain band ends in its body on the stage: black is right. */
+  @media (min-width: 48rem) {
+    .site:has(> main > .band:not(.band--aside):last-child) > .ftr,
+    .site:has(> main > :last-child > .band:not(.band--aside):last-child) > .ftr,
+    .site:has(> main > :last-child > .band:not(.band--aside) + .u-sr:last-child) > .ftr {
+      background-image:
+        linear-gradient(transparent, color-mix(in oklab, var(--surface) 4.3%, transparent) 12.5%, color-mix(in oklab, var(--surface) 15.6%, transparent) 25%, color-mix(in oklab, var(--surface) 31.6%, transparent) 37.5%, color-mix(in oklab, var(--surface) 50%, transparent) 50%, color-mix(in oklab, var(--surface) 68.4%, transparent) 62.5%, color-mix(in oklab, var(--surface) 84.4%, transparent) 75%, color-mix(in oklab, var(--surface) 95.7%, transparent) 87.5%, var(--surface)),
+        linear-gradient(to right, var(--deep), var(--green-dark));
+      background-size: 100% var(--ramp-short), 100% calc(var(--ramp-short) - 2px);
+    }
+  }
   .ftr__in { display: grid; gap: var(--space-6) var(--gutter); }
   /* The brand column: the logo 112 px wide on phones and 144 px from 48rem, in its 44 px link (.link--standalone);
      12 px below the link the tagline, outside the clear space (X = 40/584 of the width: 8 and 10 px); then the
      store and social rows: 12 px between rows and 24 px between links, more than Apple's 10 px clear space round the
      badge (badges.md §3). */
   .ftr__brand { display: grid; align-content: start; justify-items: start; gap: var(--space-3); }
-  .ftr__logo img { inline-size: 7rem; }
+  .ftr__mark { display: block; inline-size: 7rem; block-size: auto; fill: currentColor; color: var(--t1); }
+  .ftr__k { fill: var(--green); }   /* the K stays BYKI Green on both tones (kit p7, p10) */
+  /* Forced colours: an inline SVG keeps its own colours there (preserve-parent-color), so the light footer's ink
+     letters would sit on the system's dark canvas. The kit's one-colour logo instead, in the system's text colour. */
+  @media (forced-colors: active) {
+    .ftr__mark,
+    .ftr__k { fill: CanvasText; }
+  }
   .ftr__stores,
   .ftr__social ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
   .ftr__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--gutter); }
   @media (min-width: 48rem) {
     .ftr__groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .ftr__logo img { inline-size: 9rem; }
+    .ftr__mark { inline-size: 9rem; }
   }
   @media (min-width: 64rem) {
     .ftr__in { grid-template-columns: 1fr 2fr; }
@@ -58,6 +105,6 @@
   }
 
   /* 404.html's footer: the company line alone (src/components/Lost.jsx LostDocument). The client 404 keeps the full footer. */
-  .ftr--bare { padding-block: var(--space-2) var(--space-5); }
+  .ftr--bare { padding-block: var(--space-2) var(--space-5); background-size: 100% 100%; }   /* too short for the ramp above its line: the whole strip eases from paper to mist */
   .ftr--bare .ftr__base { border-block-start: 0; }
 }

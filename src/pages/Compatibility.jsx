@@ -1,8 +1,12 @@
 // /compatibility and /ms/compatibility: "The checker" (03b §6.3; 03 §4.4; 02 §12.2; key screen
 // direction/final/compatibility.html). Owner: the compatibility builder.
-// Sections and ids (03 §1.4; ruling C7): the opening on the stage, #check (the checker on paper; #engine is its
-// fuel question), #result (the verdict, on the stage, once there is one), #port, #reads, #phone, #year, and
-// #help only when a contact is set. The tested-cars list (03b §6.3 row 6) stays out while it is empty.
+// Sections and ids (03 §1.4; ruling C7): the opening on the stage, #check (the checker; #engine is its fuel
+// question), #result (the verdict, on the stage, once there is one), #port, #reads, #phone, #year, and #help only
+// when a contact is set. The tested-cars list (03b §6.3 row 6) stays out while it is empty.
+// - Visual pass (31 December; DIRECTION rule T): the checker is on the stage with the opening and the verdict, so
+//   the tool reads as one dark space, a verdict appears in it without a change of surface, and the page changes
+//   surface once: #port starts in the stage's black and eases into paper (data-from="stage", the long ramp). The
+//   checker was on paper, which made three hard flips once a verdict showed.
 // - The answers live in the query string (03 §1.4), so a result can be shared; the canonical URL drops it.
 //   The server page has no answers: the form fills and the verdict shows after hydration (07 §4.8), below the
 //   fold, so nothing above it moves. A visit inside the site (a link, Back or Forward) starts from the address.
@@ -234,8 +238,8 @@ export default function Compatibility() {
         </div>
       </section>
 
-      {/* 2. The checker on paper: three questions, then one button (03b §6.3). */}
-      <section className="checker paper" id="check" aria-labelledby="check-h">
+      {/* 2. The checker, on the stage under the opening: three questions, then one button (03b §6.3). */}
+      <section className="checker stage" id="check" aria-labelledby="check-h">
         <div className="wrap">
           <h2 className="u-sr" id="check-h">{f.title}</h2>
           {/* Without JavaScript the form only reloads the page, so it says so first (as the demo does). */}
@@ -310,7 +314,7 @@ export default function Compatibility() {
       ) : null}
 
       {/* 3. Find the OBD2 port: the physical check, with the generated photo and its caption (ruling C22). */}
-      <Chapter surface="paper" id="port" labelledBy="port-h">
+      <Chapter surface="paper" id="port" data-from="stage" labelledBy="port-h">
         <Ledger
           a={<h2 className="t-head sec__h" id="port-h">{w.port.title}</h2>}
           b={(

@@ -73,17 +73,61 @@
   @media (min-width: 80rem) {
     .hdr__nav { gap: var(--space-6); }
   }
-  /* Current item by weight, not a bar (03 §2.1). The hidden bold copy reserves the width, so nothing shifts. */
+  /* Current item by weight, not a bar (03 §2.1). The hidden bold copy reserves the width, so nothing shifts. Bold is
+     700, the type system's heaviest weight (visual pass; SYSTEM's S-R1: no 800 anywhere). */
   .hdr__link {
     display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
     min-block-size: var(--target); color: var(--t2); font-size: var(--step-nav); font-weight: 600; text-decoration: none;
   }
   .hdr__link::after,
   .chapbar__link::after,
-  .seg__opt::after { content: attr(data-label); block-size: 0; overflow: hidden; visibility: hidden; font-weight: 800; }
+  .seg__opt::after { content: attr(data-label); block-size: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
   .hdr__link:hover,
   .hdr__link.is-hover { color: var(--t1); }
-  .hdr__link[aria-current="page"] { color: var(--t1); font-weight: 800; }
+  .hdr__link[aria-current="page"] { color: var(--t1); font-weight: 700; }
+
+  /* ---------------------------------------------------------------- Over the hero (visual pass, 31 December; HOME's request H-R1)
+     Home's hero is pulled up under the header (home.css). While it is in view (hdr--over, Header.jsx) the header
+     wears its light: the page's --hdr-over behind it (the hero's own top row, so at the top of the page the header
+     is not seen), no hairline, and ink for every word: the logo in one colour (as the kit's logo on a gradient; the
+     green K is 1.7:1 on the mint), the links (the current one by weight), the language, Menu, the chapter button,
+     the action's outline (an ink pill with white words if it lights up, never green) and the focus ring. Ink is
+     5.3:1 or more on the mint under the header (#418D6D to #D0DFD4, HOME). Once the hero has left the view, and
+     while a sheet is open, the normal look. The tint is a layer (hdr--hero) that fades in over the hero's deepest
+     top-row colour (--hdr-over-base, set by Home) and out over the black, and both of those come at once: the page
+     never shows through the header while it changes, and the ink focus ring is never on black (HOME's H-R3: the
+     keyboard check found it 1:1 on the black that used to leave 240 ms late). Forced colours: the system's colours,
+     as on every page.
+     The look waits for Home's new hero ([data-hero], HOME): until it is on the page, and in browsers without :has()
+     (Firefox before 121), the header keeps its normal look over Home. */
+  .hdr--hero { transition: color var(--dur-swap) var(--ease-out); }
+  .hdr--hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: var(--hdr-over, transparent); opacity: 0; transition: opacity var(--dur-swap) var(--ease-out);
+  }
+  .hdr--hero .hdr__logo img { transition: filter var(--dur-swap) var(--ease-out); }
+  .site:has(#main [data-hero]) .hdr--over {
+    --surface: transparent;
+    --t1: var(--black); --t2: var(--black); --t3: var(--black); --hair: transparent;
+    --focus: var(--black); --lit: var(--black);
+    --act: var(--black); --act-ink: var(--white); --act-hover: var(--ink-hover); --act-press: var(--ink-press);
+    --edge: var(--black); --edge-hover: var(--black);
+    color-scheme: light;
+    background-color: var(--hdr-over-base, transparent);   /* the header's own surface; its parts stay transparent */
+    background-clip: padding-box;   /* not under the transparent hairline: the hero shows there, as above it (H-R4) */
+    transition: color var(--dur-swap) var(--ease-out);
+  }
+  .site:has(#main [data-hero]) .hdr--over::before { opacity: 1; }
+  .site:has(#main [data-hero]) .hdr--over .hdr__logo img { filter: brightness(0) invert(0.0275); }   /* #070707 */
+  @media (prefers-reduced-motion: reduce) {
+    .hdr--hero,
+    .hdr--hero::before,
+    .hdr--hero .hdr__logo img,
+    .site:has(#main [data-hero]) .hdr--over { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .site:has(#main [data-hero]) .hdr--over .hdr__logo img { filter: none; }
+  }
 
   /* ---------------------------------------------------------------- Phone menu (03 §2.5) */
   .sheet {
@@ -98,12 +142,12 @@
   .sheet__main { display: flex; flex-direction: column; }
   .sheet__link {
     display: flex; align-items: center; min-block-size: 3rem;
-    color: var(--t2); font-size: var(--step-menu); font-weight: 700; line-height: 1.15; letter-spacing: var(--track-head); text-decoration: none;
+    color: var(--t2); font-size: var(--step-menu); font-weight: 600; line-height: 1.15; letter-spacing: var(--track-head); text-decoration: none;
   }
   .sheet__link:hover,
   .sheet__link.is-hover { color: var(--t1); }
   .sheet__link[aria-current="page"],
-  .sheet__link[aria-current="location"] { color: var(--t1); font-weight: 800; }
+  .sheet__link[aria-current="location"] { color: var(--t1); font-weight: 700; }   /* 600 at rest, so the current one still stands out by weight */
   .sheet__more,
   .sheet__langs { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
   .sheet__small {
@@ -137,7 +181,7 @@
     min-block-size: var(--target); color: var(--t2); font-size: var(--step-note); font-weight: 600; text-decoration: none; white-space: nowrap;
   }
   .chapbar__link:hover { color: var(--t1); }
-  .chapbar__link[aria-current="location"] { color: var(--t1); font-weight: 800; }
+  .chapbar__link[aria-current="location"] { color: var(--t1); font-weight: 700; }
   .chapbar--links { display: none; }               /* desktop only: phones show the chapter name in the header */
   @media (min-width: 64rem) {
     .chapbar--links { display: block; }

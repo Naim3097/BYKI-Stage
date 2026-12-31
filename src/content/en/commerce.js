@@ -35,7 +35,8 @@ export default {
       // Only without JavaScript, under the line above (03 §1.3: "it says ordering needs JavaScript and links to Support").
       noscript: 'Ordering needs JavaScript. Turn it on in your browser, or [contact support](/support#contact).', // [new]
     },
-    // The limits (full variant; the price states): the car, then the scope. The phones are the product lines above.
+    // The limits, in every state of both variants (visual pass, purchase review S2): the car, then the scope. The phones
+    // are the product lines above.
     requirement: '{fact:adapter.cars}.',
     scope: 'Reads the engine and emissions systems only.',
   },

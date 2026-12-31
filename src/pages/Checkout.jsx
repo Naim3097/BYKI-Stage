@@ -241,11 +241,11 @@ function OrderForm({ body, code, accepted, onCodeRefused, alert, setAlert, order
   const payRef = useRef(null);
   const texts = errorTexts(w);
 
-  // Zone and money: the zone the postcode and state agree on, else Peninsular Malaysia (named on the row) until
-  // the address says otherwise.
+  // Zone and money (S5, the purchase review): no delivery fee and no total until the postcode and state agree on a
+  // zone the store delivers to. Before that, the delivery row says it shows after them, Pay shows no figure and the
+  // phone pay bar shows the item line, so no total ever includes a fee the customer's state may not have.
   const zone = formZone(f);
-  const assumed = zone ?? (served(body, 'west') ? 'west' : served(body, 'east') ? 'east' : null);
-  const fee = served(body, assumed) ? body.shipping[assumed].feeSen : null;
+  const fee = served(body, zone) ? body.shipping[zone].feeSen : null;
   const subtotal = p.priceSen * qty;
   const total = fee === null ? null : subtotal + fee;
   const money = (sen) => rm(sen, { cents: true });
@@ -443,7 +443,7 @@ function OrderForm({ body, code, accepted, onCodeRefused, alert, setAlert, order
     : null;
   const methods = methodWords(body.payment?.methods, w.methods);
   const payline = methods ? fill(manual ? w.payline.transfer : w.payline.online, { methods }) : null;
-  const payLabel = manual ? w.pay.transfer : fill(w.pay.online, { total: money(total ?? subtotal) });
+  const payLabel = manual ? w.pay.transfer : total === null ? w.pay.onlineNoTotal : fill(w.pay.online, { total: money(total) });
   const busyLabel = manual ? w.pay.busyTransfer : w.pay.busyOnline;
   const field = (name, rest) => ({
     id: `co-${name}`,
@@ -514,39 +514,43 @@ function OrderForm({ body, code, accepted, onCodeRefused, alert, setAlert, order
             <Text as="p" className="co__why" text={w.why} />
           </fieldset>
 
-          <section className="co__block" aria-labelledby="co-sum-h">
-            <h2 className="co__h" id="co-sum-h">{w.summary.heading}</h2>
-            <Rows>
-              <Row title={fill(w.summary.line, { name: p.name, qty })} end={money(subtotal)} />
-              <Row
-                title={served(body, assumed) ? fill(w.summary.deliveryTo, { zone: zoneWords[assumed] }) : w.summary.delivery}
-                end={fee === null ? w.summary.deliveryLater : money(fee)}
-              />
-            </Rows>
-            {total !== null ? <Readout className="co__total" label={w.summary.total} figure={money(total)} /> : null}
-            <p className="co__taxes">{w.summary.taxes}</p>
-            {payline ? <p className="co__payline">{payline}</p> : null}
-            <p className="co__payline">{manual ? w.change.transfer : w.change.online}</p>
-          </section>
+          {/* The form's end: the summary, the confirmation and Pay. A plain block on phones and tablets; from
+              1024 px the right column that stays in view (visual pass, checkout.css). Order and logic unchanged. */}
+          <div className="co__side">
+            <section className="co__block" aria-labelledby="co-sum-h">
+              <h2 className="co__h" id="co-sum-h">{w.summary.heading}</h2>
+              <Rows>
+                <Row title={fill(w.summary.line, { name: p.name, qty })} end={money(subtotal)} />
+                <Row
+                  title={served(body, zone) ? fill(w.summary.deliveryTo, { zone: zoneWords[zone] }) : w.summary.delivery}
+                  end={fee === null ? w.summary.deliveryLater : money(fee)}
+                />
+              </Rows>
+              {total !== null ? <Readout className="co__total" label={w.summary.total} figure={money(total)} /> : null}
+              <p className="co__taxes">{w.summary.taxes}</p>
+              {payline ? <p className="co__payline">{payline}</p> : null}
+              <p className="co__payline">{manual ? w.change.transfer : w.change.online}</p>
+            </section>
 
-          <Check
-            id="co-confirm"
-            className="co__confirm"
-            label={w.confirm}
-            checked={f.confirm}
-            onChange={(e) => change('confirm', e.target.checked)}
-            error={shown.confirm ?? undefined}
-            {...REQUIRED}
-          />
+            <Check
+              id="co-confirm"
+              className="co__confirm"
+              label={w.confirm}
+              checked={f.confirm}
+              onChange={(e) => change('confirm', e.target.checked)}
+              error={shown.confirm ?? undefined}
+              {...REQUIRED}
+            />
 
-          <Text as="p" className="co__agree" text={manual ? w.agree.transfer : w.agree.online} />
+            <Text as="p" className="co__agree" text={manual ? w.agree.transfer : w.agree.online} />
 
-          <div className="co__payrow" ref={payRef}>
-            <Button type="submit" className="co__pay" busy={busy} busyLabel={busyLabel}>{payLabel}</Button>
+            <div className="co__payrow" ref={payRef}>
+              <Button type="submit" className="co__pay" busy={busy} busyLabel={busyLabel}>{payLabel}</Button>
+            </div>
+
+            {manual ? null : <p className="co__under">{w.under}</p>}
+            <Text as="p" className="co__under" text={w.questions} />
           </div>
-
-          {manual ? null : <p className="co__under">{w.under}</p>}
-          <Text as="p" className="co__under" text={w.questions} />
 
           <div className="co__hp" aria-hidden="true">
             <label htmlFor="co-website">{w.hp}</label>
@@ -555,7 +559,7 @@ function OrderForm({ body, code, accepted, onCodeRefused, alert, setAlert, order
         </form>
       </div>
 
-      <PayBar label={w.summary.total} figure={money(total ?? subtotal)} watch={payRef}>
+      <PayBar label={total === null ? fill(w.summary.line, { name: p.name, qty }) : w.summary.total} figure={money(total ?? subtotal)} watch={payRef}>
         <button className="btn btn--primary" type="submit" form="co-form" aria-busy={busy ? 'true' : undefined}>
           {busy ? busyLabel : payLabel}
         </button>

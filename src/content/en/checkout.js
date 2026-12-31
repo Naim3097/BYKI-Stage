@@ -98,6 +98,7 @@ export default {
   },
   pay: {
     online: 'Pay {total}',
+    onlineNoTotal: 'Pay', // [new] S5: until the postcode and state give the delivery fee, Pay shows no figure
     transfer: 'Place order',
     busyOnline: 'Opening the secure payment page',
     busyTransfer: 'Placing your order',

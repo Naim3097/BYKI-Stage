@@ -1,60 +1,145 @@
-/* BYKI website · src/commerce/buy-section.css · layer components (07 §7.1). Owner: BUY (refinement plan 9.1).
-   The locked purchase section (ruling C38; plan 3.5): the product tile, the product lines, the status slot, the reason
-   line and the locked Buy control. Imported by src/commerce/BuyModule.jsx, so it loads only on the pages that show the
-   section (Home, /adapter, /community), never in the global CSS (C50: BUY's global CSS stays within 50 B). It comes
-   after the global CSS, so its rules follow every rule of components.css and buy.css in the layer.
-   House rules: no nesting, no @import, BEM names, roles instead of raw colours, rem for type and space. The tile's
-   crop is ART's (requests/ART-to-BUY.md): K1 at 4:3, object-position 100% 50%, the whole adapter at every width. */
+/* BYKI website · src/commerce/buy-section.css · layer components (07 §7.1). Owner: SYSTEM (BUY until 31 December).
+   The purchase section (ruling C38; the visual pass of 31 December, DIRECTION 3): the owner's photo, the product lines,
+   the status slot, the Buy control with its reason line, the members' line and the two limits, on the studio surface
+   the page gives the section (<Chapter surface="studio" data-from="...">). Imported by src/commerce/BuyModule.jsx, so it
+   loads only on the pages that show the section (Home, /adapter, /community), never in the global CSS. It comes after
+   the global CSS, so its rules follow every rule of components.css and buy.css in the layer.
+   House rules: no nesting, no @import, BEM names, roles instead of raw colours, rem for type and space. */
 
 /* ================================================================== components */
 @layer components {
 
-  /* ---------------------------------------------------------------- The tile: K1 on a stage-coloured tile, dimmed 30% while locked */
-  .buy__tile { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--black); }
-  .buy__tile picture,
-  .buy__tile img { display: block; inline-size: 100%; block-size: 100%; }
-  .buy__tile img { object-fit: cover; object-position: 100% 50%; }
-  .buy__tile::before,
-  .buy__tile::after { content: ""; position: absolute; pointer-events: none; }
-  /* The light pool under K1 (C38, plan 3.2): absent while locked, on from early access. */
-  .buy__tile::before { inset: 62% 0 -12% 14%; background: var(--light-pool); mix-blend-mode: screen; opacity: 0; }
-  .buy__tile::after { inset: 0; background: var(--dim); }
-  .buy[data-store="early_access"] .buy__tile::before,
-  .buy[data-store="open"] .buy__tile::before { opacity: 1; }
-  .buy[data-store="early_access"] .buy__tile::after,
-  .buy[data-store="open"] .buy__tile::after { opacity: 0; }
-  /* In a stage section the tile's lower edge feathers into the stage (the floor haze would leave a hard line); never on
-     paper. The section's own surface decides (Chapter: section.<surface> > .wrap > the section), not the page's. */
-  .stage > .wrap > .buy .buy__tile { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-  /* bridge (C59): the tile crosses 56 px up into the previous section of a different surface. */
-  .buy--bridge .buy__tile { z-index: 1; margin-block-start: calc(-1 * var(--section) - 3.5rem); }
-  .sec--take > .wrap > .buy--bridge .buy__tile { margin-block-start: calc(-1 * var(--take) - 3.5rem); }
+  /* ---------------------------------------------------------------- The photo (rules I1, I2, T5)
+     buy-studio at its own ratio (1080 x 1448): the box takes the image's width and height, so nothing is cropped or
+     stretched and nothing shifts while it loads. Nothing is laid over it: its light and depth are the photo's own.
+     Below 768 px it spans the whole screen (the page's margin is given back), the arms entering at the screen's left
+     edge; its top, bottom and right edge (the photo's own vignette) feather into the studio surface, then the words
+     follow. From 768 px it is as tall as DIRECTION 3 allows: clamp(28rem, 12rem + 33.33vw, 44rem), so 448 px at 768,
+     about 620 at 1280, 672 (42rem) at 1440 and 704 from 1536. It bleeds to the screen's left edge, so the arms come
+     in from off-screen, and feathers its top, right and bottom edges; the words stand beside it, centred on it. When
+     the words are taller (a price with its detail rows), the photo starts level with the heading and stays in view
+     beside them while they scroll (sticky).
+     The feathers (on the img) ease in with smoothstep stops and stay clear of the device (30% to 70% across, 37% to
+     61% down) and of the upper fingertips (77% across). */
+  .buy {
+    /* the photo's fades: right; top and bottom (redefined from 768 px). Alphas in hex: #000000d9 is black at 85%,
+       80 at 50%, 26 at 15% (smoothstep stops); 1a, 5a, a5 and e4 are 10, 35, 65 and 90%. */
+    --fade-r: linear-gradient(to right, #000 84%, #000000d9 88%, #00000080 92%, #00000026 96%, transparent);
+    --fade-v: linear-gradient(transparent, #00000026 3.5%, #00000080 7%, #000000d9 10.5%, #000 14%, #000 80%, #000000d9 85%, #00000080 90%, #00000026 95%, transparent);
+  }
+  .buy__in { gap: var(--space-2); }
+  .buy__photo { margin-inline: calc(-1 * var(--margin)); }
+  .buy__photo img {
+    inline-size: 100%;
+    -webkit-mask-image: var(--fade-r), var(--fade-v); -webkit-mask-composite: source-in;
+    mask-image: var(--fade-r), var(--fade-v); mask-composite: intersect;
+  }
+  .buy__words { display: grid; gap: var(--space-6); align-content: center; min-inline-size: 0; }
 
-  /* ---------------------------------------------------------------- The words, the status, the reason line and the control */
+  @media (min-width: 48rem) {
+    .buy {
+      --buy-h: clamp(28rem, 12rem + 33.33vw, 44rem);
+      --buy-w: calc(var(--buy-h) * 1080 / 1448);
+      --bleed: calc(var(--margin) + max(0px, (100vw - var(--w-max)) / 2));   /* to the screen's left edge, also past 1920 px */
+      --halo-x: calc(var(--buy-w) / 2);        /* how far the halo reaches right of the photo */
+      --halo-y: calc(var(--section) * 0.6);    /* above and below it: inside the section's own padding (rule T1) */
+      /* the photo's fades (right; top and bottom), and the halo's own fade out above and below the photo */
+      --fade-r: linear-gradient(to right, #000 78%, #000000d9 83.5%, #00000080 89%, #00000026 94.5%, transparent);
+      --fade-v: linear-gradient(transparent, #00000026 4%, #00000080 8%, #000000d9 12%, #000 16%, #000 84%, #000000d9 88%, #00000080 92%, #00000026 96%, transparent);
+      --halo-v: linear-gradient(transparent, #0000001a calc(var(--halo-y) * 0.2), #0000005a calc(var(--halo-y) * 0.4), #000000a5 calc(var(--halo-y) * 0.6), #000000e4 calc(var(--halo-y) * 0.8), #000 var(--halo-y), #000 calc(100% - var(--halo-y)), #000000e4 calc(100% - var(--halo-y) * 0.8), #000000a5 calc(100% - var(--halo-y) * 0.6), #0000005a calc(100% - var(--halo-y) * 0.4), #0000001a calc(100% - var(--halo-y) * 0.2), transparent);
+    }
+    .buy__in { grid-template-columns: max(1rem, var(--buy-w) - var(--bleed)) minmax(0, 1fr); column-gap: clamp(2rem, 1rem + 4vw, 6rem); }
+    .buy__photo {
+      position: sticky; inset-block-start: calc(var(--hdr) + var(--space-4)); align-self: start;
+      inline-size: var(--buy-w); margin-inline: calc(-1 * var(--bleed)) 0;
+    }
+
+    /* The halo (orchestrator B1): the photo's backdrop is a vignette, a few levels darker at its edges than the studio
+       surface, so the fades showed a faint box. Behind the photo (the sticky box is its own stacking context, so z -1
+       stays inside it), two soft fields carry the backdrop's own colours out past its edges, sampled where each fade
+       begins: the right edge at 78% across, by height; the band above the upper hand and the band under the lower
+       hand, by width. Then they ease into whatever surface is there. They move with the photo, so they also hold
+       while it is sticky. ::before: the right edge and both right corners, from 60% across out to half the photo's
+       width past it. ::after: the top and bottom bands, handing over to ::before between 72% and 80% across. */
+    .buy__photo::before,
+    .buy__photo::after {
+      content: ""; position: absolute; z-index: -1; inset-block: calc(-1 * var(--halo-y)); pointer-events: none;
+      -webkit-mask-image: var(--halo-h), var(--halo-v); -webkit-mask-composite: source-in;
+      mask-image: var(--halo-h), var(--halo-v); mask-composite: intersect;
+    }
+    .buy__photo::before {
+      inset-inline: 60% calc(-1 * var(--halo-x));   /* 0.6w to 1.5w: the box is 0.9w wide */
+      --halo-h: linear-gradient(to right, transparent, #00000080 6.7%, #000 13.3%, #000 44.4%, #000000e4 55.6%, #000000a5 66.7%, #0000005a 77.8%, #0000001a 88.9%, transparent);
+      background:   /* sampled at 78% across, by height; held above the photo's 15% and below its 85% */
+        linear-gradient(#E2D8CE 15%, #E5DBD1 25%, #E9DFD6 35%, #E9DFD6 45%, #E8DED5 55%, #E6DCD3 70%, #E3D9D0 85%) center / 100% var(--buy-h) no-repeat,
+        linear-gradient(#E2D8CE 50%, #E3D9D0 0);
+    }
+    .buy__photo::after {
+      inset-inline: 0 10%;   /* 0 to 0.9w */
+      --halo-h: linear-gradient(to right, #000 80%, #000000e4 81.8%, #000000a5 83.6%, #0000005a 85.3%, #0000001a 87.1%, transparent 88.9%);
+      background:
+        linear-gradient(to right, #E8DED4, #ECE2D8 11%, #ECE2D8 44%, #E8DED4 67%, #E6DCD2 80%, #E2D8CE 89%) top / 100% 50% no-repeat,
+        linear-gradient(to right, #DFD5CC, #E1D7CE 22%, #E1D7CE 39%, #E5DBD2 67%, #E3D9D0 87%) bottom / 100% 50% no-repeat;
+    }
+    /* The lift: the photo's backdrop darkens towards its right edge (its own vignette), so even over a matching halo its
+       fading edge read as a soft darker band. Behind the middle of that fade, a layer 17 levels lighter than the halo,
+       with the photo's own alpha, evens it out: where the photo is half faded, the backdrop it shows is about 8 levels
+       darker and the layer behind is 8 levels lighter, so the two meet at the halo's colour. It eases out before the
+       photo's last edge (95% across) and its corners (from 25% to 10% and 75% to 90% down), so its own shape never
+       shows as a line (P1, 22:35). */
+    .buy__photo picture::before {
+      --lift-h: linear-gradient(to right, transparent, #000 26.7%, #000000d9 45%, #00000080 63.3%, #00000033 75%, transparent 83.3%);
+      --lift-v: linear-gradient(transparent 10%, #00000026 13.75%, #00000080 17.5%, #000000d9 21.25%, #000 25%, #000 75%, #000000d9 78.75%, #00000080 82.5%, #00000026 86.25%, transparent 90%);
+      content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline: 70% 0; pointer-events: none;
+      background-image: linear-gradient(#F3E9DF 15%, #F6ECE2 25%, #FAF0E7 35%, #FAF0E7 45%, #F9EFE6 55%, #F7EDE4 70%, #F4EAE1 85%);
+      -webkit-mask-image: var(--lift-h), var(--lift-v); -webkit-mask-composite: source-in;
+      mask-image: var(--lift-h), var(--lift-v); mask-composite: intersect;
+    }
+    .buy__words { position: relative; z-index: 1; align-self: center; max-inline-size: 40rem; }   /* above the halo */
+  }
+  /* Pages with the desktop chapter row (/adapter): the sticky photo stops under the row, not under the header alone. */
+  @media (min-width: 64rem) {
+    html:has(.chapbar--links) .buy__photo { inset-block-start: calc(var(--hdr) + 3.5rem + var(--space-4)); }
+  }
+  @media (min-width: 48rem) and (forced-colors: active) {
+    .buy__photo::before,
+    .buy__photo::after,
+    .buy__photo picture::before { display: none; }
+  }
+
+  /* ---------------------------------------------------------------- The words (rule T4)
+     Heading to lead 16 px, 12 px to each fact under it, 32 px before the status; 24 px between the parts after it. */
+  .buy__intro { display: grid; gap: var(--space-3); }
+  .buy__h + .buy__lead { margin-block-start: calc(var(--space-4) - var(--space-3)); }
   .buy__fact { color: var(--t2); }
-  .buy__text + .buy__fact { margin-block-start: calc(var(--space-3) - var(--space-5)); }   /* the platforms line sits under the lead */
-  .buy__status { display: grid; gap: var(--space-4); }
-  .buy__slot { min-block-size: 7.75rem; }   /* the compact price readout's height, so the price arriving moves nothing */
-  .buy--stage .buy__slot { min-block-size: 11rem; }   /* the XL readout */
-  .buy[data-store="closed"] .buy__slot { display: none; }   /* closed never changes on the page: no room held */
-  .buy__why { font-weight: 600; color: var(--t1); }
-  /* V-01: a press on the locked control moves focus to the reason line. The ring shows on any focus, as the error
-     summary's does (components.css .errsum:focus), so a tap or a click shows it too, not only the keyboard. */
-  .buy__why:focus { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-  .buy__lock.btn[aria-disabled="true"] { border-color: var(--lock); color: var(--t1); }   /* full contrast, never greyed (plan 3.1 rule 4) */
-  /* The lock glyph: the brand-mark path (plan 3.0), its six points as a polygon. Decorative: no text, so never read. */
-  .buy__lock::before {
-    content: ""; flex: none; inline-size: 0.875rem; block-size: 0.875rem; background: currentColor; forced-color-adjust: none;
-    clip-path: polygon(63.42% 0, 99.76% 0, 36.34% 50%, 99.76% 100%, 63.42% 100%, 0 50%);
-  }
-  .buy__go { position: relative; overflow: hidden; }   /* the one sweep at opening (.u-sweep) */
+  .buy__intro + * { margin-block-start: calc(var(--space-6) - var(--space-5)); }
 
-  @container (min-width: 44rem) {
-    .buy__tile { grid-row: span 2; }
-    .buy__in > .buy__main,
-    .buy__in > .buy__detail { grid-column: 2; }
-  }
-  @container (min-width: 60rem) {
-    .buy--stage .buy__slot { min-block-size: 13.5rem; }
-  }
+  /* The status slot holds a price readout's room (label, gap, figure: the readout's own sizes) only while the store is
+     being asked, so the price arriving moves nothing; every answered state takes only the room it shows, so no gap
+     stays under a short status (purchase review S4). */
+  .buy[data-store="loading"] .buy__slot { min-block-size: calc(var(--step-label) * var(--lh-label) + var(--space-2) + var(--step-fig) * 1.05); }
+  .buy--full[data-store="loading"] .buy__slot { min-block-size: calc(var(--step-label) * var(--lh-label) + var(--space-2) + var(--step-xl) * 0.95); }
+  /* The opening time at the XL size (full variant): a time with its zone is longer than a price ("9:00 pagi MYT", "10:00
+     pagi MYT"), so its figure scales with the words column (16% of the readout's width, at most the XL step) and the
+     zone never drops to a line of its own. */
+  .buy .ro--xl.buy__opens .ro__fig { font-size: min(var(--step-xl), 16cqi); }
+  .buy .ro--xl.buy__opens .ro__unit { font-size: calc(min(var(--step-xl), 16cqi) / 2); }
+  .buy__slot + .buy__why { margin-block-start: calc(var(--space-3) - var(--space-5)); }   /* a halted state's text under its heading */
+  .buy__why { font-weight: 600; color: var(--t1); }
+  /* V-01: a press on the locked control moves focus to the reason line. The ring shows on any focus, so a tap or a
+     click shows it too, not only the keyboard: it points at the reason. */
+  .buy__why:focus { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+  /* The locked control and its reason line, side by side where both fit, the reason under it on a narrow screen. A
+     full-contrast outline pill, never greyed (plan 3.1 rule 4), with no glyph (DIRECTION 3); a not-allowed pointer and
+     no hover change say it does not work yet. */
+  .buy__locked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+  .buy__locked > .buy__why { flex: 1 1 12rem; }
+  .buy__lock.btn[aria-disabled="true"] { border-color: var(--lock); color: var(--t1); cursor: not-allowed; }
+  .buy__lock.btn[aria-disabled="true"]:hover,
+  .buy__lock.btn[aria-disabled="true"]:active { border-color: var(--lock); box-shadow: none; }
+
+  .buy__main > .actions + .actions { margin-block-start: calc(var(--space-3) - var(--space-5)); }   /* the Community action right under the control */
+  .buy__detail { gap: var(--space-3); }   /* the two limits, or the detail rows with a price */
+
 }

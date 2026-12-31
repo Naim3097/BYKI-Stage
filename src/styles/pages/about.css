@@ -14,8 +14,13 @@
      column. Where the fitted picture is narrower than the stage it leaves a strip of stage on the left, which
      matches the picture's lifted edge (#070707). The media box is the query container, so 100cqh is the stage's
      height and 177.78cqh the picture's width. */
+  /* The picture's foot fades into the stage (visual pass, rule T5), so the long ramp into #why starts on plain
+     black and no lit edge of the glass is cut by the section's edge. Phones already fade it (components.css). */
   @media (min-width: 64rem) {
-    .p-about .about-hero .hero__media { container-type: size; }
+    .p-about .about-hero .hero__media {
+      container-type: size;
+      -webkit-mask-image: linear-gradient(#000 0 58%, transparent); mask-image: linear-gradient(#000 0 58%, transparent);
+    }
     .p-about .about-hero .hero__img {
       --copy-end: calc(max(0px, (100cqw - var(--w-max)) / 2) + var(--margin) + min(var(--w-hero), 52vw) + var(--gutter));
       inset-block: 0;
@@ -25,10 +30,11 @@
     }
   }
 
-  /* The promise, once (02 §12.2), under the page title: one lit phrase, kept on one line. */
+  /* The promise, once (02 §12.2), under the page title: one lit phrase, kept on one line. The H2 role's size and
+     weight (one type system: 700 is the heaviest weight), a step under the title. */
   .p-about .about-promise {
     margin-block-start: var(--space-4); max-inline-size: 16ch;
-    font-size: var(--step-head); font-weight: 800; line-height: var(--lh-head); letter-spacing: var(--track-head);
+    font-size: var(--step-head); font-weight: 700; line-height: var(--lh-head); letter-spacing: var(--track-head);
     color: var(--t1); text-wrap: balance;
   }
   .p-about .about-promise .lit { white-space: nowrap; }
@@ -53,25 +59,13 @@
     .p-about .about-why__img { block-size: 15rem; }
   }
 
-  /* ---------------------------------------------------------------- #values: the word big, the sentence beside it
-     A ledger of hairline rows. Each word fits its column at 320 px: the term is the container, so the type is
-     at most 16% of the column's width. */
+  /* ---------------------------------------------------------------- #values: a ledger of hairline rows
+     The heading on the left from 1024 px, like every chapter after it; each row is the word (the H3 role, .t-sub)
+     with its sentence under it, as the product rows below are. */
   .p-about .values { border-block-start: var(--hairline) solid var(--hair); }
-  .p-about .values__row {
-    display: grid; row-gap: var(--space-3); column-gap: var(--gutter);
-    padding-block: var(--space-5) var(--space-6); border-block-end: var(--hairline) solid var(--hair);
-  }
-  .p-about .values__word { container-type: inline-size; }
-  .p-about .values__w {
-    display: block; font-size: min(var(--step-display), 16cqi); font-weight: 800; line-height: var(--lh-display);
-    letter-spacing: var(--track-display); color: var(--t1);
-  }
-  .p-about .values__text { max-inline-size: 34em; font-size: var(--step-lead); line-height: var(--lh-lead); color: var(--t2); }
-  @media (min-width: 64rem) {
-    .p-about .values__row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
-    .p-about .values__word { grid-column: 1 / span 6; }
-    .p-about .values__text { grid-column: 8 / span 5; }
-  }
+  .p-about .values__row { padding-block: var(--space-4) var(--space-5); border-block-end: var(--hairline) solid var(--hair); }
+  .p-about .values__word { color: var(--t1); }
+  .p-about .values__text { margin-block-start: var(--space-2); max-inline-size: 38em; color: var(--t2); }
 
   /* #workshops: the words keep a reading measure in the ledger's right half. */
   .p-about .about-col > p { max-inline-size: 38em; }

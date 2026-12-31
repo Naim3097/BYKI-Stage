@@ -93,7 +93,8 @@ export function LostBilingual({ words }) {
 
 /**
  * 404.html's frame (final direction 404.html): a skip link per language (recover.js puts the Malay one first
- * on /ms paths), the header with the logo alone, the content, and a bare footer with the company line.
+ * on /ms paths), the header with the logo alone, the content, and a bare footer with the company line, in the
+ * light tone the footer takes under a page that ends on paper (visual pass, footer.css).
  * `words` is { en, ms } lost words; `site` is { en, ms } site words. No React runs on this page.
  */
 export function LostDocument({ words, site }) {
@@ -109,7 +110,7 @@ export function LostDocument({ words, site }) {
       <main id="main">
         <LostBilingual words={words} />
       </main>
-      <footer className="ftr ftr--bare raised">
+      <footer className="ftr ftr--bare mist">
         <div className="wrap">
           <div className="ftr__base">
             <CompanyLine words={site.en.footer} />

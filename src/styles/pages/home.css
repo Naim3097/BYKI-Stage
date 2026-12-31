@@ -1,68 +1,241 @@
-/* src/styles/pages/home.css · layer pages (07 §7.1). Owner: the home page builder.
-   / and /ms, the R1+ launch Home in seven blocks (refinement plan §4.1; rulings C51 to C53, C59). Every rule
-   sits in @layer pages under .p-home. Colours come only through the surface roles; the shared parts (hero, port,
-   rows, band, buy module, form fields) are styled in components.css and base.css, the phone, chip and card in
-   showcase.css (SYS). */
+/* src/styles/pages/home.css · layer pages (07 §7.1). Owner: HOME.
+   / and /ms after the visual pass (31 December 2026, DIRECTION sections 1, 2 and 4). One surface sequence, light
+   from the top: the hero (hero mint, the owner's photo) → #why (mist, the one phone) → the story (paper) → the band
+   → #fits (mist) → #get (studio) → the footer. Two dark/light flips, into the band and out of it. Every edge
+   between two surfaces is a ramp (base.css, data-from), and nothing crosses an edge. Type comes from the roles
+   (base.css); colours from the surface roles. */
 
 @layer pages {
-  /* One rhythm inside a take's text column: heading, words and link 24 px apart. */
-  .p-home .flow { --flow: var(--space-5); }
+  /* ================================================================ The hero's frame
+     The owner's photo of the hand (hero-hand, 4:5) is placed in one frame that the hero, its CSS field, the header's
+     over-the-hero look and #why's ramp all share: --px and --pw are the photo's left edge and width across the
+     page's full width, --py and --ph its top and height down from the top of the page (the header sits over the
+     hero). The field --hf-00 .. --hf-72 repeats the photo's own backdrop at four key rows (0, 25, 50 and 72% of its
+     height), each a left-to-right gradient whose stops sit at the photo's own columns (every 5% of its width), the
+     subject's span filled along the row, deepening a little to the left of the photo (never below ink 5:1).
+     Sampled from the 1080 px AVIF the page shows (W/vis/home/probe/gen-field.mjs). Between key rows the hero blends
+     them with masks, so the field equals the photo wherever its feathered edges let the field through.
+     - Phones: the narrow crop (x 18% to 88%, y 0 to 72% of the photo: 202 to 987 by 0 to 1009 px of the master) is
+       the full width, so the frame is wider than the page and starts left of it; the device is 45.4% of the width. Tablets: the whole photo, full width. From 1024 px: the photo 1.3 times the
+       hero's height ("slightly closer"), the hero filling the first screen (40rem to 90rem; at most 75% of the width, so
+       a portrait screen such as a 1024 x 1366 tablet keeps the 1024 x 768 composition), the device's centre at
+       43.45% of its height and 66% (63% from 1280 px) of the page's width (up to 1920 px, centred beyond). Up to a
+       1080 px hero the photo's row at 72% is the hero's last row; taller, the photo keeps its 1080 px scale (the
+       master is 1122 px wide, never upscaled further) and that row sits higher.
+     - No edge of the photo shows anywhere (orchestrator H1, 21:44): its lowest rows (60 to 72% of its height; on
+       phones and tablets the media's lowest 17%) dissolve into the field, which eases over the same rows into one
+       even colour, --hero-end, on the hero's last row (H2). #why's ramp starts from that colour. */
+  .p-home {
+    --pw: calc(100% * 1122 / 785);
+    --px: calc(100% * -202 / 785);
+    --hf-00: linear-gradient(90deg, #3d8e6d calc(var(--px) - var(--pw) * 0.6), #3d8e6d calc(var(--px) - var(--pw) * 0.15), #3d8e6d var(--px), #459572 calc(var(--px) + var(--pw) * 0.05), #4e9b79 calc(var(--px) + var(--pw) * 0.1), #56a17e calc(var(--px) + var(--pw) * 0.15), #5fa485 calc(var(--px) + var(--pw) * 0.2), #6aac8b calc(var(--px) + var(--pw) * 0.25), #71af90 calc(var(--px) + var(--pw) * 0.3), #7bb698 calc(var(--px) + var(--pw) * 0.35), #84baa0 calc(var(--px) + var(--pw) * 0.4), #8fbfa7 calc(var(--px) + var(--pw) * 0.45), #98c3ad calc(var(--px) + var(--pw) * 0.5), #9fc6b1 calc(var(--px) + var(--pw) * 0.55), #a9cab7 calc(var(--px) + var(--pw) * 0.6), #b1d0bf calc(var(--px) + var(--pw) * 0.65), #b8d3c4 calc(var(--px) + var(--pw) * 0.7), #bdd5c7 calc(var(--px) + var(--pw) * 0.75), #c3d7cb calc(var(--px) + var(--pw) * 0.8), #c9dbcf calc(var(--px) + var(--pw) * 0.85), #cdddd3 calc(var(--px) + var(--pw) * 0.9), #d0ded4 calc(var(--px) + var(--pw) * 0.95), #d0e0d5 calc(var(--px) + var(--pw) * 1));
+    --hf-25: linear-gradient(90deg, #469272 calc(var(--px) - var(--pw) * 0.6), #4a9977 calc(var(--px) - var(--pw) * 0.15), #4ea37e var(--px), #56aa88 calc(var(--px) + var(--pw) * 0.05), #66b492 calc(var(--px) + var(--pw) * 0.1), #77bd9e calc(var(--px) + var(--pw) * 0.15), #89c5a9 calc(var(--px) + var(--pw) * 0.2), #9ccfb6 calc(var(--px) + var(--pw) * 0.25), #acd6c0 calc(var(--px) + var(--pw) * 0.3), #b8dbc7 calc(var(--px) + var(--pw) * 0.35), #bdddca calc(var(--px) + var(--pw) * 0.4), #c2dfce calc(var(--px) + var(--pw) * 0.45), #c7e1d1 calc(var(--px) + var(--pw) * 0.5), #cce3d4 calc(var(--px) + var(--pw) * 0.55), #d1e5d8 calc(var(--px) + var(--pw) * 0.6), #d5e7db calc(var(--px) + var(--pw) * 0.65), #d9e9df calc(var(--px) + var(--pw) * 0.7), #dee9e1 calc(var(--px) + var(--pw) * 0.75), #dfeae2 calc(var(--px) + var(--pw) * 0.8), #e0ebe3 calc(var(--px) + var(--pw) * 0.85), #e2ece4 calc(var(--px) + var(--pw) * 0.9), #e2ece4 calc(var(--px) + var(--pw) * 0.95), #e1ece4 calc(var(--px) + var(--pw) * 1));
+    --hf-50: linear-gradient(90deg, #4d987a calc(var(--px) - var(--pw) * 0.6), #509f7f calc(var(--px) - var(--pw) * 0.15), #55a987 var(--px), #62b190 calc(var(--px) + var(--pw) * 0.05), #76bd9d calc(var(--px) + var(--pw) * 0.1), #8ac8ab calc(var(--px) + var(--pw) * 0.15), #9dd0b7 calc(var(--px) + var(--pw) * 0.2), #a4d3bb calc(var(--px) + var(--pw) * 0.25), #abd6c0 calc(var(--px) + var(--pw) * 0.3), #b1d9c4 calc(var(--px) + var(--pw) * 0.35), #b8dcc9 calc(var(--px) + var(--pw) * 0.4), #bfdecd calc(var(--px) + var(--pw) * 0.45), #c6e1d2 calc(var(--px) + var(--pw) * 0.5), #cce4d6 calc(var(--px) + var(--pw) * 0.55), #d3e7db calc(var(--px) + var(--pw) * 0.6), #daeae0 calc(var(--px) + var(--pw) * 0.65), #dceae1 calc(var(--px) + var(--pw) * 0.7), #deebe2 calc(var(--px) + var(--pw) * 0.75), #e0ebe3 calc(var(--px) + var(--pw) * 0.8), #dfeae2 calc(var(--px) + var(--pw) * 0.85), #e0ebe3 calc(var(--px) + var(--pw) * 0.9), #e0ebe4 calc(var(--px) + var(--pw) * 0.95), #dfeae4 calc(var(--px) + var(--pw) * 1));
+    --hf-72: linear-gradient(90deg, #489174 calc(var(--px) - var(--pw) * 0.6), #4c9879 calc(var(--px) - var(--pw) * 0.15), #50a180 var(--px), #5cab8b calc(var(--px) + var(--pw) * 0.05), #6cb597 calc(var(--px) + var(--pw) * 0.1), #7fc0a3 calc(var(--px) + var(--pw) * 0.15), #90c8ad calc(var(--px) + var(--pw) * 0.2), #9fd1b8 calc(var(--px) + var(--pw) * 0.25), #a3d2ba calc(var(--px) + var(--pw) * 0.3), #a7d4bd calc(var(--px) + var(--pw) * 0.35), #abd5c0 calc(var(--px) + var(--pw) * 0.4), #aed6c2 calc(var(--px) + var(--pw) * 0.45), #b2d8c5 calc(var(--px) + var(--pw) * 0.5), #b6d9c8 calc(var(--px) + var(--pw) * 0.55), #badacb calc(var(--px) + var(--pw) * 0.6), #bedccd calc(var(--px) + var(--pw) * 0.65), #c2ddd0 calc(var(--px) + var(--pw) * 0.7), #c6ded3 calc(var(--px) + var(--pw) * 0.75), #cae0d5 calc(var(--px) + var(--pw) * 0.8), #cee1d8 calc(var(--px) + var(--pw) * 0.85), #d2e3db calc(var(--px) + var(--pw) * 0.9), #d2e3db calc(var(--px) + var(--pw) * 0.95), #d1e2da calc(var(--px) + var(--pw) * 1));
+    --hdr-over: var(--hf-00);   /* the header's over-the-hero background (REST, H-R1): the hero's own top row */
+    --hdr-over-base: #3d8e6d;   /* an opaque colour under it, the row's deepest (ink 5.1:1), if the header wants one (H-R3) */
+    --hero-end: #cfe2d8;   /* the hero's last row, even across the width; #why's ramp starts from it (the field's bottom row, light end) */
+  }
+  /* The page's own base is the hero's deepest top-row colour, not the black stage. Over the hero the header is
+     transparent and wears the hero's top row on a layer (REST, chrome.css), so this is what lies behind its words
+     and focus ring as a check walking up the page sees it (ink 5.1:1 on it). Every section paints its own surface,
+     so the colour itself is never seen. The skip link, which opens over that header, takes the ink ring with it (the
+     stage's green ring is 1.8:1 on the mint). */
+  .p-home { background-color: #3d8e6d; }
+  .p-home > .skip { --focus: #070707; }
+  @media (min-width: 48rem) {
+    .p-home { --pw: 100%; --px: 0%; }
+  }
+  @media (min-width: 64rem) {
+    .p-home {
+      --H: clamp(40rem, min(100svh, 75vw), 90rem);
+      --ph: calc(min(var(--H), 67.5rem) * 1.3);
+      --pw: calc(var(--ph) * 0.8);
+      --cx: 0.66;
+      --px: calc((100% - min(100%, 120rem)) / 2 + min(100%, 120rem) * var(--cx) - var(--pw) * 0.502);
+      --py: calc(var(--H) * 0.4345 - var(--ph) * 0.285);
+    }
+  }
+  @media (min-width: 80rem) {
+    .p-home { --cx: 0.63; }
+  }
 
-  /* ---------------------------------------------------------------- #why (graphite, plan §4.1 §2)
-     An 80 px ramp from the stage into graphite (C59: a ramp between darks; the top padding keeps it from under the
-     words on phones); the H2 and its line, then the four
-     systems as pins: HTML, each an unlit ring (they light once in R2, M2). From 1024 px the pins sit on the right. */
-  .p-home #why { padding-block-start: max(var(--section), 6.5rem); background-image: linear-gradient(var(--black), rgb(7 7 7 / 0) 5rem); }
-  .p-home .why { display: grid; gap: var(--space-7); align-items: center; }
-  .p-home .why__pins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); }
+  /* ================================================================ The hero (hero mint, DIRECTION section 2)
+     Ink words on the field: every text role is #070707 here (5.05:1 at the darkest point, top left), the primary an
+     ink pill with white words, the secondary an ink outline. Brand green is never text here. The hero starts at the
+     top of the page under the header (REST draws the header over it while it shows). */
+  .p-home .mhero {
+    --surface: #90C2AC;
+    --t1: #070707; --t2: #070707; --t3: #070707; --lit: #070707; --hair: rgb(7 7 7 / 0.2); --ring: #070707;
+    --focus: #070707; --act: #070707; --act-ink: #FCFCFC; --act-hover: #252A28; --act-press: #3A413E;
+    --edge: #070707; --edge-hover: #070707; --edge-off: rgb(7 7 7 / 0.4); --mark: #070707;
+    position: relative; isolation: isolate; overflow: clip;
+    margin-block-start: calc(-1 * var(--hdr));
+    background: var(--hf-00); color: var(--t1); color-scheme: light;
+  }
+  .p-home .mhero__field { display: none; }
+  .p-home .mhero__copy { position: relative; z-index: 1; padding-block: calc(var(--hdr) + var(--space-5)) var(--space-5); }
+  .p-home .mhero__title { max-inline-size: 11ch; }
+  .p-home .mhero__title .lit { white-space: nowrap; }
+  .p-home .mhero__lead { margin-block-start: var(--space-4); color: var(--t1); }
+  .p-home .mhero__req { margin-block-start: var(--space-3); color: var(--t1); }
+  .p-home .mhero__actions { margin-block-start: var(--space-6); }
+  /* The photo's top 26% is backdrop above the device, so it slides up under the actions (the copy stays above it):
+     about 80 px of air between the last button and the device at every phone width. */
+  .p-home .mhero__media { position: relative; z-index: 0; aspect-ratio: 785 / 1009; min-block-size: 0; overflow: clip; margin-block-start: -18%; }
+  .p-home .mhero__media > picture { display: block; block-size: 100%; }
+  .p-home .mhero__img {
+    display: block; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 4%, #000 9%, #000 83%, rgb(0 0 0 / 0.957) 85.125%, rgb(0 0 0 / 0.844) 87.25%, rgb(0 0 0 / 0.684) 89.375%, rgb(0 0 0 / 0.5) 91.5%, rgb(0 0 0 / 0.316) 93.625%, rgb(0 0 0 / 0.156) 95.75%, rgb(0 0 0 / 0.043) 97.875%, transparent 100%);
+    mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 4%, #000 9%, #000 83%, rgb(0 0 0 / 0.957) 85.125%, rgb(0 0 0 / 0.844) 87.25%, rgb(0 0 0 / 0.684) 89.375%, rgb(0 0 0 / 0.5) 91.5%, rgb(0 0 0 / 0.316) 93.625%, rgb(0 0 0 / 0.156) 95.75%, rgb(0 0 0 / 0.043) 97.875%, transparent 100%);
+  }
+  /* Behind the photo's lowest 17%: the field's bottom row easing into --hero-end, so the wrist dissolves into the green
+     and the hero's last row is one even colour (hidden behind the opaque photo above that). */
+  .p-home .mhero__media::after {
+    content: ""; position: absolute; inset: auto 0 0; z-index: -1; block-size: 17%;
+    background: linear-gradient(transparent 0%, color-mix(in oklab, var(--hero-end) 4.3%, transparent) 12.5%, color-mix(in oklab, var(--hero-end) 15.6%, transparent) 25%, color-mix(in oklab, var(--hero-end) 31.6%, transparent) 37.5%, color-mix(in oklab, var(--hero-end) 50%, transparent) 50%, color-mix(in oklab, var(--hero-end) 68.4%, transparent) 62.5%, color-mix(in oklab, var(--hero-end) 84.4%, transparent) 75%, color-mix(in oklab, var(--hero-end) 95.7%, transparent) 87.5%, var(--hero-end) 100%), var(--hf-72);
+  }
+
+  /* Tablets: the whole photo, full width, down to 72% of its height, where it has dissolved into the field. */
+  @media (min-width: 48rem) {
+    .p-home .mhero__media { aspect-ratio: 1 / 0.9; margin-block-start: -16%; }
+    .p-home .mhero__copy { padding-block-end: var(--space-6); }
+  }
+
+  /* From 1024 px: the photo in its frame behind the words' column, its left 20%, top 9% and right 8% (backdrop only)
+     feathered into the field, which the three masked layers build row by row; the words vertically centred a little
+     above the middle, their column ending before the photo's first fingers (20% of its width) with 32 px to spare. */
+  @media (min-width: 64rem) {
+    .p-home .mhero { block-size: var(--H); }
+    .p-home .mhero__field { display: block; }
+    .p-home .mhero__field > i { position: absolute; inset: 0; z-index: -1; }
+    .p-home .mhero__field > :nth-child(1) {
+      background: var(--hf-25);
+      -webkit-mask-image: linear-gradient(transparent var(--py), #000 calc(var(--py) + var(--ph) * 0.25));
+      mask-image: linear-gradient(transparent var(--py), #000 calc(var(--py) + var(--ph) * 0.25));
+    }
+    .p-home .mhero__field > :nth-child(2) {
+      background: var(--hf-50);
+      -webkit-mask-image: linear-gradient(transparent calc(var(--py) + var(--ph) * 0.25), #000 calc(var(--py) + var(--ph) * 0.5));
+      mask-image: linear-gradient(transparent calc(var(--py) + var(--ph) * 0.25), #000 calc(var(--py) + var(--ph) * 0.5));
+    }
+    .p-home .mhero__field > :nth-child(3) {
+      background: var(--hf-72);
+      -webkit-mask-image: linear-gradient(transparent calc(var(--py) + var(--ph) * 0.5), #000 calc(var(--py) + var(--ph) * 0.72));
+      mask-image: linear-gradient(transparent calc(var(--py) + var(--ph) * 0.5), #000 calc(var(--py) + var(--ph) * 0.72));
+    }
+    .p-home .mhero__media {
+      position: absolute; z-index: 0; inset-inline-start: var(--px); inset-block-start: var(--py);
+      inline-size: var(--pw); block-size: var(--ph); aspect-ratio: auto; margin: 0; overflow: visible;
+    }
+    .p-home .mhero__img {
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent, rgb(0 0 0 / 0.16) 5%, rgb(0 0 0 / 0.5) 10%, rgb(0 0 0 / 0.84) 15%, #000 20%, #000 92%, rgb(0 0 0 / 0.5) 96%, transparent),
+        linear-gradient(transparent, rgb(0 0 0 / 0.5) 4.5%, #000 9%, #000 60%, rgb(0 0 0 / 0.957) 61.5%, rgb(0 0 0 / 0.844) 63%, rgb(0 0 0 / 0.684) 64.5%, rgb(0 0 0 / 0.5) 66%, rgb(0 0 0 / 0.316) 67.5%, rgb(0 0 0 / 0.156) 69%, rgb(0 0 0 / 0.043) 70.5%, transparent 72%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(90deg, transparent, rgb(0 0 0 / 0.16) 5%, rgb(0 0 0 / 0.5) 10%, rgb(0 0 0 / 0.84) 15%, #000 20%, #000 92%, rgb(0 0 0 / 0.5) 96%, transparent),
+        linear-gradient(transparent, rgb(0 0 0 / 0.5) 4.5%, #000 9%, #000 60%, rgb(0 0 0 / 0.957) 61.5%, rgb(0 0 0 / 0.844) 63%, rgb(0 0 0 / 0.684) 64.5%, rgb(0 0 0 / 0.5) 66%, rgb(0 0 0 / 0.316) 67.5%, rgb(0 0 0 / 0.156) 69%, rgb(0 0 0 / 0.043) 70.5%, transparent 72%);
+      mask-composite: intersect;
+    }
+    .p-home .mhero__media::after { content: none; }
+    .p-home .mhero::after {
+      content: ""; position: absolute; inset: calc(var(--py) + var(--ph) * 0.6) 0 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(transparent 0, color-mix(in oklab, var(--hero-end) 4.3%, transparent) calc(var(--ph) * 0.12 * 0.125), color-mix(in oklab, var(--hero-end) 15.6%, transparent) calc(var(--ph) * 0.12 * 0.25), color-mix(in oklab, var(--hero-end) 31.6%, transparent) calc(var(--ph) * 0.12 * 0.375), color-mix(in oklab, var(--hero-end) 50%, transparent) calc(var(--ph) * 0.12 * 0.5), color-mix(in oklab, var(--hero-end) 68.4%, transparent) calc(var(--ph) * 0.12 * 0.625), color-mix(in oklab, var(--hero-end) 84.4%, transparent) calc(var(--ph) * 0.12 * 0.75), color-mix(in oklab, var(--hero-end) 95.7%, transparent) calc(var(--ph) * 0.12 * 0.875), var(--hero-end) calc(var(--ph) * 0.12 * 1));
+    }
+    .p-home .mhero__copy {
+      display: flex; align-items: center; block-size: 100%;
+      padding-block: var(--hdr) calc(var(--H) * 0.06);
+    }
+    .p-home .mhero__text {
+      max-inline-size: min(40rem, calc((100% + 2 * var(--margin)) * var(--cx) - var(--pw) * 0.302 - var(--space-6) - var(--margin)));
+    }
+    .p-home .mhero__lead { max-inline-size: 30em; }
+    /* Each button keeps its words on one line: side by side from 1280 px, one above the other where the column is
+       narrower (1024 to 1279 px), so neither comes near the hand. */
+    .p-home .mhero__actions > * { flex: none; white-space: nowrap; }
+  }
+
+  /* ================================================================ #why (mist): the one phone
+     The hero's lower edge continues: data-from="hero", the ramp starting from the hero's even last row (--hero-end)
+     and easing into mist over the long ramp (SYSTEM's ramp). The words, the four systems a check covers, and one front-on
+     phone with the results design screen (the app shows here now that it has left the hero): its rows are the same
+     four systems, so on phones (from 384 px) the list stands beside it; the app.screens note under both. From
+     768 px the words and the list are a column beside the phone, centred on it, the note under the phone; from
+     1024 px the phone and its note stand on the hero device's own vertical (--cx of the frame), so the eye drops
+     from the device to the app. */
+  .p-home #why { --hero-low: var(--hero-end); --hero-low-end: var(--hero-end); }
+  .p-home .why { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "words" "pins" "phone" "note"; }
+  .p-home .why__words { grid-area: words; }
+  .p-home .why__words > * + * { margin-block-start: var(--space-4); }
+  .p-home .why__pins { grid-area: pins; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); margin-block-start: var(--space-6); }
   .p-home .why__pins li {
-    display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-4);
-    border-block-start: var(--hairline) solid var(--hair); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub);
+    display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-3);
+    border-block-start: var(--hairline) solid var(--hair); font-size: var(--step-body); font-weight: 600; line-height: var(--lh-body);
   }
-  .p-home .why__pins li::before { content: ""; flex: none; inline-size: 0.625rem; block-size: 0.625rem; border: 1.5px solid var(--ring); border-radius: 50%; }
-  @media (min-width: 64rem) {
-    .p-home .why { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: calc(2 * var(--gutter)); }
+  .p-home .why__pins li::before { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; border: var(--stroke) solid var(--ring); border-radius: 50%; }
+  .p-home .why__phone { grid-area: phone; justify-self: center; margin-block-start: var(--space-7); }
+  .p-home .why__note { grid-area: note; justify-self: center; max-inline-size: 24rem; margin-block-start: var(--space-4); text-align: center; }
+  @media (min-width: 24rem) and (max-width: 47.99rem) {
+    .p-home .why { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gutter); grid-template-areas: "words words" "pins phone" "note note"; }
+    .p-home .why__pins { grid-template-columns: minmax(0, 1fr); align-self: center; }
+    .p-home .why__phone { margin-block-start: var(--space-6); }
   }
-
-  /* ---------------------------------------------------------------- The story (paper, plan §4.1 §3)
-     Three columns from 1024 px, one below the other on phones. In each, the proof on top, then the heading and
-     its line (the DOM keeps heading, line, proof); subgrid lines the headings up. The port drawing crosses up
-     48 px into #why on its own piece of paper (C59: the object between dark and light). */
-  .p-home .story { padding-block-start: var(--space-8); }
-  .p-home .story__cols { display: grid; gap: var(--space-8); }
-  .p-home .story__col { display: grid; align-content: start; gap: var(--space-3); min-inline-size: 0; }
-  .p-home .story__fig { order: -1; margin-block-end: var(--space-4); }
-  .p-home .story__h { font-size: var(--step-head); font-weight: 800; line-height: var(--lh-head); letter-spacing: var(--track-head); }
-  .p-home #plug-in .story__fig {
-    position: relative; z-index: var(--z-raise); margin-block-start: calc(-1 * var(--space-8) - 3rem);
-    padding-block-start: var(--space-4); background: var(--surface);
+  @media (min-width: 48rem) {
+    .p-home .why {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr auto; column-gap: calc(2 * var(--gutter));
+      grid-template-areas: ". phone" "words phone" "pins phone" ". phone" ". note";
+    }
+    .p-home .why__phone { margin-block-start: 0; }
   }
   @media (min-width: 64rem) {
-    .p-home .story__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 var(--gutter); }
-    .p-home .story__col { grid-row: span 3; grid-template-rows: subgrid; gap: var(--space-3) 0; }
-    .p-home .story__fig { margin-block-end: var(--space-5); }
+    .p-home .why { grid-template-columns: minmax(0, 1fr) calc(100% - ((100% + 2 * var(--margin)) * var(--cx) - var(--margin))); column-gap: calc(8.5rem + var(--gutter)); }
+    .p-home .why__phone,
+    .p-home .why__note { justify-self: start; translate: -50% 0; }
   }
 
-  /* #scan: the example check from the demo teaser (ruling C6): word and value rows, the label above and
-     the caption below (02 §9.7). */
+  /* ================================================================ The story (paper)
+     The method as three mist cards, each its kicker (H3), its line and its proof (the port drawing, the example
+     check, the code card): three equal columns from 1024 px, the kickers, lines and proofs each on one line across
+     (subgrid). Below 1024 px a scroll-snap row inside the section (the page never scrolls sideways): one card per
+     view on phones with the next one peeking, two on tablets. */
+  .p-home .story__cols { display: grid; gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  .p-home .story__col { display: grid; grid-template-rows: auto auto 1fr; align-content: start; min-inline-size: 0; padding: var(--space-5); border-radius: 0.75rem; }
+  .p-home .story__col > p { margin-block-start: var(--space-3); }
+  .p-home .story__fig { margin-block-start: var(--space-6); }
+  .p-home .story__rail:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+  @media (max-width: 63.99rem) {
+    .p-home .story__rail {
+      margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); scroll-padding-inline: var(--margin);
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    }
+    .p-home .story__cols { grid-auto-flow: column; grid-auto-columns: min(82vw, 22rem); inline-size: max-content; }
+    .p-home .story__col { scroll-snap-align: start; }
+  }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .p-home .story__cols { grid-auto-columns: 41vw; }
+  }
+  @media (min-width: 64rem) {
+    .p-home .story__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+    .p-home .story__col { grid-row: span 3; grid-template-rows: subgrid; padding: var(--space-6); }
+  }
+  @media (forced-colors: active) {
+    .p-home .story__col { border: 1px solid CanvasText; }   /* the cards keep their shape without their surface */
+  }
+  /* Inside a card the proof reads as data under the card's H3: the code card's plain-words line one step down (the
+     lead size) and its other-language line at body size, so no line in a proof matches the kicker. */
+  .p-home .story__fig .say { font-size: var(--step-lead); line-height: var(--lh-lead); }
+  .p-home .story__fig .subtitle { font-size: var(--step-body); line-height: var(--lh-body); }
+  /* The example check from the demo teaser (ruling C6): label, rows, caption. */
   .p-home .check-ex__label { margin-block-end: var(--space-3); }
   .p-home .check-ex__rows .row__end { font-size: var(--step-body); }
   .p-home .check-ex__cap { margin-block-start: var(--space-4); }
 
-  /* #get: the two limits after the purchase section, in every state (C51). The section's own limits (with a price,
-     or the requirement alone while halted) replace the matching line here, so none shows twice; the block stays as
-     the old #limits target. */
-  .p-home .get__limits { display: grid; gap: var(--space-2); margin-block-start: var(--space-6); }
-  .p-home .buy:has(.buy__detail > .limit) ~ .get__limits > :first-child,
-  .p-home .buy:has(.buy__detail > .limit + .limit) ~ .get__limits > :last-child { display: none; }
-
-  /* #fits (mist), the quick check: three native selects, then the verdict as a dot plus a word (03b §6.3). Its
-     bottom padding leaves room for #get's product tile, which crosses 56 px up into it (bridge, C59). */
-  .p-home #fits { padding-block-end: calc(var(--section) + var(--space-5)); }
+  /* ================================================================ #fits (mist): the quick check
+     Three native selects, then the verdict as a dot plus a word (03b §6.3). */
   .p-home .qc { display: grid; gap: var(--space-5); container-type: inline-size; }
   .p-home .qc__fields { display: grid; gap: var(--space-4) var(--gutter); }
-  /* Make and year side by side; fuel takes the whole row, so its longest choice ("Petrol hybrid (not plug-in)",
-     "Hibrid petrol (bukan plug-in)") shows in full. */
+  /* Make and year side by side; fuel takes the whole row, so its longest choice shows in full. */
   @container (min-width: 30rem) {
     .p-home .qc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .p-home .qc__fields > :last-child { grid-column: 1 / -1; }
@@ -73,60 +246,5 @@
   .p-home .qc__text { color: var(--t1); }
   .p-home .qc__more { color: var(--t2); }
 
-  /* ---------------------------------------------------------------- The R1+ launch hero (plan §4.1 §1)
-     K1 full frame and a design screen in a PhoneFrame (art direction 16 §3.2, launch-day version). The phone and
-     its chip sit in the hero's picture box (Hero's aside; showcase.css puts them above the shade and the sweep)
-     and never cover the adapter; the copy never covers the picture (audit 11: no negative margin, no forced hero
-     height). --pf-w sets the phone's width (PhoneFrame; its default sizes already pick the smallest screen
-     file at every width). The app.screens note closes the words. */
-  .p-home .hero__media { --pf-w: 6rem; }
-  .p-home .hero__chip { white-space: nowrap; }
-  .p-home .hero__text .hero__note { position: static; max-inline-size: 34em; margin-block-start: var(--space-5); text-align: start; }
-
-  /* Phones and tablets: a picture block 92vw tall (about 360 px at 390 px, at most 440 px; Malay 300 px at 360 px,
-     ruling C19), K1 cropped to the whole adapter on the right, the phone (about 200 px tall at 390 px) over the
-     block's lower left, the chip in the dark top left, and a 64 px fade into the stage. The copy starts under the
-     block; the Malay lead fits 360 x 740 through spacing, never by cutting it (C19). */
-  @media (max-width: 63.99rem) {
-    .p-home .hero__media {
-      block-size: clamp(18.75rem, 92vw, 27.5rem);
-      -webkit-mask-image: linear-gradient(#000 calc(100% - 4rem), transparent); mask-image: linear-gradient(#000 calc(100% - 4rem), transparent);
-    }
-    .p-home .hero__media:lang(ms) { block-size: clamp(18.75rem, 83.4vw, 27.5rem); }
-    .p-home .hero__img { object-position: 76% 50%; }
-    .p-home .hero__phone { inset-inline-start: var(--margin); inset-block-end: var(--space-2); }
-    .p-home .hero__chip { inset-inline-start: var(--margin); inset-block-start: var(--space-3); }
-    .p-home .hero__copy { margin-block-start: var(--space-4); padding-block-end: var(--space-6); }
-    .p-home .hero__lead,
-    .p-home .hero__req,
-    .p-home .hero__actions { margin-block-start: var(--space-2); }
-  }
-  @media (min-width: 30rem) and (max-width: 63.99rem) {
-    .p-home .hero__media { --pf-w: 10rem; }
-  }
-
-  /* From 1024 px: K1 full frame, right-aligned and full-bleed, 56vw wide; its dark left part blends into the stage
-     behind the phone, which stands left of the adapter (its right edge 1.5vw before the adapter's left edge, at
-     73.1vw), turned toward the words. The chip overlaps the phone's frame by 16 px near its foot, under the
-     adapter (the phone is about 2.11 times as tall as it is wide). */
-  @media (min-width: 64rem) {
-    .p-home .hero__media { --pf-w: clamp(10rem, 17vw, 16.25rem); }
-    .p-home .hero__img {
-      inset: 50% 0 auto auto; inline-size: 56vw; block-size: auto; translate: 0 -50%;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(transparent, #000 14%, #000 78%, transparent);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(transparent, #000 14%, #000 78%, transparent);
-      mask-composite: intersect;
-    }
-    .p-home .hero__phone { inset-inline-start: calc(71.6vw - var(--pf-w)); inset-block-start: 50%; translate: 0 -44%; }
-    .p-home .hero__chip { inset-inline-start: calc(71.6vw - 1rem); inset-block-end: calc(50% - 1.01 * var(--pf-w)); }
-  }
-
-  /* ---------------------------------------------------------------- The band's MessageCard (C52, C59)
-     From 768 px the card sits at the foot of the band's bright half and crosses its lower edge by 56 px into
-     #fits, whose top padding (at least 95 px there) keeps it clear of the words. Below 768 px it comes first in
-     the band's light (showcase.css) and crosses nothing. */
-  @media (min-width: 48rem) {
-    .p-home .band__aside { inset-block-start: calc(var(--band-pad) + 3.5rem); }
-  }
+  /* #get (studio): SYSTEM's purchase section as it is (DIRECTION section 3), the two limits inside it. */
 }

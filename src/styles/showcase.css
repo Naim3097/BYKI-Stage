@@ -1,52 +1,61 @@
-/* BYKI website · src/styles/showcase.css · the R1+ app showcase (plan 3.5 "App showcase"; rulings C41, C52, C53,
-   C59). Owner: SYS. Contract: docs/revamp/build/contracts.md §14.11.
+/* BYKI website · src/styles/showcase.css · the app showcase (plan 3.5 "App showcase"; rulings C41, C52, C53; the
+   visual pass of 31 December, DIRECTION 1.4: one phone family). Owner: SYS. Contract: docs/revamp/build/contracts.md §14.11.
    Imported only by src/components/PhoneFrame.jsx, FloatChip.jsx and MessageCard.jsx, so it loads only on the
    pages that use them: never in the global CSS, never on /demo. It also holds the Hero and Band aside rules,
    which only those components fill. Roles only, except the phone's own body (a dark object on every surface)
-   and the chip's white words on its dark backing. Static: nothing here moves (R1+). */
+   and the chip's white words on its dark backing. Static: nothing here moves. */
 @layer components {
-  /* ---------------------------------------------------------------- PhoneFrame
-     .pf sizes the phone and stands it on its floor (the nearest surface sets --pf-floor: the green light pool on
-     the darks, a soft neutral shadow on paper and mist, C43). .pf__body is the phone, turned by data-tilt: bezel
-     2.4% of the width, corners 13% / 6.15%, screen corners 11% / 5.07% (the /app frame's ratios: one phone). */
+  /* ---------------------------------------------------------------- PhoneFrame: one family (rules P1, P2)
+     Front-on, always: no tilt, no perspective, no glare, no floor light. Screen 393 x 852 (the design screens'
+     ratio), bezel 2.4% of the width, corners 13% / 6.15%, screen corners 11% / 5.07%. Three sizes:
+     sm (a row of three) 152 to 224 px, md (a single phone or a pair beside words) 216 to 272 px, lg (the one
+     showcase of a page) 240 to 324 px, from 390 to 1440 px wide. Light surfaces give it one soft shadow
+     (--shadow-phone), the darks a faint light rim (--rim-phone): the nearest surface decides. */
+  :root {
+    --shadow-phone: 0 1.75rem 3rem -1.5rem rgb(7 7 7 / 0.34), 0 0.5rem 1.25rem -0.5rem rgb(7 7 7 / 0.16);
+    --rim-phone: 0 0 0 1px rgb(252 252 252 / 0.14);
+  }
   .stage,
   .graphite,
-  .forest { --pf-floor: var(--light-pool); }
+  .forest { --pf-edge: var(--rim-phone); }
   .paper,
-  .mist { --pf-floor: radial-gradient(closest-side, rgb(7 7 7 / 0.18), rgb(7 7 7 / 0)); }
-  .pf { position: relative; isolation: isolate; inline-size: var(--pf-w, 13.75rem); max-inline-size: 100%; }
-  .pf--lg { inline-size: var(--pf-w, clamp(12.5rem, 11.11rem + 5.714vw, 16.25rem)); }   /* 200 px at 390, 260 at 1440 */
-  .pf--sm { inline-size: var(--pf-w, 10rem); }
-  .pf::before {
-    content: ""; position: absolute; inset-inline: -30%; inset-block-end: -6%; block-size: 14%; z-index: -1;
-    pointer-events: none; background: var(--pf-floor, var(--light-pool));
+  .mist,
+  .studio,
+  .band__light { --pf-edge: var(--shadow-phone); }
+  @media (min-width: 48rem) {
+    .band { --pf-edge: var(--shadow-phone); }
   }
+  .pf {
+    --pf-size: clamp(13.5rem, 10.6rem + 7.1vw, 17rem);
+    position: relative; inline-size: var(--pf-size); max-inline-size: 100%;
+  }
+  .pf--sm { --pf-size: clamp(9.5rem, 5rem + 10vw, 14rem); }
+  .pf--lg { --pf-size: clamp(15rem, 11.2rem + 10vw, 20.25rem); }
   .pf__body {
     position: relative; padding: 2.4%; border-radius: 13% / 6.15%; background: #0E1110;
-    box-shadow: inset 0 0 0 1px #3A413E; transform: perspective(75rem) rotateY(var(--pf-r, 0deg));
-  }
-  /* The glare: flat glass, white 8% to 0 from the upper left, its edge on the 38.66 degree axis (R-AD7). */
-  .pf__body::after {
-    content: ""; position: absolute; inset: 0; margin: 2.4%; border-radius: 11% / 5.07%; pointer-events: none;
-    background: linear-gradient(var(--angle-band), rgb(252 252 252 / 0.08), rgb(252 252 252 / 0) 55%);
+    box-shadow: inset 0 0 0 1px #3A413E, var(--pf-edge, var(--rim-phone));
   }
   .pf__screen img { inline-size: 100%; border-radius: 11% / 5.07%; }
-  .pf[data-tilt="-16"] { --pf-r: -16deg; }
-  .pf[data-tilt="-14"] { --pf-r: -14deg; }
-  .pf[data-tilt="-12"] { --pf-r: -12deg; }
-  .pf[data-tilt="-10"] { --pf-r: -10deg; }
-  .pf[data-tilt="-8"] { --pf-r: -8deg; }
-  .pf[data-tilt="-6"] { --pf-r: -6deg; }
-  .pf[data-tilt="-4"] { --pf-r: -4deg; }
-  .pf[data-tilt="-2"] { --pf-r: -2deg; }
-  .pf[data-tilt="2"] { --pf-r: 2deg; }
-  .pf[data-tilt="4"] { --pf-r: 4deg; }
-  .pf[data-tilt="6"] { --pf-r: 6deg; }
-  .pf[data-tilt="8"] { --pf-r: 8deg; }
-  .pf[data-tilt="10"] { --pf-r: 10deg; }
-  .pf[data-tilt="12"] { --pf-r: 12deg; }
-  .pf[data-tilt="14"] { --pf-r: 14deg; }
-  .pf[data-tilt="16"] { --pf-r: 16deg; }
+
+  /* ---------------------------------------------------------------- PhoneRow (rules P3, P4)
+     From 768 px: equal phones on one baseline, evenly spaced, centred. Below 768 px: one phone per view, about
+     62vw, snapped to the centre, the next one peeking; the row bleeds to the screen's edges (the page's margin is
+     given back as padding) and scrolls inside itself, so the page never scrolls sideways. Its padding keeps the
+     phones' shadows inside the scroller; the negative margin gives that room back, so it adds no height. */
+  .pf-row { display: flex; justify-content: center; align-items: flex-start; gap: var(--space-6) clamp(1.5rem, 0.5rem + 3vw, 4rem); }
+  .pf-row > * { flex: 0 0 auto; min-inline-size: 0; }
+  .pf-row > :not(.pf) { inline-size: min-content; }   /* a figure is as wide as its phone; its caption wraps */
+  .pf-row:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+  @media (max-width: 47.99rem) {
+    .pf-row {
+      justify-content: flex-start; gap: var(--space-4);
+      margin: -0.5rem calc(-1 * var(--margin)) -2.5rem; padding: 0.5rem 19vw 2.5rem;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    }
+    .pf-row > *,
+    .pf-row > :not(.pf) { flex: 0 0 62vw; inline-size: 62vw; scroll-snap-align: center; }
+    .pf-row .pf { inline-size: 100%; }
+  }
 
   /* ---------------------------------------------------------------- FloatChip
      White words on black at 72% (plan 3.1 rule 5: white 11.26:1 over the brightest kit green), solid --raised
@@ -63,8 +72,9 @@
   }
 
   /* ---------------------------------------------------------------- MessageCard
-     A paper card (the element carries .paper: background and roles) with a soft neutral shadow. */
-  .msg { max-inline-size: 22rem; padding: var(--space-5); border-radius: 0.75rem; box-shadow: 0 1.5rem 3rem -1.25rem rgb(7 7 7 / 0.4); }
+     A paper card (the element carries .paper: background and roles) with the phones' own soft shadow. Never
+     rotated, never over a phone or across a section's edge (rules P3, T1): it sits beside or below a phone. */
+  .msg { max-inline-size: 22rem; padding: var(--space-5); border-radius: 0.75rem; box-shadow: var(--shadow-phone); }
   .msg__title { font-weight: 700; }
   .msg__rows { margin-block-start: var(--space-3); }
   .msg__rows div {
@@ -80,7 +90,7 @@
 
   /* ---------------------------------------------------------------- The Hero aside (Hero.jsx aside)
      A PhoneFrame or FloatChip passed directly sits over the picture, above its shade (z 1) and sweep (z 2).
-     The page places it (inset-*, --pf-w) in its own CSS. */
+     The page places it (inset-*) in its own CSS. */
   .hero__media > .pf,
   .hero__media > .chip { position: absolute; z-index: 3; }
 
@@ -90,8 +100,7 @@
      768 px: the aside first, in the light, then the line and the words lower down and 3rem in from the margin,
      where t = 0.5 (x / w + y / h) reaches 0.40 at their top-left corner (measured in the harness at 360 to 767 px,
      both languages: 0.414 to 0.431; the .t-sub heading at 600 weight is body text by WCAG's measure). The DOM keeps
-     line, words, aside. position and z-index let the page cross the band's edge (C59) over the next section, for
-     example with inset-block-start, in its own CSS. */
+     line, words, aside. The aside stays inside the band (rule T1: nothing crosses a section's edge). */
   .band--aside .wrap { display: flex; flex-direction: column; gap: var(--space-6); }
   .band__aside { order: -1; position: relative; z-index: var(--z-raise); }
   .band--aside .band__line,

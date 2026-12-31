@@ -59,7 +59,7 @@ export const table = [
     indexed: true, inSitemap: true, og: 'about', jsonld: ['breadcrumbs'], parent: 'home' },
   // Ruling C29: the BYKI Community page, where every buy-intent action leads until the store opens. The
   // community builder's entry; it shares the home card until a community card is made.
-  { id: 'community', path: '/community', page: 'Community', words: ['community', 'commerce'], stage: 'black',
+  { id: 'community', path: '/community', page: 'Community', words: ['community', 'commerce'], stage: 'paper',
     personality: 'invitation', indexed: true, inSitemap: true, og: 'home', jsonld: ['breadcrumbs'], parent: 'home',
     commerce: true },
   legalRoute('privacy'),

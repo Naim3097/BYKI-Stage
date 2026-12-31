@@ -2,16 +2,23 @@
    /checkout and /checkout/status, "The counter" (05 §3 and §4; 02 §12.2 and §9.20; key screens
    direction/final/checkout.html and status.html, whose flows.css rules are ported here). Both routes carry the scope
    class p-checkout, so every rule sits under .p-checkout inside @layer pages. Paper, one column at the reading
-   width, black primary (C20); the shared parts (fields, rows, readout, band, pay bar, error summary) keep their
-   components.css styles. */
+   width (the open form in two columns from 1024 px, visual pass), black primary (C20); the shared parts (fields,
+   rows, readout, band, pay bar, error summary) keep their components.css styles. */
 
 @layer pages {
   /* Both routes render a short block until their first answer (/api/store on /checkout, the order on
      /checkout/status), and .site keeps the footer in the first view under a short main (components.css). With
-     the commerce hint open, the answer then pushed the footer down: CLS 0.05 to 0.51, over C14's 0.05.
-     Main fills the window instead, so the footer always starts below the first view, in every state and both
-     languages. */
-  .p-checkout > main { min-block-size: 40rem; min-block-size: 100svh; }
+     the commerce hint open, the answer then pushed the footer down: CLS 0.05 to 0.51, over C14's 0.05. Main used
+     to fill the window under the header so the footer never moved into view, which left a band of empty page
+     above the footer under every short answer (review S9: failed, cancelled, back without paying; and the closed
+     page). Visual pass: the footer waits instead. While the page waits for its first answer the footer is not
+     drawn, and it arrives with the answer, under it: a part that appears is not a layout shift, and nothing that
+     was on screen moves, so main needs no height of its own and every answer ends on the footer. Only when scripts
+     run: without them nothing answers, and the footer shows at once under the page's noscript line. */
+  @media (scripting: enabled) {
+    .p-checkout:has(.co[data-store="loading"]) > .ftr,
+    .p-checkout:has(.st__text[role="status"]) > .ftr { display: none; }
+  }
 
   /* ---------------------------------------------------------------- Checkout (05 §3.2) */
   .p-checkout .co { padding-block: var(--space-6) var(--section); }
@@ -64,6 +71,31 @@
   .p-checkout .co__hp { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .p-checkout .paybar__fig { font-variant-numeric: tabular-nums; }
 
+  /* Desktop (visual pass, review S8): from 1024 px the open checkout is two columns instead of one narrow column
+     with wide empty sides. On the left what the buyer fills in (the product and quantity, before you buy, the
+     details, the address); on the right the form's end (the order summary, the confirmation, Pay and the lines
+     under it, .co__side), which stays in view under the header while the left column scrolls, as the pay bar does
+     below 1024 px. Nothing moves in the form's order: the right column is simply its last part. The heading and
+     the lines above the form keep to the left column's width; both columns start on one hairline. */
+  @media (min-width: 64rem) {
+    .p-checkout .co:has(.co__side) {
+      --co-side: clamp(20rem, 8rem + 20vw, 24rem);
+      --co-gap: clamp(3rem, 1rem + 4vw, 6rem);
+    }
+    .p-checkout .co:has(.co__side) > .wrap { max-inline-size: calc(70rem + 2 * var(--margin)); }
+    .p-checkout .co:has(.co__side) > .wrap > :not(.co__form):not(h1) { max-inline-size: calc(100% - var(--co-side) - var(--co-gap)); }
+    .p-checkout .co__form:has(> .co__side) {
+      display: grid; grid-template-columns: minmax(0, 1fr) var(--co-side); column-gap: var(--co-gap); align-items: start;
+    }
+    .p-checkout .co__form:has(> .co__side) > :not(.co__side) { grid-column: 1; }
+    .p-checkout .co__side {
+      grid-column: 2; grid-row: 1 / span 4; position: sticky; inset-block-start: calc(var(--hdr) + var(--space-6));
+      margin-block-start: var(--space-6); padding-block-start: var(--space-5); border-block-start: var(--hairline) solid var(--hair);
+    }
+    .p-checkout .co__side > .co__block:first-child { margin-block-start: 0; }
+    .p-checkout .co__side .co__confirm { margin-block-start: var(--space-6); }
+  }
+
   /* The closed, paused and sold-out pages (05 §3.1; C29): the heading, the lead, the opening line, two pills. */
   .p-checkout .co__closed .head__lead { max-inline-size: 38em; }
   .p-checkout .co__when { margin-block-start: var(--space-5); max-inline-size: 38em; color: var(--t1); }
@@ -79,12 +111,29 @@
   /* Until the first answer, and while the link is bad or the network is down, the page is one reading-column block
      straight in main. The answer's page (.st-page) is the same element to React with a new class, and spans the
      width, so from about 820 px the block's box jumped from the centre to the left edge (CLS 0.18 at 1440 px). The
-     block spans the width too, and its padding centres the same column. */
-  .p-checkout > main > .st-rest { max-inline-size: none; padding-inline: max(var(--margin), calc((100% - var(--w-read)) / 2)); }
+     block spans the width too. Visual pass: and it has no padding either. Chrome can draw the answer's first frame
+     with the new parts still in the old class's box (the test store's frame log: 48 px down and 20 px in, in place
+     one frame later; CLS 0.17 at 390 px). With the same box under both classes that frame is already right, so the
+     block's own parts carry the column and its spacing. Its own layout root keeps the heading's top margin inside it,
+     so the box itself starts where the answer's page starts (a collapsed margin moved it 48 px: CLS 0.05). Without
+     scripts the noscript line is a block in the column. */
+  .p-checkout > main > .st-rest { display: flow-root; max-inline-size: none; padding: 0; }
+  .p-checkout > main > * > .st__h,
+  .p-checkout > main > * > .st__text,
+  .p-checkout > main > * > .st__actions,
+  .p-checkout > main > * > noscript { margin-inline: max(var(--margin), calc((100% - var(--w-read)) / 2)); }
+  .p-checkout > main > * > .st__h { margin-block-start: var(--space-7); }
+  .p-checkout > main > * > .st__actions { margin-block-end: var(--section); }
+  .p-checkout > main > * > noscript { display: block; margin-block-end: var(--section); }
   .p-checkout .st { padding-block-start: var(--space-7); }
   .p-checkout .st--after { padding-block-start: var(--space-6); }
   .p-checkout .st-rest { padding-block-end: var(--section); }
-  .p-checkout .st__h { font-size: var(--step-head); line-height: var(--lh-head); letter-spacing: var(--track-head); }
+  /* The H1 of both pages: the reading page role (.t-page, DIRECTION 1.3), set here so the pages keep their markup. */
+  .p-checkout .co h1,
+  .p-checkout .st__h {
+    max-inline-size: var(--m-h1); font-size: var(--step-head); font-weight: 700; line-height: var(--lh-display);
+    letter-spacing: var(--track-display);
+  }
   .p-checkout .st__text { margin-block-start: var(--space-4); max-inline-size: 38em; font-size: var(--step-lead); line-height: var(--lh-lead); color: var(--t1); }
   .p-checkout .st--after .st__text { margin-block-start: 0; }
   .p-checkout .st__note { margin-block-start: var(--space-4); max-inline-size: 38em; color: var(--t2); }
@@ -114,7 +163,16 @@
   .p-checkout .st__contact { margin-block-start: var(--space-7); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
   .p-checkout .st__contact + .st__contact { margin-block-start: var(--space-2); }
 
-  /* Paid and shipped: the page's one band carries the heading; its dot is white on the gradient (C11). */
+  /* Paid and shipped: the page's one band carries the heading; its dot is white on the gradient (C11).
+     From 768 px (visual pass, review S8) the heading starts on the reading column's edge, where the details under
+     it start, not at the band's middle. The band is taller above it, so white large text keeps its 3:1 there:
+     the heading's top-left corner sits at gradient position t = (x / width + y / height) / 2 of at least 0.25
+     (0.23 is 3:1), at 768 px (x 5%, y 49%), 1024 px (14%, 44%) and 1440 px (24%, 38%). */
+  @media (min-width: 48rem) {
+    .p-checkout .st-band { padding-block-start: max(var(--band-pad), 10vw, 11rem); }
+    .p-checkout .st-band .wrap { max-inline-size: calc(var(--w-read) + 2 * var(--margin)); }
+    .p-checkout .st-band .band__line { margin-inline-start: 0; }
+  }
   .p-checkout .st-band .band__line { max-inline-size: 12ch; padding-inline-start: 0.62em; text-indent: -0.62em; }
   .p-checkout .st-band .band__line .dot {
     --dot: var(--t1); inline-size: 0.3em; block-size: 0.3em; margin-inline-end: 0.32em; vertical-align: 0.14em;

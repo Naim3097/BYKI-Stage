@@ -1,0 +1,44 @@
+{
+  "id": "hero-hand",
+  "kind": "device-scene",
+  "source": "generated",
+  "status": "owner-supplied",
+  "statusNote": "The owner supplied this image on 31 December 2026 (about 19:30) and asked for it as the main reference of the Home hero: a full-bleed green gradient, the words on the left, the hand holding the BYKI OBD device on the right, the device brought slightly closer. Owner's file: BYKI-OBD-handheld-green.png (Downloads/ASSETS BYKI FROM CHATGPT), 1122 x 1402.",
+  "job": "The Home hero's subject: the BYKI OBD adapter held up in a hand, on the green gradient that the hero's own CSS gradient continues to the full width.",
+  "usedOn": [
+    "/ hero",
+    "/ms hero"
+  ],
+  "alt": {
+    "en": "A hand holding up the BYKI OBD adapter",
+    "ms": "Tangan memegang penyesuai BYKI OBD"
+  },
+  "prep": {
+    "crop": null,
+    "lift": null,
+    "feather": null,
+    "alphaClean": 0
+  },
+  "provenance": {
+    "tool": "ChatGPT (made and supplied by the owner)",
+    "model": "not recorded by the owner",
+    "date": "2026-12-31 (received from the owner)",
+    "prompt": "not recorded: the owner made the image and supplied the file",
+    "negativePrompt": "not recorded",
+    "seed": "not recorded",
+    "settings": "not recorded; master sha256 5e12b04e75b20f135858c43e042e06d7427bfcbfadfe99c42a79d554bdba38d9"
+  },
+  "notes": "No feather or lift baked in: the page blends the edges with CSS masks into its own gradient (home.css, the --hf-* field). Never stretch it: keep its aspect ratio at every width. The narrow crop (phones, under 768 px) is in pixels of this 1122 x 1402 master: x 18% to 88% (the hand and the device with a little backdrop each side, the device 45.4% of the width) and y 0 to 72% (the frame cuts the hand below the lowest knuckles). If the master is ever replaced by a larger copy of the same picture, scale the crop with it (a 2x master: [404, 0, 1974, 2018]); home.css keeps the crop ratio 785 / 1009.",
+  "narrow": {
+    "crop": [
+      202,
+      0,
+      987,
+      1009
+    ],
+    "widths": [
+      480,
+      785
+    ]
+  }
+}

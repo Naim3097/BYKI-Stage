@@ -14,12 +14,13 @@ export default {
     ogLine: 'BYKI OBD: penyesuai OBD2 Bluetooth', // [NR]
     ogLit: 'penyesuai OBD2 Bluetooth', // [NR]
     updated: '2026-12-31',
-    // short: the phone header's name for a chapter whose label is too long for it (product.html).
+    // short: the phone header's name for a chapter whose label is too long for it (product.html). In the page's
+    // order, as the English (the visual pass of 31 December).
     chapters: [
       { id: 'overview', label: 'Ringkasan' }, // [NR]
-      { id: 'order', label: 'Beli' },
-      { id: 'reads', label: 'Apa yang dibaca', short: 'Bacaan' }, // [NR]
       { id: 'fitting', label: 'Keserasian' },
+      { id: 'reads', label: 'Apa yang dibaca', short: 'Bacaan' }, // [NR]
+      { id: 'order', label: 'Beli' },
       { id: 'specifications', label: 'Spesifikasi' },
       { id: 'warranty', label: 'Waranti' },
       { id: 'questions', label: 'Soalan' },

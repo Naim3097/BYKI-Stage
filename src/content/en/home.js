@@ -20,27 +20,28 @@ export default {
     updated: '2026-12-31',
   },
 
-  // 1. Hero (R1+ launch hero, plan §4.1 §1). The promise stays Malay on both versions (ruling 14); the page sets
-  // lang="ms" on it. The line is plan §4.1's 20 words; the requirement line is C37's; no limit line follows it.
-  // The phone shows the results-open design screen (C23, C53): its alt keeps C23's prefix, the note is
-  // app.screens once, and the chip repeats the screen's own "Cooling" row word for word (art direction 16 §3.2).
+  // 1. Hero (R1+ launch hero, plan §4.1 §1; the visual pass of 31 December 2026: the owner's photo of the hand
+  // holding BYKI OBD). The promise stays Malay on both versions (ruling 14); the page sets lang="ms" on it. The
+  // line is plan §4.1's 20 words; the requirement line is C37's; no limit line follows it. alt: the photo's
+  // (assets-src/home/hero-hand.json). The phone and its app.screens note moved to #why with the app screen.
   hero: {
     title: 'Kereta anda ada suara.',
     lit: 'ada suara.',
     lead: 'Plug in BYKI OBD and the free app explains what the check-engine light means, in plain English or Bahasa Malaysia.',
     req: '{fact:adapter.cars}\u00A0· Works with {fact:app.platforms}\u00A0· {fact:app.languages}', // a no-break space keeps each dot at the end of its line
-    note: '{fact:app.screens}',
-    screen: 'Design image of the BYKI app: the Check Results screen, cooling and battery opened',
-    chip: 'Cooling 98\u00A0°C',
+    alt: 'A hand holding up the BYKI OBD adapter',
   },
 
   // 2. #why (graphite, plan §4.1 §2): an H2 and one line, answer first; the angle is arriving at the workshop
   // knowing what the engine's codes say, never that workshops are dishonest. pins: the four systems a check
-  // covers, as HTML. What the light means (and the flashing light) stays on /obd2#light.
+  // covers, as HTML. What the light means (and the flashing light) stays on /obd2#light. screen and note: the one
+  // phone (the results-open design screen, C23, C53; its alt keeps C23's prefix) and app.screens once, below it.
   why: {
     title: 'Arrive knowing what your engine’s codes say.',
     text: 'The light gives no reason. BYKI reads the codes and explains common ones.',
     pins: '{fact:check.systems}',
+    screen: 'Design image of the BYKI app: the Check Results screen, cooling and battery opened',
+    note: '{fact:app.screens}',
   },
 
   // 3. The story (paper, plan §4.1 §3): the method line as three columns (headings English on both versions until

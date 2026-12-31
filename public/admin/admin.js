@@ -801,10 +801,12 @@ async function showOrder(orderNo, from) {
   if (a.resendEmail) {
     actions.push(actionForm({
       id: 'act-email', title: 'Send an email again', button: 'Send',
-      fields: [select('email-kind', 'Email', EMAIL_KINDS, '')],
+      // No email is picked for you (S11, the purchase review): the first option used to be the bank-transfer email.
+      fields: [select('email-kind', 'Email', [['', 'Choose an email'], ...EMAIL_KINDS], '')],
       path: `/api/admin/orders/${o.orderNo}/resend-email`,
       build: (f) => {
         const kind = val(f, 'email-kind');
+        if (!kind) return { error: 'Choose the email to send.' };
         const label = EMAIL_KINDS.find(([k]) => k === kind)?.[1] ?? kind;
         return { body: { kind }, confirm: `Send "${label}" to the customer of ${o.orderNo} again?` };
       },

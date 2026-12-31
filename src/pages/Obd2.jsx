@@ -77,7 +77,7 @@ export default function Obd2() {
 
   return (
     <div className="doc wrap">
-      <PageHead className="doc__head" title={w.head.h} lead={w.head.lead} />
+      <PageHead className="doc__head" titleClassName="t-page" title={w.head.h} lead={w.head.lead} />
       <OnThisPage className="doc__nav" items={nav} label={s.chrome.onThisPage} />
 
       <div className="doc__body">

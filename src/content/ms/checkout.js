@@ -93,6 +93,7 @@ export default {
   },
   pay: {
     online: 'Bayar {total}',
+    onlineNoTotal: 'Bayar', // [new] S5: until the postcode and state give the delivery fee, Pay shows no figure
     transfer: 'Buat pesanan', // [NR]
     busyOnline: 'Membuka halaman pembayaran selamat', // [NR]
     busyTransfer: 'Membuat pesanan anda', // [NR]

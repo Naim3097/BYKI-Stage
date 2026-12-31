@@ -1,11 +1,17 @@
 // The footer (03 §2.8, §2.9; 03b §6.0; ruling C54 and refinement plan §3.5, which override "no logo, no brand
-// line"). Raised, on every page; id="footer" is where the header's Menu link goes without script.
-// - The brand column: the reversed logo (the header's own import), linking to /, with its clear space (kit p9:
-//   X, the width of the I, 40/584 of the logo's width); below that space, as separate text and never locked to
-//   the logo (kit p26), the tagline with lang="ms". Then the store links and the social links, each shown only
-//   once it is set in src/site.config.js (C50 T1): the store row is left out here while both store links are
-//   empty, so the build keeps none of it; the social row likewise while site.social is empty (C50 trim, BUILDS-1:
-//   the build then drops SocialLinks too), and SocialLinks renders nothing while no account has a url.
+// line"). On every page; id="footer" is where the header's Menu link goes without script.
+// - Its tone (visual pass, 31 December; DIRECTION rule T3): the footer continues the page's last section. Mist
+//   (a calm light footer) under a page that ends light, which is almost every page; raised (the dark one) under
+//   a page that ends dark (/demo, /how-it-works). Its top eases out of that last section's colour. footer.css
+//   finds the last section with :has(); without :has() the footer is the light one.
+// - The brand column: the logo, linking to /, with its clear space (kit p9: X, the width of the I, 40/584 of the
+//   logo's width). Drawn here (Logo, the kit's own paths) so it takes the tone: the letters in the surface's text
+//   colour and the K in BYKI Green, the kit's primary logo on light (p7) and its reversed logo on dark (p10).
+//   Below that space, as separate text and never locked to the logo (kit p26), the tagline with lang="ms".
+//   Then the store links and the social links, each shown only once it is set in src/site.config.js (C50 T1):
+//   the store row is left out here while both store links are empty, so the build keeps none of it; the social
+//   row likewise while site.social is empty (C50 trim, BUILDS-1: the build then drops SocialLinks too), and
+//   SocialLinks renders nothing while no account has a url.
 // - Four groups. A legal page appears only once it is published (content/legal/registry.js); a group
 //   with no links left is not shown. Order status only while the commerce hint is open; Cookie settings only
 //   if analytics exists (it does not).
@@ -23,7 +29,6 @@
 // - No WhatsApp icon, no personal email or phone, no placeholder (C54, C55).
 // - <CompanyLine words={siteWords.footer} /> is the line alone, for frames without the app (404.html).
 // Owner: CHROME (refinement plan §9.1).
-import logo from '../assets/brand/byki-logo-reversed.svg';
 import { Link, LanguageLink } from '../router/index.jsx';
 import { languages, langIds } from '../i18n/index.js';
 import { navigation, routeById, isPublished } from '../routes.js';
@@ -32,6 +37,24 @@ import { usePage } from '../lib/page.js';
 import { buildYear, commerceHint } from '../lib/env.js';
 import { site as config } from '../site.config.js';
 import { StoreLinks, SocialLinks } from './StoreLinks.jsx';
+
+/**
+ * The BYKI logo in the footer's tone: the kit's vector paths (docs/revamp/brand-kit/vectors, 584 x 148, not
+ * redrawn), the letters in currentColor and the K in BYKI Green (footer.css). Decorative here: the link around it
+ * carries the name.
+ */
+function Logo() {
+  return (
+    <svg className="ftr__mark" viewBox="0 0 584 148" width="584" height="148" aria-hidden="true" focusable="false">
+      <path fillRule="evenodd" d="M40 91L182 91C184.761 91 187 93.239 187 96L187 103C187 105.761 184.761 108 182 108L40 108ZM0 0L154.5 0L227 58L227 116C227 133.673 212.673 148 195 148L0 148L0 54L182 54C184.761 54 187 51.761 187 49L187 45C187 42.239 184.761 40 182 40L0 40Z" />
+      <path d="M182.5 0L235.5 0L324 70.8L324 148L284 148L284 81.2Z" />
+      <path d="M372 0L425 0L341.5 66.8L315 45.6Z" />
+      <path d="M390 76L390 148L350 148L350 108Z" />
+      <path className="ftr__k" d="M485 0L538 0L445.5 74L538 148L485 148L392.5 74Z" />
+      <path d="M544 0L584 0L584 148L544 148Z" />
+    </svg>
+  );
+}
 
 /** True when a route exists in this build and, for a legal page, is published. */
 function listed(id) {
@@ -101,11 +124,11 @@ export function Footer() {
   const f = w.footer;
 
   return (
-    <footer className="ftr raised" id="footer" data-aside="">
+    <footer className="ftr mist" id="footer" data-aside="">
       <div className="wrap ftr__in">
         <div className="ftr__brand">
           <Link className="link link--standalone ftr__logo" to="/" aria-label={w.chrome.home}>
-            <img src={logo} alt="BYKI" width="584" height="148" />
+            <Logo />
           </Link>
           <p className="u-t2" lang="ms">{f.tagline}</p>
           {minimal ? null : (

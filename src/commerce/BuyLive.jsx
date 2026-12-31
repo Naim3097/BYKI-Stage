@@ -1,5 +1,5 @@
 // The purchase section's live states, loaded after hydration by BuyModule.jsx (its own chunk, so Home's first load stays
-// small: request home-001). Owner: BUY (refinement plan 9.1). Contract: docs/revamp/build/contracts.md §6; states from
+// small: request home-001). Owner: SYSTEM (BUY until 31 December). Contract: docs/revamp/build/contracts.md §6; states from
 // GET /api/store (server/commerce/view.js storeBody); the view of each state from ./locked.js (ruling C38, plan 3.5):
 //
 //   loading                            the slot keeps its room; "Checking whether ordering is open."; locked
@@ -12,12 +12,12 @@
 //                                      "Order with your code" to /adapter#order (compact); with one, the live control.
 //   open                               the price, the launch or ended line, the quantity and "Buy BYKI OBD" to
 //                                      /checkout (full), or to /adapter#order (compact)
-//   paused, sold_out, all_reserved     the state's heading in the slot and its text; locked; Check compatibility and
-//                                      Try the demo
+//   paused, sold_out, all_reserved     the state's heading in the slot and its text; no Buy control (none can work
+//                                      while the state lasts); Check compatibility and Try the demo
 //
-// Every state renders the same BuyFrame, so the tile stays mounted: its overlay fades out and its light pool fades in
-// over 400 ms at opening (.u-fade; instant under reduced motion), the slot and the reason line swap with --dur-swap
-// (useSwap), and a change between two answers makes one polite announcement ("Early access has started." or "Ordering
+// Every state renders the same BuyFrame, so the photo stays mounted and never changes (the visual pass: no overlay,
+// light pool or sweep at opening); the slot and the reason line swap with --dur-swap (useSwap), and a change between
+// two answers makes one polite announcement ("Early access has started." or "Ordering
 // is open."). If the focused element goes with a change (the code form at 9:00), focus moves to the Buy control
 // ([data-buy]). Presentation only: the store's states, requests and timers are store.js's and the server's.
 //
@@ -41,7 +41,7 @@ import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
 import { track } from '../lib/track.js';
 import { site } from '../site.config.js';
-import { BuyFrame, Limits, Members } from './BuyModule.jsx';
+import { BuyFrame, Members } from './BuyModule.jsx';
 import { EarlyAccessForm } from './EarlyAccess.jsx';
 import { useStore, refresh } from './store.js';
 import { rm, ringgit, when, windowEnd, dayRange, methodWords } from './format.js';
@@ -118,10 +118,9 @@ function Detail({ body }) {
 
 /**
  * The live control of the price states (early_access and open): the code form, or the quantity and the Buy link. It
- * stays mounted from 7:00 through 9:00, so an accepted code and the quantity last. `sweep`: the store opened while the
- * page was open, so the Buy link gets its one sweep (C38).
+ * stays mounted from 7:00 through 9:00, so an accepted code and the quantity last.
  */
-function PricedAct({ variant, body, sweep }) {
+function PricedAct({ variant, body }) {
   const c = useWords('checkout');
   const w = c.buy.open;
   const { lang, path } = usePage();
@@ -136,7 +135,6 @@ function PricedAct({ variant, body, sweep }) {
   const accepted = useRef(null);
   const qtyLabel = useId();
   const price = rm(p.priceSen);
-  const go = sweep ? 'buy__go u-sweep is-in' : undefined;
 
   useEffect(() => {
     if (full && price) track('view_item', { item_id: 'byki-obd', price: ringgit(p.priceSen), currency: 'MYR' });
@@ -161,7 +159,7 @@ function PricedAct({ variant, body, sweep }) {
           <span className="buy__hint">{fill(w.max, { max })}</span>
         </div>
         <Actions>
-          <ButtonLink to="/checkout" wide yieldTo data-buy="" className={go} onClick={() => saveQty(qty)}>{w.primary}</ButtonLink>
+          <ButtonLink to="/checkout" wide yieldTo data-buy="" onClick={() => saveQty(qty)}>{w.primary}</ButtonLink>
         </Actions>
       </>
     );
@@ -179,13 +177,13 @@ function PricedAct({ variant, body, sweep }) {
   }
   return (
     <Actions>
-      <ButtonLink to="/adapter#order" yieldTo data-buy="" className={go}>{w.primary}</ButtonLink>
+      <ButtonLink to="/adapter#order" yieldTo data-buy="">{w.primary}</ButtonLink>
       <Link className="link link--standalone" to="/adapter">{w.included}</Link>
     </Actions>
   );
 }
 
-export function BuyLive({ variant, bridge }) {
+export function BuyLive({ variant }) {
   const store = useStore();
   const { lang, path } = usePage();
   const c = useWords('checkout');
@@ -201,7 +199,6 @@ export function BuyLive({ variant, bridge }) {
   const focused = useRef(null); // [the element, its section] while focus is inside the purchase section
   const last = useRef(null);
   const [say, setSay] = useState('');
-  const [opened, setOpened] = useState(false);
 
   // One polite announcement per change between two answers (C38); none for the first answer.
   useEffect(() => {
@@ -209,7 +206,6 @@ export function BuyLive({ variant, bridge }) {
     const a = announcement(last.current, v.state);
     last.current = v.state;
     if (a) setSay(c.buy.announce[a]);
-    if (a === 'open') setOpened(true);
   }, [store.status, v.state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // If the focused element went with the change (the code form at 9:00, the locked control at 7:00), focus moves to
@@ -231,7 +227,7 @@ export function BuyLive({ variant, bridge }) {
     const a = document.activeElement;
     if (el && !el.isConnected && section.isConnected && (!a || a === document.body)) {
       focused.current = null;
-      section.querySelector('[data-buy], .buy__lock')?.focus({ preventScroll: true });
+      (section.querySelector('[data-buy], .buy__lock') ?? section.querySelector('.buy__main a[href], .buy__main button'))?.focus({ preventScroll: true });
     }
   }, [v.state]);
 
@@ -241,7 +237,7 @@ export function BuyLive({ variant, bridge }) {
     const w = c.buy.open;
     slot = <Readout xl={full} className="buy__price" label={w.label} figure={rm(body.product.priceSen).slice(2)} unit="RM" unitFirst cond={priceLine(body, w, lang)} />;
   } else if (v.slot === 'time' && opens) {
-    slot = <Readout xl={full} className="buy__price" figure={opens.time} unit="MYT" cond={opens.date} />;
+    slot = <Readout xl={full} className="buy__price buy__opens" figure={opens.time} unit="MYT" cond={opens.date} />;
   } else if (v.slot === 'state') {
     slot = <p className="buy__state t-sub">{c.buy[HALTED[v.state]].heading}</p>;
   }
@@ -281,20 +277,18 @@ export function BuyLive({ variant, bridge }) {
     );
   }
 
-  // The second column: the frame's default (the limits, full variant only) while locked; the detail rows with a price.
-  let detail; // undefined: the frame's default
-  if (!v.locked) detail = full ? <Detail body={body} /> : <Limits />;
-  else if (v.why === 'halted') detail = v.state === 'paused' ? null : <Limits scope={false} />;
+  // After the words: the frame's default (the two limits) in every state; with a price, the full section's detail rows,
+  // which hold both limits among them.
+  const detail = !v.locked && full ? <Detail body={body} /> : undefined;
 
   return (
     <>
       <BuyFrame
         variant={variant}
-        bridge={bridge}
         state={v.state}
         slot={slot}
         why={why}
-        act={v.locked ? null : <PricedAct variant={variant} body={body} sweep={opened} />}
+        act={v.locked ? (v.why === 'halted' ? false : null) : <PricedAct variant={variant} body={body} />}
         members={members}
         detail={detail}
         swap={swap}

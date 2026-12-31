@@ -1,34 +1,60 @@
-/* src/styles/pages/adapter.css · layer pages (07 §7.1). Owner: the adapter page builder.
-   /adapter and /ms/adapter, "The object study" (02 §12; key screen direction/final/product.html and the
-   /adapter block of home-product.css). Every rule sits in @layer pages under .p-adapter. Colours come only
-   through the surface roles; the shared parts (hero, chapter row, rows, spec sheet, questions, buy module)
-   are styled in components.css. */
+/* src/styles/pages/adapter.css · layer pages (07 §7.1). Owner: PRODUCT.
+   /adapter and /ms/adapter, "The object study" (02 §12; key screen direction/final/product.html; the visual pass of
+   31 December, DIRECTION 1.1 to 1.5). Every rule sits in @layer pages under .p-adapter. Colours come only through
+   the surface roles; the shared parts (hero, chapter row, rows, spec sheet, questions, buy module) are styled by
+   their components. One rhythm (rule T4): heading to lead 16 px, lead to body or actions 32 px. */
 
 @layer pages {
-  /* One rhythm inside a chapter's text column: heading, words and actions 24 px apart. */
-  .p-adapter .flow { --flow: var(--space-5); }
-
-  /* The two halves of "What BYKI reads": each list sits under its own heading. */
-  .p-adapter .reads__h3 { margin-block-end: var(--space-3); }
-
-  /* "Will BYKI OBD work with my car?" with the A4 figure (06 §3.3; C22): on phones and tablets the H2, the
-     full 3:2 picture and its caption, then the words. From 1024 px the words take the left half and the
-     picture the ledger's right half, cropped to 16:9 from the top (generated/manifest.md §1: the box at the
-     top keeps the panel above the unit, which shows it is plugged in). The second row takes any extra
-     height, so the H2 stays tight above the words. */
-  .p-adapter .fit { row-gap: var(--space-5); }
-  @media (min-width: 64rem) {
-    .p-adapter .fit { grid-template-rows: auto 1fr; }
-    .p-adapter .fit__h { grid-column: 1 / span 6; grid-row: 1; }
-    .p-adapter .fit__words { grid-column: 1 / span 6; grid-row: 2; }
-    .p-adapter .fit__fig { grid-column: 8 / span 5; grid-row: 1 / span 2; }
-    .p-adapter .fit__img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0%; }
+  /* ---------------------------------------------------------------- Why buy BYKI OBD if the app is free? (stage) */
+  .p-adapter .why__lead { margin-block-start: var(--space-4); }
+  @media (max-width: 63.99rem) {
+    .p-adapter .why__rows { margin-block-start: var(--space-2); }
   }
 
-  /* The specifications, the warranty and the questions read in one column of at most 960 px. */
+  /* ---------------------------------------------------------------- Will BYKI OBD work with my car? (stage)
+     A4 (the adapter in its port, under the dashboard) was lit on black: it stands on the stage, its edges feathered
+     into it by an elliptical mask on the frame (nothing baked into the file). Phones and tablets: the H2, then the
+     picture across the screen's full width, cut to 16:9 around the adapter and brought 1.35 times closer, so the
+     adapter is about half the screen's width (FIT_SIZES asks for the matching pixels), its caption, then the words.
+     From 1024 px: the words on columns 1 to 5, centred on the picture, which takes columns 7 to 12 at its own 3:2
+     and runs into the right margin. The caption is centred under the adapter (the frame has no edges to align to),
+     drawn up into the fade below it. */
+  .p-adapter .fit { row-gap: 0; }
+  .p-adapter .fit__fig { display: grid; gap: var(--space-3); margin-block-start: var(--space-5); }
+  .p-adapter .fit__pic {
+    display: block; overflow: hidden; margin-inline: calc(-1 * var(--margin));
+    -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 62%, transparent 100%);
+  }
+  .p-adapter .fit__img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 54%; scale: 1.35; }
+  /* The mask and the scale make the picture a layer of its own, painted after plain text: the caption is lifted
+     above it (position and z-index), so the fade never dims its words. */
+  .p-adapter .fit__cap { position: relative; z-index: 1; justify-self: center; margin-block-start: calc(-1 * var(--space-4)); text-align: center; }
+  .p-adapter .fit__words { margin-block-start: var(--space-6); }
+  .p-adapter .fit__port { margin-block-start: var(--space-4); color: var(--t2); }
+  .p-adapter .fit__actions { margin-block-start: var(--space-6); column-gap: var(--space-5); }
+  @media (min-width: 64rem) {
+    .p-adapter .fit { grid-template-rows: auto auto; align-items: center; }
+    .p-adapter .fit__h { grid-column: 1 / span 5; grid-row: 1; align-self: end; }
+    .p-adapter .fit__words { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-block-start: var(--space-4); }
+    .p-adapter .fit__fig { grid-column: 7 / -1; grid-row: 1 / span 2; margin-block-start: 0; margin-inline-end: calc(-1 * var(--margin)); }
+    .p-adapter .fit__pic { margin-inline: 0; }
+    .p-adapter .fit__img { aspect-ratio: 3 / 2; scale: 1.12; }
+    .p-adapter .fit__cap { margin-block-start: calc(-1 * var(--space-7)); padding-inline: var(--margin); }
+  }
+
+  /* ---------------------------------------------------------------- What BYKI reads (paper, after the long ramp) */
+  .p-adapter .reads__lead { margin-block-start: var(--space-4); }
+  .p-adapter .reads__body { margin-block-start: var(--space-6); row-gap: var(--space-6); }
+  .p-adapter .reads__h3 { margin-block-end: var(--space-3); }
+
+  /* ---------------------------------------------------------------- Specifications, warranty and questions (paper)
+     One column of at most 960 px. */
   .p-adapter .spec-col,
   .p-adapter .faq-col { max-inline-size: 60rem; }
-
-  /* "How to install BYKI OBD" under the questions. */
-  .p-adapter .faq-col > .link { margin-block-start: var(--space-5); }
+  .p-adapter .spec-col__rows,
+  .p-adapter .faq-col__list { margin-block-start: var(--space-6); }
+  .p-adapter .war__text { margin-block-start: var(--space-4); }
+  .p-adapter .war__links { margin-block-start: var(--space-5); }
+  .p-adapter .faq-col__more { margin-block-start: var(--space-5); }
 }

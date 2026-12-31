@@ -229,7 +229,7 @@ export function Rail({ ctl }) {
   const N = D.page.nav;
   return (
     <nav className="demo-rail" aria-labelledby="demo-rail-h" ref={refs.rail}>
-      <h2 className="demo-rail__h" id="demo-rail-h">{N.label}</h2>
+      <h2 className="t-sub demo-rail__h" id="demo-rail-h">{N.label}</h2>
       <ol className="demo-rail__list" role="list">
         {D.page.steps.map((st, i) => {
           const n = i + 1;
@@ -294,7 +294,7 @@ function useStoreStateLive() {
 const useStoreState = commerceHint === 'open' ? useStoreStateLive : () => null;
 
 /**
- * Step 6: the closing, the page's one band (02 §9.18, §12.3). No prices. Its primary is a buy-intent action (rulings
+ * Step 6: the closing, the page's one band (02 §9.18, §12.3), rising out of the stage (data-from, rule T3). No prices. Its primary is a buy-intent action (rulings
  * C29 and C30, checked at integration): "Join the BYKI Community" to /community until the store opens, "Order with
  * your code" to the code form on /adapter#order in early access, and "Buy BYKI OBD" to /adapter#order once open.
  */
@@ -302,7 +302,7 @@ export function Closing({ ctl }) {
   const c = ctl.D.page.closing;
   const action = closingAction(useStoreState());
   return (
-    <Band line={c.line} long className="demo__close" labelledBy="demo-close-h">
+    <Band line={c.line} long className="demo__close" labelledBy="demo-close-h" data-from="stage">
       <h2 className="t-sub" id="demo-close-h">{c.heading}</h2>
       <p>{c.text}</p>
       <p className="demo__disclose">{c.disclosure}</p>

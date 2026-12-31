@@ -1,15 +1,20 @@
-// /guide and /ms/guide: the BYKI user guide, "The paper" (03 §1.1; 03b §6.7; 02 §12.2). Owner: the guide and support
-// builder. The QR on the box opens #start (/start, 03 §3.4 and §4.5), so it is read on a phone, in the car.
+// /guide and /ms/guide: the BYKI user guide, "The paper" (03 §1.1; 03b §6.7; 02 §12.2). Owner: JOURNEY (the visual
+// pass of 31 December 2026). The QR on the box opens #start (/start, 03 §3.4 and §4.5), so it is read on a phone,
+// in the car.
 //
+// - A reading page (DIRECTION 1.3): the H1 takes the reading-page role (t-page, the H2 size), the sections' H2s the
+//   H2 role, the troubleshooting questions the H3 role. No page-made type sizes.
 // - The head, then "On this page": under the lead on phones, not sticky; its own sticky column from 1024 px
 //   (03 §2.6). The sections take the rest of the row.
 // - Sections in the order of use, with the ids 03 §1.4 keeps: #start, #connect, #check, #results, #clear, #live,
 //   #drive, #ask, #service, #trouble (one id per problem, #trouble-not-found and the rest), the new #care (the old
 //   /adapter#care lands here through that page's alias) and #safety.
 // - #start is the signature (02 §12.2): Bykie "Hello" (06 §3.9 G1, decorative) beside the method line, then the
-//   quick start as three large numbers. The method line stays in English on both pages until N-1 is approved.
-//   One lit object per view (ruling C22): the generated port photo would share a 390 px view with Bykie, so step 1
-//   links to /compatibility#port instead of showing it.
+//   quick start as three large numbers. The method line is a kicker, so it takes the H3 role (rule Y). On phones
+//   Bykie stands beside the method line and the steps run full width under both; from 768 px Bykie has his own
+//   column beside the line, the steps and the links. The method line stays in English on both pages until N-1 is
+//   approved. One lit object per view (ruling C22): the generated port photo would share a 390 px view with Bykie,
+//   so step 1 links to /compatibility#port instead of showing it.
 // - Troubleshooting items are visible, each with its own heading and id, so a link from Support lands on the
 //   answer. No motion, no band, no buy module (03 §4.5: nothing to buy here).
 // - The way to the app (rulings C37, C47 and C55): C55's store line with its Community action until a store link is
@@ -30,8 +35,8 @@ import { site as config } from '../site.config.js';
 import hello from '../assets/img/guide/bykie-hello.js';
 
 const IDS = ['start', 'connect', 'check', 'results', 'clear', 'live', 'drive', 'ask', 'service', 'trouble', 'care', 'safety'];
-/** G1: 200 px tall on phones, 240 px on tablets, 280 px beside the quick start from 1024 px (06 §3.9). */
-const HELLO_SIZES = '(min-width: 64rem) 175px, (min-width: 48rem) 150px, 125px';
+/** G1: 144 px tall beside the method line on phones, 240 px on tablets, 280 px from 1024 px (06 §3.9). */
+const HELLO_SIZES = '(min-width: 64rem) 175px, (min-width: 48rem) 150px, 90px';
 /** Where a troubleshooting item's own link goes (03 §4.8: the checker at #trouble-no-response). */
 const TROUBLE_LINKS = { 'no-response': '/compatibility' };
 
@@ -67,7 +72,7 @@ export default function Guide() {
 
   return (
     <div className="doc wrap">
-      <PageHead className="doc__head" title={w.head.h} lead={w.head.lead} />
+      <PageHead className="doc__head" titleClassName="t-page" title={w.head.h} lead={w.head.lead} />
       <OnThisPage className="doc__nav" items={nav} label={s.chrome.onThisPage} />
 
       <div className="doc__body">
@@ -76,29 +81,27 @@ export default function Guide() {
             <div className="start__fig">
               <Picture image={hello} alt="" sizes={HELLO_SIZES} imgClassName="start__img" />
             </div>
-            <div className="start__body">
-              <p className="method__line" lang={st.methodLang}>{st.method}</p>
-              <Steps className="start__steps" items={steps(st.steps)} />
-              <div className="start__more">
-                {config.appStore || config.playStore ? (
-                  <ul className="store-links" role="list">
-                    {config.appStore ? <li><ExternalLink className="link link--standalone" href={config.appStore}>{st.stores.appStore}</ExternalLink></li> : null}
-                    {config.playStore ? (
-                      <li>
-                        <ExternalLink className="link link--standalone" href={config.playStore} event="play_store_click" placement="guide_start">
-                          {st.stores.playStore}
-                        </ExternalLink>
-                      </li>
-                    ) : null}
-                  </ul>
-                ) : (
-                  <Text as="p" className="start__note" text={st.soon} />
-                )}
-                {has(st.sampleGate) ? <p className="start__note">{st.sample}</p> : null}
-                <p>
-                  <Link className="link link--standalone" to="/compatibility">{st.link}</Link>
-                </p>
-              </div>
+            <p className="t-sub start__method" lang={st.methodLang}>{st.method}</p>
+            <Steps className="start__steps" items={steps(st.steps)} />
+            <div className="start__more">
+              {config.appStore || config.playStore ? (
+                <ul className="store-links" role="list">
+                  {config.appStore ? <li><ExternalLink className="link link--standalone" href={config.appStore}>{st.stores.appStore}</ExternalLink></li> : null}
+                  {config.playStore ? (
+                    <li>
+                      <ExternalLink className="link link--standalone" href={config.playStore} event="play_store_click" placement="guide_start">
+                        {st.stores.playStore}
+                      </ExternalLink>
+                    </li>
+                  ) : null}
+                </ul>
+              ) : (
+                <Text as="p" className="start__note" text={st.soon} />
+              )}
+              {has(st.sampleGate) ? <p className="start__note">{st.sample}</p> : null}
+              <p>
+                <Link className="link link--standalone" to="/compatibility">{st.link}</Link>
+              </p>
             </div>
           </div>
         </Section>

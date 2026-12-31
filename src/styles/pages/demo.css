@@ -1,10 +1,13 @@
-/* src/styles/pages/demo.css · layer pages (07 §7.1). Owner: the demo page builder (the demo builder, 07 §2.2).
+/* src/styles/pages/demo.css · layer pages (07 §7.1). Owner: JOURNEY (the visual pass of 31 December 2026).
    /demo, "The instrument" (04 §3 to §7; 02 §9.19): the bar, the page head, the step list, the stage and the panel,
-   ported from the key screen direction/final/flows.css. The phone and the app inside it: src/demo/demo.css. */
+   ported from the key screen direction/final/flows.css. The phone and the app inside it: src/demo/demo.css.
+   The visual pass: the shared type roles only (the H1 role, the lead role at every width, the H2 role for the step,
+   the H3 role for the panel's subheadings and the step list's heading), the rhythm of rule T4, and the step-6 band
+   rising out of the stage with a long ramp (data-from, Stage.jsx). The simulation and its labels are unchanged. */
 
 @layer pages {
 
-  .p-demo .demo { overflow-x: clip; }   /* clips the light arrow; clip, not hidden, so the sticky bar and phone still stick */
+  .p-demo .demo { overflow-x: clip; }   /* clip, not hidden, so the sticky bar and phone still stick */
   .p-demo .demo__noscript { padding-block: var(--space-5); color: var(--t2); }
 
   /* Below 960 px: the two-row sticky bar under the header carries the label, the step and Back and Next (C10). */
@@ -22,13 +25,11 @@
     .p-demo .demo__bar { display: none; }
   }
 
-  .p-demo .demo__head { padding-block: var(--space-6) var(--space-5); }
-  .p-demo .demo__lead { margin-block-start: var(--space-3); max-inline-size: 40em; }
-  /* R1+ head (plan 4.4): the H1 and one line. The method line and the language note are empty in the sample data. */
+  /* The head: the H1 and one line (plan 4.4), heading to lead 16 px (rule T4). The method line and the language
+     note are empty in the sample data. */
+  .p-demo .demo__head { padding-block: var(--space-7) var(--space-6); }
+  .p-demo .demo__lead { margin-block-start: var(--space-4); }
   .p-demo .demo__intro > p:empty { display: none; }
-  @media (max-width: 37.49rem) {
-    .p-demo .demo__lead { font-size: var(--step-body); line-height: var(--lh-body); }
-  }
   @media (min-width: 64rem) {
     .p-demo .demo__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
     .p-demo .demo__title { grid-column: 1 / span 5; }
@@ -94,7 +95,7 @@
   }
 
   /* The step list: an ordered list of six buttons, all clickable (04 §3.4). Current by weight; done with a green dot. */
-  .p-demo .demo-rail__h { margin-block-end: var(--space-2); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }
+  .p-demo .demo-rail__h { margin-block-end: var(--space-3); }   /* the H3 role (t-sub, Stage.jsx) */
   .p-demo .demo-rail__list { border-block-start: var(--hairline) solid var(--hair); }
   .p-demo .demo-rail__btn {
     display: flex; align-items: center; gap: var(--space-3); inline-size: 100%; min-block-size: 3rem; padding: var(--space-2) 0;
@@ -120,15 +121,15 @@
   .p-demo .demo-step__p { color: var(--t2); }
   .p-demo .demo-step__note { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
   .p-demo .demo-step > .demo-step__note + .demo-step__note { margin-block-start: var(--space-2); }
-  .p-demo .demo-step > .demo-step__sub { margin-block-start: var(--space-6); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }
+  .p-demo .demo-step > .demo-step__sub { margin-block-start: var(--space-6); }   /* the H3 role (the h3 default) */
   .p-demo .demo-step > .demo-step__sub + * { margin-block-start: var(--space-3); }
   .p-demo .demo-ol { border-block-start: var(--hairline) solid var(--hair); }
   .p-demo .demo-ol > li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--space-3); padding-block: var(--space-3); border-block-end: var(--hairline) solid var(--hair); color: var(--t2); }
   .p-demo .demo-ol__n { font-weight: 700; color: var(--t3); font-variant-numeric: tabular-nums; }
-  /* The device at step 1 (06 D2, K1). Graded to the kit black at its edges (02 §11.2; 06 K1 bakes no fade into the
-     file): the render's floor glow reaches its bottom and right edges, so those fade out, and the top a little;
-     its left edge is already the stage's black. On phones only: from 768 px the light arrow stands behind the phone,
-     and one lit object per view holds (02 §4 principle 5, §12.2; ruling C22). */
+  /* The device at step 1 (06 D2, K1; the page's one K1, rule I3). Graded to the kit black at its edges (02 §11.2;
+     06 K1 bakes no fade into the file): the render's floor glow reaches its bottom and right edges, so those fade
+     out, and the top a little; its left edge is already the stage's black. On phones only, where the panel follows
+     the phone: from 768 px the phone stands beside the words and stays the view's one object (ruling C22). */
   .p-demo .demo-fig { display: block; max-inline-size: 28rem; }
   .p-demo .demo-fig img {
     inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover;
@@ -184,7 +185,10 @@
   .p-demo .decoder__name { display: block; margin-block-start: var(--space-1); font-weight: 600; color: var(--t1); }
   .p-demo .decoder__desc { display: block; font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
 
-  /* Step 6: the closing band, the page's one gradient (02 §9.18, §12.3) */
+  /* Step 6: the closing band, the page's one gradient (02 §9.18, §12.3). It rises out of the stage: the gradient's
+     bright side is light, so the change takes the long ramp (rule T3), and the band's own top padding keeps its
+     words below it (components.css). */
+  .p-demo .demo__close[data-from] { --ramp: var(--ramp-long); }
   .p-demo .demo__close .band__words .actions { margin-block-start: var(--space-5); }
   .p-demo .demo__close .band__words .links { margin-block-start: var(--space-2); }
   .p-demo .demo__close .band__words .demo__disclose { font-size: var(--step-note); line-height: var(--lh-note); }

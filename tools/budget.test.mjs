@@ -81,12 +81,12 @@ test('each budget fails when exceeded: JS, CSS, fonts and the LCP image', () => 
     const { problems } = measure({ root, env, config });
     assert.ok(problems.some((p) => re.test(p)), `expected ${re}, got: ${problems.join(' | ') || 'none'}`);
   };
-  over({ js: 80_000 }, /JS \(gzip\) is .* over 75,000/);
-  over({ css: 16_000 }, /CSS \(gzip\) is .* over 15,000/);
+  over({ js: 85_000 }, /JS \(gzip\) is .* over 80,000/);
+  over({ css: 19_000 }, /CSS \(gzip\) is .* over 18,000/);
   over({ font: 61_000 }, /preloaded fonts is .* over 60,000/);
   over({ image: 151_000 }, /LCP image .* over 150,000/);
   // /demo gets the heavier JS and font limits
-  const demo = build({ route: 'demo', js: 80_000, font: 61_000 });
+  const demo = build({ route: 'demo', js: 85_000, font: 61_000 });
   assert.deepEqual(measure({ root: demo.root, env: demo.env, config }).problems.filter((p) => /JS|fonts/.test(p)), []);
 });
 
@@ -97,11 +97,11 @@ test('Inter outside /demo fails (ruling C6)', () => {
 });
 
 test('an exception raises one limit for one route, and needs a reason', () => {
-  const { root, env } = build({ js: 80_000 });
-  const withException = { ...config, exceptions: [{ route: 'home', budget: 'js', limit: 85_000, reason: 'a test', agreed: 'test' }] };
+  const { root, env } = build({ js: 85_000 });
+  const withException = { ...config, exceptions: [{ route: 'home', budget: 'js', limit: 90_000, reason: 'a test', agreed: 'test' }] };
   assert.deepEqual(measure({ root, env, config: withException }).problems, []);
-  const noReason = { ...config, exceptions: [{ route: 'home', budget: 'js', limit: 85_000 }] };
+  const noReason = { ...config, exceptions: [{ route: 'home', budget: 'js', limit: 90_000 }] };
   const { problems } = measure({ root, env, config: noReason });
   assert.ok(problems.some((p) => /needs route, budget/.test(p)), problems.join(' | '));
-  assert.ok(problems.some((p) => /over 75,000/.test(p)), 'an exception without a reason does not apply');
+  assert.ok(problems.some((p) => /over 80,000/.test(p)), 'an exception without a reason does not apply');
 });

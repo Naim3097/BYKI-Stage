@@ -14,16 +14,16 @@
 //   over its lower third so the H1 rises 52 px into it. 1024 px and up: the picture fills the stage behind
 //   the copy under --hero-shade; the copy column is at most 42.5rem or 52vw.
 // - The picture is the page's LCP: Picture priority (fetchpriority high, preloaded), width and height set.
-//   M1 plays once after it decodes (the sweep: one band of light, 1,100 ms; never before decode, never with
-//   a blend mode). Reduced motion and no script: the still.
+//   No sweep by default (DIRECTION I3, 31 December: no light sweeps over the pictures); a page may still pass
+//   `sweep` for M1 (one band of light, 1,100 ms, after decode). Reduced motion and no script: the still.
 // - Props: image (an images.mjs module, device pictures only through src/data/media.js), narrow (optional
 //   art-directed phone crop), alt (ruling 18: "The BYKI OBD adapter" / "Penyesuai BYKI OBD"), sizes,
 //   note (a picture note; ruling 18 removed the render note, so normally none; the R1+ Home hero's is
 //   app.screens), aside (R1+, contracts.md §14.11: a node rendered inside the picture box after the picture and
 //   before the note, such as HOME's PhoneFrame and FloatChip; a PhoneFrame or FloatChip passed directly sits
-//   above the shade and the sweep, placed by the page's CSS; absent, nothing changes), sweep (false: no M1), id,
-//   labelledBy, className, and any data-* attribute. A page title (/adapter, About) is an H1 with
-//   hero__title hero__title--page (display size); Home's promise keeps the stage size.
+//   above the shade, placed by the page's CSS, and inside the hero; absent, nothing changes), sweep (true: M1;
+//   false by default), id, labelledBy, className, and any data-* attribute. A page title (/adapter, About) is an
+//   H1 with hero__title hero__title--page (the t-display role); hero__title alone is the t-hero role.
 // - Only one lit phrase per view: the H1's .lit; the primary is the one green fill, so the header action
 //   stays an outline (M5).
 import { useRef } from 'react';
@@ -31,7 +31,7 @@ import { Picture } from './Picture.jsx';
 import { useSweep } from '../lib/useMotion.js';
 
 export function Hero({
-  image, narrow, alt, sizes = '100vw', note, aside, sweep = true, labelledBy, className, children, ...rest
+  image, narrow, alt, sizes = '100vw', note, aside, sweep = false, labelledBy, className, children, ...rest
 }) {
   const media = useRef(null);
   useSweep(sweep ? media : NO_REF);

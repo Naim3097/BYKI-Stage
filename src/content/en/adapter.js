@@ -21,13 +21,14 @@ export default {
     ogLine: 'BYKI OBD: Bluetooth OBD2 adapter',
     ogLit: 'Bluetooth OBD2 adapter',
     updated: '2026-12-31',
-    // The chapter row (03 §2.6; product.html). #lights is left out until the owner confirms the lights (Q7).
+    // The chapter row (03 §2.6; product.html), in the page's order (the visual pass of 31 December: the darks first,
+    // then the lights, with Buy after a light section). #lights is left out until the owner confirms the lights (Q7).
     // short: the phone header's name for a chapter, where the Malay label is too long for it.
     chapters: [
       { id: 'overview', label: 'Overview' },
-      { id: 'order', label: 'Buy' },
-      { id: 'reads', label: 'What it reads', short: 'What it reads' },
       { id: 'fitting', label: 'Fits' },
+      { id: 'reads', label: 'What it reads', short: 'What it reads' },
+      { id: 'order', label: 'Buy' },
       { id: 'specifications', label: 'Specs' },
       { id: 'warranty', label: 'Warranty' },
       { id: 'questions', label: 'Questions' },

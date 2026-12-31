@@ -8,6 +8,12 @@
 //   quietAction (/demo, request demo-002) it stays an outline on every view.
 // - Chapter mode (M6): on a page that renders <Chapters> (/adapter), once the hero has left the view, phones
 //   and tablets show the current chapter's name as a button that opens the chapter list (#chapters).
+// - Over the hero (visual pass, 31 December; HOME's request H-R1): on Home (OVER_HERO), whose hero is pulled up
+//   under the header by home.css, the header wears the hero's light (hdr--over: the page's --hdr-over behind it,
+//   ink words and the one-colour ink logo) until the hero has left the view below it (view.js heroGone), then
+//   its normal look; the normal look also while a sheet is open (the sheet is dark). The server render and the
+//   first client render see heroGone false, so the page is drawn over the hero from the first paint. hdr--hero
+//   marks the page for the fade between the two (chrome.css).
 // - Without script, Menu is a link to the footer; after hydration it is a button that opens the menu sheet.
 // - Ruling C12: the visible "BM" or "EN" stays in the language link's accessible name, followed by a hidden
 //   " (Bahasa Malaysia)" or " (English)"; from 1024 px the full name shows instead.
@@ -36,6 +42,9 @@ export function useAction() {
     ? { to: '/adapter#order', label: site.actions.buy, short: site.actions.buyShort, open: true }
     : { to: '/compatibility', label: site.actions.compatibility, short: null, open: false };
 }
+
+/** Routes whose hero sits under the header and sets --hdr-over (HOME's request H-R1): Home only. */
+const OVER_HERO = new Set(['home']);
 
 /** The words of the chapter button and list: site words once they exist, else what <Chapters> passed. */
 function useChapterWords() {
@@ -87,10 +96,16 @@ export function Header() {
   const close = useCallback(() => setSheetState(null), []);
   const toggle = (id) => setSheetState((s) => (s === id ? null : id));
 
+  // Over the hero until it has left the view, and never while a sheet is open (chrome.css).
+  const hero = !minimal && OVER_HERO.has(route.id);
+  const over = hero && !heroGone && sheet === null;
+
   const cls = [
     'hdr', 'stage',
     minimal && 'hdr--checkout',
     scrolled && 'is-scrolled',
+    hero && 'hdr--hero',
+    over && 'hdr--over',
     !minimal && hydrated && lit && !route.quietAction && 'hdr--lit',
     chapMode && 'hdr--chap',
   ].filter(Boolean).join(' ');

@@ -15,8 +15,15 @@
 //
 // To swap in photos of the retail unit later: run them through tools/images.mjs (kind photo, source
 // shoot-<date>), point image and thumb at the new modules, and keep provisional false.
+//
+// buyStudio: the owner's purchase picture (31 December 2026; DIRECTION I1): the adapter floating between two hands
+// on a warm studio backdrop, 1080 x 1448 (about 3:4) at 480, 768 and 1080 px (assets-src/shared/buy-studio). Only
+// the purchase section shows it (src/commerce/BuyModule.jsx), at its own ratio, on the studio surface. Never K1 there.
 import deviceRender from '../assets/img/shared/device-render.js';
 import deviceThumb from '../assets/img/checkout/device-thumb.js';
+import buyStudioImage from '../assets/img/shared/buy-studio.js';
+
+export const buyStudio = buyStudioImage;
 
 export const device = {
   image: deviceRender,

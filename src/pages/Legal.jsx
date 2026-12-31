@@ -228,7 +228,7 @@ export default function Legal() {
 
   return (
     <div className="doc wrap">
-      <PageHead className="doc__head" title={head.h} lead={head.lead ? <Text text={head.lead} /> : null}>
+      <PageHead className="doc__head" titleClassName="t-page" title={head.h} lead={head.lead ? <Text text={head.lead} /> : null}>
         {versionLine ? <p className="legal__version t-note">{versionLine}</p> : null}
         {draft ? <p className="legal__draft">{site.bars.draft}</p> : null}
       </PageHead>

@@ -1,12 +1,15 @@
 // /community and /ms/community: the BYKI Community, "The invitation" (ruling C29, amended by C30). Owner: the
 // community builder.
 //
-// Until the store opens, every buy-intent action on the site leads here. Two sections on the stage. First the
-// invitation, in C29's order: the heading; the store lines and the join line; the owner's two reasons; one green
-// primary, "Join on WhatsApp", that opens the group's invite link; and one small note. No image, no WhatsApp icon or
-// logo. Then the purchase section (ruling C38; BUY's BuyModule, full variant) as #order: stage after stage, so no
-// `bridge` (C59 lifts the tile only over a section of another surface). On /community the section leaves out its own
-// Community action and members' line, because the invitation above says both (request READ-to-BUY).
+// Until the store opens, every buy-intent action on the site leads here. Two sections, both light (the visual pass
+// of 31 December 2026, DIRECTION 3 and rule T2: no dark-to-studio flip). First the invitation, on paper, in C29's
+// order: the heading; the store lines and the join line; the owner's two reasons; one primary (the on-light ink
+// pill), "Join on WhatsApp", that opens the group's invite link; and one small note. No image, no WhatsApp icon or
+// logo. Then the purchase section (ruling C38; BuyModule, full variant) as #order on the studio surface, starting
+// with a short ramp from paper (data-from, rule T3); no `bridge`, nothing crosses the edge (T1). On /community the
+// section leaves out its own Community action and members' line, because the invitation above says both (request
+// READ-to-BUY). From 1024 px the invitation is as tall as its words, so the purchase section's top shows in the
+// first view.
 // - The store lines follow GET /api/store as the buy module does (BuyModule.jsx), through the shared store
 //   (src/commerce/store.js: one request per language, asked again at stateUntil, so an open tab moves to the early
 //   access line at 7 am and to the after wording at 9 am by itself). ./community/line.js says which lines each answer
@@ -116,9 +119,9 @@ export default function Community() {
 
   return (
     <>
-      <Chapter surface="stage" className={LIVE ? 'invite invite--live' : 'invite'} labelledBy="invite-h" data-line={s.line}>
+      <Chapter surface="paper" end className={LIVE ? 'invite invite--live' : 'invite'} labelledBy="invite-h" data-line={s.line}>
         <div className="grid">
-          <h1 className="invite__title grid__half-a" id="invite-h">{w.title}</h1>
+          <h1 className="invite__title t-display grid__half-a" id="invite-h">{w.title}</h1>
           <div className="invite__body grid__half-b">
             <div className="invite__lines">
               {opening ? <p className="invite__when t-lead">{opening}</p> : null}
@@ -150,7 +153,7 @@ export default function Community() {
           </div>
         </div>
       </Chapter>
-      <Chapter id="order" surface="stage" take end data-aside="">
+      <Chapter id="order" surface="studio" data-from="paper" end data-aside="">
         <BuyModule variant="full" />
       </Chapter>
       <NextBar />

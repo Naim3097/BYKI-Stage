@@ -57,6 +57,7 @@ export default {
     text: 'Terima kasih. Nombor pesanan anda ialah {orderNo}. Resit sedang dihantar ke {email}.',
     next: 'Apa yang berlaku seterusnya',
     dispatch: 'Kami membungkus pesanan anda dalam masa {days} hari bekerja dan menghantar nombor penjejakan melalui e-mel.',
+    range: '{min} hingga {max}', // {days} above when the server gives [min, max] (F5); as checkout.js delivery.range
     change: 'Alamat atau nombor telefon salah, atau mahu membatalkan? Hubungi kami sebelum kami menghantar keluar: {fact:company.email}.',
     wait: 'Sementara menunggu',
     port: 'Cari port OBD2 kereta anda',

@@ -28,7 +28,7 @@
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
     min-block-size: var(--btn-h); padding: 0 1.375rem;
     border: var(--stroke) solid transparent; border-radius: var(--radius-pill);
-    font-family: inherit; font-size: var(--step-button); font-weight: 700; line-height: 1.1;
+    font-family: inherit; font-size: var(--step-button); font-weight: 600; line-height: 1;
     text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   @media (min-width: 64rem) {
@@ -61,13 +61,10 @@
   .link:active,
   .link.is-active { text-decoration-thickness: 2px; }
   .link--quiet { color: var(--t2); font-weight: 500; }
-  /* Ruling C28: a link on its own line has no underline at rest; medium weight, the surface's link colour, and the
-     underline on hover and on keyboard focus (with the ring). Links inside sentences keep theirs (WCAG 1.4.1). */
-  .link--standalone { display: inline-flex; align-items: center; min-block-size: var(--target); font-weight: 500; text-decoration-line: none; }
-  .link--standalone:hover,
-  .link--standalone.is-hover,
-  .link--standalone:focus-visible,
-  .link--standalone.is-focus { text-decoration-line: underline; }
+  /* A link on its own line (amending ruling C28, purchase review S10): medium weight and a 44 px target, and the
+     underline at rest like every link, because phones have no hover and without it the link reads as plain text. It
+     thickens on hover and press (.link above). */
+  .link--standalone { display: inline-flex; align-items: center; min-block-size: var(--target); font-weight: 500; }
   .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
 
   /* ---------------------------------------------------------------- Segmented text control (demo engine, language) */
@@ -82,7 +79,7 @@
   .seg__opt.is-hover { color: var(--t1); }
   .seg__opt[aria-pressed="true"],
   .seg__opt[aria-current="true"],
-  .seg__input:checked + .seg__opt { color: var(--t1); font-weight: 800; }
+  .seg__input:checked + .seg__opt { color: var(--t1); font-weight: 700; }
   .seg__input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
   .seg__input:focus-visible + .seg__opt { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
   .seg__sep { color: var(--t3); }
@@ -123,7 +120,7 @@
 
   /* ---------------------------------------------------------------- Readout: label above, figure, condition below (kit p25) */
   .ro { display: flex; flex-direction: column; gap: var(--space-2); min-inline-size: 0; }
-  .ro__label { font-size: var(--step-label); font-weight: 700; line-height: 1.4; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--t3); }
+  .ro__label { font-size: var(--step-label); font-weight: 600; line-height: var(--lh-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--t3); }
   .ro__fig {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.14em;
     font-size: var(--step-fig); font-weight: 700; line-height: 1.05; letter-spacing: var(--track-fig);
@@ -132,7 +129,10 @@
   .ro__unit { font-size: 0.5em; font-weight: 600; letter-spacing: 0; color: var(--t2); }
   .ro__cond { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); max-inline-size: 34ch; }
   .ro--xl { container-type: inline-size; inline-size: 100%; }
-  .ro--xl .ro__fig { align-items: center; gap: 0 0.12em; font-size: min(var(--step-xl), 22cqi); font-weight: 800; line-height: 0.95; letter-spacing: var(--track-xl); }
+  .ro--xl .ro__fig { align-items: center; gap: 0 0.12em; font-size: min(var(--step-xl), 22cqi); font-weight: 700; line-height: 0.95; letter-spacing: var(--track-xl); }
+  /* the unit is sized from the container too, not from its parent's em: a once-seen render (31 Dec) kept a stale small
+     unit after the readout's container first laid out narrower */
+  .ro--xl .ro__unit { font-size: calc(min(var(--step-xl), 22cqi) / 2); }
   .ro--xl .ro__fig .dot { inline-size: 0.16em; block-size: 0.16em; }
   .ro--xl .ro__cond { font-size: var(--step-body); max-inline-size: 40ch; }
   .ro-list { border-block-start: var(--hairline) solid var(--hair); container-type: inline-size; }
@@ -187,7 +187,7 @@
   /* ---------------------------------------------------------------- Steps: an ordered list read top to bottom, never three cards */
   .steps { border-block-start: var(--hairline) solid var(--hair); }
   .steps__item { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: var(--space-4); padding-block: var(--space-5); border-block-end: var(--hairline) solid var(--hair); }
-  .steps__n { font-size: var(--step-head); font-weight: 800; line-height: 1; letter-spacing: var(--track-head); font-variant-numeric: tabular-nums; color: var(--t3); }
+  .steps__n { font-size: var(--step-head); font-weight: 700; line-height: 1; letter-spacing: var(--track-head); font-variant-numeric: tabular-nums; color: var(--t3); }
   .steps__title { font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1); }
   .steps__text { margin-block-start: var(--space-2); color: var(--t2); }
   @media (min-width: 48rem) {
@@ -215,7 +215,7 @@
 
   /* ---------------------------------------------------------------- Forms (05 §3.2) */
   .form { display: grid; gap: var(--space-6); }
-  .form__legend { margin-block-end: var(--space-4); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); color: var(--t1); }
+  .form__legend { margin-block-end: var(--space-4); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1); }   /* the H3 role */
   .field { display: flex; flex-direction: column; gap: var(--space-2); max-inline-size: var(--w-field); }
   .field__label { font-weight: 600; color: var(--t1); }
   .field__opt { font-weight: 400; color: var(--t3); }
@@ -250,8 +250,11 @@
   .check__label { line-height: var(--lh-body); color: var(--t1); cursor: pointer; }
   .check .field__error { grid-column: 2; margin-block-start: var(--space-2); }
   .errsum { padding: var(--space-5); border: var(--stroke) solid var(--bad); border-radius: var(--radius-field); }
-  .errsum:focus { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-  .errsum__h { display: flex; align-items: center; gap: var(--space-2); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); color: var(--t1); }
+  /* The summary takes focus on submit (it is announced either way). The ring shows when the keyboard sent the form, and
+     stands clear of the red border so the two never read as a double border (purchase review S7). */
+  .errsum:focus { outline: none; }
+  .errsum:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 0.375rem; }
+  .errsum__h { display: flex; align-items: center; gap: var(--space-2); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1); }
   .errsum__h .dot { --dot: var(--bad); }
   .errsum__list { display: grid; gap: var(--space-1); margin-block-start: var(--space-3); }
   .errsum__list a { color: var(--bad); font-weight: 600; }
@@ -261,7 +264,7 @@
   /* ---------------------------------------------------------------- Code card: the sentence and its other-language subtitle (from Voice) */
   .code { display: grid; gap: var(--space-3); }
   .say { font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1); }
-  .subtitle { font-size: var(--step-lead); font-weight: 500; line-height: var(--lh-lead); color: var(--t2); }
+  .subtitle { font-size: var(--step-lead); font-weight: 400; line-height: var(--lh-lead); color: var(--t2); }   /* the lead role */
 
   /* Buy module: src/styles/buy.css (owner BUY; plan 9.2 S0). */
 
@@ -288,7 +291,7 @@
      Below 768 px: .band__light holds the large line, with 12rem of light above it; .band__body follows on the parent surface.
      From 768 px: the whole band is the gradient; the words start at the middle of the layout, so every text box sits at t >= 0.35. */
   .band__light { background: var(--surface); color: var(--t1); padding-block: 12rem var(--band-pad); }
-  .band__line { max-inline-size: 14ch; font-size: var(--step-display); font-weight: 800; line-height: var(--lh-display); letter-spacing: var(--track-display); color: var(--t1); }
+  .band__line { max-inline-size: 14ch; font-size: var(--step-display); font-weight: 700; line-height: var(--lh-display); letter-spacing: var(--track-display); color: var(--t1); text-wrap: balance; }   /* the display role */
   .band__body { padding-block: var(--space-6) var(--take); color: var(--t1); }
   .band__words > * + * { margin-block-start: var(--space-4); }
   .band__words > p { color: var(--t2); }
@@ -298,6 +301,17 @@
     .band__body { padding-block: var(--space-5) 0; }
     .band__line,
     .band__words { margin-inline-start: 50%; }
+  }
+  /* A band after another surface (data-from, rule T3): that colour fades out over the gradient's top, eased, so the
+     gradient rises out of the section above. The words start below the ramp, where white text has the gradient. */
+  .band[data-from] {
+    --ramp-fade: linear-gradient(var(--rf), color-mix(in oklab, var(--rf) 95.7%, transparent) 12.5%, color-mix(in oklab, var(--rf) 84.4%, transparent) 25%, color-mix(in oklab, var(--rf) 68.4%, transparent) 37.5%, color-mix(in oklab, var(--rf) 50%, transparent) 50%, color-mix(in oklab, var(--rf) 31.6%, transparent) 62.5%, color-mix(in oklab, var(--rf) 15.6%, transparent) 75%, color-mix(in oklab, var(--rf) 4.3%, transparent) 87.5%, transparent);
+    background-image: none;
+  }
+  .band[data-from] > .band__light { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); }
+  @media (min-width: 48rem) {
+    .band[data-from] { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); padding-block-start: max(var(--band-pad), 10vw, var(--ramp)); }
+    .band[data-from] > .band__light { background: none; }
   }
 
   /* ---------------------------------------------------------------- Hero stage (Home, /adapter head) */
@@ -312,14 +326,14 @@
     max-inline-size: min(80%, 19rem); text-align: end; font-size: var(--step-note); line-height: 1.4; color: var(--t3);
   }
   .hero__copy { position: relative; z-index: var(--z-raise); margin-block-start: -3.25rem; padding-block-end: var(--space-7); }
-  .hero__title { max-inline-size: 12ch; font-size: var(--step-stage); font-weight: 800; line-height: var(--lh-stage); letter-spacing: var(--track-stage); }
+  .hero__title { max-inline-size: var(--m-hero); font-size: var(--step-display); font-weight: 700; line-height: var(--lh-hero); letter-spacing: var(--track-display); }   /* the .t-hero role */
   .hero__title .lit { white-space: nowrap; }
-  .hero__lead { margin-block-start: var(--space-5); max-inline-size: 34em; }
+  .hero__lead { margin-block-start: var(--space-4); max-inline-size: var(--m-lead); }   /* rule T4: heading to lead 16 px */
   /* Claim, conditions, then the action: the requirement line and the limit come before the buttons, so all three
      are in the first phone view (must-fix 5). */
   .hero__req { margin-block-start: var(--space-4); max-inline-size: 40em; font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
   .hero__limit { margin-block-start: var(--space-3); }
-  .hero__actions { margin-block-start: var(--space-5); }
+  .hero__actions { margin-block-start: var(--space-6); }   /* rule T4: 32 px before the actions */
   @media (min-width: 64rem) {
     .hero { display: flex; align-items: center; min-block-size: 45rem; min-block-size: clamp(40rem, calc(100svh - var(--hdr)), 62.5rem); }
     .hero__media { position: absolute; inset: 0; block-size: auto; -webkit-mask-image: none; mask-image: none; }
@@ -331,7 +345,7 @@
     .hero__title { max-inline-size: none; }
     .hero__lead,
     .hero__req,
-    .hero__limit { max-inline-size: min(34em, 42vw); }
+    .hero__limit { max-inline-size: min(var(--m-lead), 42vw); }
   }
 
   /* Footer: src/styles/footer.css (owner CHROME; plan 9.2 S0). */
@@ -393,12 +407,9 @@
     html:has(.chapbar--links) { scroll-padding-top: calc(var(--hdr) + 4rem); }
   }
 
-  /* A page title in the hero (/adapter, About): display size; the stage size stays Home's one promise line. */
+  /* A page title in the hero (/adapter, About): the .t-display role (DIRECTION 1.3). */
   .hero__title--page {
-    max-inline-size: 15ch; font-size: var(--step-display); line-height: var(--lh-display); letter-spacing: var(--track-display);
-  }
-  @media (min-width: 64rem) {
-    .hero__title--page { max-inline-size: 13ch; }
+    max-inline-size: var(--m-h1); font-size: var(--step-display); line-height: var(--lh-display); letter-spacing: var(--track-display);
   }
 
   /* ---------------------------------------------------------------- Controls: the parts the key screens leave implicit */
@@ -433,7 +444,7 @@
 
   /* The method line, once per page that has it (Home, /guide#start, the demo intro; 03b §3). */
   .method__line {
-    max-inline-size: 13ch; font-size: var(--step-display); font-weight: 800; line-height: var(--lh-display);
+    max-inline-size: 13ch; font-size: var(--step-display); font-weight: 700; line-height: var(--lh-display);
     letter-spacing: var(--track-display); color: var(--t1); text-wrap: balance;
   }
   @media (min-width: 64rem) {
@@ -459,7 +470,7 @@
   /* ---------------------------------------------------------------- Paper pages, forms and states (base gains) */
   /* A paper page head: the title and its lead, nothing above them (no eyebrow, decision 2). */
   .head { padding-block: var(--space-7) var(--space-6); }
-  .head__lead { margin-block-start: var(--space-4); max-inline-size: 38em; }
+  .head__lead { margin-block-start: var(--space-4); max-inline-size: var(--m-lead); }
   @media (min-width: 64rem) {
     .head { padding-block: var(--space-8) var(--space-7); }
   }
@@ -504,7 +515,7 @@
   .lost__in { display: grid; gap: var(--space-5) var(--gutter); align-items: center; }
   .lost__pic { display: contents; }   /* the <img> is the grid item */
   .lost__bykie { inline-size: auto; block-size: clamp(11rem, 44vw, 22rem); margin-block: clamp(1.1rem, 4.4vw, 2.2rem); }   /* clear space 10% of its height (kit p33) */
-  .lost__h { font-size: var(--step-display); font-weight: 800; line-height: var(--lh-display); letter-spacing: var(--track-display); }
+  .lost__h { font-size: var(--step-head); font-weight: 700; line-height: var(--lh-display); letter-spacing: var(--track-display); }   /* the t-page role: 404 is a reading page */
   .lost__line { display: block; }
   /* the second line is the quieter one, whichever language it is: on /ms paths public/recover.js puts the Malay line first */
   .lost__line + .lost__line {

@@ -1,9 +1,10 @@
 /* src/styles/pages/compatibility.css · layer pages (07 §7.1). Owner: the compatibility page builder.
    /compatibility and /ms/compatibility, "The checker" (02 §12.2; key screen direction/final/compatibility.html
-   and flows.css "Compatibility"): the opening and the verdict on the stage, the questions and the reference
-   sections on paper. Every rule sits in @layer pages under .p-compatibility; colours come only through the
-   surface roles. Shared parts (fields, radios, the error summary, the port drawing, rows, spec rows, the
-   ledger table, pictures, buttons) are styled in components.css; this file lays them out. */
+   and flows.css "Compatibility"): the opening, the questions and the verdict on the stage (visual pass: one dark
+   space for the tool), the reference sections on paper, the first of them easing out of the stage (data-from).
+   Every rule sits in @layer pages under .p-compatibility; colours come only through the surface roles. Shared
+   parts (fields, radios, the error summary, the port drawing, rows, spec rows, the ledger table, pictures,
+   buttons) are styled in components.css; this file lays them out. */
 
 @layer pages {
   /* The header action would point at this page (03 §2.4: none here). Page-local until request
@@ -28,16 +29,21 @@
   .p-compatibility .opening__lead { margin-block-start: var(--space-4); max-inline-size: 34em; }
   @media (min-width: 64rem) {
     .p-compatibility .opening { display: flex; align-items: center; min-block-size: 28rem; }
+    /* The picture fades in from the left, and (visual pass) out at its foot too, now that the checker continues
+       on the same stage below it: its floor would otherwise end on a straight line in the black (rule T5). */
     .p-compatibility .opening__media {
       position: absolute; inset: 0 0 0 30%; block-size: auto;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%), linear-gradient(#000 0 62%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 30%), linear-gradient(#000 0 62%, transparent);
+      mask-composite: intersect;
     }
     .p-compatibility .opening__img { object-position: 60% 62%; }
     .p-compatibility .opening__copy { inline-size: 100%; margin-block-start: 0; padding-block: var(--space-8); }
     .p-compatibility .opening__text { max-inline-size: min(36rem, 44vw); }
   }
 
-  /* ---------------------------------------------------------------- 2. The checker on paper
+  /* ---------------------------------------------------------------- 2. The checker, on the stage under the opening
      Three numbered questions (one column, three from 1024 px), then one button and the privacy line. */
   .p-compatibility .checker { padding-block: var(--take); }
   /* One lit object per view (02 §4 principle 5): with a verdict under it, the checker is at least one view tall,

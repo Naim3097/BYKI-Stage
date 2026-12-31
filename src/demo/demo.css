@@ -1,4 +1,4 @@
-/* BYKI website · src/demo/demo.css · layer pages, scoped under .p-demo (07 §7.1, §8.3). Owner: the demo builder.
+/* BYKI website · src/demo/demo.css · layer pages, scoped under .p-demo (07 §7.1, §8.3). Owner: JOURNEY (the demo builder's file).
    The demo phone: its frame and fit (04 §4.1) and the app design inside it (04 §4.2, §4.3), ported from the key
    screen direction/final/flows.css (ruling C4). Inter is declared here, so it loads only with /demo (ruling C6).
    flows.js's successor (src/demo/*.jsx) sets --k and --h on .demo__stage with style.setProperty (07 §5.2). */
@@ -14,38 +14,26 @@
 @layer pages {
 
   /* ---------------------------------------------------------------- The phone: a 393 x --h design-px screen scaled by --k
-     from the top left, inside a wrapper that reserves 393k x Hk CSS px (04 §4.1). */
-  .p-demo .dphone { position: relative; isolation: isolate; }
-  .p-demo .dphone::before {   /* phones: the still light pool under the phone (--light-pool, "under the demo phone only") */
-    content: ""; position: absolute; z-index: -1; inset: 58% -22% -14%; background: var(--light-pool); pointer-events: none;
-  }
-  .p-demo .dphone__light { display: none; }
+     from the top left, inside a wrapper that reserves 393k x Hk CSS px (04 §4.1). The visual pass (31 December 2026,
+     rules P1, P2 and I3): one phone family with the site's PhoneFrame: front-on, the same dark body (#0E1110) with its
+     inner edge (#3A413E) and the faint light rim on the stage; no light arrow and no light pool behind it. The 11 px
+     bezel stays (the fit in pages/demo.css counts it as --bezel). */
+  .p-demo .dphone { position: relative; }
   .p-demo .dphone__fit {
     position: relative; overflow: hidden;
     inline-size: calc(393px * var(--k)); block-size: calc(var(--h) * var(--k));
-    border-radius: calc(28px * var(--k)); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+    border-radius: calc(28px * var(--k)); box-shadow: 0 0 0 1px rgb(252 252 252 / 0.14);
   }
   .p-demo .dphone__screen {
     position: absolute; inset-block-start: 0; inset-inline-start: 0;
     inline-size: 393px; block-size: var(--h); transform: scale(var(--k)); transform-origin: 0 0;
   }
   @media (min-width: 37.5rem) {
-    .p-demo .dphone__bezel { padding: 11px; border-radius: calc(46px * var(--k) + 11px); background: #0B0E12; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08); }
-    .p-demo .dphone__fit { border-radius: calc(46px * var(--k)); box-shadow: none; }
-  }
-  @media (min-width: 48rem) {
-    .p-demo .dphone::before { display: none; }
-    /* The kit's p23 light arrow (02 §11.1, M9). Its point, 44 % across the image, sits 16 px left of the phone; the
-       arms open to the right behind it. Masks fade every edge, so the image's own black never meets the stage. */
-    .p-demo .dphone__light {
-      display: block; position: absolute; z-index: -1; inset-block-start: 0; inset-inline-start: -1rem;
-      block-size: 100%; inline-size: auto; max-inline-size: none; aspect-ratio: 16 / 9; translate: -44% 0;
-      object-fit: cover; pointer-events: none;
-      -webkit-mask-image: linear-gradient(90deg, transparent 37%, #000 43%, #000 70%, transparent 82%), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(90deg, transparent 37%, #000 43%, #000 70%, transparent 82%), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
-      mask-composite: intersect;
+    .p-demo .dphone__bezel {
+      padding: 11px; border-radius: calc(46px * var(--k) + 11px); background: #0E1110;
+      box-shadow: inset 0 0 0 1px #3A413E, 0 0 0 1px rgb(252 252 252 / 0.14);
     }
+    .p-demo .dphone__fit { border-radius: calc(46px * var(--k)); box-shadow: none; }
   }
 
   /* ---------------------------------------------------------------- Inside the phone: the app design (04 §4.2, §4.3)

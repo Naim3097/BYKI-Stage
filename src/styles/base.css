@@ -69,13 +69,23 @@
   .graphite,
   .forest { color-scheme: dark; }
   .paper,
-  .mist { color-scheme: light; }
+  .mist,
+  .studio { color-scheme: light; }
+  /* Studio paints its own soft vertical gradient (tokens.css); a ramp above it keeps it (the layout layer below). */
+  .studio { background: var(--surface-img) var(--surface); color: var(--t1); }
+  /* The page's own surface, for a ramp from a plain band's body on phones (the layout layer below). */
+  .site { --root: var(--surface); }
 
+  /* The one type hierarchy (DIRECTION 1.3): these element defaults and the role classes below say the same thing.
+     A heading's measure applies inside <main> only and at zero specificity, so any class sets its own. */
   h1, h2, h3, h4 { color: var(--t1); text-wrap: balance; overflow-wrap: break-word; }   /* a long Malay word wraps at 320 px */
-  h1 { font-size: var(--step-display); font-weight: 800; line-height: var(--lh-display); letter-spacing: var(--track-display); }
+  h1 { font-size: var(--step-display); font-weight: 700; line-height: var(--lh-display); letter-spacing: var(--track-display); }
   h2 { font-size: var(--step-head); font-weight: 700; line-height: var(--lh-head); letter-spacing: var(--track-head); }
   h3 { font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); }
   h4 { font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); }
+  :where(main) :where(h1) { max-inline-size: var(--m-h1); }
+  :where(main) :where(h2) { max-inline-size: var(--m-h2); }
+  :where(main) :where(h3) { max-inline-size: var(--m-h3); }
   p { text-wrap: pretty; }
   p, li:not([class]), dd, figcaption { max-inline-size: var(--w-text); }
   strong, b { font-weight: 700; }
@@ -92,17 +102,21 @@
   :focus-visible,
   .is-focus { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 
-  /* Type roles */
-  .t-stage { font-size: var(--step-stage); font-weight: 800; line-height: var(--lh-stage); letter-spacing: var(--track-stage); }
-  .t-display { font-size: var(--step-display); font-weight: 800; line-height: var(--lh-display); letter-spacing: var(--track-display); }
-  .t-head { font-size: var(--step-head); font-weight: 700; line-height: var(--lh-head); letter-spacing: var(--track-head); }
-  .t-sub { font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); }
-  .t-lead { font-size: var(--step-lead); font-weight: 500; line-height: var(--lh-lead); color: var(--t2); }
-  .t-body { font-size: var(--step-body); font-weight: 400; line-height: var(--lh-body); }
-  .t-note { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
-  .t-label { font-size: var(--step-label); font-weight: 700; line-height: 1.4; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--t3); }
+  /* Type roles (DIRECTION 1.3). One class per role, on any element:
+     .t-hero (Home hero H1), .t-display (H1 of product pages), .t-page (H1 of reading pages: support, legal, guide,
+     checkout, status, 404), .t-head (H2), .t-sub (H3, and kickers such as "Plug in."), .t-lead (the supporting
+     description), .t-body, .t-note (notes and captions), .t-label (data readouts only). Buttons: .btn. */
+  .t-hero { max-inline-size: var(--m-hero); font-size: var(--step-display); font-weight: 700; line-height: var(--lh-hero); letter-spacing: var(--track-display); text-wrap: balance; }
+  .t-display { max-inline-size: var(--m-h1); font-size: var(--step-display); font-weight: 700; line-height: var(--lh-display); letter-spacing: var(--track-display); text-wrap: balance; }
+  .t-page { max-inline-size: var(--m-h1); font-size: var(--step-head); font-weight: 700; line-height: var(--lh-display); letter-spacing: var(--track-display); text-wrap: balance; }
+  .t-head { max-inline-size: var(--m-h2); font-size: var(--step-head); font-weight: 700; line-height: var(--lh-head); letter-spacing: var(--track-head); text-wrap: balance; }
+  .t-sub { max-inline-size: var(--m-h3); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); text-wrap: balance; }
+  .t-lead { max-inline-size: var(--m-lead); font-size: var(--step-lead); font-weight: 400; line-height: var(--lh-lead); letter-spacing: 0; color: var(--t2); }
+  .t-body { max-inline-size: var(--w-text); font-size: var(--step-body); font-weight: 400; line-height: var(--lh-body); letter-spacing: 0; }
+  .t-note { max-inline-size: var(--m-note); font-size: var(--step-note); font-weight: 400; line-height: var(--lh-note); letter-spacing: 0; color: var(--t3); }
+  .t-label { font-size: var(--step-label); font-weight: 600; line-height: var(--lh-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--t3); }
   .t-fig { font-size: var(--step-fig); font-weight: 700; line-height: 1.05; letter-spacing: var(--track-fig); font-variant-numeric: tabular-nums; }
-  .t-xl { font-size: var(--step-xl); font-weight: 800; line-height: 0.9; letter-spacing: var(--track-xl); font-variant-numeric: tabular-nums; }
+  .t-xl { font-size: var(--step-xl); font-weight: 700; line-height: 0.9; letter-spacing: var(--track-xl); font-variant-numeric: tabular-nums; }
   .lit { color: var(--lit); }   /* the one emphasised phrase per view: green on black, white on the band, ink on paper */
 }
 
@@ -130,6 +144,9 @@
   .chapter { padding-block: var(--section); }
   .take { padding-block: var(--take); }
   .flow > * + * { margin-block-start: var(--flow, var(--space-4)); }
+  .flow > .t-lead + *,
+  .flow > * + .actions { --flow: var(--space-6); }   /* rule T4: 32 px after the lead and before the actions */
+  .flow > h2 + * { --flow: var(--space-4); }   /* rule T4: a chapter heading stays 16 px from its first words, whatever rhythm the container sets */
   .measure { max-inline-size: var(--w-text); }
 }
 
@@ -142,10 +159,52 @@
   .sec { padding-block-start: var(--section); }
   .sec--take { padding-block-start: var(--take); }
   .sec--end { padding-block-end: var(--section); }
-  .sec__lead { margin-block-start: var(--space-4); max-inline-size: 56ch; }
+  .sec__lead { margin-block-start: var(--space-4); max-inline-size: var(--m-lead); }
   .sec__body { margin-block-start: var(--space-6); }
   .sec__sub { margin-block: var(--space-6) var(--space-3); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }   /* flows.css base gain */
   .sec__note { margin-block-start: var(--space-4); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+
+  /* Section ramps (rule T3). A section that follows a different surface names it: data-from="stage" | "graphite" |
+     "forest" | "paper" | "mist" | "studio" | "band" | "hero" (Chapter passes data-* through). Its background then
+     starts in that colour and eases into its own surface over --ramp: short between two lights or two darks, long
+     between a dark and a light. Drawn as a background, so it is behind every child, adds no height and covers no
+     text; the section's top padding keeps its first half clear of text. Equal surfaces need no data-from.
+     Stops: smoothstep, mixed in oklab. A band or the hero leaves a colour that changes across its lower edge, so
+     their ramp lays the section's colour, fading in, over that edge's own left-to-right gradient; a page may give
+     the exact edge as an image in --from-image, set on that one section (for example a multi-stop
+     linear-gradient(to right, ...) that repeats the hero's bottom row). A band after another surface: components.css. */
+  [data-from] {
+    --ramp: var(--ramp-short);
+    --rt: var(--ramp-to, var(--surface));
+    background-image:
+      linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--rt) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--rt) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--rt) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--rt)) 50%, color-mix(in oklab, var(--rf), var(--rt) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--rt) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--rt) 95.7%) 87.5%, var(--rt)),
+      var(--surface-img, none);
+    background-repeat: no-repeat;
+    background-size: 100% var(--ramp), 100% 100%;
+  }
+  [data-from="stage"] { --rf: var(--black); }
+  [data-from="graphite"] { --rf: #181D1B; }
+  [data-from="forest"] { --rf: var(--green-dark); }
+  [data-from="paper"] { --rf: var(--white); }
+  [data-from="mist"] { --rf: #EDF2EE; }
+  [data-from="studio"] { --rf: var(--studio-low); }
+  [data-from="band"] { --rl: var(--deep); --rr: var(--green-dark); }   /* the band's lower edge, 768 px and up or with an aside */
+  [data-from="hero"] { --rl: var(--hero-low); --rr: var(--hero-low-end); }
+  [data-from="band"],
+  [data-from="hero"] {
+    background-image:
+      linear-gradient(transparent, color-mix(in oklab, var(--rt) 4.3%, transparent) 12.5%, color-mix(in oklab, var(--rt) 15.6%, transparent) 25%, color-mix(in oklab, var(--rt) 31.6%, transparent) 37.5%, color-mix(in oklab, var(--rt) 50%, transparent) 50%, color-mix(in oklab, var(--rt) 68.4%, transparent) 62.5%, color-mix(in oklab, var(--rt) 84.4%, transparent) 75%, color-mix(in oklab, var(--rt) 95.7%, transparent) 87.5%, var(--rt)),
+      var(--from-image, linear-gradient(to right, var(--rl), var(--rr))),
+      var(--surface-img, none);
+    background-size: 100% var(--ramp), 100% calc(var(--ramp) - 2px), 100% 100%;   /* the edge layer ends under the fade's opaque end: no 1 px row (H-S2) */
+  }
+  @media (max-width: 47.99rem) {
+    .band:not(.band--aside) + [data-from="band"] { --rl: var(--root); --rr: var(--root); }   /* a plain band ends in its body, on the page's surface */
+  }
+  :is([data-from="stage"], [data-from="graphite"], [data-from="forest"], [data-from="band"], [data-from="hero"]):is(.paper, .mist, .studio),
+  :is([data-from="paper"], [data-from="mist"], [data-from="studio"]):is(.stage, .graphite, .forest, .band) { --ramp: var(--ramp-long); }
+  .sec[data-from] { padding-block-start: max(var(--section), var(--ramp) * 0.5); }
+  .sec--take[data-from] { padding-block-start: max(var(--take), var(--ramp) * 0.5); }
 
   /* Takes alternate sides when two follow each other on stage (02 §8.2). The proof stays first in the DOM. */
   @media (min-width: 64rem) {

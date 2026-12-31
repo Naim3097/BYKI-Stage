@@ -2,11 +2,15 @@
 // builder. Contract: docs/revamp/build/contracts.md.
 //
 // Sections, with the anchors of 03 §1.4: the opening on the glass arrow (the promise once, M1), #why (with
-// Bykie "Portrait"), #values (the kit's four values as big words), #workshops (where the V10 partner links land
+// Bykie "Portrait"), #values (the kit's four values, each with its sentence), #workshops (where the V10 partner links land
 // until a workshop approves its page, ruling 20), what BYKI does not do (a ledger of large rows), our products,
 // #details (company details), then the phone's next-action bar.
 // - Stage for the opening, paper for the body (02 §12.2). No band. No buy action (ruling C30): the header and
 //   the bar keep the state's action, "Check compatibility" until the store opens.
+// - Visual pass (31 December; DIRECTION rules T and Y): the opening's picture fades into the stage at its foot,
+//   and #why starts in the stage's black and eases into paper (data-from="stage": the long ramp), so the page's
+//   one change of surface is a soft one. #values is a ledger like the chapters after it: the heading on the left,
+//   each value word at the subheading size above its sentence (the words were larger than the chapter heading).
 // - The opening has no primary. Its one lit phrase is the promise's "ada suara." (02 §9.4), so the header action
 //   stays an outline while it is in view. The promise is Malay on both versions, with lang="ms" (ruling 14).
 // - Pictures: the glass arrow (06 §3.11 B1: the LCP, priority, alt "") cropped by the right edge, never whole
@@ -64,7 +68,7 @@ export default function About() {
       </Hero>
 
       {/* 2. Why we built BYKI, with the guide's face once (Bykie "Portrait", decorative). */}
-      <Chapter id="why" surface="paper" labelledBy="why-h">
+      <Chapter id="why" surface="paper" data-from="stage" labelledBy="why-h">
         <div className="grid about-why">
           <Picture image={bykie} alt="" sizes={BYKIE_SIZES} className="about-why__bykie" imgClassName="about-why__img" />
           <div className="about-why__words flow">
@@ -74,17 +78,21 @@ export default function About() {
         </div>
       </Chapter>
 
-      {/* 3. The four values: the word is big, the sentence carries the meaning. */}
+      {/* 3. The four values: a ledger of rows, each word at the subheading size above its sentence. */}
       <Chapter id="values" surface="paper" labelledBy="values-h">
-        <h2 className="t-head" id="values-h">{w.values.title}</h2>
-        <dl className="values sec__body">
-          {w.values.items.filter((v) => v.text).map((v) => (
-            <div className="values__row" key={v.word}>
-              <dt className="values__word"><span className="values__w">{v.word}</span></dt>
-              <Text as="dd" className="values__text" text={v.text} />
-            </div>
-          ))}
-        </dl>
+        <Ledger
+          a={<h2 className="t-head" id="values-h">{w.values.title}</h2>}
+          b={(
+            <dl className="values">
+              {w.values.items.filter((v) => v.text).map((v) => (
+                <div className="values__row" key={v.word}>
+                  <dt className="values__word t-sub">{v.word}</dt>
+                  <Text as="dd" className="values__text" text={v.text} />
+                </div>
+              ))}
+            </dl>
+          )}
+        />
       </Chapter>
 
       {/* 4. How we work with workshops, then where to start for someone who got BYKI OBD from one (03 §4.4). */}

@@ -8,7 +8,9 @@
 //
 // Props: line (the large line), lineAs ('p' by default; 'h2' or 'h1' when the line is the heading, as on the
 // paid and shipped order states), lineId, lineLang, long (a sentence rather than a few words: headline size,
-// wider measure), id, className (the page may add its own, e.g. st-band), aside (R1+), children (the body words).
+// wider measure), id, className (the page may add its own, e.g. st-band), aside (R1+), children (the body words),
+// and any data-* attribute: data-from="paper" (or another surface) when the section above has a different surface,
+// so its colour fades out over the gradient's top (rule T3; components.css).
 // - Below 768 px only .band__light (the line, after 12rem of light) sits on the gradient; the body follows on
 //   the parent surface with its roles. From 768 px the whole band is the gradient and the words start at the
 //   middle of the layout, so every text box sits where white text keeps its contrast (gradient t >= 0.40).
@@ -24,7 +26,7 @@
 //   light. In development a second band on the page logs an error.
 import { useEffect } from 'react';
 
-export function Band({ line, lineAs: Line = 'p', lineId, lineLang, long = false, id, className, labelledBy, aside, children }) {
+export function Band({ line, lineAs: Line = 'p', lineId, lineLang, long = false, id, className, labelledBy, aside, children, ...rest }) {
   useEffect(() => {
     if (import.meta.env?.DEV && document.querySelectorAll('.band').length > 1) {
       console.error('<Band>: a page has at most one band (02 §7.4)');
@@ -32,7 +34,7 @@ export function Band({ line, lineAs: Line = 'p', lineId, lineLang, long = false,
   }, []);
   const words = children ? <div className="band__words">{children}</div> : null;
   return (
-    <section className={['band', aside && 'band--aside', className].filter(Boolean).join(' ')} id={id} aria-labelledby={labelledBy}>
+    <section {...rest} className={['band', aside && 'band--aside', className].filter(Boolean).join(' ')} id={id} aria-labelledby={labelledBy}>
       <div className="band__light">
         <div className="wrap">
           <Line className={['band__line', long && 'band__line--long'].filter(Boolean).join(' ')} id={lineId} lang={lineLang}>{line}</Line>

@@ -1,76 +1,95 @@
-/* src/styles/pages/app.css · layer pages (07 §7.1). Owner: the app page builder.
-   /app and /ms/app, "The tour" (02 §12; 06 §3.6). Every rule sits in @layer pages under .p-app. Colours come
-   only through the surface roles; rows, the spec sheet, the band and the bars are styled in components.css.
-   - Phones and tablets: one column; each row with a screen shows it above the row (min(86vw, 360px); the
-     results pair stacks at that width on phones and shares min(100%, 576px) from 768 px). No sticky phone.
-   - From 1024 px: the words on columns 1 to 6, one phone on 8 to 12, sticky under the header and sized to the
-     view's height; the active screen is the only visible one (the swap has no transition). The row figures are
-     then visually hidden: they stay for assistive technology, and the phone repeats them (aria-hidden).
-   - The frame is neutral: a dark bezel with rounded corners, no brand, no notch (06 §3.6; [14] §14 item 13). */
+/* src/styles/pages/app.css · layer pages (07 §7.1). Owner: PRODUCT.
+   /app and /ms/app, "the App showcase" (02 §12; 06 §3.6; the visual pass of 31 December, DIRECTION 1.1 to 1.5).
+   Every rule sits in @layer pages under .p-app. Colours come only through the surface roles; the phone frame
+   (PhoneFrame, showcase.css), rows, the spec sheet, the band and the bars are styled by their components.
+   - Phones and tablets: one column. The head's words, then its phone (lg) with the app.screens note; then the
+     features, two of them with their own phone (md) between their line and their facts. The other figures are not
+     shown here.
+   - From 1024 px: the words on columns 1 to 6; one phone (lg) on columns 8 to 12, sticky under the header from the
+     head to the end of the tour, sized to fit the window. The head fills the first view and its words are centred
+     on the phone. The figures in the words are visually hidden there: they stay for assistive technology, and
+     the phone shows the same screens (aria-hidden). */
 
 @layer pages {
-  /* ---------------------------------------------------------------- The tour: the head, then one section per feature */
+  /* ---------------------------------------------------------------- The head and the tour: one stage composition */
   .p-app .tour { padding-block-end: var(--section); }
 
-  /* The head (R1+, plan §4.3): the H1, one line (the phones, free, the adapter), the store links or ruling C55's
-     store line, the actions; then one phone with the app.screens note as its caption, under the words on phones
-     and tablets, and in columns 8 to 12 from 1024 px, so the tour's sticky phone starts below the head. */
-  .p-app .app-top { align-items: center; }
+  /* The head: the H1, one line, the store links or ruling C55's store line, the demo; then its phone. */
   .p-app .app-head { padding-block-start: var(--space-7); }
-  .p-app .app-head__lead { margin-block-start: var(--space-4); max-inline-size: 38em; }
-  .p-app .app-head__soon { margin-block-start: var(--space-4); max-inline-size: 40em; font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
-  .p-app .app-head__actions { margin-block-start: var(--space-5); column-gap: var(--space-5); }
-  .p-app .app-head__fig { display: grid; justify-items: center; gap: var(--space-4); }
-  .p-app .app-head__fig .pic__cap { max-inline-size: 22rem; text-align: center; }
+  .p-app .app-head__lead { margin-block-start: var(--space-4); }
+  .p-app .app-head__soon { margin-block-start: var(--space-5); max-inline-size: var(--m-note); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
+  .p-app .app-head__actions { margin-block-start: var(--space-6); }
+  .p-app .app-head__soon + .app-head__actions { margin-block-start: var(--space-5); }
+  .p-app .app-head__fig { display: grid; justify-items: center; gap: var(--space-4); margin-block-start: var(--space-7); }
+  .p-app .app-head__fig .pic__cap,
+  .p-app .shot__cap,
+  .p-app .tour__cap { max-inline-size: 21rem; text-align: center; }
   /* The store links (R1.1, StoreLinks): only those that are set, App Store first, 24 px apart (more than Apple's
      10 px clear space round the badge, badges.md §3). */
   .p-app .app-head__stores,
   .p-app .app-band__stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-5); }
-  .p-app .app-head__stores { margin-block-start: var(--space-4); }
+  .p-app .app-head__stores { margin-block-start: var(--space-5); }
 
-  /* A feature: its screen (phones), its name, what it is, how it works, its facts. */
+  /* A feature: its name, its one line, its phone (two of them, below 1024 px), its facts. Heading to line 16 px,
+     line to facts 32 px (rule T4). */
   .p-app .feat { padding-block-start: var(--take); }
-  .p-app .feat__lead { margin-block-start: var(--space-3); max-inline-size: 34em; }
+  .p-app .feat__lead { margin-block-start: var(--space-4); }
   .p-app .feat__text { margin-block-start: var(--space-4); color: var(--t2); }
-  .p-app .feat__facts { margin-block-start: var(--space-5); }
+  .p-app .feat__facts { margin-block-start: var(--space-5); }   /* straight under the name (Check Results) */
+  .p-app .feat__lead + .feat__facts { margin-block-start: var(--space-6); }
   .p-app .feat__limit { margin-block-start: var(--space-5); }
   .p-app .feat__more { margin-block-start: var(--space-3); }
 
-  /* A row's screens, above the row (06 §3.6). The results pair stacks at one screen's width on phones (side by
-     side it would be about 170 px each at 390 px, too small to read) and sits side by side from 768 px. */
-  .p-app .shot { inline-size: min(86vw, 22.5rem); margin-block-end: var(--space-6); }
-  .p-app .shot__screens { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-  @media (min-width: 48rem) {
-    .p-app .shot--pair { inline-size: min(100%, 36rem); }
-    .p-app .shot--pair .shot__screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+  /* A feature's figure: one phone, centred, with its note, between the line and the facts; the quiet ones only from
+     1024 px (visually hidden). */
+  .p-app .shot { display: grid; justify-items: center; gap: var(--space-4); margin-block: var(--space-6) var(--space-2); }
+  .p-app .shot__phones { display: flex; justify-content: center; gap: var(--space-5); }
+  .p-app .shot--quiet { display: none; }
 
-  /* The neutral frame. Padding is a share of the frame's own width (its parent is exactly as wide), and the
-     corner radii are set per axis so they stay round on the tall 786 x 1704 screens. */
-  .p-app .phone { padding: 2.4%; border-radius: 13% / 6.15%; background: var(--hair); }
-  .p-app .phone__img { inline-size: 100%; border-radius: 11% / 5.07%; }
-
-  /* The sticky phone exists from 1024 px only. */
+  /* The desktop phone exists from 1024 px only. */
   .p-app .tour__phone { display: none; }
 
+  /* Tablets: the head's words and its phone side by side; the note keeps to the phone's width, so the words keep
+     theirs (the H1 on one line). */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .p-app .app-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-7); align-items: center; }
+    .p-app .app-head__fig { margin-block-start: 0; }
+    .p-app .app-head__fig .pic__cap { max-inline-size: 16rem; }
+  }
+
   @media (min-width: 64rem) {
-    .p-app .app-head { grid-column: 1 / span 6; padding-block-start: var(--space-8); }
-    .p-app .app-head__fig { grid-column: 8 / span 5; padding-block-start: var(--space-8); }
+    /* --first: the first view under the header (at most 56rem); --stick: the phone and its note (the phone's
+       height is 2.112 times its width; the note up to four lines). The phone is the lg size, or smaller so the
+       phone and its note fit the window. */
+    .p-app .tour {
+      --first: min(calc(100svh - var(--hdr)), 56rem);
+      --tour-pf: min(clamp(15rem, 11.2rem + 10vw, 20.25rem), calc((var(--first) - 10rem) * 0.473));
+      --stick: calc(var(--tour-pf) * 2.112 + 6rem);
+      --stick-gap: max(var(--space-5), calc((var(--first) - var(--stick)) / 2));
+    }
     .p-app .tour__grid { align-items: stretch; }   /* the phone's column runs the whole tour, so it can stick */
     .p-app .tour__main { grid-column: 1 / span 6; grid-row: 1; }
-    .p-app .tour__phone { display: block; grid-column: 8 / span 5; grid-row: 1; padding-block-start: var(--space-8); }
-    .p-app .tour__stick { position: sticky; inset-block-start: calc(var(--hdr) + var(--space-6)); }
-    /* 300 px wide, or less so that the phone and its caption (up to four lines in Malay) fit under the header
-       in a short window: 1024 x 768 gives about 260 px. */
-    .p-app .tour__frame { inline-size: min(18.75rem, calc((100svh - var(--hdr) - 9rem) * 0.47)); margin-inline: auto; }
-    .p-app .phone__stack { display: grid; }
-    .p-app .phone__screen { grid-area: 1 / 1; visibility: hidden; }
-    .p-app .phone__screen--on { visibility: visible; }
-    .p-app .tour__cap { margin-block-start: var(--space-3); }
+    .p-app .tour__phone { display: block; grid-column: 8 / span 5; grid-row: 1; padding-block-start: var(--stick-gap); }
+    .p-app .tour__stick {
+      position: sticky; inset-block-start: calc(var(--hdr) + var(--stick-gap));
+      display: grid; justify-items: center; gap: var(--space-4);
+    }
+    .p-app .tour__pf { --pf-size: var(--tour-pf); }
+    .p-app .tour__stack { display: grid; }
+    .p-app .tour__screen { grid-area: 1 / 1; visibility: hidden; }
+    .p-app .tour__screen--on { visibility: visible; }
 
-    /* The row figures: visually hidden (the .u-sr pattern), read in place by assistive technology. */
-    .p-app .shot {
-      position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
+    /* The head fills the first view, its words centred on the phone beside them. */
+    .p-app .app-head {
+      display: flex; flex-direction: column; justify-content: center;
+      min-block-size: var(--first); padding-block: var(--space-7);
+    }
+    .p-app .app-head__fig { display: none; }
+
+    /* The figures in the words: visually hidden (the .u-sr pattern), read in place by assistive technology. */
+    .p-app .shot,
+    .p-app .shot--quiet {
+      display: block; position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
       overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
     }
   }
@@ -90,10 +109,6 @@
   }
   .p-app .app-col__actions { margin-block-start: var(--space-6); }
   .p-app .scope { row-gap: 0; }   /* stacked on phones, the second list's heading keeps its own space */
+  .p-app .scope__h { margin-block: var(--space-6) var(--space-4); }
   .p-app .scope__end { margin-block-start: var(--space-7); }
-
-  /* Forced colours drop the bezel's fill: keep an outline so the frame still reads. */
-  @media (forced-colors: active) {
-    .p-app .phone { border: 1px solid CanvasText; }
-  }
 }

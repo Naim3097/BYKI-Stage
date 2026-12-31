@@ -63,6 +63,7 @@ export default {
     text: 'Thank you. Your order number is {orderNo}. A receipt is on its way to {email}.',
     next: 'What happens next',
     dispatch: 'We pack your order within {days} working days and email you the tracking number.',
+    range: '{min} to {max}', // {days} above when the server gives [min, max] (F5); as checkout.js delivery.range
     change: 'Wrong address or phone, or want to cancel? Contact us before we dispatch: {fact:company.email}.',
     wait: 'While you wait',
     port: 'Find your car’s OBD2 port',

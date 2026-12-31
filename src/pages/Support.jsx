@@ -274,7 +274,7 @@ export default function Support() {
 
   return (
     <div className="wrap">
-      <PageHead className="shead" title={w.head.h} lead={<Text text={w.head.lead} />}>
+      <PageHead className="shead" titleClassName="t-page" title={w.head.h} lead={<Text text={w.head.lead} />}>
         <div className="shead__fig">
           <Picture image={present} alt="" sizes={PRESENT_SIZES} imgClassName="shead__img" />
         </div>

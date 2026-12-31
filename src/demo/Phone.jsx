@@ -1,4 +1,4 @@
-// The demo phone (04 §4, §6): its frame, the app screens and the sheets. Owner: the demo builder.
+// The demo phone (04 §4, §6): its frame, the app screens and the sheets. Owner: JOURNEY (the demo builder's file).
 // Ported from the key screen (direction/final/flows.js: screenHTML, resultsHTML, sheetHTML). Every word comes
 // from the demo words (src/content/<lang>/demo.js, generated from src/demo/sample-data.json).
 // Phone controls carry data-key="act:<action>:<row or code>", which the controller uses to keep focus.
@@ -6,12 +6,9 @@
 // CSP allows no style attributes, 07 §4.8).
 import { Fragment, useEffect, useLayoutEffect, useRef } from 'react';
 import { fill } from '../components/Text.jsx';
-import lightArrow from '../assets/img/demo/light-arrow.js';
 import { variant, sysOf, readingOf, codeOf, signed, shownSystems, summaryText } from './model.js';
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
-const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const srcset = (list) => list.map(([w, url]) => `${url} ${w}w`).join(', ');
 
 // ---------------------------------------------------------------- Icons (04 §4.3)
 const STEP_ICON = {
@@ -538,12 +535,8 @@ export function Phone({ ctl }) {
   const { S, refs } = ctl;
   return (
     <div className="dphone" data-aside="">
-      {/* M9: the kit's p23 light arrow from 768 px only; phones get the still light pool and never download it. */}
-      <picture>
-        <source media="(min-width: 48rem)" type="image/avif" srcSet={srcset(lightArrow.avif)} sizes="960px" />
-        <source media="(min-width: 48rem)" type="image/webp" srcSet={srcset(lightArrow.webp)} sizes="960px" />
-        <img className="dphone__light u-light" src={BLANK} alt="" width={lightArrow.width} height={lightArrow.height} decoding="async" data-reveal="" />
-      </picture>
+      {/* The visual pass (31 December 2026, rules P2 and I3): the phone stands on the stage with its rim only; the
+          light arrow and the light pool behind it are gone. */}
       <div className="dphone__bezel">
         <div className="dphone__fit">
           <div className="dphone__screen app">

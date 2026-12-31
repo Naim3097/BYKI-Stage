@@ -21,15 +21,14 @@ export default {
   // 1. Hero (R1+ launch hero, plan §4.1 §1). The promise is the same Malay line on both versions (ruling 14). No
   // limit line follows the requirement line (C37). The lead starts from audit 13's rewrite 21: the reader's
   // question first, at most 26 words, the current terms (penyesuai, aplikasi; the switch is R2), no duration
-  // (a time would come only from {fact:check.time}). The chip repeats the Malay screen's "Penyejukan" row.
+  // (a time would come only from {fact:check.time}). alt: the photo's (assets-src/home/hero-hand.json). The phone
+  // and its app.screens note moved to #why with the app screen (the visual pass of 31 December 2026).
   hero: {
     title: 'Kereta anda ada suara.',
     lit: 'ada suara.',
     lead: 'Lampu check engine menyala? Pasang BYKI OBD, dan aplikasi BYKI yang percuma menerangkan maksudnya dalam bahasa yang mudah.', // [NR] R1+
     req: '{fact:adapter.cars}\u00A0· Boleh digunakan pada {fact:app.platforms}\u00A0· {fact:app.languages}', // [NR] a no-break space keeps each dot at the end of its line
-    note: '{fact:app.screens}',
-    screen: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, dengan bacaan penyejukan dan bateri dibuka', // [NR] as src/content/ms/app.js screens.resultsOpen
-    chip: 'Penyejukan 98\u00A0°C',
+    alt: 'Tangan memegang penyesuai BYKI OBD',
   },
 
   // 2. #why (graphite, plan §4.1 §2): voice guide rules 1 to 4, short sentences; never that workshops are dishonest.
@@ -37,6 +36,8 @@ export default {
     title: 'Tahu maksud kod enjin sebelum ke bengkel.', // [NR] R1+
     text: 'Lampu itu tidak memberi sebab. BYKI membaca kodnya dan menerangkan kod biasa.', // [NR] R1+
     pins: '{fact:check.systems}',
+    screen: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, dengan bacaan penyejukan dan bateri dibuka', // [NR] as src/content/ms/app.js screens.resultsOpen
+    note: '{fact:app.screens}',
   },
 
   // 3. The story (paper, plan §4.1 §3). The headings stay the English method line until N-1 is approved (03b §3);

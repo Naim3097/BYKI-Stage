@@ -1,26 +1,36 @@
-// /app and /ms/app: the BYKI app, "The tour" (03b §6.5; 02 §12; 06 §3.6). Owner: the app page builder.
-// Contract: docs/revamp/build/contracts.md. One H1; the page imports its own CSS.
+// /app and /ms/app: the BYKI app, "the App showcase" (03b §6.5; 02 §12; 06 §3.6; the visual pass of 31 December,
+// DIRECTION 1.1 to 1.5). Owner: PRODUCT. Contract: docs/revamp/build/contracts.md. One H1; the page imports its
+// own CSS.
 //
 // Order (03b §6.5, 03 §1.4): the head; Try the app without an adapter (#sample, while the provisional fact
 // app.sample is set); the tour, one section per feature in the order you use the app (#check, #results, #codes,
 // #live, #drive, #ask, #service, #language, #privacy); the specifications (#specifications) and the scope
 // (#scope) on paper; the store band once a store link is set; the phone's next-action bar.
-// - The head (R1+, plan §4.3): the H1, one line, the store links, the demo, and one PhoneFrame (SYS) with
-//   results-open and the app.screens note as its caption: under the words on phones and tablets, in columns 8 to 12
-//   from 1024 px. The tour's sticky phone starts below the head, with the tour.
-// - R1+ word cuts (plan §4.3, toward 480 words): each feature is its name, one line and its facts (no paragraph),
-//   the specifications have no lead, and the head's user-guide link and #check's demo link went (the demo stays in
-//   the head and at the end of #scope).
+// - Surfaces (rules T1 to T3): the head and the tour share the stage, so no phone ever stands over two surfaces;
+//   #specifications starts with the long ramp from the stage (data-from="stage"); #scope continues the paper.
+//   At most two changes between dark and light: stage to paper, and paper to the band once a store link is set.
+// - One phone family (rule P): PhoneFrame, front-on, never tilted, never under a card.
+//   From 1024 px the head and the tour are one composition: a single phone (lg, the page's showcase) beside the
+//   words, from the head to the end of the tour, sticky under the header. It opens on results-open, the head's
+//   screen, and changes screen at once (no transition) as each feature with a screen reaches the middle of the
+//   view; rows without a screen of their own leave it as it is. It is aria-hidden: each feature's figure names
+//   its screens in place (visually hidden from 1024 px), and the head's own figure is not shown there (its screen,
+//   results-open, is named in #results), so assistive technology hears each screen once. Its app.screens note sits
+//   under it, once. Server render and no script: results-open.
+//   Below 1024 px: one phone per view, three in all, each in its own figure with the app.screens note: the head
+//   (results-open, lg), #check (checking, md) and #service (service, md), each between its feature's line and its
+//   facts, so the phone belongs to its own heading. The #results pair and the #language screen are not shown
+//   there (results and results-open repeat the head's screen, and the other language's results screen is the same
+//   composition again); they stay in the page for the desktop phone and for assistive technology from 1024 px.
+// - The screens (ruling C23): eight design images, results, results-open, service and checking in each language,
+//   each with the alt prefix "Design image of the BYKI app: " from the words. The Languages row's screen is the
+//   other language's results screen (06 §3.6).
+// - Type (rule Y): the H1 in the display role, each feature's name an H2 in the head role, its one line in the
+//   lead role, the facts as the spec sheet's rows, captions in the note role.
+// - R1+ word cuts (plan §4.3): each feature is its name, one line and its facts (no paragraph); the specifications
+//   have no lead; the demo is in the head and at the end of #scope.
 // - #tests is not rendered: IM Readiness and Freeze Frame are claimed nowhere (brief gate 8). The alias sends
 //   /app#tests to /obd2#tests while they are gated, and /app#history to #service (03 §3.2; ruling C7).
-// - The screens (ruling C23): eight design images, results, results-open, service and checking in each language,
-//   in a neutral CSS frame (no brand, no iPhone shape), each with the caption app.screens and the alt prefix
-//   "Design image of the BYKI app: ". The Languages row shows the other language's results screen (06 §3.6).
-// - Phones and tablets (02 §12.3): each row with a screen shows it above the row; no sticky phone.
-//   From 1024 px: one phone, sticky beside the rows; its screen changes at once, with no
-//   transition, as a row with a screen reaches the middle of the view. Rows without a screen of their own leave
-//   the phone as it is. The per-row figures stay in the page for assistive technology, visually hidden, and the
-//   sticky phone, which repeats them, is aria-hidden. Server render and no script: the first screen.
 // - One primary per view (03 §2.3): "Try the demo" is the secondary action (03 §2.2, D27), so the header's
 //   "Check compatibility" is the head's one green.
 // - The stores (R1.1; rulings C37, C55; contracts 14.2): StoreLinks shows the App Store badge once site.appStore is
@@ -63,16 +73,17 @@ const SCREENS = {
   ms: { checking: checkingMs, results: resultsMs, 'results-open': resultsOpenMs, service: serviceMs, other: resultsEn },
 };
 
-/** The sticky phone's screens, in the order the rows reach them. The first one shows before any row does. */
-const ORDER = ['checking', 'results', 'results-open', 'service', 'other'];
+/** The desktop phone's screens. The first is the head's: it shows before any feature reaches the middle of the view. */
+const FIRST = 'results-open';
+const STACK = ['results-open', 'checking', 'results', 'service', 'other'];
 
 /**
- * Rendered widths (06 §3.6). From 1024 px every screen is the sticky phone's 300 px, so a visually hidden row
- * figure picks the same file as the phone. Below: one screen at min(86vw, 360px); the results pair at half of
- * min(100%, 576px) each from 768 px, and stacked at one screen's width on phones.
+ * Rendered widths (app.css). The head's phone below 1024 px: min(64vw, 17.5rem); a feature's phone below 1024 px:
+ * min(56vw, 15rem). From 1024 px the figures are visually hidden (1 px), and the desktop phone is at most 20rem.
  */
-const SIZES = '(min-width: 1024px) 300px, (min-width: 419px) 360px, 86vw';
-const PAIR_SIZES = '(min-width: 1024px) 300px, (min-width: 768px) 282px, (min-width: 419px) 360px, 86vw';
+const HEAD_SIZES = '(min-width: 64rem) 320px, min(64vw, 280px)';
+const SHOT_SIZES = '(min-width: 64rem) 1px, min(56vw, 240px)';
+const TOUR_SIZES = '320px';
 
 /** The results statuses, in the words' order: a dot plus the word (02 §9.7). */
 const TONES = ['ok', 'warn', 'none'];
@@ -97,30 +108,31 @@ function Facts({ list, label }) {
   );
 }
 
-/** A row's screens in the neutral frame, with the design-image caption (shown above the row below 1024 px). */
-function Shot({ items, caption }) {
-  const pair = items.length > 1;
+/**
+ * A feature's screens in the one phone frame, with the design-image note. `seen`: shown below 1024 px (one phone);
+ * otherwise only the desktop phone and assistive technology show it (app.css .shot--quiet).
+ */
+function Shot({ items, caption, seen }) {
   return (
-    <figure className={pair ? 'shot shot--pair pic' : 'shot pic'}>
-      <div className="shot__screens">
-        {items.map(({ image, alt }) => (
-          <div className="phone" key={alt}>
-            <Picture image={image} alt={alt} sizes={pair ? PAIR_SIZES : SIZES} imgClassName="phone__img" />
-          </div>
-        ))}
+    <figure className={seen ? 'shot' : 'shot shot--quiet'}>
+      <div className="shot__phones">
+        {items.map(({ image, alt }) => <PhoneFrame key={alt} screen={image} alt={alt} size="md" sizes={SHOT_SIZES} />)}
       </div>
-      {caption ? <figcaption className="pic__cap">{caption}</figcaption> : null}
+      {caption ? <figcaption className="pic__cap shot__cap">{caption}</figcaption> : null}
     </figure>
   );
 }
 
-/** One feature of the tour: its screen (if it has one), its name in the app and what it is (R1+: no paragraph). */
+/**
+ * One feature of the tour: its name in the app, what it is (R1+: no paragraph), its screen (if it has one; seen
+ * below 1024 px, between the line and the facts, so it belongs to its own heading), then its facts.
+ */
 function Feature({ id, screen, shot, words, children }) {
   return (
     <section id={id} className="feat" aria-labelledby={`${id}-h`} data-screen={screen}>
+      <h2 className="t-head" id={`${id}-h`}>{words.title}</h2>
+      {words.lead ? <Text as="p" className="feat__lead t-lead" text={words.lead} /> : null}
       {shot}
-      <h2 id={`${id}-h`}>{words.title}</h2>
-      <Text as="p" className="feat__lead t-lead" text={words.lead} />
       {children}
     </section>
   );
@@ -128,10 +140,10 @@ function Feature({ id, screen, shot, words, children }) {
 
 /**
  * The screen of the last [data-screen] row whose top has reached the middle of the view, from 1024 px only.
- * Server render and first client render: the first screen (07 §4.8).
+ * Server render and first client render: the head's screen (07 §4.8).
  */
 function useActiveScreen() {
-  const [active, setActive] = useState(ORDER[0]);
+  const [active, setActive] = useState(FIRST);
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 64rem)');
     let frame = 0;
@@ -139,7 +151,7 @@ function useActiveScreen() {
     const pick = () => {
       frame = 0;
       const line = window.innerHeight * 0.5;
-      let key = ORDER[0];
+      let key = FIRST;
       document.querySelectorAll('#main [data-screen]').forEach((el) => {
         if (el.getBoundingClientRect().top <= line) key = el.getAttribute('data-screen');
       });
@@ -171,29 +183,31 @@ function useActiveScreen() {
   return active;
 }
 
-/** The sticky phone (1024 px and up): every screen stacked, the active one visible. It repeats the row figures. */
+/**
+ * The desktop phone (1024 px and up): PhoneFrame's frame (showcase.css) holding every screen of the tour stacked,
+ * the active one visible. aria-hidden: the figures in the words name the same screens in place.
+ */
 function TourPhone({ screens, caption }) {
   const active = useActiveScreen();
   return (
     <div className="tour__phone" aria-hidden="true">
       <div className="tour__stick">
-        <div className="tour__frame">
-          <div className="phone">
-            <div className="phone__stack">
-              {ORDER.map((key) => (
+        <div className="pf pf--lg tour__pf">
+          <div className="pf__body">
+            <div className="pf__screen tour__stack">
+              {STACK.map((key) => (
                 <Picture
                   key={key}
                   image={screens[key]}
                   alt=""
-                  sizes="300px"
-                  className={key === active ? 'phone__screen phone__screen--on' : 'phone__screen'}
-                  imgClassName="phone__img"
+                  sizes={TOUR_SIZES}
+                  className={key === active ? 'tour__screen tour__screen--on' : 'tour__screen'}
                 />
               ))}
             </div>
           </div>
-          {caption ? <p className="pic__cap tour__cap">{caption}</p> : null}
         </div>
+        {caption ? <p className="pic__cap tour__cap">{caption}</p> : null}
       </div>
     </div>
   );
@@ -211,43 +225,46 @@ export default function AppPage() {
     service: w.screens.service,
     other: w.screens.other,
   };
-  const shot = (...keys) => <Shot items={keys.map((k) => ({ image: screens[k], alt: alt[k] }))} caption={w.screens.caption} />;
+  const shot = (seen, ...keys) => (
+    <Shot seen={seen} items={keys.map((k) => ({ image: screens[k], alt: alt[k] }))} caption={w.screens.caption} />
+  );
   const more = (to, label) => <p className="feat__more"><Link className="link link--standalone" to={to}>{label}</Link></p>;
 
   return (
     <>
       <div className="tour">
         <div className="wrap">
-          <div className="grid app-top">
-            <div className="app-head">
-              <h1>{w.head.title}</h1>
-              <Text as="p" className="app-head__lead t-lead" text={w.head.lead} />
-              <StoreLinks lang={lang} words={w.stores} className="app-head__stores">
-                <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>
-              </StoreLinks>
-              <Actions className="app-head__actions">
-                <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
-              </Actions>
-            </div>
-            <figure className="app-head__fig">
-              <PhoneFrame screen={screens['results-open']} alt={alt['results-open']} tilt={-8} size="lg" eager />
-              <figcaption className="pic__cap">{w.screens.caption}</figcaption>
-            </figure>
-          </div>
           <div className="grid tour__grid">
             <div className="tour__main">
+              <div className="app-head">
+                <div className="app-head__words">
+                  <h1 className="t-display app-head__h">{w.head.title}</h1>
+                  <Text as="p" className="app-head__lead t-lead" text={w.head.lead} />
+                  <StoreLinks lang={lang} words={w.stores} className="app-head__stores">
+                    <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>
+                  </StoreLinks>
+                  <Actions className="app-head__actions">
+                    <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+                  </Actions>
+                </div>
+                <figure className="app-head__fig">
+                  <PhoneFrame screen={screens[FIRST]} alt={alt[FIRST]} size="lg" sizes={HEAD_SIZES} eager />
+                  <figcaption className="pic__cap">{w.screens.caption}</figcaption>
+                </figure>
+              </div>
+
               {w.sample.gate ? (
-                <section id="sample" className="feat" aria-labelledby="sample-h">
-                  <h2 id="sample-h">{w.sample.title}</h2>
+                <section id="sample" className="feat feat--sample" aria-labelledby="sample-h">
+                  <h2 className="t-head" id="sample-h">{w.sample.title}</h2>
                   <Text as="p" className="feat__text" text={w.sample.text} />
                 </section>
               ) : null}
 
-              <Feature id="check" screen="checking" shot={shot('checking')} words={w.check}>
+              <Feature id="check" screen="checking" shot={shot(true, 'checking')} words={w.check}>
                 <Facts list={w.check.facts} />
               </Feature>
 
-              <Feature id="results" screen="results" shot={shot('results', 'results-open')} words={w.results}>
+              <Feature id="results" screen="results" shot={shot(false, 'results', 'results-open')} words={w.results}>
                 <div data-screen="results-open">
                   <Facts list={w.results.facts} label={(f, i) => <Status tone={TONES[i]}>{f.k}</Status>} />
                 </div>
@@ -272,11 +289,11 @@ export default function AppPage() {
                 <Facts list={w.ask.facts} />
               </Feature>
 
-              <Feature id="service" screen="service" shot={shot('service')} words={w.service}>
+              <Feature id="service" screen="service" shot={shot(true, 'service')} words={w.service}>
                 <Facts list={w.service.facts} />
               </Feature>
 
-              <Feature id="language" screen="other" shot={shot('other')} words={w.language}>
+              <Feature id="language" screen="other" shot={shot(false, 'other')} words={w.language}>
                 <Facts list={w.language.facts} />
               </Feature>
 
@@ -291,9 +308,9 @@ export default function AppPage() {
         </div>
       </div>
 
-      <Chapter id="specifications" surface="paper" labelledBy="specifications-h">
+      <Chapter id="specifications" surface="paper" data-from="stage" labelledBy="specifications-h">
         <div className="app-col">
-          <h2 id="specifications-h">{w.spec.title}</h2>
+          <h2 className="t-head" id="specifications-h">{w.spec.title}</h2>
           <Spec className="app-col__spec" rows={w.spec.rows.map((r, i) => ({ id: i, k: r.k, v: value(r.v), note: rich(r.note) }))} />
           <Actions className="app-col__actions">
             <ButtonLink to="/compatibility">{s.actions.compatibility}</ButtonLink>
@@ -302,12 +319,12 @@ export default function AppPage() {
       </Chapter>
 
       <Chapter id="scope" surface="paper" take end labelledBy="scope-h">
-        <h2 id="scope-h">{w.scope.title}</h2>
+        <h2 className="t-head" id="scope-h">{w.scope.title}</h2>
         <Ledger
           className="scope"
           a={(
             <>
-              <h3 className="sec__sub" id="scope-yes">{w.scope.yesTitle}</h3>
+              <h3 className="t-sub scope__h" id="scope-yes">{w.scope.yesTitle}</h3>
               <Rows labelledBy="scope-yes">
                 {w.scope.yes.map((t, i) => (t ? <DotRow key={i} tone="ok">{t}</DotRow> : null))}
               </Rows>
@@ -315,7 +332,7 @@ export default function AppPage() {
           )}
           b={(
             <>
-              <h3 className="sec__sub" id="scope-no">{w.scope.noTitle}</h3>
+              <h3 className="t-sub scope__h" id="scope-no">{w.scope.noTitle}</h3>
               <Rows labelledBy="scope-no">
                 {w.scope.no.map((t, i) => (t ? <DotRow key={i} tone="none">{t}</DotRow> : null))}
               </Rows>
@@ -327,8 +344,10 @@ export default function AppPage() {
         </Actions>
       </Chapter>
 
+      {/* The store band once a store link is set: the page's second (and last) change between light and dark,
+          entered by the long ramp from #scope's paper (data-from, rule T3). */}
       {site.appStore || site.playStore ? (
-        <Band line={w.band.line} id="get-app">
+        <Band line={w.band.line} id="get-app" data-from="paper">
           <Text as="p" text={w.band.text} />
           <StoreLinks lang={lang} words={w.stores} className="app-band__stores" />
         </Band>

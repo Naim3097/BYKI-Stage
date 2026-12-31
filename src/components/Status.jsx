@@ -26,7 +26,7 @@ export function Panel({ heading, line, action, tone = 'none', as = 'h2', id, mar
   const fade = useSwap(swap);
   return (
     <div key={swap} className={['panel flow', marks && 'marks', fade, className].filter(Boolean).join(' ')}>
-      <StateHeading as={as} id={id} tone={tone} className={as === 'h1' ? null : 't-sub'}>{heading}</StateHeading>
+      <StateHeading as={as} id={id} tone={tone} className={as === 'h1' ? 't-page' : 't-sub'}>{heading}</StateHeading>
       {line ? <p className="panel__line u-t2">{line}</p> : null}
       {action ? <p className="panel__act">{action}</p> : null}
       {children}
