@@ -4,3 +4,8 @@ dist
 *.log
 .DS_Store
 .claude/
+
+# macOS metadata files on external drives
+._*
+.env*
+.vercel

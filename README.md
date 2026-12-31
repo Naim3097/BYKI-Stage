@@ -75,7 +75,9 @@ src/styles/tokens.css   BYKI's colours, type and spacing, taken from the app (li
 src/styles/kit.css      the kit: statement, label, buttons, rows, facts, steps, spec, table, fold, scale, phone
 src/components/kit.jsx  the same kit as React parts
 src/components/         Layout (header, footer, language switch), page shapes, Instrument, Connector, Decoder, Order
-src/pages/              Home, App, Adapter, Compatibility, Guide, OBD2, Support, About, Privacy, 404
+src/pages/              Home, App, Adapter, Compatibility, Guide, OBD2, Support, About, Privacy, Review, 404
+src/lib/review.js       the beta tester review: its checks and the words for sharing it to Threads
+api/reviews.js          saves a review (a Vercel function at /api/reviews)
 tools/import_assets.py  brings screens, logo, art and the font over from the app repository
 tools/check_content.mjs the wording check behind `npm run check`
 ```
@@ -108,10 +110,22 @@ Screens that name a workshop are left out on purpose.
 - BYKI's mark is the chevron, flat and sharp.
 - Claims stay honest: Android only, OBD2 cars only, engine and emissions only. No ratings, no "works with all cars".
 
+## The beta tester review
+
+`/beta-review?code=...` (and `/ms/beta-review?code=...`) is a page for invited beta testers. It is not in the menu,
+and search engines are told not to list it. A tester rates BYKI, writes what worked and what did not, and can then
+share their own words to Threads. Photos and videos are not sent to BYKI: they go from the phone to Threads.
+
+Reviews are saved by `api/reviews.js`, a Vercel function, to the `betaReviews` collection in Firestore.
+It needs two environment variables on Vercel: `FIREBASE_SERVICE_ACCOUNT` (the service account key) and
+`BETA_REVIEW_CODES` (the invite codes, with commas between them). `npm run dev` does not run the function,
+so sending a review works on Vercel only.
+
 ## Hosting
 
-Any static host. `vercel.json` sends every path to `index.html` so page links work when opened directly.
-On another host, set the same rule (serve `index.html` for unknown paths).
+Vercel. `vercel.json` sends every path except `/api/` to `index.html` so page links work when opened directly.
+The pages themselves are static, so another host works too with the same rule (serve `index.html` for unknown paths),
+but the beta tester review needs `api/reviews.js` running as a function.
 
 The pages are drawn in the browser. Before the search work starts, have the build write each page as its own
 HTML file (prerendering), so search engines read the words without running the site first.
