@@ -22,7 +22,7 @@ export const site = {
   // The payment service's address, without a slash at the end, e.g. 'https://pay.byki.my' (see server/README.md).
   // Empty: the order form is not shown, and the site says "Ordering opens soon."
   // VITE_PAY_URL sets it for one run, e.g. to try the form against a service on this computer.
-  pay: import.meta.env?.VITE_PAY_URL || '',
+  pay: import.meta.env?.VITE_PAY_URL || 'https://pay.bykiofficial.com',
 
   // BYKI OBD, the adapter.
   adapter: {
