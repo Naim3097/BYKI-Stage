@@ -11,6 +11,7 @@ const sample = (filled) =>
   Object.assign(new String(filled ? 'X' : ''), {
     price: filled ? 'RM 1' : '',
     playStore: filled ? 'https://example.com' : '',
+    delivery: filled ? { peninsular: '1', east: '1' } : '',
     size: filled ? '1' : '',
     weight: filled ? '1' : '',
     temperature: filled ? '1' : '',

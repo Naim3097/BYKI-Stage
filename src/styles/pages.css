@@ -267,6 +267,10 @@
   margin: 0.5em 0.3em 0 0;
 }
 
+.order__delivery {
+  margin-top: 10px;
+}
+
 .order__soon {
   font-size: 17px;
   line-height: 52px;
@@ -807,4 +811,147 @@ a.inline {
 .btn[disabled] {
   opacity: 0.45;
   pointer-events: none;
+}
+
+/* ───────── The order form, and the page that says what became of an order ───────── */
+
+.checkout {
+  padding-bottom: var(--gap);
+}
+
+.checkout__form {
+  display: grid;
+  gap: 44px;
+  max-width: 640px;
+}
+
+.checkout__form > .actions,
+.checkout__form > .small,
+.checkout__form > .link,
+.checkout__form > .form-error {
+  margin-top: -20px;
+}
+
+.checkout__group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checkout__group legend {
+  padding: 0;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.checkout__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 24px;
+}
+
+/* A choice from a list reads as a field does: its name, the choice, one line under it. */
+.field select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0 28px 0 2px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23555d6f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right center;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+
+.field select:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
+.field select:invalid {
+  color: var(--faint);
+  font-weight: 400;
+}
+
+.field select option {
+  color: var(--ink);
+}
+
+.checkout__banks {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.checkout__sum dl,
+.status__facts {
+  margin: 0;
+}
+
+.checkout__sum dl {
+  margin-top: 6px;
+}
+
+.checkout__sum dl > div,
+.status__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.checkout__sum dt,
+.status__facts dt {
+  color: var(--body);
+}
+
+.checkout__sum dd,
+.status__facts dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+}
+
+.checkout__sum .checkout__total,
+.status__facts .checkout__total {
+  border-bottom: 0;
+}
+
+.checkout__total dt,
+.checkout__total dd {
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.form-error {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--red-ink);
+}
+
+.status__facts {
+  max-width: 520px;
+  margin-top: 32px;
+}
+
+.status__facts dd {
+  overflow-wrap: anywhere;
 }

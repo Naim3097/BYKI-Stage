@@ -53,8 +53,10 @@ Every value there that is left empty hides the thing that needs it, so the site 
 | Value | What it switches on |
 | --- | --- |
 | `url` | The site's address, for the language and canonical links. Without it the site uses the address it is opened at |
-| `whatsapp` | The order button, the support button. Without it the site says "Ordering opens soon." |
-| `adapter.price` | The price on the order section and in Support |
+| `pay` | The order form. The address of the payment service (see `server/README.md`). Without it the site says "Ordering opens soon." |
+| `whatsapp` | The button for questions on the order section, the support button |
+| `adapter.price` | The price on the order section and in Support. Without it there is no order form |
+| `adapter.delivery` | The delivery fees, for Peninsular Malaysia and for Sabah, Sarawak and Labuan |
 | `adapter.facts` | Size, weight, operating temperature, certification and box contents in the adapter's specification table |
 | `email` | The email button in Support, the row on the About and Privacy pages |
 | `registration`, `address` | The company details |
@@ -75,8 +77,10 @@ src/styles/tokens.css   BYKI's colours, type and spacing, taken from the app (li
 src/styles/kit.css      the kit: statement, label, buttons, rows, facts, steps, spec, table, fold, scale, phone
 src/components/kit.jsx  the same kit as React parts
 src/components/         Layout (header, footer, language switch), page shapes, Instrument, Connector, Decoder, Order
-src/pages/              Home, App, Adapter, Compatibility, Guide, OBD2, Support, About, Privacy, Review, 404
+src/pages/              Home, App, Adapter, Compatibility, Guide, OBD2, Support, About, Privacy, Review, Checkout, OrderStatus, 404
 src/lib/review.js       the beta tester review: its checks and the words for sharing it to Threads
+src/lib/order.js        an order for BYKI OBD: what it costs and the checks on it (also used by server/)
+server/                 the payment service for orders. It runs on BYKI's own server, not on Vercel: server/README.md
 api/reviews.js          saves a review (a Vercel function at /api/reviews)
 tools/import_assets.py  brings screens, logo, art and the font over from the app repository
 tools/check_content.mjs the wording check behind `npm run check`

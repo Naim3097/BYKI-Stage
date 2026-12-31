@@ -1,4 +1,5 @@
 import { Button, Fold, Rows, TextLink } from '../components/kit.jsx';
+import { deliveryPrices } from '../components/Order.jsx';
 import { Band, PageHead } from '../components/page.jsx';
 import { useLocale, usePage } from '../i18n.jsx';
 import { site, whatsappLink } from '../site.config.js';
@@ -19,7 +20,7 @@ export default function Support() {
       </PageHead>
 
       <Band id="buying" label={t.buying.label} title={t.buying.h}>
-        <Fold items={t.buying.items({ price: site.adapter.price })} />
+        <Fold items={t.buying.items({ price: site.adapter.price, delivery: deliveryPrices() })} />
       </Band>
 
       <Band id="app" label={t.app.label} title={t.app.h}>

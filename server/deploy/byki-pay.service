@@ -1,0 +1,22 @@
+# /etc/systemd/system/byki-pay.service
+[Unit]
+Description=BYKI payment service (Lean.x)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/apps/byki
+EnvironmentFile=/etc/byki-pay.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server/src/index.js
+Restart=always
+RestartSec=3
+# The server has 2 GB and another site on it: this service stays small.
+MemoryMax=200M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

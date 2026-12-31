@@ -10,6 +10,8 @@ import Support from './pages/Support.jsx';
 import About from './pages/About.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Review from './pages/Review.jsx';
+import Checkout from './pages/Checkout.jsx';
+import OrderStatus from './pages/OrderStatus.jsx';
 import Lost from './pages/Lost.jsx';
 
 // The same pages in each language: English at /, Bahasa Malaysia under /ms.
@@ -25,6 +27,8 @@ const pages = () => (
     <Route path="about" element={<About />} />
     <Route path="privacy" element={<Privacy />} />
     <Route path="beta-review" element={<Review />} />
+    <Route path="order" element={<Checkout />} />
+    <Route path="order/:ref" element={<OrderStatus />} />
     <Route path="*" element={<Lost />} />
   </>
 );
