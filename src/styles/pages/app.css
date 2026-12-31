@@ -2,26 +2,27 @@
    /app and /ms/app, "the App showcase" (02 §12; 06 §3.6; the visual pass of 31 December, DIRECTION 1.1 to 1.5).
    Every rule sits in @layer pages under .p-app. Colours come only through the surface roles; the phone frame
    (PhoneFrame, showcase.css), rows, the spec sheet, the band and the bars are styled by their components.
-   - Phones and tablets: one column. The head's words, then its phone (lg) with the app.screens note; then the
-     features, two of them with their own phone (md) between their line and their facts. The other figures are not
-     shown here.
-   - From 1024 px: the words on columns 1 to 6; one phone (lg) on columns 8 to 12, sticky under the header from the
-     head to the end of the tour, sized to fit the window. The head fills the first view and its words are centred
-     on the phone. The figures in the words are visually hidden there: they stay for assistive technology, and
-     the phone shows the same screens (aria-hidden). */
+   - The head (the owner's picture, 31 December 2026): phones, the words then the picture, centred, at most 26rem
+     wide, so the H1, the line, the demo and the whole picture fit the first view of a 390 x 844 phone; from 768 px
+     the words and the picture side by side, centred on each other; from 1024 px the head fills the first view.
+   - Phones and tablets, the tour: one column, two features with their own phone (md) between their line and their
+     facts. The other figures are not shown here.
+   - From 1024 px, the tour: the words on columns 1 to 6; one phone (lg) on columns 8 to 12, sticky under the header
+     from the first feature to the end of the tour, sized to fit the window. The figures in the words are visually
+     hidden there: they stay for assistive technology, and the phone shows the same screens (aria-hidden). */
 
 @layer pages {
   /* ---------------------------------------------------------------- The head and the tour: one stage composition */
   .p-app .tour { padding-block-end: var(--section); }
 
-  /* The head: the H1, one line, the store links or ruling C55's store line, the demo; then its phone. */
-  .p-app .app-head { padding-block-start: var(--space-7); }
+  /* The head: the H1, one line, the store links or ruling C55's store line, the demo; then the owner's picture. */
+  .p-app .app-head { padding-block: var(--space-7) var(--space-5); }
   .p-app .app-head__lead { margin-block-start: var(--space-4); }
   .p-app .app-head__soon { margin-block-start: var(--space-5); max-inline-size: var(--m-note); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
   .p-app .app-head__actions { margin-block-start: var(--space-6); }
   .p-app .app-head__soon + .app-head__actions { margin-block-start: var(--space-5); }
-  .p-app .app-head__fig { display: grid; justify-items: center; gap: var(--space-4); margin-block-start: var(--space-7); }
-  .p-app .app-head__fig .pic__cap,
+  .p-app .app-head__fig { display: block; margin-block-start: var(--space-6); }
+  .p-app .app-head__img { inline-size: min(100%, 26rem); margin-inline: auto; }
   .p-app .shot__cap,
   .p-app .tour__cap { max-inline-size: 21rem; text-align: center; }
   /* The store links (R1.1, StoreLinks): only those that are set, App Store first, 24 px apart (more than Apple's
@@ -49,12 +50,12 @@
   /* The desktop phone exists from 1024 px only. */
   .p-app .tour__phone { display: none; }
 
-  /* Tablets: the head's words and its phone side by side; the note keeps to the phone's width, so the words keep
-     theirs (the H1 on one line). */
-  @media (min-width: 48rem) and (max-width: 63.99rem) {
-    .p-app .app-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-7); align-items: center; }
+  /* From 768 px: the words and the picture side by side, centred on each other; the picture takes the larger share
+     from 1024 px. */
+  @media (min-width: 48rem) {
+    .p-app .app-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: center; }
     .p-app .app-head__fig { margin-block-start: 0; }
-    .p-app .app-head__fig .pic__cap { max-inline-size: 16rem; }
+    .p-app .app-head__img { inline-size: 100%; max-inline-size: 40rem; }
   }
 
   @media (min-width: 64rem) {
@@ -79,12 +80,9 @@
     .p-app .tour__screen { grid-area: 1 / 1; visibility: hidden; }
     .p-app .tour__screen--on { visibility: visible; }
 
-    /* The head fills the first view, its words centred on the phone beside them. */
-    .p-app .app-head {
-      display: flex; flex-direction: column; justify-content: center;
-      min-block-size: var(--first); padding-block: var(--space-7);
-    }
-    .p-app .app-head__fig { display: none; }
+    /* The head fills the first view: the words and the picture on half the columns each, centred on each other
+       (the H1 stays on one line from 1024 px). */
+    .p-app .app-head { min-block-size: var(--first); padding-block: var(--space-6); }
 
     /* The figures in the words: visually hidden (the .u-sr pattern), read in place by assistive technology. */
     .p-app .shot,

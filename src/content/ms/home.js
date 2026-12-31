@@ -37,7 +37,6 @@ export default {
     text: 'Lampu itu tidak memberi sebab. BYKI membaca kodnya dan menerangkan kod biasa.', // [NR] R1+
     pins: '{fact:check.systems}',
     screen: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, dengan bacaan penyejukan dan bateri dibuka', // [NR] as src/content/ms/app.js screens.resultsOpen
-    note: '{fact:app.screens}',
   },
 
   // 3. The story (paper, plan §4.1 §3). The headings stay the English method line until N-1 is approved (03b §3);

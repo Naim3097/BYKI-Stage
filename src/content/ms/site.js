@@ -61,7 +61,7 @@ export default {
     cookies: 'Tetapan kuki', // [NR]
     // [new] (ruling C54; plan 3.5): the brand column
     tagline: 'Kereta anda ada suara.', // the brand tagline, the same on both languages (lang="ms")
-    stores: { appStore: 'Muat turun pada App Store', playStore: 'Google Play' }, // [NR] the words on Apple's Malay badge, its alt (badges.md §4); "App Store" and "Google Play" stay in English
+    stores: { appStore: 'Muat turun pada App Store', playStore: 'Google Play', playBadge: 'Dapatkan di Google Play' }, // [NR] the words on Apple's Malay badge, its alt (badges.md §4); "App Store" and "Google Play" stay in English
     follow: 'Ikuti BYKI', // [NR] the social row's name
     name: '{fact:company.name}',
     registration: '({fact:company.registration})',
@@ -74,7 +74,6 @@ export default {
     draft: 'Draf, belum berkuat kuasa.', // [NR]
   },
   media: {
-    deviceCaption: 'Gambar ini ialah imej reka bentuk. Penyesuai yang anda terima mungkin kelihatan berbeza.', // [NR]
     sample: 'Data contoh', // [NR]
   },
   commerce: {

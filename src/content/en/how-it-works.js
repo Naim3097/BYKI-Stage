@@ -73,9 +73,8 @@ export default {
     works: 'Works with {fact:app.platforms}.',
   },
 
-  // The design screens (ruling C23): the note once under each composition, and the alt prefix. [new]
+  // The design screens (ruling C23): the alt prefix. No note: the owner removed it (31 December 2026, about 23:05).
   screens: {
-    note: '{fact:app.screens}',
     checking: 'Design image of the BYKI app: checking a car',
     results: 'Design image of the BYKI app: the results, no fault codes found',
     resultsOpen: 'Design image of the BYKI app: the results, readings opened',

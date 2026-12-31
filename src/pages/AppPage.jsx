@@ -10,16 +10,18 @@
 //   #specifications starts with the long ramp from the stage (data-from="stage"); #scope continues the paper.
 //   At most two changes between dark and light: stage to paper, and paper to the band once a store link is set.
 // - One phone family (rule P): PhoneFrame, front-on, never tilted, never under a card.
-//   From 1024 px the head and the tour are one composition: a single phone (lg, the page's showcase) beside the
-//   words, from the head to the end of the tour, sticky under the header. It opens on results-open, the head's
+// - The head's picture (the owner, 31 December 2026 about 23:50: "change asset on App page hero section with this",
+//   "Please consider mobile view optimisation as well"): his image of a phone showing Check Results in front of the
+//   lit K arrow (assets-src/app/app-hero.json), the page's LCP picture. It stands above the tour: beside the words
+//   from 768 px, under them on phones, at its own proportions. His image, so it is not a PhoneFrame.
+//   From 1024 px the tour below the head is one composition: a single phone (lg) beside the features, from the
+//   first feature to the end of the tour, sticky under the header. It opens on results-open, the head's
 //   screen, and changes screen at once (no transition) as each feature with a screen reaches the middle of the
 //   view; rows without a screen of their own leave it as it is. It is aria-hidden: each feature's figure names
-//   its screens in place (visually hidden from 1024 px), and the head's own figure is not shown there (its screen,
-//   results-open, is named in #results), so assistive technology hears each screen once. Its app.screens note sits
-//   under it, once. Server render and no script: results-open.
-//   Below 1024 px: one phone per view, three in all, each in its own figure with the app.screens note: the head
-//   (results-open, lg), #check (checking, md) and #service (service, md), each between its feature's line and its
-//   facts, so the phone belongs to its own heading. The #results pair and the #language screen are not shown
+//   its screens in place (visually hidden from 1024 px), so assistive technology hears each screen once. Server
+//   render and no script: results-open.
+//   Below 1024 px: the head's picture, then one phone per view in the tour, two in all: #check (checking, md) and
+//   #service (service, md), each between its feature's line and its facts, so the phone belongs to its own heading. The #results pair and the #language screen are not shown
 //   there (results and results-open repeat the head's screen, and the other language's results screen is the same
 //   composition again); they stay in the page for the desktop phone and for assistive technology from 1024 px.
 // - The screens (ruling C23): eight design images, results, results-open, service and checking in each language,
@@ -63,6 +65,7 @@ import checkingMs from '../assets/img/app/screen-ms-checking.js';
 import resultsMs from '../assets/img/app/screen-ms-results.js';
 import resultsOpenMs from '../assets/img/app/screen-ms-results-open.js';
 import serviceMs from '../assets/img/app/screen-ms-service.js';
+import appHero from '../assets/img/app/app-hero.js';
 
 /** Old fragments this page still answers to (03 §3.2; ruling C7). #tests returns here once Q8 confirms the feature. */
 export const aliases = { history: '/app#service', tests: '/obd2#tests' };
@@ -81,7 +84,7 @@ const STACK = ['results-open', 'checking', 'results', 'service', 'other'];
  * Rendered widths (app.css). The head's phone below 1024 px: min(64vw, 17.5rem); a feature's phone below 1024 px:
  * min(56vw, 15rem). From 1024 px the figures are visually hidden (1 px), and the desktop phone is at most 20rem.
  */
-const HEAD_SIZES = '(min-width: 64rem) 320px, min(64vw, 280px)';
+const HEAD_SIZES = '(min-width: 48rem) min(44vw, 40rem), min(calc(100vw - 2.5rem), 26rem)'; // the head's picture: half the content from 768 px, at most 40rem; on phones the content width, at most 26rem
 const SHOT_SIZES = '(min-width: 64rem) 1px, min(56vw, 240px)';
 const TOUR_SIZES = '320px';
 
@@ -226,7 +229,7 @@ export default function AppPage() {
     other: w.screens.other,
   };
   const shot = (seen, ...keys) => (
-    <Shot seen={seen} items={keys.map((k) => ({ image: screens[k], alt: alt[k] }))} caption={w.screens.caption} />
+    <Shot seen={seen} items={keys.map((k) => ({ image: screens[k], alt: alt[k] }))} />
   );
   const more = (to, label) => <p className="feat__more"><Link className="link link--standalone" to={to}>{label}</Link></p>;
 
@@ -234,25 +237,21 @@ export default function AppPage() {
     <>
       <div className="tour">
         <div className="wrap">
+          <div className="app-head">
+            <div className="app-head__words">
+              <h1 className="t-display app-head__h">{w.head.title}</h1>
+              <Text as="p" className="app-head__lead t-lead" text={w.head.lead} />
+              <StoreLinks lang={lang} words={w.stores} className="app-head__stores">
+                <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>
+              </StoreLinks>
+              <Actions className="app-head__actions">
+                <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+              </Actions>
+            </div>
+            <Picture className="app-head__fig" imgClassName="app-head__img" image={appHero} alt={w.head.alt} sizes={HEAD_SIZES} priority />
+          </div>
           <div className="grid tour__grid">
             <div className="tour__main">
-              <div className="app-head">
-                <div className="app-head__words">
-                  <h1 className="t-display app-head__h">{w.head.title}</h1>
-                  <Text as="p" className="app-head__lead t-lead" text={w.head.lead} />
-                  <StoreLinks lang={lang} words={w.stores} className="app-head__stores">
-                    <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>
-                  </StoreLinks>
-                  <Actions className="app-head__actions">
-                    <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
-                  </Actions>
-                </div>
-                <figure className="app-head__fig">
-                  <PhoneFrame screen={screens[FIRST]} alt={alt[FIRST]} size="lg" sizes={HEAD_SIZES} eager />
-                  <figcaption className="pic__cap">{w.screens.caption}</figcaption>
-                </figure>
-              </div>
-
               {w.sample.gate ? (
                 <section id="sample" className="feat feat--sample" aria-labelledby="sample-h">
                   <h2 className="t-head" id="sample-h">{w.sample.title}</h2>
@@ -303,7 +302,7 @@ export default function AppPage() {
               </Feature>
             </div>
 
-            <TourPhone screens={screens} caption={w.screens.caption} />
+            <TourPhone screens={screens} />
           </div>
         </div>
       </div>

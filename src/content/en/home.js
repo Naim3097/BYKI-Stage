@@ -34,14 +34,13 @@ export default {
 
   // 2. #why (graphite, plan §4.1 §2): an H2 and one line, answer first; the angle is arriving at the workshop
   // knowing what the engine's codes say, never that workshops are dishonest. pins: the four systems a check
-  // covers, as HTML. What the light means (and the flashing light) stays on /obd2#light. screen and note: the one
-  // phone (the results-open design screen, C23, C53; its alt keeps C23's prefix) and app.screens once, below it.
+  // covers, as HTML. What the light means (and the flashing light) stays on /obd2#light. screen: the one phone's
+  // alt (the results-open design screen, C23, C53; it keeps C23's prefix). The design-image note under it is gone.
   why: {
     title: 'Arrive knowing what your engine’s codes say.',
     text: 'The light gives no reason. BYKI reads the codes and explains common ones.',
     pins: '{fact:check.systems}',
     screen: 'Design image of the BYKI app: the Check Results screen, cooling and battery opened',
-    note: '{fact:app.screens}',
   },
 
   // 3. The story (paper, plan §4.1 §3): the method line as three columns (headings English on both versions until

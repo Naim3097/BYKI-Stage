@@ -27,10 +27,16 @@ export const site = {
   // both stores, plan §2.8). Empty hides the App Store badge and every App Store link.
   appStore: '',
   // BYKI's social accounts, in the order the footer shows them (rulings C37, C54): { id, name, url } each,
-  // id one of instagram, facebook, tiktok, youtube, threads, x, linkedin (the glyph file public/social/<id>.svg),
-  // name the network's own name, url its https address. Add each url's host, with and without www., to
-  // externalHosts below. Empty: no social row and no sameAs.
-  social: [],
+  // id one of facebook, instagram, tiktok, youtube (each has its glyph in src/components/StoreLinks.jsx), name the
+  // network's own name, url its https address. Add each url's host, with and without www., to externalHosts
+  // below. An empty url shows the glyph without a link (the owner, 31 December 2026: "Have them ready, we will
+  // provide actual link later"). An empty list: no social row.
+  social: [
+    { id: 'facebook', name: 'Facebook', url: '' },
+    { id: 'instagram', name: 'Instagram', url: '' },
+    { id: 'tiktok', name: 'TikTok', url: '' },
+    { id: 'youtube', name: 'YouTube', url: '' },
+  ],
   // The purchase section (rulings C38, C39). No price before the store opens (the owner, 31 December 2026).
   // showPriceBeforeOpen may turn true only with the owner's written confirmation of both prices,
   // promotion_launch published after the lawyer's approval, and SALES_APPROVED=yes.

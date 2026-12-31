@@ -57,7 +57,6 @@ export default {
   },
 
   screens: {
-    note: '{fact:app.screens}',
     checking: 'Imej reka bentuk aplikasi BYKI: sedang memeriksa kereta', // [NR] R1+, C23 prefix
     results: 'Imej reka bentuk aplikasi BYKI: keputusan, tiada kod kerosakan ditemui', // [NR] R1+
     resultsOpen: 'Imej reka bentuk aplikasi BYKI: keputusan, dengan bacaan dibuka', // [NR] R1+

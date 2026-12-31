@@ -174,11 +174,6 @@ export const facts = {
     source: 'Owner input 3 (ruling C37; plan §2.8): the date the iPhone app arrives in the App Store, used only when Google Play alone has the app',
     status: O, checked: D31, shown: 'One-store case only: "The iPhone app arrives in the App Store on {fact:app.iosDate}." Hidden while empty',
   },
-  'app.screens': {
-    en: 'App screens are design images. The released app may look slightly different.',
-    ms: 'Skrin aplikasi ini ialah imej reka bentuk. Aplikasi yang dikeluarkan mungkin kelihatan sedikit berbeza.',
-    source: 'Task facts (v3 renders; release look unconfirmed)', status: P, checked: D, shown: 'Under app screens, until Q8 confirms the release look',
-  },
 
   // 4.5 The check and its results
   'check.time': { en: 'about one minute, with the engine running', ms: 'kira-kira satu minit, dengan enjin hidup', source: 'App screens (02:236); en.js:219', status: C, checked: D, shown: 'Home, App, Guide, demo. Recheck on the release build (Q8)' },

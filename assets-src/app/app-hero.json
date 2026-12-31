@@ -1,0 +1,19 @@
+{
+  "id": "app-hero",
+  "kind": "ui",
+  "source": "owner-supplied: 'Phone with engine tile removed.png', received 31 December 2026 about 23:50",
+  "status": "owner-supplied",
+  "statusNote": "The owner supplied this image on 31 December 2026 (about 23:50) for the App page's hero: 'Can you also change asset on App page hero section with this', with 'Please consider mobile view optimisation as well.' A tilted phone showing the Check Results screen (one fault code found) in front of the BYKI K arrow, lit green, on a transparent background. The owner's own image, so it stands where he placed it even though the page's other phones are front-on (DIRECTION: his images beat the general rules where he places them).",
+  "job": "The App page head's picture (/app and /ms/app) on the stage: beside the words from 768 px, under them on phones.",
+  "usedOn": ["/app head", "/ms/app head"],
+  "alt": {
+    "en": "Design image of the BYKI app: the Check Results screen on a phone, one fault code found, P0171 system too lean, bank 1",
+    "ms": "Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan pada telefon, satu kod kerosakan ditemui, P0171 sistem terlalu kurus (lean), bank 1 [NR]"
+  },
+  "altSource": "src/content/{en,ms}/app.js head.alt, with the C23 prefix",
+  "language": "English app UI, shown on both languages (only an English version was supplied)",
+  "widths": [480, 768, 1080],
+  "quality": { "avif": 60, "webp": 80 },
+  "prep": { "crop": { "left": 41, "top": 86, "width": 1126, "height": 1085 }, "lift": null, "feather": null, "alphaClean": 0 },
+  "notes": "Master: the owner's file unchanged, 1254 x 1254 PNG with alpha, sha256 d4053bd141e52360b1482d18f7aef70f18de5e6c7f08b3c5ce849aa796dea179. The crop keeps every pixel with alpha above 1 plus about 8 px. The cut-out is soft: nearly every pixel is slightly translucent (about 253 of 255 on the phone) and the green glow fades to 0, so no feather or alpha clean is applied. Shown at its own proportions, never stretched."
+}

@@ -71,8 +71,20 @@
     .ftr__mark,
     .ftr__k { fill: CanvasText; }
   }
-  .ftr__stores,
-  .ftr__social ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+  /* The store badges (StoreLinks, badges.md §3): 40 px tall in 44 px targets, 24 px apart. They show only once a
+     store link is set (Apple's and Google's rule); the App page uses the same badge classes. */
+  .ftr__stores { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .stores__link { display: inline-flex; align-items: center; min-block-size: var(--target); border-radius: 0.5rem; }
+  .stores__badge { block-size: 40px; inline-size: auto; }
+  .stores__badge--play { block-size: 59.524px; margin: -9.762px; }               /* English file: visible 134.29 x 40 (badges.md §8) */
+  .stores__badge--play:lang(ms) { block-size: 52.083px; margin: -6.042px 0; }   /* Malay file: visible 134.58 x 40 */
+  /* The social row (SocialLinks; the owner, 31 December 2026): four glyphs, 22 px in 44 px targets, 4 px apart, the
+     first glyph in line with the tagline's left edge. A plain glyph until its account's url is set, then a link. */
+  .ftr__social { margin-inline-start: -11px; }
+  .social { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+  .social__item { display: grid; place-items: center; inline-size: var(--target); block-size: var(--target); border-radius: 50%; color: var(--t2); }
+  .social__glyph { inline-size: 22px; block-size: 22px; }
+  a.social__item:hover { color: var(--t1); background: color-mix(in oklab, var(--t1) 6%, transparent); }
   .ftr__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--gutter); }
   @media (min-width: 48rem) {
     .ftr__groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }

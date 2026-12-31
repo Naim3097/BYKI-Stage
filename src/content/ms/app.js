@@ -20,13 +20,14 @@ export default {
 
   head: {
     title: 'Aplikasi BYKI', // [NR] plan §4.3: the H1 names no platform
+    alt: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan pada telefon, satu kod kerosakan ditemui, P0171 sistem terlalu kurus (lean), bank 1', // [NR] [new] the owner's head picture (31 December 2026), as Home's code card words
     lead: 'Untuk {fact:app.platforms}. Percuma, tiada apa-apa yang dikunci. Berfungsi dengan [penyesuai BYKI OBD](/adapter).', // [NR] R1+ plan §4.3's line, as the English
     soon: 'Akan tersedia di Google Play dan App Store.', // [NR] R1+: the H1 names the app (ruling C55's store line)
     updates: 'Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] R1 wave 1: ruling C55
   },
 
   // StoreLinks' words (badges.md §4): Apple's Malay badge artwork, and "Google Play" in both languages (R1.1).
-  stores: { appStore: 'Muat turun pada App Store', playStore: 'Google Play' },
+  stores: { appStore: 'Muat turun pada App Store', playStore: 'Google Play', playBadge: 'Dapatkan di Google Play' },
 
   sample: {
     gate: '{fact:app.sample}',
@@ -35,7 +36,6 @@ export default {
   },
 
   screens: {
-    caption: '{fact:app.screens}',
     checking: 'Imej reka bentuk aplikasi BYKI: sedang memeriksa kereta, 28 saat lagi', // [NR]
     results: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, tiada kod kerosakan ditemui, dengan bacaan penyejukan, bateri dan bahan api', // [NR]
     resultsOpen: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, dengan bacaan penyejukan dan bateri dibuka', // [NR]

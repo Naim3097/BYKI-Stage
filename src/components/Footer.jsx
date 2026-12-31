@@ -8,10 +8,10 @@
 //   logo's width). Drawn here (Logo, the kit's own paths) so it takes the tone: the letters in the surface's text
 //   colour and the K in BYKI Green, the kit's primary logo on light (p7) and its reversed logo on dark (p10).
 //   Below that space, as separate text and never locked to the logo (kit p26), the tagline with lang="ms".
-//   Then the store links and the social links, each shown only once it is set in src/site.config.js (C50 T1):
-//   the store row is left out here while both store links are empty, so the build keeps none of it; the social
-//   row likewise while site.social is empty (C50 trim, BUILDS-1: the build then drops SocialLinks too), and
-//   SocialLinks renders nothing while no account has a url.
+//   Then the store badges and the social row (src/site.config.js). The store row is left out while both store
+//   links are empty (Apple and Google allow their badges only for a live store page, badges.md §6), so the build
+//   keeps none of it. The social row shows BYKI's four networks as glyphs, each a link once its url is set (the
+//   owner, 31 December 2026: "Have them ready, we will provide actual link later").
 // - Four groups. A legal page appears only once it is published (content/legal/registry.js); a group
 //   with no links left is not shown. Order status only while the commerce hint is open; Cookie settings only
 //   if analytics exists (it does not).

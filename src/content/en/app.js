@@ -29,6 +29,8 @@ export default {
   // link once site.playStore is set, each on its own; ruling C55's store line only while neither is set.
   head: {
     title: 'The BYKI app', // plan §4.3: the H1 names no platform; the phones come from {fact:app.platforms} below
+    // The head's picture (the owner's, 31 December 2026), with the C23 prefix.
+    alt: 'Design image of the BYKI app: the Check Results screen on a phone, one fault code found, P0171 system too lean, bank 1', // [new]
     // Plan §4.3's line: the platforms only through the fact (C37), "free, with nothing locked" as app.price says, and
     // 03 §4.7's adapter requirement in the first screen. The Android and iPhone lines are rows of #specifications.
     lead: 'For {fact:app.platforms}. Free, with nothing locked. Works with the [BYKI OBD adapter](/adapter).',
@@ -39,7 +41,7 @@ export default {
   },
 
   // StoreLinks' words (badges.md §4): the App Store badge's own words (its alt) and the Google Play link's text.
-  stores: { appStore: 'Download on the App Store', playStore: 'Google Play' },
+  stores: { appStore: 'Download on the App Store', playStore: 'Google Play', playBadge: 'Get it on Google Play' },
 
   // 2. Try the app without an adapter (03b §6.5 row 2, P, Q8). gate is never shown: the section renders only
   // while the provisional fact app.sample is set, so the owner's go-live list covers it. R1+ words; Bykie waits for R2.
@@ -49,9 +51,9 @@ export default {
     text: 'A sample car shows you every screen first.',
   },
 
-  // The screens (ruling C23): eight design images, four per language. Alt prefix from 06 A13; caption app.screens.
+  // The screens (ruling C23): eight design images, four per language. Alt prefix from 06 A13. No caption: the owner
+  // removed the design-image note (31 December 2026, about 23:05).
   screens: {
-    caption: '{fact:app.screens}',
     checking: 'Design image of the BYKI app: checking a car, with 28 seconds left',
     results: 'Design image of the BYKI app: the Check Results screen, with no fault codes found and the cooling, battery and fuel readings',
     resultsOpen: 'Design image of the BYKI app: the Check Results screen, with the cooling and battery readings opened',
