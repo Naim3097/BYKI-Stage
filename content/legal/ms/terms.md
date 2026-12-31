@@ -2,7 +2,7 @@
 
 - Terma ini terpakai apabila anda membeli BYKI OBD di laman web ini daripada BYKI Auto Tech Sdn Bhd.
 - Sebelum membayar, anda melihat harga penuh termasuk penghantaran, dan anda membayar tepat jumlah itu.
-- Pesanan anda dibuat apabila bayaran anda disahkan dan kami menghantar resit anda melalui e-mel.
+- Kontrak antara anda dan kami terbentuk apabila bayaran anda disahkan dan kami menghantar resit anda melalui e-mel.
 - Anda boleh membatalkan pesanan dengan bayaran balik penuh sehingga kami menghantar keluar pesanan anda.
 - BYKI OBD disertakan [waranti seumur hidup](/ms/warranty). Hak statutori anda di bawah Akta Perlindungan Pengguna 1999 tidak terjejas.
 
@@ -31,26 +31,26 @@ BYKI membaca sistem enjin dan emisi sahaja: kerosakan ABS, beg udara, immobilise
 
 Harga adalah dalam ringgit Malaysia dan termasuk semua cukai. Sebelum anda membayar, halaman pembayaran menunjukkan harga, caj penghantaran ke alamat anda dan jumlahnya. Anda membayar tepat jumlah itu.
 
-Harga yang terpakai ialah harga yang ditunjukkan semasa anda mula membayar. Jika harga berubah semasa anda berada di halaman pembayaran, kami menunjukkan jumlah baharu sebelum anda membayar.
+Harga yang terpakai ialah harga yang ditunjukkan semasa anda membuat pesanan. Jika harga berubah semasa anda berada di halaman pembayaran, kami menunjukkan jumlah baharu sebelum anda membayar.
 
-Anda membayar di halaman selamat penyedia pembayaran kami, yang menunjukkan kaedah pembayaran yang boleh anda gunakan. Kami tidak pernah menerima kata laluan perbankan atau butiran kad anda.
+Anda membayar mengikut cara yang ditunjukkan di halaman pembayaran: di halaman selamat penyedia pembayaran kami, atau melalui pindahan bank ke akaun kami, menggunakan butiran yang kami paparkan selepas anda membuat pesanan. Kami tidak pernah menerima kata laluan perbankan atau butiran kad anda.
 
 Jika harga tersilap dipaparkan, kami akan memberitahu anda, dan anda boleh memilih sama ada untuk meneruskan pada harga yang betul atau membatalkan pesanan dengan bayaran balik penuh.
 
 ## 5. Cara pesanan dibuat {#order}
 
 1. Pilih bilangan penyesuai yang anda mahu, isi butiran dan alamat penghantaran anda, dan sahkan bahawa telefon dan kereta memenuhi keperluan dalam bahagian 3.
-2. Semak pesanan dan butiran anda. Anda boleh membetulkannya pada bila-bila masa sebelum membayar.
-3. Bayar di halaman penyedia pembayaran.
+2. Semak pesanan dan butiran anda. Anda boleh membetulkannya pada bila-bila masa sebelum membuat pesanan.
+3. Buat pesanan dan bayar: di halaman penyedia pembayaran, atau melalui pindahan bank ke akaun kami dalam tempoh yang kami nyatakan.
 4. Apabila bayaran anda disahkan, kami menghantar resit dengan nombor pesanan anda melalui e-mel.
 
 Kontrak antara anda dan kami terbentuk apabila bayaran anda disahkan dan kami menghantar e-mel itu kepada anda. Simpan e-mel itu kerana ia bukti pembelian anda, contohnya untuk [tuntutan waranti](/ms/warranty#claim).
 
-Semasa akses awal, anda juga memerlukan kod yang diterangkan dalam [terma tawaran pelancaran](/ms/promotions/launch).
+Semasa akses awal, anda juga memerlukan kod akses awal yang diterangkan dalam bahagian 10.
 
 ## 6. Had pesanan {#limits}
 
-Anda boleh membeli sehingga 3 penyesuai dalam satu pesanan, untuk kegunaan peribadi, termasuk sebagai hadiah. Semasa harga pelancaran, setiap pelanggan boleh membeli sehingga 3 penyesuai kesemuanya, dikira mengikut alamat e-mel dan nombor telefon bimbit.
+Anda boleh membeli sehingga 3 penyesuai dalam satu pesanan, untuk kegunaan peribadi, termasuk sebagai hadiah.
 
 ## 7. Jika kami tidak dapat membekalkan {#supply}
 
@@ -70,7 +70,14 @@ Penyesuai menjadi milik anda, dan risikonya berpindah kepada anda, apabila ia di
 
 ## 10. Promosi {#promotions}
 
-Harga pelancaran, akses awal dan sebarang tawaran lain tertakluk pada [terma tawaran pelancaran](/ms/promotions/launch).
+Perkara berikut terpakai pada akses awal untuk Komuniti BYKI:
+
+- **Siapa yang layak:** sesiapa yang mempunyai kod akses awal yang dikongsi dalam [Kumpulan Komuniti BYKI](/ms/community) di WhatsApp.
+- **Apa yang anda dapat:** anda boleh membuat pesanan mulai 7 pagi, sebelum pesanan dibuka kepada semua orang, pada harga yang sama dan dengan had yang sama seperti orang lain.
+- **Bila:** dari 7 pagi hingga 9 pagi, Jumaat 1 Januari 2027, waktu Malaysia. Mulai 9 pagi, semua orang boleh membuat pesanan tanpa kod.
+- **Perubahan:** kod itu mungkin berubah, atau akses awal mungkin ditarik balik, sebelum ia bermula. Jika kod itu dikongsi di luar kumpulan semasa akses awal, kami mungkin menggantikannya dan berkongsi kod baharu dalam kumpulan itu.
+
+Sebarang tawaran lain mempunyai termanya sendiri, yang kami terbitkan di laman web ini sebelum tawaran itu bermula.
 
 ## 11. Waranti dan hak statutori anda {#warranty}
 

@@ -30,7 +30,8 @@ let navId = 0;
 const positions = new Map();
 
 const newKey = () => Math.random().toString(36).slice(2, 10);
-const dev = () => Boolean(import.meta.env?.DEV);
+// C50 trim (BUILDS-1): the development messages test import.meta.env?.DEV in place, as Button.jsx does, so the
+// production build folds them away (a helper function kept every message in the shipped JS).
 
 /** Registered by src/main.jsx: loads a path's page code and words. */
 export function setPreloader(fn) {
@@ -55,7 +56,7 @@ function here() {
 export async function navigate(to, { replace = false, scroll = true } = {}) {
   const next = parseSiteHref(to);
   if (!next) {
-    if (dev()) console.error(`navigate: refused "${to}": only paths on this site are allowed`);
+    if (import.meta.env?.DEV) console.error(`navigate: refused "${to}": only paths on this site are allowed`);
     return;
   }
   const url = next.pathname + next.search + next.hash;
@@ -74,7 +75,7 @@ export async function navigate(to, { replace = false, scroll = true } = {}) {
     await preloader(next.pathname);
   } catch (err) {
     html.removeAttribute('aria-busy');
-    if (dev()) console.error('navigate: preload failed, loading the page normally', err);
+    if (import.meta.env?.DEV) console.error('navigate: preload failed, loading the page normally', err);
     window.location.assign(url); // for example a chunk from an older deployment
     return;
   }
@@ -169,7 +170,7 @@ export function Link({ to, replace = false, onClick, onPointerEnter, onFocus, ch
   const loc = useLocation();
   const href = localize(to, splitPath(loc.pathname).lang);
   if (!href) {
-    if (dev()) console.error(`<Link to="${to}">: only paths on this site are allowed`);
+    if (import.meta.env?.DEV) console.error(`<Link to="${to}">: only paths on this site are allowed`);
     return <a {...rest}>{children}</a>;
   }
   return (

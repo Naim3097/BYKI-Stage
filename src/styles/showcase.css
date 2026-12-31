@@ -1,0 +1,112 @@
+/* BYKI website · src/styles/showcase.css · the R1+ app showcase (plan 3.5 "App showcase"; rulings C41, C52, C53,
+   C59). Owner: SYS. Contract: docs/revamp/build/contracts.md §14.11.
+   Imported only by src/components/PhoneFrame.jsx, FloatChip.jsx and MessageCard.jsx, so it loads only on the
+   pages that use them: never in the global CSS, never on /demo. It also holds the Hero and Band aside rules,
+   which only those components fill. Roles only, except the phone's own body (a dark object on every surface)
+   and the chip's white words on its dark backing. Static: nothing here moves (R1+). */
+@layer components {
+  /* ---------------------------------------------------------------- PhoneFrame
+     .pf sizes the phone and stands it on its floor (the nearest surface sets --pf-floor: the green light pool on
+     the darks, a soft neutral shadow on paper and mist, C43). .pf__body is the phone, turned by data-tilt: bezel
+     2.4% of the width, corners 13% / 6.15%, screen corners 11% / 5.07% (the /app frame's ratios: one phone). */
+  .stage,
+  .graphite,
+  .forest { --pf-floor: var(--light-pool); }
+  .paper,
+  .mist { --pf-floor: radial-gradient(closest-side, rgb(7 7 7 / 0.18), rgb(7 7 7 / 0)); }
+  .pf { position: relative; isolation: isolate; inline-size: var(--pf-w, 13.75rem); max-inline-size: 100%; }
+  .pf--lg { inline-size: var(--pf-w, clamp(12.5rem, 11.11rem + 5.714vw, 16.25rem)); }   /* 200 px at 390, 260 at 1440 */
+  .pf--sm { inline-size: var(--pf-w, 10rem); }
+  .pf::before {
+    content: ""; position: absolute; inset-inline: -30%; inset-block-end: -6%; block-size: 14%; z-index: -1;
+    pointer-events: none; background: var(--pf-floor, var(--light-pool));
+  }
+  .pf__body {
+    position: relative; padding: 2.4%; border-radius: 13% / 6.15%; background: #0E1110;
+    box-shadow: inset 0 0 0 1px #3A413E; transform: perspective(75rem) rotateY(var(--pf-r, 0deg));
+  }
+  /* The glare: flat glass, white 8% to 0 from the upper left, its edge on the 38.66 degree axis (R-AD7). */
+  .pf__body::after {
+    content: ""; position: absolute; inset: 0; margin: 2.4%; border-radius: 11% / 5.07%; pointer-events: none;
+    background: linear-gradient(var(--angle-band), rgb(252 252 252 / 0.08), rgb(252 252 252 / 0) 55%);
+  }
+  .pf__screen img { inline-size: 100%; border-radius: 11% / 5.07%; }
+  .pf[data-tilt="-16"] { --pf-r: -16deg; }
+  .pf[data-tilt="-14"] { --pf-r: -14deg; }
+  .pf[data-tilt="-12"] { --pf-r: -12deg; }
+  .pf[data-tilt="-10"] { --pf-r: -10deg; }
+  .pf[data-tilt="-8"] { --pf-r: -8deg; }
+  .pf[data-tilt="-6"] { --pf-r: -6deg; }
+  .pf[data-tilt="-4"] { --pf-r: -4deg; }
+  .pf[data-tilt="-2"] { --pf-r: -2deg; }
+  .pf[data-tilt="2"] { --pf-r: 2deg; }
+  .pf[data-tilt="4"] { --pf-r: 4deg; }
+  .pf[data-tilt="6"] { --pf-r: 6deg; }
+  .pf[data-tilt="8"] { --pf-r: 8deg; }
+  .pf[data-tilt="10"] { --pf-r: 10deg; }
+  .pf[data-tilt="12"] { --pf-r: 12deg; }
+  .pf[data-tilt="14"] { --pf-r: 14deg; }
+  .pf[data-tilt="16"] { --pf-r: 16deg; }
+
+  /* ---------------------------------------------------------------- FloatChip
+     White words on black at 72% (plan 3.1 rule 5: white 11.26:1 over the brightest kit green), solid --raised
+     where the --chip token is missing or transparency is reduced; no backdrop-filter; a small radius, never a
+     pill. The chip carries .stage (FloatChip.jsx): its words (#FCFCFC, painted by base.css's .stage, which this
+     layer's background overrides) and its dot take the dark roles on every surface. */
+  .chip {
+    display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-field); background: var(--chip, var(--raised));
+    font-size: var(--step-note); font-weight: 600; line-height: 1.3;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .chip { background: var(--raised); }
+  }
+
+  /* ---------------------------------------------------------------- MessageCard
+     A paper card (the element carries .paper: background and roles) with a soft neutral shadow. */
+  .msg { max-inline-size: 22rem; padding: var(--space-5); border-radius: 0.75rem; box-shadow: 0 1.5rem 3rem -1.25rem rgb(7 7 7 / 0.4); }
+  .msg__title { font-weight: 700; }
+  .msg__rows { margin-block-start: var(--space-3); }
+  .msg__rows div {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4);
+    padding-block: var(--space-2); border-block-end: 1px solid var(--hair);
+  }
+  .msg__rows dt,
+  .msg__q { font-size: var(--step-note); color: var(--t3); }
+  .msg__rows dd { font-weight: 600; }
+  .msg__q { margin-block-start: var(--space-4); }
+  .msg__text { margin-block-start: var(--space-1); }
+  .msg__note { margin-block-start: var(--space-4); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+
+  /* ---------------------------------------------------------------- The Hero aside (Hero.jsx aside)
+     A PhoneFrame or FloatChip passed directly sits over the picture, above its shade (z 1) and sweep (z 2).
+     The page places it (inset-*, --pf-w) in its own CSS. */
+  .hero__media > .pf,
+  .hero__media > .chip { position: absolute; z-index: 3; }
+
+  /* ---------------------------------------------------------------- The Band aside (Band.jsx aside, ruling C52)
+     The whole band is one gradient (.band__light holds everything). From 768 px: the aside fills the left half at
+     the bottom; the line and words keep their place in the right half (t >= 0.40 for white body text). Below
+     768 px: the aside first, in the light, then the line and the words lower down and 3rem in from the margin,
+     where t = 0.5 (x / w + y / h) reaches 0.40 at their top-left corner (measured in the harness at 360 to 767 px,
+     both languages: 0.414 to 0.431; the .t-sub heading at 600 weight is body text by WCAG's measure). The DOM keeps
+     line, words, aside. position and z-index let the page cross the band's edge (C59) over the next section, for
+     example with inset-block-start, in its own CSS. */
+  .band--aside .wrap { display: flex; flex-direction: column; gap: var(--space-6); }
+  .band__aside { order: -1; position: relative; z-index: var(--z-raise); }
+  .band--aside .band__line,
+  .band--aside .band__words { margin-inline-start: 3rem; }
+  @media (min-width: 48rem) {
+    .band--aside .wrap { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: var(--space-5) 0; }
+    .band--aside .band__line,
+    .band--aside .band__words { grid-column: 2; margin-inline-start: 0; }
+    .band--aside .band__words { grid-row: 2; }
+    .band__aside { grid-area: 1 / 1 / 3; align-self: end; padding-inline-end: var(--space-7); }
+  }
+
+  @media (forced-colors: active) {
+    .pf__body,
+    .chip,
+    .msg { border: 1px solid CanvasText; }
+  }
+}

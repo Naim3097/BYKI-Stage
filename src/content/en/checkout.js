@@ -11,7 +11,7 @@
 export default {
   meta: {
     title: 'Checkout | BYKI',
-    description: 'The BYKI OBD checkout. When ordering is open, you check your order, enter delivery details and pay on the payment provider’s page.',
+    description: 'The BYKI OBD checkout. When ordering is open, you check your order, enter delivery details and pay.', // R1 (ORCH-to-BUY): true for LeanX and for bank transfer
     ogAlt: 'BYKI. Kereta anda ada suara. (Your car has a voice.) A green light arrow on black.',
     updated: '2026-12-29',
   },
@@ -166,7 +166,7 @@ export default {
     },
     network: {
       heading: 'We could not reach BYKI',
-      text: 'Check your connection and try again. If you already pressed Pay, you will not be charged twice.',
+      text: 'Check your connection and try again. Trying again with the same details does not make a second order.', // R1 (ORCH-to-BUY): true for both methods: the same details keep the Idempotency-Key, and the server replays it
     },
     other: {
       heading: 'Something went wrong on our side', // [new]
@@ -202,7 +202,7 @@ export default {
     },
     soldOut: {
       heading: 'Sold out',
-      text: 'BYKI OBD is sold out for now. The price and the Buy button will be back here when new stock arrives.',
+      text: 'BYKI OBD is sold out for now.', // R1 (ruling of about 12:20): no restock is confirmed, so no promise of one
     },
     allReserved: {
       heading: 'All units are in checkout',

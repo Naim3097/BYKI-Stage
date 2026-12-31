@@ -4,6 +4,7 @@
 // Lines marked [NR] need a native Malay speaker (03b §8). Sources as in the English file: 03b §6.6 gives the H1,
 // the lead, the path labels and the caption in Malay; the kept lines are the old site's Malay
 // (git show 772ca36:src/content/ms.js); every other line is a new translation, marked [NR].
+// R1+ (plan 4.5): cut with the English; the current terms (penyesuai, aplikasi) stay until the R2 switch.
 export default {
   meta: {
     title: 'Cara BYKI OBD membaca kod kerosakan kereta anda | BYKI', // [NR]
@@ -16,7 +17,7 @@ export default {
 
   head: {
     title: 'Cara BYKI membaca kereta anda', // [NR] 03b
-    lead: 'Komputer enjin kereta anda memantau sensornya dan menyimpan kod kerosakan apabila sesuatu berada di luar julat. BYKI membaca kod dan bacaan itu melalui port OBD2 dan menerangkannya dalam bahasa yang mudah.', // [NR] 03b
+    lead: 'Komputer enjin kereta anda menyimpan kod kerosakan apabila sesuatu berada di luar julat. BYKI membaca kod dan bacaan itu melalui port OBD2.', // [NR] R1+ cut of 03b
   },
 
   nav: [
@@ -31,53 +32,60 @@ export default {
   path: {
     title: 'Dari komputer enjin kepada bahasa yang mudah', // [NR]
     steps: [
-      { title: 'Komputer enjin', text: 'Memantau sensor dan menyimpan kod kerosakan.' }, // [NR] text
-      { title: 'Port OBD2', text: 'Port standard di bawah papan pemuka.' }, // [NR] text
-      { title: 'BYKI OBD', text: 'Penyesuai. Ia meminta kod dan bacaan daripada kereta.' }, // [NR] text
-      { title: 'Bluetooth LE', text: 'Bluetooth Low Energy membawa jawapan ke telefon anda.' }, // [NR] text
-      { title: 'Aplikasi BYKI', text: 'Membandingkan setiap bacaan dengan julat normalnya.' }, // [NR] text
-      { title: 'Keputusan dalam bahasa mudah', text: 'Satu perkataan bagi setiap sistem, dan maksudnya.' }, // [NR] 03b title; [NR] text
+      { title: 'Komputer enjin', text: 'Menyimpan kod kerosakan.' }, // [NR] text, R1+
+      { title: 'Port OBD2', text: 'Di bawah papan pemuka.' }, // [NR] text, R1+
+      { title: 'BYKI OBD', text: 'Meminta kod dan bacaan daripada kereta.' }, // [NR] text, R1+
+      { title: 'Bluetooth LE', text: 'Bluetooth Low Energy, ke telefon anda.' }, // [NR] text, R1+
+      { title: 'Aplikasi BYKI', text: 'Membandingkan bacaan dengan julat normalnya.' }, // [NR] text, R1+
+      { title: 'Keputusan dalam bahasa mudah', text: 'Satu perkataan bagi setiap sistem.' }, // [NR] 03b title; [NR] text, R1+
     ],
     caption: 'Dipermudahkan.', // 03b
   },
 
   port: {
     title: 'Apa yang dilakukan oleh penyesuai', // [NR]
-    text: 'BYKI OBD mendapat kuasa daripada pin 16 pada port OBD2, meminta kod kerosakan dan bacaan daripada kereta menggunakan OBD2, dan menghantar jawapannya kepada aplikasi melalui Bluetooth LE.', // [NR]
-    pins: 'Pin 4 dan 5 ialah bumi, dan pin 16 ialah kuasa bateri. Ketiga-tiga pin ini disambungkan pada setiap port OBD2, dan pin 16 mempunyai kuasa walaupun suis pencucuh dimatikan.', // [NR] from obd2.socket.after; "setiap port OBD2", as the English
-    drawing: 'Port OBD2 dilihat dari hadapan, dengan pin 4, 5 dan 16 ditonjolkan', // [NR]
+    text: 'BYKI OBD mendapat kuasa daripada pin 16 dan meminta kod serta bacaan daripada kereta. Pin 4 dan 5 ialah bumi.', // [NR] R1+
+    drawing: 'Port OBD2, dengan pin 4, 5 dan 16 ditonjolkan', // [NR] R1+
     caption: 'Port OBD2: 16 pin dalam dua baris',
     more: 'Lebih lanjut tentang port OBD2', // [NR]
   },
 
   link: {
     title: 'Dari penyesuai ke telefon anda', // [NR]
-    text: 'Penyesuai menghantar jawapan kereta kepada aplikasi BYKI melalui Bluetooth LE, iaitu sambungan tanpa wayar jarak dekat. Aplikasi ini boleh digunakan pada {fact:app.platforms}.', // [NR] R1 wave 1 (ruling C37)
+    text: 'Jawapan sampai ke aplikasi BYKI melalui Bluetooth LE, iaitu sambungan tanpa wayar jarak dekat.', // [NR] R1+
+    works: 'Boleh digunakan pada {fact:app.platforms}.', // [NR] R1+, as Home's requirement line (ruling C37)
+  },
+
+  screens: {
+    note: '{fact:app.screens}',
+    checking: 'Imej reka bentuk aplikasi BYKI: sedang memeriksa kereta', // [NR] R1+, C23 prefix
+    results: 'Imej reka bentuk aplikasi BYKI: keputusan, tiada kod kerosakan ditemui', // [NR] R1+
+    resultsOpen: 'Imej reka bentuk aplikasi BYKI: keputusan, dengan bacaan dibuka', // [NR] R1+
   },
 
   check: {
     title: 'Apa yang dilakukan oleh aplikasi dengan jawapan itu', // [NR]
-    text: 'Aplikasi membaca kod kerosakan disahkan, belum pasti dan kekal yang disimpan oleh kereta anda. Kemudian, selama {fact:check.time}, ia membandingkan setiap bacaan dengan julat normalnya. Setiap kod kerosakan diterangkan daripada pustaka aplikasi itu sendiri.', // [NR]
+    text: 'Satu semakan mengambil masa {fact:check.time}.', // [NR] R1+
+    calls: [
+      'Membaca kod kerosakan yang disimpan oleh enjin', // [NR] R1+
+      'Membandingkan setiap bacaan dengan julat normalnya', // [NR] R1+
+      'Menerangkan kod biasa dalam bahasa yang mudah', // [NR] R1+
+    ],
     reads: 'Apa yang BYKI baca', // [NR]
-    covers: 'Semakan meliputi empat sistem, dengan {fact:check.count} kesemuanya.', // [NR]
+    covers: 'Empat sistem, {fact:check.count} kesemuanya.', // [NR] R1+
     rows: [
       { title: 'Enjin', desc: 'Kod kerosakan dan lampu check engine' },
-      { title: 'Penyejukan', desc: 'Suhu penyejuk dan pemanasan enjin' },
-      { title: 'Bateri', desc: 'Voltan pengecasan semasa enjin hidup' },
-      { title: 'Bahan api', desc: 'Campuran dan kawalan bahan api' },
-    ],
-    spec: [
-      { k: 'Pustaka kod', v: '{fact:codes.library}' },
-      { k: 'Bahasa', v: '{fact:app.languages}', note: '{fact:app.bmCodes}' },
+      { title: 'Penyejukan', desc: 'Suhu penyejuk' }, // [NR] R1+
+      { title: 'Bateri', desc: 'Voltan pengecasan' }, // [NR] R1+
+      { title: 'Bahan api', desc: 'Campuran bahan api' }, // [NR] R1+
     ],
   },
 
   results: {
     title: 'Maksud keputusan', // [NR]
-    lead: 'Setiap satu daripada empat sistem mendapat satu keputusan, dipaparkan sebagai satu titik dan satu perkataan.', // [NR]
     states: [
-      { word: 'Biasa', text: 'Bacaan berada dalam julat normalnya. Tiada tindakan diperlukan.' }, // [NR] text, from the old lines
-      { word: 'Perlu diperiksa', text: 'Sesuatu bacaan berada di luar julat normalnya, atau terdapat kod kerosakan tersimpan. Ia dipindahkan ke bahagian atas senarai.' }, // [NR] text, from the old lines
+      { word: 'Biasa', text: 'Dalam julat normalnya.' }, // [NR] R1+
+      { word: 'Perlu diperiksa', text: 'Di luar julat, atau ada kod kerosakan tersimpan.' }, // [NR] R1+
       { word: 'Tidak diperiksa', text: '{fact:check.notChecked}' },
     ],
     ruler: {
@@ -85,17 +93,14 @@ export default {
       figure: '88',
       unit: '°C',
       state: 'Biasa',
-      caption: 'Penyejuk 88\u00A0°C, biasa. Julat normal {fact:live.coolant}. Data contoh, dipaparkan seperti dalam aplikasi.', // [NR]
+      caption: '88\u00A0°C, biasa. Julat normal {fact:live.coolant}.', // [NR] R1+
     },
     limit: '{fact:codes.limit}',
     why: {
       title: 'Mengapa keputusan boleh menunjukkan Tidak diperiksa', // [NR]
-      text: 'Setiap kereta melaporkan set bacaannya sendiri. Apa-apa yang tidak dilaporkan oleh kereta anda dipaparkan sebagai Tidak diperiksa.', // [NR]
       rows: [
-        { k: 'Enjin hidup', v: 'Semakan penuh: kod kerosakan, penyejukan, bateri dan bahan api.' },
-        { k: 'Enjin mati', v: '{fact:check.engineOff} Semakan lain memerlukan enjin hidup.' },
-        { k: 'Enjin sejuk', v: 'Semakan penyejukan memerlukan enjin yang sudah panas. BYKI memberitahu jika enjin masih sejuk.' },
-        { k: 'Masa terbaik untuk menyemak', v: 'Selepas memandu, dengan kereta diletakkan dan enjin melahu.' }, // [NR] label
+        { k: 'Enjin mati', v: '{fact:check.engineOff}' },
+        { k: 'Enjin sejuk', v: 'Semakan penyejukan memerlukan enjin yang sudah panas.' },
       ],
     },
   },
@@ -104,7 +109,7 @@ export default {
     title: 'Apa yang kekal dalam telefon anda', // [NR]
     lead: '{fact:app.storage}.',
     rows: [
-      { k: 'Perkongsian', v: 'Hanya apa yang anda pilih untuk dihantar melalui WhatsApp. {fact:ask.send}' },
+      { k: 'Perkongsian', v: '{fact:ask.send}' },
       { k: 'Pemadaman', v: '{fact:app.delete}.' },
     ],
     link: 'Dasar privasi',
@@ -112,19 +117,18 @@ export default {
 
   limits: {
     title: 'Apa yang BYKI tidak boleh lakukan', // [NR]
-    lead: 'BYKI membaca sistem enjin dan emisi, iaitu tujuan asal OBD2 dicipta. Ia tidak membaca bahagian lain kereta.', // [NR]
+    lead: 'BYKI membaca sistem enjin dan emisi sahaja.', // [NR] R1+, scope.reads in a sentence
     words: ['ABS', 'Beg udara', 'Immobiliser', 'Kotak gear', 'Badan kereta'], // [NR] from scope.notRead
     notRead: '{fact:scope.notRead}',
     more: [
       '{fact:cars.no}',
       'BYKI tidak melakukan pengekodan, pengaturcaraan atau set semula servis.', // [NR]
-      'BYKI memberikan keputusan bagi setiap sistem, bukan satu skor bagi seluruh kereta. Ia tidak menganggar harga pembaikan.', // [NR]
     ],
   },
 
   end: {
     title: 'Lihat sendiri semakan penuh', // [NR]
-    text: 'Demo menunjukkan satu semakan dengan data contoh, satu langkah pada satu masa.', // [NR]
+    text: 'Enam langkah dengan data contoh.', // [NR] R1+
     obd2: 'Tentang OBD2', // [NR]
   },
 };

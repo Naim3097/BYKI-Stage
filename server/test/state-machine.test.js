@@ -186,15 +186,119 @@ test('retry: from failed before expiry and under 5 attempts adds an attempt; rep
   assert.equal(run(order(), [payment()], { type: 'retry', idempotencyKey: 'k4' }).reason, 'not_allowed');
 });
 
-test('admin mark paid: manual only; exact amount pays; refused on needs_review and paid', () => {
+test('admin mark paid: manual and LeanX; exact amount pays; refused on a manual review and on paid', () => {
   const manual = order({ provider: 'manual' });
   const ok = run(manual, [payment()], { type: 'admin_mark_paid', amountSen: 9900, bankRef: 'R', actor: 'admin:T', actionKey: 'a1' });
   assert.equal(ok.plan.to, 'paid');
   assert.equal(ok.plan.event.actionKey, 'a1');
   assert.equal(ok.plan.payment.set.bankRef, 'R');
-  assert.equal(run(order(), [payment()], { type: 'admin_mark_paid', amountSen: 9900 }).reason, 'not_allowed');
+  assert.equal(ok.plan.payment.set.method, 'bank_transfer');
+  assert.equal(ok.plan.event.detail.method, 'bank_transfer');
+  const leanx = run(order(), [payment()], { type: 'admin_mark_paid', amountSen: 9900, bankRef: 'LX-1' });
+  assert.equal(leanx.plan.to, 'paid');
+  assert.equal(leanx.plan.payment.set.method, 'leanx_portal');
+  assert.equal(leanx.plan.event.detail.method, 'leanx_portal');
+  assert.deepEqual(leanx.plan.stock, { op: 'reserve_to_sold', sku: 'byki-obd', quantity: 1 });
+  const lateLeanx = run(order({ status: 'expired', stockState: 'released' }), [payment({ status: 'expired' })], { type: 'admin_mark_paid', amountSen: 9900 });
+  assert.equal(lateLeanx.plan.order.reviewReason, 'paid_after_expiry');
+  assert.equal(lateLeanx.plan.payment.set.method, 'leanx_portal');
+  assert.equal(run(order({ provider: 'other' }), [payment()], { type: 'admin_mark_paid', amountSen: 9900 }).reason, 'not_allowed');
   assert.equal(run(order({ provider: 'manual', status: 'needs_review' }), [payment()], { type: 'admin_mark_paid', amountSen: 9900 }).reason, 'not_allowed');
   assert.equal(run(order({ provider: 'manual', status: 'paid' }), [payment({ status: 'paid' })], { type: 'admin_mark_paid', amountSen: 9900 }).reason, 'already_paid');
+});
+
+test('admin mark paid closes a LeanX review that has no money recorded', () => {
+  const review = order({ status: 'needs_review', reviewReason: 'unknown_status' });
+  const mark = (o, payments, amountSen = 9900, s = stock) => run(o, payments,
+    { type: 'admin_mark_paid', amountSen, bankRef: 'LX-REF', receivedOn: '2027-01-01', actor: 'admin:T', actionKey: 'm1' }, NOW, s);
+
+  const paid = mark(review, [payment()]);
+  assert.equal(paid.plan.to, 'paid');
+  assert.equal(paid.plan.order.paidSen, 9900);
+  assert.equal(paid.plan.order.reviewReason, null);
+  assert.equal(paid.plan.order.stockState, 'sold');
+  assert.deepEqual(paid.plan.stock, { op: 'reserve_to_sold', sku: 'byki-obd', quantity: 1 });
+  assert.deepEqual(paid.plan.payment.from, ['initiated', 'pending', 'failed', 'error', 'expired']);
+  assert.equal(paid.plan.payment.set.method, 'leanx_portal');
+  assert.equal(paid.plan.event.detail.method, 'leanx_portal');
+  assert.deepEqual(paid.plan.emails.map((e) => e.kind), ['payment_received', 'fulfilment_new_order']);
+
+  const wrong = mark(review, [payment()], 9800);
+  assert.equal(wrong.plan.to, 'needs_review');
+  assert.equal(wrong.plan.order.reviewReason, 'amount_mismatch');
+  assert.equal(wrong.plan.order.paidSen, 9800, 'money recorded, so Accept and Refund apply');
+  assert.deepEqual(wrong.plan.emails, [], 'already under review: no second review email');
+  assert.equal(wrong.plan.stock, null);
+
+  assert.equal(mark(order({ status: 'needs_review', paidSen: 9800 }), [payment({ status: 'paid', paidAmountSen: 9800 })]).reason, 'not_allowed');
+
+  const unread = mark(order({ status: 'needs_review', reviewReason: 'amount_mismatch' }), [payment({ status: 'paid', paidAmountSen: null })]);
+  assert.equal(unread.plan.to, 'paid');
+  assert.ok(unread.plan.payment.from.includes('paid'));
+  assert.equal(unread.plan.payment.set.paidAmountSen, 9900);
+
+  assert.equal(mark(review, [payment(), payment({ id: 11, attempt: 2, status: 'duplicate', paidAmountSen: 9900 })]).reason, 'not_allowed');
+  assert.equal(mark(review, [payment({ status: 'refunded' }), payment({ id: 11, attempt: 2 })]).reason, 'not_allowed');
+  assert.equal(mark(review, [payment({ status: 'paid', paidAmountSen: 9900 })]).reason, 'not_allowed', 'an amount was read: Accept or Refund');
+
+  const none = mark(order({ status: 'needs_review', reviewReason: 'unknown_status', stockState: 'released' }), [payment()], 9900,
+    { sellLimit: 1, reserved: 0, sold: 1 });
+  assert.equal(none.plan.to, 'needs_review');
+  assert.equal(none.plan.order.reviewReason, 'no_stock');
+  assert.equal(none.plan.order.paidSen, 9900);
+});
+
+test('admin cancel closes a review with no money recorded and frees its unit once', () => {
+  const review = order({ status: 'needs_review', reviewReason: 'unknown_status' });
+  const cancel = (o, payments) => run(o, payments, { type: 'admin_cancel', reason: 'No payment in the LeanX portal', actor: 'admin:T', actionKey: 'c1' });
+  const r = cancel(review, [payment()]);
+  assert.equal(r.plan.to, 'cancelled');
+  assert.deepEqual(r.plan.stock, { op: 'release', sku: 'byki-obd', quantity: 1 });
+  assert.equal(r.plan.order.stockState, 'released');
+  assert.equal(r.plan.expireOpenPayments, true);
+  assert.deepEqual(r.plan.emails.map((e) => e.kind), ['order_cancelled']);
+  assert.equal(r.plan.event.detail.reason, 'No payment in the LeanX portal');
+  assert.equal(cancel(order({ status: 'needs_review', stockState: 'released' }), [payment({ status: 'expired' })]).plan.stock, null,
+    'a unit already released is not released again');
+
+  assert.equal(cancel(order({ status: 'needs_review', paidSen: 9800 }), [payment({ status: 'paid', paidAmountSen: 9800 })]).reason, 'not_allowed');
+  assert.equal(cancel(review, [payment({ status: 'paid', paidAmountSen: null })]).reason, 'not_allowed');
+  assert.equal(cancel(review, [payment(), payment({ id: 11, attempt: 2, status: 'duplicate' })]).reason, 'not_allowed');
+  assert.equal(cancel(review, [payment({ status: 'refunded' })]).reason, 'not_allowed');
+  assert.equal(cancel(order({ status: 'paid', paidSen: 9900 }), [payment({ status: 'paid' })]).reason, 'already_paid');
+});
+
+test('admin note: an event on the same status with the text cut to 500, and no other effect; refused once erased', () => {
+  for (const status of STATUSES) {
+    const r = run(order({ status }), [payment()], { type: 'admin_note', text: 'n'.repeat(600), actor: 'admin:T', actionKey: 'n1' });
+    assert.equal(r.ok, true, status);
+    assert.equal(r.outcome, 'applied:note');
+    assert.equal(r.plan.to, status);
+    assert.equal(r.plan.event.action, 'note');
+    assert.equal(r.plan.event.actor, 'admin:T');
+    assert.equal(r.plan.event.actionKey, 'n1');
+    assert.equal(r.plan.event.detail.text, 'n'.repeat(500));
+    assert.deepEqual(r.plan.order, {});
+    assert.equal(r.plan.payment, null);
+    assert.equal(r.plan.stock, null);
+    assert.equal(r.plan.newPayment, null);
+    assert.equal(r.plan.expireOpenPayments, false);
+    assert.equal(r.plan.pioneer, null);
+    assert.deepEqual(r.plan.emails, []);
+  }
+  const erased = run(order({ status: 'paid', personalDataErasedAt: NOW - MIN }), [payment({ status: 'paid' })], { type: 'admin_note', text: 'Packed' });
+  assert.equal(erased.ok, false);
+  assert.equal(erased.reason, 'erased');
+  assert.equal(erased.plan, undefined);
+});
+
+test('provider failed keeps the refused payment page host, cut to 100 characters', () => {
+  const host = `${'h'.repeat(120)}.example`;
+  const r = run(order({ status: 'created' }), [payment({ status: 'initiated' })], { type: 'provider_failed', paymentId: 10, code: 'bad_payment_host', host });
+  assert.equal(r.plan.event.action, 'payment_error');
+  assert.deepEqual(r.plan.event.detail, { attempt: 1, code: 'bad_payment_host', host: host.slice(0, 100) });
+  const plain = run(order({ status: 'created' }), [payment({ status: 'initiated' })], { type: 'provider_failed', paymentId: 10, code: 'timeout' });
+  assert.deepEqual(plain.plan.event.detail, { attempt: 1, code: 'timeout' });
 });
 
 test('paying an order whose stock was released re-takes stock, or reviews when none is left', () => {

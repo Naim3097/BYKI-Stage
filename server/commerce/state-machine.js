@@ -16,7 +16,10 @@
 // - Admin "mark paid" on an expired or cancelled transfer goes to needs_review, as §8.2
 //   and §14.3 (scenario 9) say, not straight to paid as one table row says.
 // - Admin "mark paid" on a needs_review order is refused: "Accept" is the action for it,
-//   so the same money cannot be recorded twice.
+//   so the same money cannot be recorded twice. One exception (31 December 2026): a LeanX
+//   review with no money recorded (an unknown status word, or a paid answer whose amount
+//   could not be read) can be marked paid from what the LeanX portal shows, so it is not a
+//   dead end. Such a review can also be cancelled, which frees its unit.
 // - A retry keeps the order `failed` (or `created`) until the provider accepts the new
 //   attempt; then it moves to `pending_payment`, as the table's end state says.
 // - The provider-failure guard is "fewer than maxAttempts attempts" (5), not "under 3".
@@ -27,6 +30,8 @@ export const STATUSES = ['created', 'pending_payment', 'paid', 'failed', 'expire
 export const OPEN_STATUSES = ['created', 'pending_payment', 'failed'];
 const OPEN = new Set(OPEN_STATUSES);
 const PAYABLE_ATTEMPT = ['initiated', 'pending', 'failed', 'error', 'expired'];
+// How the admin saw the money: the bank statement (manual) or the LeanX portal (leanx).
+const MARK_PAID_METHOD = { manual: 'bank_transfer', leanx: 'leanx_portal' };
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 
@@ -173,7 +178,11 @@ export function decide(locked, event, now, config) {
       return build(order, order.status, actor, {
         action: 'payment_error',
         payment: { id: payment.id, from: ['initiated'], set: { status: 'error' } },
-        detail: { attempt: payment.attempt, code: String(event.code ?? 'unknown').slice(0, 60) },
+        detail: {
+          attempt: payment.attempt, code: String(event.code ?? 'unknown').slice(0, 60),
+          // The payment page host LeanX gave, when it was refused: the host only, never the URL.
+          ...(event.host ? { host: String(event.host).slice(0, 100) } : {}),
+        },
         outcome: 'applied:payment_error',
       });
     }
@@ -218,26 +227,32 @@ export function decide(locked, event, now, config) {
     }
 
     case 'admin_mark_paid': {
-      if (order.provider !== 'manual') return refuse('not_allowed');
+      const method = Object.hasOwn(MARK_PAID_METHOD, order.provider) ? MARK_PAID_METHOD[order.provider] : null;
+      if (!method) return refuse('not_allowed');
       if (order.status === 'paid' || order.status === 'refunded') return refuse('already_paid');
-      if (order.status === 'needs_review') return refuse('not_allowed');
+      const review = order.status === 'needs_review';
+      // A review is closed this way only for LeanX, and only while no money is recorded on it.
+      if (review && (order.provider !== 'leanx' || order.paidSen > 0
+        || payments.some((p) => p.status === 'duplicate' || p.status === 'refunded'))) return refuse('not_allowed');
       const payment = latestPayment(payments);
-      if (!payment || !PAYABLE_ATTEMPT.includes(payment.status)) return refuse('not_allowed');
+      // A LeanX "paid" answer whose amount could not be read left the attempt paid with no amount.
+      const paidNoAmount = review && payment?.status === 'paid' && payment.paidAmountSen == null;
+      if (!payment || !(PAYABLE_ATTEMPT.includes(payment.status) || paidNoAmount)) return refuse('not_allowed');
       const paymentPatch = {
         id: payment.id,
-        from: PAYABLE_ATTEMPT,
+        from: paidNoAmount ? [...PAYABLE_ATTEMPT, 'paid'] : PAYABLE_ATTEMPT,
         set: {
-          status: 'paid', paidAmountSen: event.amountSen, method: 'bank_transfer', bankRef: event.bankRef ?? null,
+          status: 'paid', paidAmountSen: event.amountSen, method, bankRef: event.bankRef ?? null,
           confirmedAt: now,
         },
       };
-      const detail = { attempt: payment.attempt, amountSen: event.amountSen, receivedOn: event.receivedOn ?? null };
+      const detail = { attempt: payment.attempt, amountSen: event.amountSen, receivedOn: event.receivedOn ?? null, method };
       if (order.status === 'expired' || order.status === 'cancelled') {
         return reviewPlan(order, order.status === 'expired' ? 'paid_after_expiry' : 'paid_after_cancel', actor, {
           payment: paymentPatch, order: { paidSen: event.amountSen, paidAt: now }, detail, actionKey: event.actionKey,
         });
       }
-      if (!OPEN.has(order.status)) return refuse('not_allowed');
+      if (!OPEN.has(order.status) && !review) return refuse('not_allowed');
       if (event.amountSen !== order.totalSen) {
         return reviewPlan(order, 'amount_mismatch', actor, {
           payment: paymentPatch, order: { paidSen: event.amountSen, paidAt: now }, detail, actionKey: event.actionKey,
@@ -264,8 +279,24 @@ export function decide(locked, event, now, config) {
       return decideRefund(locked, event, now, actor);
 
     case 'admin_cancel': {
-      if (!OPEN.has(order.status)) return refuse(order.status === 'paid' ? 'already_paid' : 'not_allowed');
+      // A review with no money recorded and no attempt paid can be closed too (the LeanX portal shows no
+      // payment). Reconcile still asks LeanX about the expired attempts, so a late success becomes a
+      // paid_after_cancel review.
+      const reviewNoMoney = order.status === 'needs_review' && !(order.paidSen > 0)
+        && !payments.some((p) => p.status === 'paid' || p.status === 'duplicate' || p.status === 'refunded');
+      if (!OPEN.has(order.status) && !reviewNoMoney) return refuse(order.status === 'paid' ? 'already_paid' : 'not_allowed');
       return cancelPlan(order, actor, now, { actionKey: event.actionKey, detail: { reason: event.reason ? String(event.reason).slice(0, 200) : null } });
+    }
+
+    case 'admin_note': {
+      // An internal note, kept as an order event: no change to status, stock, payments or email.
+      if (order.personalDataErasedAt) return refuse('erased');
+      return build(order, order.status, actor, {
+        action: 'note',
+        detail: { text: String(event.text ?? '').slice(0, 500) },
+        actionKey: event.actionKey,
+        outcome: 'applied:note',
+      });
     }
 
     case 'admin_ship': {

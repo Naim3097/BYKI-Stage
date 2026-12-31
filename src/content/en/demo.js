@@ -494,9 +494,9 @@ export default {
     metaTitle: 'Try the BYKI app in your browser',
     description: 'A simulation of the BYKI app with sample data. Connect, check a car and open a fault code to see what BYKI shows. It never connects to a real car.',
     title: 'Try BYKI on a sample car',
-    lead: 'See what the BYKI app does in a car, step by step: connect, check, read the results and decide what to do next. The demo runs in your browser with sample data. Nothing connects to a car.',
-    method: 'Plug in. Scan. Understand.',
-    langNote: 'You can switch between English and Bahasa Malaysia at any step.',
+    lead: 'Six steps with sample data. Nothing connects to a car.',
+    method: '',
+    langNote: '',
     phoneHeading: 'BYKI app, simulated with sample data',
     scope: [
       ['Cars', '{fact:cars.yes}. {fact:cars.no} {fact:cars.hybrid}'],

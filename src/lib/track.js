@@ -10,19 +10,22 @@ import { site } from '../site.config.js';
 
 let consent = 'unset'; // 'granted' | 'denied'; never stored before the banner exists
 
-const dev = () => Boolean(import.meta.env?.DEV);
+// C50 trim (BUILDS-1): the development messages test import.meta.env?.DEV in place, as Button.jsx does, so the
+// production build folds them away (a helper function kept every message in the shipped JS). With the mode 'off',
+// the build now also drops the rest of track() and the track-events chunk, which production never ran; they
+// come back by themselves when site.analytics.mode is set to a tier.
 const mode = () => site.analytics?.mode ?? 'off';
 
 /** Sends one event if the mode and consent allow; drops unknown events and parameters. */
 export function track(event, params = {}) {
-  if (mode() === 'off' && !dev()) return;
+  if (mode() === 'off' && !import.meta.env?.DEV) return;
   import('./track-events.js').then(({ sanitize }) => {
     const clean = sanitize(event, params);
     if (!clean) {
-      if (dev()) console.warn(`[track] unknown event "${event}" dropped. Add it to src/lib/track-events.js through a request.`);
+      if (import.meta.env?.DEV) console.warn(`[track] unknown event "${event}" dropped. Add it to src/lib/track-events.js through a request.`);
       return;
     }
-    if (clean.dropped.length && dev()) console.warn(`[track] ${event}: dropped ${clean.dropped.join(', ')} (not on the allow-list)`);
+    if (clean.dropped.length && import.meta.env?.DEV) console.warn(`[track] ${event}: dropped ${clean.dropped.join(', ')} (not on the allow-list)`);
     if (mode() === 'off') return;
     if (mode() === 'ga4' && consent !== 'granted') return; // nothing before opt-in, and nothing queued
     // No adapter is built yet: the owner has not turned a tier on (D18).

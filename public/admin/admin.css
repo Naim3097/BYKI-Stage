@@ -99,5 +99,14 @@ input, select {
 .rules { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 .rules li { display: grid; grid-template-columns: 0.5rem 1fr; gap: 0.75rem; align-items: baseline; }
 
+/* Packing slips (plan build P1-A): admin.js builds them in #print, which shows only on paper, one slip a page. */
+.print { display: none; }
+@media print {
+  body > :not(.print) { display: none; }
+  .print { display: block; }
+  .slip { break-after: page; }
+  .slip .card, .slip .table { break-inside: avoid; }
+}
+
 /* Last, so it wins over every display rule above with the same weight: a hidden element stays hidden. */
 [hidden] { display: none; }

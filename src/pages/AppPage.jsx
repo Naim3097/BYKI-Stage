@@ -4,21 +4,29 @@
 // Order (03b §6.5, 03 §1.4): the head; Try the app without an adapter (#sample, while the provisional fact
 // app.sample is set); the tour, one section per feature in the order you use the app (#check, #results, #codes,
 // #live, #drive, #ask, #service, #language, #privacy); the specifications (#specifications) and the scope
-// (#scope) on paper; the Play band once site.playStore is set; the phone's next-action bar.
+// (#scope) on paper; the store band once a store link is set; the phone's next-action bar.
+// - The head (R1+, plan §4.3): the H1, one line, the store links, the demo, and one PhoneFrame (SYS) with
+//   results-open and the app.screens note as its caption: under the words on phones and tablets, in columns 8 to 12
+//   from 1024 px. The tour's sticky phone starts below the head, with the tour.
+// - R1+ word cuts (plan §4.3, toward 480 words): each feature is its name, one line and its facts (no paragraph),
+//   the specifications have no lead, and the head's user-guide link and #check's demo link went (the demo stays in
+//   the head and at the end of #scope).
 // - #tests is not rendered: IM Readiness and Freeze Frame are claimed nowhere (brief gate 8). The alias sends
 //   /app#tests to /obd2#tests while they are gated, and /app#history to #service (03 §3.2; ruling C7).
 // - The screens (ruling C23): eight design images, results, results-open, service and checking in each language,
 //   in a neutral CSS frame (no brand, no iPhone shape), each with the caption app.screens and the alt prefix
 //   "Design image of the BYKI app: ". The Languages row shows the other language's results screen (06 §3.6).
 // - Phones and tablets (02 §12.3): each row with a screen shows it above the row; no sticky phone.
-//   From 1024 px: one phone, sticky beside the head and the rows; its screen changes at once, with no
+//   From 1024 px: one phone, sticky beside the rows; its screen changes at once, with no
 //   transition, as a row with a screen reaches the middle of the view. Rows without a screen of their own leave
 //   the phone as it is. The per-row figures stay in the page for assistive technology, visually hidden, and the
 //   sticky phone, which repeats them, is aria-hidden. Server render and no script: the first screen.
-// - One primary per view (03 §2.3): "Try the demo" is the secondary action (03 §2.2, D27), so while Google Play is
-//   not set the header's "Check compatibility" is the head's one green. The Play button is the primary once set.
-// - Until the store opens (ruling C29) nothing here sells: /adapter is linked for information only, and the
-//   "coming soon" line points to /community for updates (it goes when site.playStore is set).
+// - One primary per view (03 §2.3): "Try the demo" is the secondary action (03 §2.2, D27), so the header's
+//   "Check compatibility" is the head's one green.
+// - The stores (R1.1; rulings C37, C55; contracts 14.2): StoreLinks shows the App Store badge once site.appStore is
+//   set and the Google Play link once site.playStore is set, each on its own. While neither is set it shows ruling
+//   C55's store line with its Community action instead, so "coming" never names a store whose link is set.
+// - Until the store opens (ruling C29) nothing here sells: /adapter is linked for information only.
 // - Motion: none (02 §12.2).
 import '../styles/pages/app.css';
 import { useEffect, useState } from 'react';
@@ -30,7 +38,9 @@ import { NextBar } from '../components/Bars.jsx';
 import { Band } from '../components/Band.jsx';
 import { Picture } from '../components/Picture.jsx';
 import { Text } from '../components/Text.jsx';
-import { Link, ExternalLink } from '../components/Link.jsx';
+import { Link } from '../components/Link.jsx';
+import { StoreLinks } from '../components/StoreLinks.jsx';
+import { PhoneFrame } from '../components/PhoneFrame.jsx';
 import { isPublished } from '../routes.js';
 import { site } from '../site.config.js';
 import { useWords } from '../content/index.js';
@@ -104,14 +114,13 @@ function Shot({ items, caption }) {
   );
 }
 
-/** One feature of the tour: its screen (if it has one), its name in the app, what it is and how it works. */
+/** One feature of the tour: its screen (if it has one), its name in the app and what it is (R1+: no paragraph). */
 function Feature({ id, screen, shot, words, children }) {
   return (
     <section id={id} className="feat" aria-labelledby={`${id}-h`} data-screen={screen}>
       {shot}
       <h2 id={`${id}-h`}>{words.title}</h2>
       <Text as="p" className="feat__lead t-lead" text={words.lead} />
-      <Text as="p" className="feat__text" text={words.text} />
       {children}
     </section>
   );
@@ -203,32 +212,30 @@ export default function AppPage() {
     other: w.screens.other,
   };
   const shot = (...keys) => <Shot items={keys.map((k) => ({ image: screens[k], alt: alt[k] }))} caption={w.screens.caption} />;
-  const play = site.playStore;
   const more = (to, label) => <p className="feat__more"><Link className="link link--standalone" to={to}>{label}</Link></p>;
 
   return (
     <>
       <div className="tour">
         <div className="wrap">
+          <div className="grid app-top">
+            <div className="app-head">
+              <h1>{w.head.title}</h1>
+              <Text as="p" className="app-head__lead t-lead" text={w.head.lead} />
+              <StoreLinks lang={lang} words={w.stores} className="app-head__stores">
+                <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>
+              </StoreLinks>
+              <Actions className="app-head__actions">
+                <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+              </Actions>
+            </div>
+            <figure className="app-head__fig">
+              <PhoneFrame screen={screens['results-open']} alt={alt['results-open']} tilt={-8} size="lg" eager />
+              <figcaption className="pic__cap">{w.screens.caption}</figcaption>
+            </figure>
+          </div>
           <div className="grid tour__grid">
             <div className="tour__main">
-              <div className="app-head">
-                <h1>{w.head.title}</h1>
-                <Text as="p" className="app-head__lead t-lead" text={w.head.lead} />
-                <Text as="p" className="app-head__req" text={w.head.req} />
-                {w.head.limit ? <Limit className="app-head__limit">{w.head.limit}</Limit> : null}
-                <Actions className="app-head__actions">
-                  {play ? (
-                    <ExternalLink href={play} event="play_store_click" placement="app_head" className="btn btn--primary" data-primary="">
-                      {w.head.play}
-                    </ExternalLink>
-                  ) : null}
-                  <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
-                  <Link className="link link--standalone" to="/guide">{w.head.guide}</Link>
-                </Actions>
-                {play ? null : <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>}
-              </div>
-
               {w.sample.gate ? (
                 <section id="sample" className="feat" aria-labelledby="sample-h">
                   <h2 id="sample-h">{w.sample.title}</h2>
@@ -238,7 +245,6 @@ export default function AppPage() {
 
               <Feature id="check" screen="checking" shot={shot('checking')} words={w.check}>
                 <Facts list={w.check.facts} />
-                {more('/demo', s.actions.demo)}
               </Feature>
 
               <Feature id="results" screen="results" shot={shot('results', 'results-open')} words={w.results}>
@@ -288,7 +294,6 @@ export default function AppPage() {
       <Chapter id="specifications" surface="paper" labelledBy="specifications-h">
         <div className="app-col">
           <h2 id="specifications-h">{w.spec.title}</h2>
-          <Text as="p" className="app-col__lead" text={w.spec.lead} />
           <Spec className="app-col__spec" rows={w.spec.rows.map((r, i) => ({ id: i, k: r.k, v: value(r.v), note: rich(r.note) }))} />
           <Actions className="app-col__actions">
             <ButtonLink to="/compatibility">{s.actions.compatibility}</ButtonLink>
@@ -322,14 +327,10 @@ export default function AppPage() {
         </Actions>
       </Chapter>
 
-      {play ? (
+      {site.appStore || site.playStore ? (
         <Band line={w.band.line} id="get-app">
           <Text as="p" text={w.band.text} />
-          <Actions>
-            <ExternalLink href={play} event="play_store_click" className="btn btn--primary" data-primary="">
-              {w.head.play}
-            </ExternalLink>
-          </Actions>
+          <StoreLinks lang={lang} words={w.stores} className="app-band__stores" />
         </Band>
       ) : null}
 

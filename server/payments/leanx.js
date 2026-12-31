@@ -31,21 +31,45 @@ const MAX_CALLBACK_BYTES = 16 * 1024;
 
 // UNCONFIRMED (U4): only "SUCCESS" and "PENDING" appear in the documentation; one page
 // mentions "Active, Pending and Failed". Failure values are added here only once seen in
-// the sandbox. Until then a failed payment is `unknown`: the order stays open and expires.
+// the sandbox, in upper case. Until then a failed payment is `unknown`: the order stays
+// open and expires.
 const FAILED_VALUES = new Set([]);
 
 /**
  * LeanX status value or response code to our payment state (§8.3, mapStatus).
+ * Words are matched whole, ignoring case and surrounding spaces ("Success" is SUCCESS;
+ * "SUCCESSFUL" is not). Anything else is `unknown`.
  * @param {string|number} reported
  * @returns {import('./types.js').PayState}
  */
 export function mapLeanxStatus(reported) {
   const value = String(reported ?? '').trim();
-  if (value === 'SUCCESS') return 'paid';
-  if (value === 'PENDING' || value === '2011' || value === '2012') return 'pending'; // 2011 Pending Approval, 2012 Pending
+  const word = value.toUpperCase();
+  if (word === 'SUCCESS') return 'paid';
+  if (word === 'PENDING' || value === '2011' || value === '2012') return 'pending'; // 2011 Pending Approval, 2012 Pending
   if (value === '2111') return 'not_found'; // Record Not Found
-  if (FAILED_VALUES.has(value)) return 'failed';
+  if (FAILED_VALUES.has(word)) return 'failed';
   return 'unknown';
+}
+
+/**
+ * The path as server/router.js routePath reads it: the URL path or, after vercel.json's
+ * rewrite of /api/:path* to /api, the `path` query parameter(s). So the callback's path
+ * form (/api/pay/leanx/callback/<ref>/<sig>) is read either way.
+ */
+function routedPath(url) {
+  if (!['/api', '/api/', '/api/index', '/api/index.js'].includes(url.pathname)) return url.pathname;
+  const parts = url.searchParams.getAll('path').flatMap((s) => s.split('/')).filter(Boolean);
+  return `/api/${parts.join('/')}`;
+}
+
+/** The host of a payment page URL for the record: the host only, never the path or query (they carry personal data). */
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.slice(0, 100) || null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -155,7 +179,10 @@ export function createLeanxProvider({ env, fetch: fetchImpl = globalThis.fetch, 
       if (status < 200 || status >= 300) throw new ProviderError(`http_${status}`);
       if (!json || json.response_code !== SUCCESS_CODE) throw new ProviderError(`response_code_${json?.response_code ?? 'none'}`);
       const url = json.data?.redirect_url;
-      if (typeof url !== 'string' || !paymentUrlAllowed(url, hosts)) throw new ProviderError('bad_payment_host');
+      if (typeof url !== 'string' || !paymentUrlAllowed(url, hosts)) {
+        // The refused host goes into the order's events, so the owner knows what LEANX_PAYMENT_HOSTS needs.
+        throw new ProviderError('bad_payment_host', { host: typeof url === 'string' ? hostOf(url) : null });
+      }
       return { type: 'redirect', url, billNo: typeof json.data?.bill_no === 'string' ? json.data.bill_no.slice(0, 120) : null };
     },
 
@@ -172,7 +199,7 @@ export function createLeanxProvider({ env, fetch: fetchImpl = globalThis.fetch, 
     verifyCallback({ url, rawBody }) {
       let ref = url.searchParams.get('ref');
       let sig = url.searchParams.get('sig');
-      const pathForm = /^\/api\/pay\/leanx\/callback\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname);
+      const pathForm = /^\/api\/pay\/leanx\/callback\/([^/]+)\/([^/]+)\/?$/.exec(routedPath(url));
       if ((!ref || !sig) && pathForm) {
         ref = decodeURIComponent(pathForm[1]);
         sig = decodeURIComponent(pathForm[2]);

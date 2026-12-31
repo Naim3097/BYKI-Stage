@@ -2,8 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { makeApp, orderBody } from './helpers/setup.js';
+import { makeApp, orderBody, testEnv, SECRETS } from './helpers/setup.js';
 import { fakeLeanx, LEANX_ENV } from './helpers/leanx-fake.js';
+import { callbackSignature } from '../commerce/tokens.js';
+import { runTransition, startPayment } from '../commerce/orders.js';
 
 async function leanxApp(tt, options = {}) {
   const lx = fakeLeanx();
@@ -21,7 +23,7 @@ test('a LeanX order answers 201 with the payment link; the status view shows it 
   assert.ok(r.json.next.url.startsWith('https://payment.leanx.dev/'));
   const call = lx.createCalls()[0];
   assert.equal(call.body.redirect_url, `http://localhost:5190/checkout/status?order=${r.json.publicId}&t=${r.json.token}`);
-  assert.match(call.body.callback_url, /^http:\/\/localhost:5190\/api\/pay\/leanx\/callback\?ref=BYK-[0-9A-Z]{6}-1&sig=[A-Za-z0-9_-]{22}$/);
+  assert.match(call.body.callback_url, /^http:\/\/localhost:5190\/api\/pay\/leanx\/callback\/BYK-[0-9A-Z]{6}-1\/[A-Za-z0-9_-]{22}$/);
   const s = await t.call('GET', `/api/orders/${r.json.publicId}`, { token: r.json.token });
   assert.equal(s.json.status, 'pending_payment');
   assert.equal(s.json.actions.resumeUrl, r.json.next.url);
@@ -138,4 +140,121 @@ test('status reads: wrong token and unknown order give the same 404', async (tt)
   assert.equal(byQuery.status, 200, 'the ?t= fallback');
   assert.equal(byQuery.headers.get('cache-control'), 'no-store');
   assert.equal(byQuery.headers.get('referrer-policy'), 'no-referrer');
+});
+
+test('the callback URL sent to LeanX is in path form; a callback to exactly that URL confirms the payment', async (tt) => {
+  const { t, lx } = await leanxApp(tt);
+  const r = await t.call('POST', '/api/orders', { body: orderBody(), key: true });
+  assert.equal(r.status, 201, r.text);
+  const ref = `${r.json.orderNo}-1`;
+  const sent = new URL(lx.createCalls()[0].body.callback_url);
+  assert.equal(sent.search, '', 'no query: nothing for LeanX to add to or drop');
+  assert.equal(sent.pathname, `/api/pay/leanx/callback/${ref}/${callbackSignature(SECRETS.CALLBACK_SECRET, ref)}`);
+  lx.pay(ref);
+  const cb = await t.call('POST', `${sent.pathname}${sent.search}`, { raw: lx.callbackBody(ref), origin: null });
+  assert.equal(cb.status, 200, cb.text);
+  assert.deepEqual(cb.json, { ok: true });
+  const detail = await t.admin('GET', `/api/admin/orders/${r.json.orderNo}`);
+  assert.equal(detail.json.order.status, 'paid');
+  assert.equal(detail.json.paymentEvents.filter((e) => e.source === 'callback')[0].outcome, 'applied:paid');
+});
+
+test('the path-form callback also confirms a payment as the /api rewrite delivers it', async (tt) => {
+  const { t, lx } = await leanxApp(tt);
+  const r = await t.call('POST', '/api/orders', { body: orderBody(), key: true });
+  const ref = `${r.json.orderNo}-1`;
+  const sent = new URL(lx.createCalls()[0].body.callback_url);
+  lx.pay(ref);
+  const cb = await t.call('POST', `/api?path=${sent.pathname.slice('/api/'.length)}`, { raw: lx.callbackBody(ref), origin: null });
+  assert.equal(cb.status, 200, cb.text);
+  assert.equal((await t.admin('GET', `/api/admin/orders/${r.json.orderNo}`)).json.order.status, 'paid');
+  const bad = await t.call('POST', `/api/pay/leanx/callback/${ref}/AAAAAAAAAAAAAAAAAAAAAA`, { raw: lx.callbackBody(ref), origin: null });
+  assert.equal(bad.status, 404, 'a wrong signature in the path is refused');
+});
+
+test('on Preview with the bypass secret, the bypass is the callback URL\'s only query', async (tt) => {
+  const { t, lx } = await leanxApp(tt);
+  lx.mode.create = 'http_500';
+  const r = await t.call('POST', '/api/orders', { body: orderBody(), key: true });
+  assert.equal(r.status, 502);
+  const view = await t.store.getOrderByPublicId(r.json.publicId);
+  const base = await t.app.context();
+  const retry = await runTransition(base, view.id, { type: 'retry', idempotencyKey: null, actor: 'buyer' });
+  assert.equal(retry.applied, true);
+  const seen = [];
+  const ctx = {
+    ...base,
+    env: testEnv({ ...LEANX_ENV, VERCEL_ENV: 'preview', VERCEL_AUTOMATION_BYPASS_SECRET: 'test-bypass-value-not-real' }),
+    provider: () => ({ createPayment: async (args) => { seen.push(args); return { type: 'redirect', url: 'https://payment.leanx.dev/collection?id=x', billNo: null }; } }),
+  };
+  const started = await startPayment(ctx, retry.view, retry.createdPayment);
+  assert.equal(started.ok, true);
+  const ref = `${r.json.orderNo}-2`;
+  const sig = callbackSignature(SECRETS.CALLBACK_SECRET, ref);
+  assert.equal(seen[0].callbackUrl, `http://localhost:5190/api/pay/leanx/callback/${ref}/${sig}?x-vercel-protection-bypass=test-bypass-value-not-real`);
+  assert.equal(new URL(seen[0].returnUrl).searchParams.has('x-vercel-protection-bypass'), false, 'never on the return URL');
+});
+
+test('a refused payment page host shows in the order events and the log: the host only', async (tt) => {
+  const lines = [];
+  const log = { info() {}, warn: (f) => lines.push(f), error: (f) => lines.push(f), scrub: (s) => s };
+  const { t, lx } = await leanxApp(tt, { log });
+  lx.mode.create = 'bad_host';
+  const r = await t.call('POST', '/api/orders', { body: orderBody(), key: true });
+  assert.equal(r.status, 502);
+  assert.equal(r.json.error, 'provider_unavailable');
+  const detail = await t.admin('GET', `/api/admin/orders/${r.json.orderNo}`);
+  const ev = detail.json.events.find((e) => e.action === 'payment_error');
+  assert.deepEqual(ev.detail, { attempt: 1, code: 'bad_payment_host', host: 'payment.leanx.dev.evil.example' });
+  const line = lines.find((l) => l.msg === 'provider_create_failed');
+  assert.equal(line.host, 'payment.leanx.dev.evil.example');
+  assert.equal(JSON.stringify(lines).includes('collection?id='), false, 'never the path or query');
+});
+
+test('a LeanX review with no money: cancel frees its unit once; mark paid from the portal pays and sells the unit', async (tt) => {
+  const { t, lx } = await leanxApp(tt);
+  const stock = async () => (await t.admin('GET', '/api/admin/store')).json.stock;
+  const toReview = async (email) => {
+    const r = await t.call('POST', '/api/orders', { body: orderBody({ customer: { email } }), key: true });
+    assert.equal(r.status, 201, r.text);
+    const ref = `${r.json.orderNo}-1`;
+    lx.setStatus(ref, 'Weird'); // a status word nobody knows, after a verified callback
+    const cb = await t.call('POST', `/api/pay/leanx/callback/${ref}/${callbackSignature(SECRETS.CALLBACK_SECRET, ref)}`, { raw: lx.callbackBody(ref), origin: null });
+    assert.equal(cb.status, 200, cb.text);
+    const d = (await t.admin('GET', `/api/admin/orders/${r.json.orderNo}`)).json.order;
+    assert.equal(d.status, 'needs_review');
+    assert.equal(d.reviewReason, 'unknown_status');
+    return r.json;
+  };
+  const a = await toReview('a@example.test');
+  const b = await toReview('b@example.test');
+  assert.equal((await stock()).reserved, 2);
+
+  const cancel = await t.admin('POST', `/api/admin/orders/${a.orderNo}/cancel`, { body: { reason: 'No payment in the LeanX portal' } });
+  assert.equal(cancel.status, 200, cancel.text);
+  assert.equal(cancel.json.order.status, 'cancelled');
+  assert.equal((await stock()).reserved, 1);
+  const again = await t.admin('POST', `/api/admin/orders/${a.orderNo}/cancel`, { body: { reason: 'Again' } });
+  assert.equal(again.status, 409);
+  assert.equal((await stock()).reserved, 1, 'the unit is freed once');
+  assert.ok(t.email.kinds().includes('order_cancelled'));
+
+  const paid = await t.admin('POST', `/api/admin/orders/${b.orderNo}/mark-paid`, { body: { amountSen: 9900, bankRef: 'LX-PORTAL-1', receivedOn: '2027-01-01' } });
+  assert.equal(paid.status, 200, paid.text);
+  assert.equal(paid.json.order.status, 'paid');
+  const s = await stock();
+  assert.equal(s.reserved, 0);
+  assert.equal(s.sold, 1);
+  const detail = await t.admin('GET', `/api/admin/orders/${b.orderNo}`);
+  assert.equal(detail.json.order.payments.at(-1).method, 'leanx_portal');
+  assert.equal(detail.json.events.find((e) => e.toStatus === 'paid').detail.method, 'leanx_portal');
+
+  // LeanX reports the cancelled order paid after all: reconcile asks about the expired attempt and opens a review.
+  lx.pay(`${a.orderNo}-1`);
+  t.clock.advance(31 * 60_000);
+  await t.cron('reconcile');
+  const late = (await t.admin('GET', `/api/admin/orders/${a.orderNo}`)).json.order;
+  assert.equal(late.status, 'needs_review');
+  assert.equal(late.reviewReason, 'paid_after_cancel');
+  assert.equal((await stock()).reserved, 0, 'never below 0');
 });

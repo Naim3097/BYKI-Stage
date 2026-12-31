@@ -35,6 +35,10 @@ export async function health(ctx, url) {
     // 05 §12: shown here (behind the admin token) to confirm which LeanX account is connected.
     leanxMerchantId: env.paymentProvider === 'leanx' ? env.leanx.merchantId : null,
     emailProvider: env.email.provider,
+    // 'set' or 'missing', never the addresses: OWNER_EMAIL gets the alerts, FULFILMENT_EMAIL each new paid order;
+    // the daily digest goes to both.
+    alertEmail: env.email.ownerEmails.length ? 'set' : 'missing',
+    fulfilmentEmail: env.email.fulfilmentEmails.length ? 'set' : 'missing',
     storage: ctx.storeKind ?? env.storage.kind,
     schemaVersion,
     configVersion: ctx.config?.version ?? null,

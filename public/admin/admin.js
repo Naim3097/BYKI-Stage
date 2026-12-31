@@ -9,10 +9,18 @@
 //   (server/admin/orders.js allowedActions). Every action is confirmed in the page, naming the order and amount.
 // - Store: pause or resume selling with a reason, and the sell limit. Health: the go-live rules, settings, cron
 //   runs and outbox. CSV export of all orders.
+// - A counts strip above the tabs (paid in 24 hours, to ship, needs review, refunds needed, units left) and a
+//   warning when no alert email is set; refreshed on every tab change and after every action.
+// - The payment checks (the 5-minute job's steps) from Health, and on their own every 5 minutes while the page is
+//   signed in and visible. That automatic call does not count as use, so the idle sign-out still comes.
+// - Packing slips, one from the order page or all from To ship, printed from #print; a to-ship CSV; append-only
+//   notes on an order, and each event's detail in its history.
 // - Nothing from the server is written as HTML: every value goes in with textContent.
 
 const SESSION_KEY = 'byki-admin';
 const IDLE_MS = 30 * 60 * 1000;
+const CHECKS_MS = 5 * 60 * 1000;
+const PRINT_MAX = 200;
 const ORDER_NO = /^BYK-[0-9A-HJKMNP-TV-Z]{6}$/;
 const STATES = [
   ['MY-01', 'Johor'], ['MY-02', 'Kedah'], ['MY-03', 'Kelantan'], ['MY-04', 'Melaka'], ['MY-05', 'Negeri Sembilan'],
@@ -179,8 +187,11 @@ function signOut(message) {
   $('signout').hidden = true;
   $('who').hidden = true;
   $('env').hidden = true;
+  $('counts').hidden = true;
+  say($('alert-email'), '');
   $('signin').hidden = false;
   put($('view'));
+  put($('print'));
   say($('signin-msg'), message ?? '', 'warn');
   $('signin-token').value = '';
   $('signin-token').focus();
@@ -188,14 +199,20 @@ function signOut(message) {
 
 class Stop extends Error {}
 
-/** One call to /api/admin/*. Returns { status, ok, data }. Signs out on 401 or after 30 idle minutes. */
-async function api(path, { method = 'GET', body, actionId } = {}) {
+/**
+ * One call to /api/admin/*. Returns { status, ok, data }. Signs out on 401 or after 30 idle minutes. A background
+ * call (the automatic payment checks, and the counts after them) is not use: it leaves auth.at alone, so the
+ * 30-minute idle sign-out still comes.
+ */
+async function api(path, { method = 'GET', body, actionId, background = false } = {}) {
   if (!auth || Date.now() - auth.at > IDLE_MS) {
     signOut('You were signed out after 30 minutes without use. Sign in again.');
     throw new Stop();
   }
-  auth.at = Date.now();
-  saveAuth();
+  if (!background) {
+    auth.at = Date.now();
+    saveAuth();
+  }
   const headers = { accept: 'application/json', authorization: `Bearer ${auth.token}`, 'x-admin-actor': auth.actor };
   const init = { method, headers, cache: 'no-store', credentials: 'same-origin' };
   if (method !== 'GET') {
@@ -311,6 +328,58 @@ function go(view, arg) {
     if (err instanceof Stop) return;
     put(v, h('p', { class: 'msg', 'data-tone': 'bad', text: 'Something went wrong while loading. Try again.' }));
   });
+  refreshSummary().catch(() => {});
+}
+
+// ---------------------------------------------------------------- Counts strip
+
+/** The line above the tabs, from GET /api/admin/summary, and the warning when OWNER_EMAIL is not set. */
+async function refreshSummary({ background = false } = {}) {
+  let res;
+  try {
+    res = await api('/api/admin/summary', { background });
+  } catch {
+    return; // signed out
+  }
+  if (!res.ok || !res.data || !auth) return;
+  const c = res.data.counts ?? {};
+  const s = res.data.stock ?? {};
+  const strip = $('counts');
+  strip.textContent = [
+    `Paid in 24 hours: ${c.paidLast24h ?? 0}`, `To ship: ${c.toShip ?? 0}`, `Needs review: ${c.needsReview ?? 0}`,
+    `Refunds needed: ${c.refundsNeeded ?? 0}`, `Units left: ${s.available ?? 0}`,
+  ].join(' \u00b7 ');
+  strip.hidden = false;
+  say($('alert-email'), res.data.alertEmail === 'missing' ? 'No alert email is set. Set OWNER_EMAIL in Vercel.' : '', 'warn');
+}
+
+// ---------------------------------------------------------------- Payment checks
+
+let checksBusy = false;
+
+/** POST /api/admin/run-checks with a new action id each run. null while a run from this page is going. */
+async function runChecks({ background = false } = {}) {
+  if (checksBusy) return null;
+  checksBusy = true;
+  try {
+    return await api('/api/admin/run-checks', { method: 'POST', body: {}, actionId: uuid(), background });
+  } finally {
+    checksBusy = false;
+  }
+}
+
+function checksWords(d) {
+  const p = d?.payments ?? {};
+  const failed = p.failed ? ` (${p.failed} without an answer)` : '';
+  return `Done. Payments asked about: ${p.checked ?? 0} of ${p.due ?? 0}${failed}. Orders expired: ${d?.expiry?.expired ?? 0}. Emails tried: ${d?.emails?.attempted ?? 0}.`;
+}
+
+/** Every 5 minutes while signed in and the page is visible: the fallback for the 5-minute job (plan G-P0-3). */
+function autoChecks() {
+  if (!auth || document.visibilityState !== 'visible' || Date.now() - auth.at > IDLE_MS) return;
+  runChecks({ background: true })
+    .then((res) => (res?.ok ? refreshSummary({ background: true }) : null))
+    .catch(() => {});
 }
 
 // ---------------------------------------------------------------- Order lists
@@ -357,7 +426,11 @@ async function showList(view, opts = {}) {
   h('div', { class: 'field' }, h('label', { for: 'list-q', text: 'Search by order number, name, email or phone' }), search),
   filter ? h('div', { class: 'field' }, h('label', { for: 'list-status', text: 'Status' }), filter) : null,
   h('button', { class: 'btn', type: 'submit', text: 'Search' }),
-  view === 'all' ? h('button', { class: 'btn btn--quiet', type: 'button', text: 'Export CSV', onclick: exportCsv }) : null);
+  view === 'all' ? h('button', { class: 'btn btn--quiet', type: 'button', text: 'Export CSV', onclick: () => { exportCsv(); } }) : null,
+  view === 'to_ship' ? [
+    h('button', { class: 'btn btn--quiet', type: 'button', text: 'Export to-ship CSV', onclick: () => { exportCsv({ status: 'to_ship' }); } }),
+    h('button', { class: 'btn btn--quiet', type: 'button', text: 'Print all packing slips', onclick: () => { printAllSlips().catch(() => {}); } }),
+  ] : null);
 
   const out = [
     h('h2', { text: LIST_TITLES[view] }),
@@ -372,13 +445,15 @@ async function showList(view, opts = {}) {
   put(v, ...out);
 }
 
-async function exportCsv() {
+/** Downloads /api/admin/export.csv; params become its query (status: 'to_ship' for paid orders not yet shipped). */
+async function exportCsv(params = {}) {
   if (!auth) return;
   auth.at = Date.now();
   saveAuth();
+  const query = new URLSearchParams(params).toString();
   let r;
   try {
-    r = await fetch('/api/admin/export.csv', { headers: { authorization: `Bearer ${auth.token}`, 'x-admin-actor': auth.actor }, cache: 'no-store' });
+    r = await fetch(`/api/admin/export.csv${query ? `?${query}` : ''}`, { headers: { authorization: `Bearer ${auth.token}`, 'x-admin-actor': auth.actor }, cache: 'no-store' });
   } catch {
     say($('app-msg'), 'The export could not be downloaded. Check the connection.', 'bad');
     return;
@@ -392,12 +467,89 @@ async function exportCsv() {
     return;
   }
   const url = URL.createObjectURL(await r.blob());
-  const a = h('a', { href: url, download: `byki-orders-${todayMY()}.csv` });
+  const a = h('a', { href: url, download: `byki-${params.status === 'to_ship' ? 'to-ship' : 'orders'}-${todayMY()}.csv` });
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
   say($('app-msg'), 'The CSV file was downloaded. It holds customers\u2019 personal data: keep it safe and delete it when done.', 'ok');
+}
+
+// ---------------------------------------------------------------- Packing slips
+
+/** One slip: the parcel's contents and label details. No price, email or token reaches it (server/admin/slips.js). */
+function slipEl(s, sender) {
+  const a = s.address ?? {};
+  const place = `${a.postcode ?? ''} ${a.city ?? ''}`.trim();
+  const lines = [a.line1, a.line2, place, a.stateName ?? a.state].filter(Boolean);
+  return h('section', { class: 'slip' },
+    h('h2', { text: `Packing slip ${s.orderNo}` }),
+    s.environment && s.environment !== 'live' ? h('p', { class: 'msg', 'data-tone': 'warn', text: 'A test order: no real money moved.' }) : null,
+    h('div', { class: 'cols' },
+      h('section', { class: 'card' }, h('h3', { text: 'Deliver to' }), dl([
+        ['Name', s.name], ['Phone', s.phone], ['Address', lines.map((l, i) => [i ? h('br') : null, l])], ['Zone', zoneWords(a.zone)],
+      ])),
+      sender && Object.keys(sender).length
+        ? h('section', { class: 'card' }, h('h3', { text: 'From' }), dl([['Company', sender.company], ['Address', sender.address], ['Phone', sender.phone]]))
+        : null),
+    h('h3', { text: 'Order' }),
+    dl([['Order', s.orderNo], ['Paid', stamp(s.paidAt)], ['Units', String(s.units ?? 0)]]),
+    table('Items', ['Item', 'Qty'], (s.items ?? []).map((i) => [i.name, String(i.quantity)])));
+}
+
+/** Puts the slips in #print, opens the print dialog, and clears them once printing is done. */
+function printSlips(slips, sender) {
+  const box = $('print');
+  put(box, slips.map((s) => slipEl(s, sender ?? {})));
+  window.addEventListener('afterprint', () => put(box), { once: true });
+  window.print();
+}
+
+async function printOne(orderNo) {
+  const res = await api(`/api/admin/slips?orderNo=${encodeURIComponent(orderNo)}`);
+  if (!res.ok) {
+    say($('app-msg'), res.status === 404 ? 'This order has no packing slip: it is not paid, or its details were erased.' : problem(res), 'bad');
+    return;
+  }
+  printSlips(res.data.slips ?? [], res.data.sender);
+}
+
+/** Every order waiting to ship, oldest paid first, up to PRINT_MAX slips. */
+async function printAllSlips() {
+  const slips = [];
+  let sender = {};
+  let total = 0;
+  let cursor = null;
+  do {
+    const res = await api(`/api/admin/slips${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`);
+    if (!res.ok) {
+      say($('app-msg'), problem(res), 'bad');
+      return;
+    }
+    slips.push(...(res.data.slips ?? []));
+    sender = res.data.sender ?? {};
+    total = res.data.total ?? slips.length;
+    cursor = res.data.next;
+  } while (cursor && slips.length < PRINT_MAX);
+  if (!slips.length) {
+    say($('app-msg'), 'Nothing is waiting to ship.', 'ok');
+    return;
+  }
+  const batch = slips.slice(0, PRINT_MAX);
+  say($('app-msg'), total > batch.length
+    ? `Printing the ${batch.length} oldest of ${total} orders to ship. Print again after marking these shipped.`
+    : `Printing ${batch.length} packing slip${batch.length === 1 ? '' : 's'}.`, 'ok');
+  printSlips(batch, sender);
+}
+
+/** An event's detail for the history: a note's text, or the rest as "key: value", cut to 120 characters. */
+function detailWords(e) {
+  const d = e.detail;
+  if (!d || typeof d !== 'object') return '';
+  if (e.action === 'note' && typeof d.text === 'string') return d.text;
+  const text = Object.entries(d).filter(([, x]) => x !== null && x !== undefined && x !== '')
+    .map(([k, x]) => `${k}: ${typeof x === 'object' ? JSON.stringify(x) : String(x)}`).join(', ');
+  return text.length > 120 ? `${text.slice(0, 119)}\u2026` : text;
 }
 
 // ---------------------------------------------------------------- One order
@@ -492,13 +644,21 @@ async function showOrder(orderNo, from) {
   const actions = [];
 
   if (a.markPaid) {
+    // LeanX: only for a payment staff can see as successful in the LeanX portal (plan build P0-A).
+    const lx = o.provider === 'leanx';
     actions.push(actionForm({
-      id: 'act-paid', title: 'Mark paid (bank transfer)', button: 'Mark paid',
-      note: `Check the bank statement first: the transfer should be ${rm(owed)} with reference ${o.orderNo.replace('-', '')}.`,
+      id: 'act-paid',
+      title: lx ? 'Record a payment seen in the LeanX portal' : 'Mark paid (bank transfer)',
+      button: lx ? 'Record the payment' : 'Mark paid',
+      note: lx
+        ? 'Only when the LeanX portal shows this payment as successful. Try Check again first.'
+        : `Check the bank statement first: the transfer should be ${rm(owed)} with reference ${o.orderNo.replace('-', '')}.`,
       fields: [
         input('paid-amount', 'Amount received (RM)', { type: 'text', inputmode: 'decimal', value: (owed / 100).toFixed(2), required: true }),
-        input('paid-ref', 'Bank reference', { type: 'text', maxlength: 80, required: true }, 'As it appears on the bank statement'),
-        input('paid-on', 'Received on', { type: 'date', value: todayMY(), max: todayMY(), required: true }),
+        lx
+          ? input('paid-ref', 'LeanX reference', { type: 'text', maxlength: 80, required: true }, 'As the LeanX portal shows it')
+          : input('paid-ref', 'Bank reference', { type: 'text', maxlength: 80, required: true }, 'As it appears on the bank statement'),
+        input('paid-on', lx ? 'Paid on' : 'Received on', { type: 'date', value: todayMY(), max: todayMY(), required: true }),
       ],
       path: `/api/admin/orders/${o.orderNo}/mark-paid`,
       build: (f) => {
@@ -506,9 +666,14 @@ async function showOrder(orderNo, from) {
         const bankRef = val(f, 'paid-ref');
         const receivedOn = val(f, 'paid-on');
         if (!amountSen) return { error: 'Enter the amount received, for example 99.00.' };
-        if (!bankRef) return { error: 'Enter the bank reference.' };
+        if (!bankRef) return { error: lx ? 'Enter the LeanX reference.' : 'Enter the bank reference.' };
         if (!/^\d{4}-\d{2}-\d{2}$/.test(receivedOn) || receivedOn > todayMY()) return { error: 'Enter the date the money arrived (not in the future).' };
-        return { body: { amountSen, bankRef, receivedOn }, confirm: `Mark ${o.orderNo} paid: ${rm(amountSen)} received on ${receivedOn}, reference ${bankRef}?` };
+        return {
+          body: { amountSen, bankRef, receivedOn },
+          confirm: lx
+            ? `Record ${rm(amountSen)} for ${o.orderNo} as paid in the LeanX portal on ${receivedOn}, reference ${bankRef}?`
+            : `Mark ${o.orderNo} paid: ${rm(amountSen)} received on ${receivedOn}, reference ${bankRef}?`,
+        };
       },
       after: (d) => reload(d?.outcome),
     }));
@@ -602,14 +767,24 @@ async function showOrder(orderNo, from) {
     }));
   }
   if (a.cancel) {
+    // A review with no money recorded can be closed this way (plan build P0-A).
+    const review = o.status === 'needs_review';
     actions.push(actionForm({
-      id: 'act-cancel', title: 'Cancel the order', button: 'Cancel the order', danger: true,
-      note: 'For an order that has not been paid. Its unit goes back on sale.',
+      id: 'act-cancel',
+      title: review ? 'Close the review and free the unit' : 'Cancel the order',
+      button: review ? 'Close the review' : 'Cancel the order',
+      danger: true,
+      note: review
+        ? 'Only when the LeanX portal shows no successful payment. The customer gets the cancellation email.'
+        : 'For an order that has not been paid. Its unit goes back on sale.',
       fields: [input('cancel-reason', 'Reason', { type: 'text', maxlength: 200 }, 'Kept in the order history')],
       path: `/api/admin/orders/${o.orderNo}/cancel`,
       build: (f) => {
         const reason = val(f, 'cancel-reason');
-        return { body: reason ? { reason } : {}, confirm: `Cancel ${o.orderNo} (${rm(o.totalSen)})? This cannot be undone.` };
+        const confirm = review
+          ? `Close the review of ${o.orderNo} and cancel the order (${rm(o.totalSen)})? This cannot be undone.`
+          : `Cancel ${o.orderNo} (${rm(o.totalSen)})? This cannot be undone.`;
+        return { body: reason ? { reason } : {}, confirm };
       },
       after: (d) => reload(d?.outcome),
     }));
@@ -636,6 +811,21 @@ async function showOrder(orderNo, from) {
       after: () => reload('the email is queued'),
     }));
   }
+  if (a.note) {
+    actions.push(actionForm({
+      id: 'act-note', title: 'Add a note', button: 'Add the note',
+      fields: [input('note-text', 'Note', { type: 'text', maxlength: 500, required: true, autocomplete: 'off' },
+        'Notes stay after customer details are erased. Do not write names, phone numbers, addresses or bank details.')],
+      path: `/api/admin/orders/${o.orderNo}/note`,
+      build: (f) => {
+        const text = val(f, 'note-text');
+        if (!text) return { error: 'Write the note.' };
+        if (text.length > 500 || /[<>]/.test(text)) return { error: 'Use up to 500 characters, without < or >.' };
+        return { body: { text }, confirm: `Add this note to ${o.orderNo}? A note cannot be changed or removed.` };
+      },
+      after: (d) => reload(d?.outcome),
+    }));
+  }
 
   const items = (o.items ?? []).map((i) => [i.name, String(i.quantity), rm(i.unitPriceSen), rm(i.lineTotalSen)]);
   const payments = (o.payments ?? []).map((p) => [String(p.attempt), p.provider ?? '', p.status ?? '', rm(p.amountSen), p.paidAmountSen != null ? rm(p.paidAmountSen) : '', p.reference ?? '', p.bankRef ?? p.bank ?? '', stamp(p.confirmedAt ?? p.createdAt)]);
@@ -659,6 +849,9 @@ async function showOrder(orderNo, from) {
         ['Name', c.name], ['Email', c.email], ['Phone', c.phone],
         ['Address', [c.address?.line1, c.address?.line2, `${c.address?.postcode ?? ''} ${c.address?.city ?? ''}`, c.address?.stateName ?? c.address?.state].filter(Boolean).join(', ')],
       ]) : h('p', { class: 'note', text: `Personal data erased on ${stamp(o.personalDataErasedAt)}.` }))),
+    o.status === 'paid' && c
+      ? h('p', {}, h('button', { class: 'btn btn--quiet', type: 'button', text: 'Print packing slip', onclick: () => { printOne(o.orderNo).catch(() => {}); } }))
+      : null,
     h('h3', { text: 'Items' }),
     table('Items', ['Item', 'Qty', 'Unit price', 'Line total'], items),
     actions.length ? h('section', { class: 'actions-list', 'aria-label': 'Actions' }, actions) : h('p', { class: 'note', text: 'No action is open for this order in its current state.' }),
@@ -667,7 +860,7 @@ async function showOrder(orderNo, from) {
     paymentEvents.length ? [h('h3', { text: 'Payment messages' }), table('Payment messages', ['When', 'Source', 'Reported', 'Read as', 'Amount', 'Outcome'],
       paymentEvents.map((e) => [stamp(e.at), e.source ?? '', e.reportedStatus ?? '', e.mappedState ?? '', e.amountSen != null ? rm(e.amountSen) : '', e.outcome ?? '']))] : null,
     h('h3', { text: 'History' }),
-    table('History', ['When', 'Who', 'What', 'From', 'To'], events.map((e) => [stamp(e.at), e.actor ?? '', e.action ?? '', e.fromStatus ?? '', e.toStatus ?? ''])),
+    table('History', ['When', 'Who', 'What', 'From', 'To', 'Detail'], events.map((e) => [stamp(e.at), e.actor ?? '', e.action ?? '', e.fromStatus ?? '', e.toStatus ?? '', detailWords(e)])),
     emails.length ? [h('h3', { text: 'Emails' }), table('Emails', ['Kind', 'To', 'State', 'Created', 'Sent'],
       emails.map((m) => [m.kind ?? '', m.toRole ?? m.to ?? '', m.status ?? '', stamp(m.createdAt), stamp(m.sentAt)]))] : null,
   );
@@ -749,6 +942,28 @@ async function showHealth(probe = false) {
   const d = res.data;
   showEnv(d);
   const ea = d.earlyAccess;
+  const checksMsg = h('p', { class: 'msg', role: 'status', hidden: true });
+  const checksBtn = h('button', { class: 'btn', type: 'button', text: 'Run the payment checks now' });
+  checksBtn.addEventListener('click', async () => {
+    checksBtn.disabled = true;
+    checksBtn.textContent = 'Running the checks\u2026';
+    say(checksMsg, '');
+    let r = null;
+    try {
+      r = await runChecks();
+    } catch {
+      return; // signed out
+    } finally {
+      checksBtn.disabled = false;
+      checksBtn.textContent = 'Run the payment checks now';
+    }
+    if (!r) say(checksMsg, 'The checks are already running from this page.', 'warn');
+    else if (r.ok) {
+      say(checksMsg, checksWords(r.data), 'ok');
+      refreshSummary().catch(() => {});
+    } else if (r.status === 429) say(checksMsg, 'The checks ran less than a minute ago. Wait a minute, then try again.', 'warn');
+    else say(checksMsg, problem(r), 'bad');
+  });
   put(v,
     h('h2', { text: 'Health' }),
     h('p', { class: 'msg', 'data-tone': d.state === 'open' ? 'ok' : 'warn', text: `Visitors see: ${d.state}` }),
@@ -758,7 +973,10 @@ async function showHealth(probe = false) {
     dl([
       ['Deployment', d.deployment], ['Payments', d.environment], ['Commerce mode', d.commerceMode],
       ['Payment provider', d.provider === 'leanx' ? `LeanX (${d.leanxEnvironment ?? '?'}), merchant ${d.leanxMerchantId ?? 'not set'}` : d.provider],
-      ['Email provider', d.emailProvider], ['Storage', d.storage], ['Schema version', d.schemaVersion != null ? String(d.schemaVersion) : ''],
+      ['Email provider', d.emailProvider],
+      ['Alert email (OWNER_EMAIL)', d.alertEmail === 'set' ? 'Set' : 'Missing: alerts reach nobody'],
+      ['Packing email (FULFILMENT_EMAIL)', d.fulfilmentEmail === 'set' ? 'Set' : 'Missing: new paid orders are not emailed to anyone'],
+      ['Storage', d.storage], ['Schema version', d.schemaVersion != null ? String(d.schemaVersion) : ''],
       ['Config version', d.configVersion], ['Server time', stamp(d.now)],
       ['Early access', ea ? `${ea.on ? 'On' : 'Off'}${ea.from ? `, ${stamp(ea.from)} to ${stamp(ea.until)}` : ''}; code ${ea.code}` : ''],
       ['LeanX check', d.probe ? `${d.probe.ok ? 'OK' : 'Failed'}${d.probe.detail ? `: ${d.probe.detail}` : ''}` : ''],
@@ -769,6 +987,10 @@ async function showHealth(probe = false) {
     (d.cronRuns ?? []).length
       ? table('Scheduled jobs', ['Job', 'Started', 'Finished', 'Result'], d.cronRuns.map((r) => [r.name, stamp(r.startedAt), stamp(r.finishedAt), r.ok ? 'OK' : `Failed${r.detail ? `: ${JSON.stringify(r.detail)}` : ''}`]))
       : h('p', { class: 'note', text: 'No run recorded yet.' }),
+    h('h3', { text: 'Payment checks' }),
+    h('p', { class: 'note', text: 'Asks LeanX about open payments, expires orders whose time has passed and retries emails: the steps of the 5-minute job. While this page is signed in and on screen, it also runs every 5 minutes by itself.' }),
+    h('p', {}, checksBtn),
+    checksMsg,
     h('h3', { text: 'Email outbox' }),
     h('p', { class: 'note', text: d.outbox ? outboxWords(d.outbox) : 'Not available.' }),
     // Asks LeanX once, only when pressed (05 §12); never on its own.
@@ -786,6 +1008,7 @@ for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', (
 setInterval(() => {
   if (auth && Date.now() - auth.at > IDLE_MS) signOut('You were signed out after 30 minutes without use. Sign in again.');
 }, 60_000);
+setInterval(autoChecks, CHECKS_MS);
 
 auth = loadAuth();
 if (auth) {

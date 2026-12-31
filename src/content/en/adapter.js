@@ -26,7 +26,6 @@ export default {
     chapters: [
       { id: 'overview', label: 'Overview' },
       { id: 'order', label: 'Buy' },
-      { id: 'box', label: 'What you get', short: 'What you get' },
       { id: 'reads', label: 'What it reads', short: 'What it reads' },
       { id: 'fitting', label: 'Fits' },
       { id: 'specifications', label: 'Specs' },
@@ -37,62 +36,58 @@ export default {
 
   hero: {
     title: '{fact:adapter.name}: {fact:adapter.type}',
-    lead: 'BYKI OBD plugs into the OBD2 port under the dashboard of a petrol car and connects it to the BYKI app on your phone by Bluetooth. It takes power from the car.',
+    lead: 'It plugs into the OBD2 port under your dashboard and connects to the BYKI app by Bluetooth.', // R1+ word cut (plan §4.2: head 45); the power line is #fitting's
     req: '{fact:adapter.cars}\u00A0· Works with {fact:app.platforms}\u00A0· {fact:app.languages}', // as on Home; a no-break space keeps each dot at the end of its line
   },
 
-  // What you get (#box). "In the box" shows once the owner sets the box contents (ruling C10).
-  box: {
-    title: 'BYKI OBD and the free BYKI app',
-    rows: [
-      { title: 'In the box', desc: '{fact:adapter.box}' },
-      { title: 'BYKI OBD', desc: 'A Bluetooth OBD2 adapter for petrol cars. {fact:adapter.power}' },
-      { title: 'BYKI app', desc: '{fact:app.price}' },
-      { title: 'Warranty', desc: '{fact:adapter.warranty}. [Read the warranty terms](/warranty).' },
-      { title: 'Languages', desc: '{fact:app.languages}, in the app and on this website.' },
-    ],
-  },
-
+  // R1+ (plan §4.2): #box is gone; "In the box" is the purchase section's line (BUY, every state, hidden while
+  // {fact:adapter.box} is empty), and its other rows are in #order, #specifications and #warranty.
+  // #reads takes Home's ledger content (ruling C51): the scope from the fact, the four systems of a check (the
+  // How It Works rows, word for word) and what BYKI does not read.
   reads: {
     title: 'What BYKI reads and what it does not',
+    lead: '{fact:scope.reads}.',
     yesTitle: 'BYKI reads',
     yes: [
-      'The engine and emissions systems of petrol OBD2 cars',
-      'Confirmed, pending and permanent fault codes',
-      'The live readings your car reports',
+      '**Engine:** fault codes and the check-engine light', // [new] R1+, as how-it-works.js reads.rows
+      '**Cooling:** coolant temperature and warm-up', // [new] R1+
+      '**Battery:** charging voltage while the engine runs', // [new] R1+
+      '**Fuel:** fuel mixture and fuel control', // [new] R1+
     ],
     noTitle: 'BYKI does not read',
+    // R1+ word cut: the car types are #fitting's and #specifications' line.
     no: [
       '{fact:scope.notRead}',
       'Coding, programming and service resets',
-      'Diesel cars, plug-in hybrids and fully electric cars',
     ],
   },
 
+  // R1+ word cuts (plan §4.2, toward 430 words): the phone sentences go (the head's requirement line, the
+  // specifications and the questions carry the platforms through the facts), the port line is shorter, and the
+  // caption is plan §4.2's.
   fitting: {
     title: 'Will BYKI OBD work with my car?',
-    // The phone sentences follow C37's requirement block, as on Home; the iPhone line is never inside them.
-    text: 'BYKI works with petrol cars that have an OBD2 port. Diesel cars, plug-in hybrids and electric cars are not supported, and we have not tested petrol hybrids yet. The BYKI app works with {fact:app.platforms}. On Android, it needs {fact:app.android}.',
-    port: 'The OBD2 port is under the dashboard on the driver’s side. BYKI OBD fits one way only and takes its power from the car.',
+    text: 'BYKI works with petrol cars that have an OBD2 port. Diesel cars, plug-in hybrids and electric cars are not supported.',
+    port: 'The port is under the dashboard on the driver’s side. BYKI OBD fits one way only and takes its power from the car.',
     portLink: 'How to find the OBD2 port',
     // The A4 picture (06 §3.3; generated/manifest.md §1, adapter-plugged-three-quarter). The alt text is 06 A4's;
-    // the caption is [new] (rulings C21 and C22): a generated picture always says it is an illustration.
+    // the caption (rulings C21 and C22): a generated picture always says it is an illustration.
     figure: {
       alt: 'BYKI OBD plugged into the OBD2 port under the dashboard, on the driver’s side',
-      caption: 'Illustration: plugged in, in a typical position. Ports sit in different places in different cars.',
+      caption: 'Illustration: a typical position. Ports sit in different places in different cars.',
     },
   },
 
-  // Why buy BYKI OBD if the app is free? (03b §1.3, §6.2). No chapter of its own.
+  // Why buy BYKI OBD if the app is free? (03b §1.3, §6.2). No chapter of its own. R1+ word cuts.
   why: {
     title: 'Why buy BYKI OBD if the app is free?',
-    lead: 'The BYKI app is free for everyone, and nothing in it is locked to BYKI OBD. This is why we also sell an adapter:',
+    lead: 'The app is free, and nothing in it is locked to BYKI OBD. What the adapter adds:',
     connects: {
       title: 'Connects in the app',
-      desc: 'BYKI OBD connects by Bluetooth LE, the way the BYKI app connects on {fact:app.platforms}. You connect inside the app, with no PIN.',
+      desc: 'It connects by Bluetooth LE inside the app, on {fact:app.platforms}, with no PIN.',
     },
-    // [new] 03b's "Handled by us in Malaysia." is out (ruling C5): the promise word for word (03b §7.1), with its link.
-    warranty: { title: 'Lifetime warranty', desc: 'BYKI OBD comes with a lifetime warranty. [Warranty terms](/warranty)' },
+    // [new] 03b's "Handled by us in Malaysia." is out (ruling C5): the promise in the title, with its link.
+    warranty: { title: 'Lifetime warranty', desc: '[Warranty terms](/warranty)' },
     // Shown once a support contact is set in src/site.config.js (03b §6.2).
     help: { title: 'Help in your language', desc: 'Questions go to the people who make the app, in Bahasa Malaysia or English.' },
     // Shown once the owner confirms certification (Q1); never before.
@@ -100,16 +95,16 @@ export default {
   },
 
   // Specifications (02 §9.8). Every value is a fact; a row whose fact is empty is left out (ruling 16, C10).
+  // R1+ word cuts (plan §4.2: #specifications 60): no lead, no note that repeats a line above (car types: #fitting;
+  // Bluetooth LE and the PIN: the "Connects in the app" row), and no row that does (power: #fitting; the warranty:
+  // #why and #warranty, right below; the app's Bluetooth name: the user guide).
   spec: {
     title: 'BYKI OBD specifications',
-    lead: 'The data BYKI can read through the adapter depends on what your car reports.',
     rows: [
       { k: 'Connector', v: '{fact:adapter.connector}' },
-      { k: 'Power', v: '{fact:adapter.power}' },
-      { k: 'Cars', v: '{fact:adapter.cars}', note: '{fact:cars.no} {fact:cars.hybrid}' },
+      { k: 'Cars', v: '{fact:adapter.cars}', note: '{fact:cars.hybrid}' },
       { k: 'Voltage', v: '{fact:adapter.voltage}' },
-      { k: 'Radio', v: '{fact:adapter.radio}', note: 'The BYKI app connects by Bluetooth LE.' },
-      { k: 'In the app', v: '{fact:adapter.appName}', note: '{fact:adapter.pin}.' },
+      { k: 'Radio', v: '{fact:adapter.radio}' },
       // C37's requirement block as rows, labelled as on /compatibility: the iPhone row hides while app.ios is
       // empty (owner input 9).
       { k: 'Works with', v: '{fact:app.platforms}' },
@@ -122,13 +117,12 @@ export default {
       { k: 'Operating temperature', v: '{fact:adapter.temperature}' },
       { k: 'In the box', v: '{fact:adapter.box}' },
       { k: 'Certification', v: '{fact:adapter.certification}' },
-      { k: 'Warranty', v: '{fact:adapter.warranty}', note: '[Read the warranty terms](/warranty)' },
     ],
   },
 
   warranty: {
     title: 'Lifetime warranty on BYKI OBD',
-    text: 'BYKI OBD comes with a lifetime warranty. The warranty page gives our promise and how to make a claim.', // request legal-002
+    text: 'The warranty page gives our promise and how to make a claim.', // request legal-002; R1+: the promise is the title's
     terms: 'Warranty terms',
     claim: 'Make a warranty claim',
   },
@@ -150,14 +144,10 @@ export default {
     },
     // The old "no subscription and no in-app purchases" stays out (ruling C5); the fact app.open answers.
     free: { q: 'Is the BYKI app free?', a: 'Yes. {fact:app.open}' },
-    // [new] the link sits in the sentence, so this mention of the warranty links to /warranty.
-    warranty: {
-      q: 'How do I make a warranty claim?', // request legal-002: /warranty 0.1 has no cover terms yet (C2)
-      a: 'BYKI OBD comes with a lifetime warranty. The [warranty page](/warranty) gives our promise and how to make a claim.',
-    },
+    // R1+ (plan §4.2): at most 6 questions, so "How do I make a warranty claim?" goes; #warranty links to the claim.
     carWarranty: {
       q: 'Does BYKI affect my car’s warranty?',
-      a: 'BYKI OBD plugs into the standard OBD2 port, and the BYKI app only reads data unless you choose to clear fault codes. Your car’s warranty terms come from the car maker or dealer, so if you are unsure, ask them before you use any OBD2 adapter.',
+      a: 'BYKI OBD plugs into the standard OBD2 port, and the app only reads data unless you choose to clear fault codes. Your car’s warranty terms come from the car maker or dealer. If you are unsure, ask them first.', // R1+: at most 40 words
     },
     parked: {
       q: 'Can I leave the adapter plugged in?',

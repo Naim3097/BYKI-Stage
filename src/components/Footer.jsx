@@ -4,7 +4,8 @@
 //   X, the width of the I, 40/584 of the logo's width); below that space, as separate text and never locked to
 //   the logo (kit p26), the tagline with lang="ms". Then the store links and the social links, each shown only
 //   once it is set in src/site.config.js (C50 T1): the store row is left out here while both store links are
-//   empty, so the build keeps none of it; SocialLinks renders nothing while no account has a url.
+//   empty, so the build keeps none of it; the social row likewise while site.social is empty (C50 trim, BUILDS-1:
+//   the build then drops SocialLinks too), and SocialLinks renders nothing while no account has a url.
 // - Four groups. A legal page appears only once it is published (content/legal/registry.js); a group
 //   with no links left is not shown. Order status only while the commerce hint is open; Cookie settings only
 //   if analytics exists (it does not).
@@ -110,7 +111,7 @@ export function Footer() {
           {minimal ? null : (
             <>
               {config.appStore || config.playStore ? <StoreLinks lang={lang} words={f.stores} className="ftr__stores" /> : null}
-              <SocialLinks label={f.follow} className="ftr__social" />
+              {config.social?.[0] ? <SocialLinks label={f.follow} className="ftr__social" /> : null}
             </>
           )}
         </div>

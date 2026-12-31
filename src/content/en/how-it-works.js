@@ -8,9 +8,12 @@
 // app.spec.lead, guide.check.facts, app.features.results, app.features.privacy, app.scope, obd2.socket.after),
 // 03 §1.4 (the anchors), 02 §12.3 (the "not read" words), 03 §6.2 (title and description; ruling C8) and
 // request assets-002 (ogLine, ogLit). [new] marks a line no document gives word for word (ruling C21).
+// R1+ (plan 4.5; ruling C57): cut to about 450 words (at most 470, counted with tools/lib/words.mjs), the
+// `link` composition (K1, the waves, a phone with the checking screen) and the #check fan with three callouts.
+// Scope words follow scope.reads, scope.notRead and app.bmCodes: never "every code", "each code" or "all faults".
 // Kept out: "without signing in" and "without internet" (ruling C5; app.account and app.offline are empty),
-// "health score" (the content check bans the phrase even in a denial, so the 03b line is reworded) and the
-// protocol list (adapter.protocols is empty until bench-tested).
+// "health score" (the content check bans the phrase even in a denial) and the protocol list
+// (adapter.protocols is empty until bench-tested).
 export default {
   meta: {
     title: 'How BYKI OBD reads your car’s fault codes | BYKI',
@@ -21,10 +24,10 @@ export default {
     updated: '2026-12-31',
   },
 
-  // 1. H1 and lead (03b §6.6 row 1)
+  // 1. H1 and lead (03b §6.6 row 1, cut for R1+)
   head: {
     title: 'How BYKI reads your car',
-    lead: 'Your car’s engine computer watches its sensors and stores a fault code when something is out of range. BYKI reads those codes and readings through the OBD2 port and explains them in plain words.',
+    lead: 'Your car’s engine computer stores a fault code when something is out of range. BYKI reads the codes and readings through the OBD2 port.',
   },
 
   // "On this page" (03 §2.6), in the page's order. [new]
@@ -42,66 +45,70 @@ export default {
   path: {
     title: 'From the engine computer to plain words',
     steps: [
-      { title: 'Engine computer', text: 'Watches the sensors and stores fault codes.' },
-      { title: 'OBD2 port', text: 'The standard port under the dashboard.' },
-      { title: 'BYKI OBD', text: 'The adapter. It asks the car for codes and readings.' },
-      { title: 'Bluetooth LE', text: 'Bluetooth Low Energy carries the answers to your phone.' },
-      { title: 'BYKI app', text: 'Compares each reading with its normal range.' },
-      { title: 'Plain-language result', text: 'A word for each system, and what it means.' },
+      { title: 'Engine computer', text: 'Stores fault codes.' },
+      { title: 'OBD2 port', text: 'Under the dashboard.' },
+      { title: 'BYKI OBD', text: 'Asks the car for codes and readings.' },
+      { title: 'Bluetooth LE', text: 'Bluetooth Low Energy, to your phone.' },
+      { title: 'BYKI app', text: 'Compares readings with their normal ranges.' },
+      { title: 'Plain-language result', text: 'A word for each system.' },
     ],
     caption: 'Simplified.',
   },
 
-  // 3. What the adapter does (#port, the port drawing with pins 4, 5 and 16). text is 03b's; pins keeps
-  // obd2.socket.after in other words, so /obd2 says it in full once. It says "every OBD2 port", not "every
-  // OBD2 car": it sits beside "Check compatibility", far above cars.no, and 03b §2.5 bans "every car".
-  // caption is the old connector line.
+  // 3. What the adapter does (#port, the port drawing with pins 4, 5 and 16). text is 03b's, cut; the pins
+  // line is folded into it (obd2.socket.after says it in full on /obd2). caption is the old connector line.
   port: {
     title: 'What the adapter does',
-    text: 'BYKI OBD takes its power from pin 16 of the OBD2 port, asks the car for its fault codes and readings using OBD2, and passes the answers to the app by Bluetooth LE.',
-    pins: 'Pins 4 and 5 are ground, and pin 16 is battery power. All three are connected in every OBD2 port, and pin 16 has power even when the ignition is off.',
-    drawing: 'The OBD2 port seen from the front, with pins 4, 5 and 16 highlighted', // [new] the drawing's name
+    text: 'BYKI OBD takes power from pin 16 and asks the car for codes and readings. Pins 4 and 5 are ground.',
+    drawing: 'The OBD2 port, pins 4, 5 and 16 highlighted', // [new] the drawing's name
     caption: 'OBD2 port: 16 pins in two rows',
     more: 'More about the OBD2 port', // [new]
   },
 
-  // The link between the adapter and the phone (the signal waves, 06 §3.5 W1). [new]. The platforms come
-  // only from app.platforms (ruling C37); the iPhone "limit" line went in R1 wave 1 (plan §4.5).
+  // The link between the adapter and the phone (plan 4.5, Concept B "The voice"): K1, the signal waves and a
+  // phone with the checking screen. [new]. The platforms come only from app.platforms (ruling C37).
   link: {
     title: 'From the adapter to your phone',
-    text: 'The adapter passes the car’s answers to the BYKI app by Bluetooth LE, a short-range wireless link. The app works with {fact:app.platforms}.',
+    text: 'The answers reach the BYKI app by Bluetooth LE, a short-range wireless link.',
+    works: 'Works with {fact:app.platforms}.',
   },
 
-  // 4. What the app does with the answers (#check). text is 03b's sentence split in two, with the fact for
-  // the minute (check.time already says "with the engine running"); the rows are home.check's; spec holds
-  // codes.library and app.bmCodes (03b).
+  // The design screens (ruling C23): the note once under each composition, and the alt prefix. [new]
+  screens: {
+    note: '{fact:app.screens}',
+    checking: 'Design image of the BYKI app: checking a car',
+    results: 'Design image of the BYKI app: the results, no fault codes found',
+    resultsOpen: 'Design image of the BYKI app: the results, readings opened',
+  },
+
+  // 4. What the app does with the answers (#check): the fan of three screens and the plan's three callouts,
+  // word for word (plan 4.5). Then, on paper, what BYKI reads: the four systems as hairline rows.
   check: {
     title: 'What the app does with the answers',
-    text: 'The app reads the confirmed, pending and permanent fault codes your car has stored. Then, for {fact:check.time}, it compares each reading with its normal range. Each fault code is explained from the app’s own library.',
-    reads: 'What BYKI reads', // [new] the heading of the hairline rows on paper (02 §5, AVATR: the "What BYKI reads" ledger)
-    covers: 'A check covers four systems, with {fact:check.count} in all.', // [new]
+    text: 'A check takes {fact:check.time}.',
+    calls: [
+      'Reads the engine’s stored fault codes',
+      'Compares each reading with its normal range',
+      'Explains common codes in plain words',
+    ],
+    reads: 'What BYKI reads', // [new] the heading of the hairline rows on paper (02 §5)
+    covers: 'Four systems, {fact:check.count} in all.', // [new]
     rows: [
       { title: 'Engine', desc: 'Fault codes and the check-engine light' },
-      { title: 'Cooling', desc: 'Coolant temperature and warm-up' },
-      { title: 'Battery', desc: 'Charging voltage while the engine runs' },
-      { title: 'Fuel', desc: 'Fuel mixture and fuel control' },
-    ],
-    spec: [
-      { k: 'Code library', v: '{fact:codes.library}' },
-      { k: 'Languages', v: '{fact:app.languages}', note: '{fact:app.bmCodes}' },
+      { title: 'Cooling', desc: 'Coolant temperature' },
+      { title: 'Battery', desc: 'Charging voltage' },
+      { title: 'Fuel', desc: 'Fuel mixture' },
     ],
   },
 
-  // 5. What the results mean (#results): the three statuses (app.features.results and guide.results, reworded
-  // so the Guide says them in full once), the coolant ruler (sample data, 02 §3: 88 °C in its normal range),
-  // "where, not which part" (codes.limit) and why some results say Not checked (app.spec.lead, reworded, and
-  // guide.check.facts).
+  // 5. What the results mean (#results): the three statuses, the coolant ruler (sample data, 02 §3: 88 °C in its
+  // normal range; ruler.test.js keeps it in step), "where, not which part" (codes.limit) and why some results
+  // say Not checked.
   results: {
     title: 'What the results mean',
-    lead: 'Each of the four systems gets one result, shown as a dot and a word.', // [new]
     states: [
-      { word: 'Normal', text: 'The reading is in its normal range. No action is needed.' },
-      { word: 'Needs a look', text: 'A reading is out of its normal range, or a fault code is stored. It moves to the top of the list.' },
+      { word: 'Normal', text: 'In its normal range.' },
+      { word: 'Needs a look', text: 'Out of range, or a fault code is stored.' },
       { word: 'Not checked', text: '{fact:check.notChecked}' },
     ],
     ruler: {
@@ -109,17 +116,14 @@ export default {
       figure: '88',
       unit: '°C',
       state: 'Normal',
-      caption: 'Coolant 88\u00A0°C, normal. Normal range {fact:live.coolant}. Sample data, shown the way the app shows it.',
+      caption: '88\u00A0°C, normal. Normal range {fact:live.coolant}.',
     },
     limit: '{fact:codes.limit}',
     why: {
       title: 'Why a result can say Not checked',
-      text: 'Each car reports its own set of readings. Anything your car does not report is shown as Not checked.',
       rows: [
-        { k: 'Engine running', v: 'The full check: fault codes, cooling, battery and fuel.' },
-        { k: 'Engine off', v: '{fact:check.engineOff} The other checks need a running engine.' },
-        { k: 'Cold engine', v: 'The cooling check needs a warm engine. BYKI tells you if the engine is still cold.' },
-        { k: 'Best time to check', v: 'After a drive, with the car parked and the engine idling.' },
+        { k: 'Engine off', v: '{fact:check.engineOff}' },
+        { k: 'Cold engine', v: 'The cooling check needs a warm engine.' },
       ],
     },
   },
@@ -130,31 +134,29 @@ export default {
     title: 'What stays on your phone',
     lead: '{fact:app.storage}.',
     rows: [
-      { k: 'Sharing', v: 'Only what you choose to send on WhatsApp. {fact:ask.send}' },
+      { k: 'Sharing', v: '{fact:ask.send}' },
       { k: 'Deleting', v: '{fact:app.delete}.' },
     ],
     link: 'Privacy policy',
   },
 
-  // 7. What BYKI cannot do (#limits): the "not read" ledger in big words (02 §12.3) with scope.notRead, then
-  // the cars BYKI is not for (03 §5.2 adds diesel and plug-in hybrids), app.scope's coding line and 03b's
-  // last line without the banned phrase.
+  // 7. What BYKI cannot do (#limits): scope.reads in a sentence, the "not read" ledger in big words (02 §12.3)
+  // with scope.notRead (Home's old ledger points here), the cars BYKI is not for and app.scope's coding line.
   limits: {
     title: 'What BYKI cannot do',
-    lead: 'BYKI reads the engine and emissions systems, which is what OBD2 was made for. It does not read the rest of the car.', // [new], from obd2.what
+    lead: 'BYKI reads the engine and emissions systems only.', // [new], scope.reads in a sentence
     words: ['ABS', 'Airbag', 'Immobiliser', 'Gearbox', 'Body'],
     notRead: '{fact:scope.notRead}',
     more: [
       '{fact:cars.no}',
       'BYKI does not do coding, programming or service resets.',
-      'BYKI gives each system its own result, not one score for the whole car. It does not estimate repair prices.',
     ],
   },
 
   // The end: the demo (03 §4.8) and "About OBD2" (03b §6.6 links). title and text are [new].
   end: {
     title: 'See a full check for yourself',
-    text: 'The demo walks through a check with sample data, one step at a time.',
+    text: 'Six steps with sample data.',
     obd2: 'About OBD2',
   },
 };

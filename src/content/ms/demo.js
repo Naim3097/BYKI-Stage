@@ -505,9 +505,9 @@ export default {
     metaTitle: 'Cuba aplikasi BYKI dalam pelayar anda',
     description: 'Simulasi aplikasi BYKI dengan data contoh. Sambung, semak kereta dan buka kod kerosakan untuk melihat paparan BYKI. Ia tidak bersambung ke kereta sebenar.',
     title: 'Cuba BYKI pada kereta contoh',
-    lead: 'Lihat apa yang aplikasi BYKI lakukan dalam kereta, langkah demi langkah: sambung, semak, baca keputusan dan tentukan langkah seterusnya. Demo ini berjalan dalam pelayar anda dengan data contoh. Tiada apa-apa disambungkan ke kereta.',
-    method: 'Plug in. Scan. Understand.',
-    langNote: 'Anda boleh bertukar antara Bahasa Inggeris dan Bahasa Malaysia pada mana-mana langkah.',
+    lead: 'Enam langkah dengan data contoh. Tiada apa-apa disambungkan ke kereta.',
+    method: '',
+    langNote: '',
     phoneHeading: 'Aplikasi BYKI, disimulasikan dengan data contoh',
     scope: [
       ['Kereta', '{fact:cars.yes}. {fact:cars.no} {fact:cars.hybrid}'],

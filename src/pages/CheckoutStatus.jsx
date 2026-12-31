@@ -39,9 +39,8 @@ import { track } from '../lib/track.js';
 import { whatsappLink } from '../site.config.js';
 import { rm, ringgit, instant, dateMY, timeMY, uuid } from '../commerce/format.js';
 import { readOrder, clearOrder, clearForm } from '../commerce/session.js';
+import { readStatusQuery } from '../commerce/status-link.js';
 
-const PUBLIC_ID = /^[A-Za-z0-9_-]{22}$/;
-const TOKEN = /^[A-Za-z0-9_-]{16,64}$/;
 const FINAL = new Set(['paid', 'expired', 'cancelled', 'refunded', 'needs_review']);
 const MINUTE = 60_000;
 const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
@@ -69,12 +68,9 @@ function useKeepFocus() {
   });
 }
 
-/** { order, t } from the address, or null when either is missing or malformed. */
+/** { order, t } from the address, or null when either is missing or malformed (src/commerce/status-link.js). */
 export function readQuery(search) {
-  const p = new URLSearchParams(search || '');
-  const order = p.get('order');
-  const t = p.get('t');
-  return PUBLIC_ID.test(order ?? '') && TOKEN.test(t ?? '') ? { order, t } : null;
+  return readStatusQuery(search);
 }
 
 const https = (url) => {

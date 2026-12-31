@@ -24,8 +24,8 @@
 
   .p-demo .demo__head { padding-block: var(--space-6) var(--space-5); }
   .p-demo .demo__lead { margin-block-start: var(--space-3); max-inline-size: 40em; }
-  .p-demo .demo__method { margin-block-start: var(--space-3); font-size: var(--step-sub); font-weight: 700; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1); }
-  .p-demo .demo__langnote { margin-block-start: var(--space-1); }
+  /* R1+ head (plan 4.4): the H1 and one line. The method line and the language note are empty in the sample data. */
+  .p-demo .demo__intro > p:empty { display: none; }
   @media (max-width: 37.49rem) {
     .p-demo .demo__lead { font-size: var(--step-body); line-height: var(--lh-body); }
   }

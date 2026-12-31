@@ -2,7 +2,7 @@
 
 - These terms apply when you buy BYKI OBD on this website from BYKI Auto Tech Sdn Bhd.
 - Before you pay, you see the full price with delivery, and you pay exactly that amount.
-- Your order is made when your payment is confirmed and we email your receipt.
+- The contract between you and us is made when your payment is confirmed and we email your receipt.
 - You can cancel for a full refund until we dispatch your order.
 - BYKI OBD comes with a [lifetime warranty](/warranty). Your statutory rights under the Consumer Protection Act 1999 are not affected.
 
@@ -31,26 +31,26 @@ BYKI reads the engine and emissions systems only: ABS, airbag, immobiliser, gear
 
 Prices are in Malaysian ringgit and include all taxes. Before you pay, the checkout shows the price, the delivery fee for your address and the total. You pay exactly that total.
 
-The price that applies is the one shown when you start payment. If the price changes while you are on the checkout page, we show you the new total before you pay.
+The price that applies is the one shown when you place your order. If the price changes while you are on the checkout page, we show you the new total before you pay.
 
-You pay on the secure page of our payment provider, which shows the payment methods you can use. We never receive your banking password or card details.
+You pay in the way the checkout shows: on the secure page of our payment provider, or by bank transfer to our account, using the details we show after you place your order. We never receive your banking password or card details.
 
 If a price was shown wrongly by mistake, we tell you, and you choose whether to continue at the correct price or to cancel for a full refund.
 
 ## 5. How an order is made {#order}
 
 1. Choose how many adapters you want, enter your details and delivery address, and confirm that the phone and the car meet the requirements in section 3.
-2. Check your order and your details. You can correct them at any time before you pay.
-3. Pay on the payment provider’s page.
+2. Check your order and your details. You can correct them at any time before you place your order.
+3. Place your order and pay: on the payment provider’s page, or by bank transfer to our account within the time we give you.
 4. When your payment is confirmed, we email your receipt with your order number.
 
 The contract between you and us is made when your payment is confirmed and we send you that email. Keep it: it is your proof of purchase, for example for a [warranty claim](/warranty#claim).
 
-During early access, you also need the code described in the [launch offer terms](/promotions/launch).
+During early access, you also need the early access code described in section 10.
 
 ## 6. Order limits {#limits}
 
-You can buy up to 3 adapters in one order, for personal use, including as gifts. While the launch price applies, each customer can buy up to 3 adapters in total, counted by email address and by mobile number.
+You can buy up to 3 adapters in one order, for personal use, including as gifts.
 
 ## 7. If we cannot supply {#supply}
 
@@ -70,7 +70,14 @@ The adapter becomes yours, and is at your risk, when it is delivered to you.
 
 ## 10. Promotions {#promotions}
 
-The launch price, early access and any other offer follow the [launch offer terms](/promotions/launch).
+The following applies to early access for the BYKI Community:
+
+- **Who qualifies:** anyone with the early access code shared in the [BYKI Community Group](/community) on WhatsApp.
+- **What you get:** you can order from 7 am, before ordering opens to everyone, at the same price and with the same limits as everyone.
+- **When:** from 7 am to 9 am on Friday 1 January 2027, Malaysia time. From 9 am, everyone can order, and no code is needed.
+- **Changes:** the code may change, or early access may be withdrawn, before it starts. If the code is shared outside the group during early access, we may replace it and share the new code in the group.
+
+Any other offer has its own terms, which we publish on this website before it starts.
 
 ## 11. Warranty and your statutory rights {#warranty}
 

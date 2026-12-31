@@ -2,7 +2,7 @@
 
 - **This website:** you can read every page without giving us personal data. There are no accounts, no analytics and no advertising cookies.
 - **Orders:** we use your name, mobile number, email address and delivery address to process, deliver and support your order.
-- **Payment:** you pay on our payment provider’s page. We never receive your banking password or card details.
+- **Payment:** you pay on our payment provider’s page or by bank transfer, as the checkout shows. We never receive your banking password or card details.
 - **The BYKI app:** your check results stay on your phone unless you choose to send them.
 - **Your data:** we do not sell your data or share it for advertising. We send promotional messages only if you ask for them.
 
@@ -14,18 +14,18 @@ To ask about your personal data, [contact us](/support#contact).
 
 ## Checkout and orders {#ordering}
 
-- **What we collect:** your name, mobile number, email address and delivery address, the items in your order, and the payment status and reference from our payment provider.
+- **What we collect:** your name, mobile number, email address and delivery address, the items in your order, the payment status and reference from our payment provider or our bank, and the type of device you ordered from (Android, iOS, computer or other).
 - **Why:** to process and deliver your order, send the emails your order needs, handle [warranty claims](/warranty#claim) and keep the records the law requires.
 - **Required:** yes. Without these details we cannot take your order.
-- **Who receives it:** our payment provider, LeanX, to process your payment; the courier, which needs your name, mobile number and address to deliver your parcel; the service that sends our emails; and the companies that run this website and our order database, Vercel and Neon.
+- **Who receives it:** our payment provider, LeanX, to process your payment if you pay on its page; the courier, which needs your name, mobile number and address to deliver your parcel; the service that sends our emails; our bank, if we refund you by bank transfer; and the companies that run this website and our order database, Vercel and Neon.
 - **Where it is stored:** our order database is in Singapore. Some of these companies process data outside Malaysia. We share with each of them only what it needs to do its part.
 - **How long we keep it:** if an order is never paid, we erase your personal details from it after 90 days. If you pay, we keep the order for seven years, for our tax and accounting records. The messages our payment provider sends us about a payment are deleted after 180 days.
 
-To stop misuse of the checkout, our server counts requests by a scrambled form of your internet address, never the address itself. These counts are deleted after one day. The scrambled address kept with an order is erased with your other details.
+To stop misuse of the checkout, our server counts requests by a scrambled form of your internet address, never the address itself. These counts are deleted after one day. The scrambled address kept with an order is erased with your other details. We also count order attempts by a scrambled form of your email address, and delete those counts after one day.
 
 ## Payment pages {#payment}
 
-You pay on the secure page of our payment provider, not on this website. The payment provider receives your name, email address and mobile number to process the payment. We never receive your banking password or card details.
+If you pay on our payment provider’s secure page, the payment provider receives your name, email address and mobile number to process the payment. If you pay by bank transfer, our bank statement shows us the transfer, which can include the payer’s name and the payment reference. Either way, you do not pay on this website, and we never receive your banking password or card details.
 
 A payment link can show your name and email address, so do not share it with anyone.
 
@@ -61,7 +61,7 @@ The company that hosts this website, Vercel, receives your internet address and 
 
 Your browser keeps some details on your own device:
 
-- **Checkout:** what you type in the checkout is kept in your browser for that tab only, so you do not lose it if you go back. It is cleared when your order is paid.
+- **Checkout:** what you type in the checkout is kept in your browser for that tab only, so you do not lose it if you go back. It is cleared when that tab shows your order as paid, or when you close the tab.
 - **Your last order:** after you place an order, your browser keeps its number and the link to its status page for that tab only, so you can find it again.
 - **Early access:** if you enter an early access code and we accept it, your browser keeps it for that tab only, until you close the tab.
 

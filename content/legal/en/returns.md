@@ -18,7 +18,7 @@ Before you buy, [check compatibility](/compatibility). If BYKI OBD does not conn
 
 ## 3. Changing your mind {#mind}
 
-Whether you can return BYKI OBD because you changed your mind, and on what conditions, will be set out here before sales open.
+We do not accept returns if you change your mind. Your rights in section 1, and your right to cancel before dispatch in section 4, are not affected.
 
 ## 4. Cancelling before dispatch {#cancel}
 

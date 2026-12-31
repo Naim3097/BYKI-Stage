@@ -14,7 +14,8 @@ import { fill } from '../lib/fill.js';
 // without this chunk; it is re-exported here so existing imports keep working.
 export { fill };
 
-const dev = () => Boolean(import.meta.env?.DEV);
+// C50 trim (BUILDS-1): the development messages test import.meta.env?.DEV in place, as Button.jsx does, so the
+// production build folds them away (a helper function kept every message in the shipped JS).
 
 /** True for https links to the hosts words may link to (Google Play, WhatsApp). */
 export function isAllowedExternal(href) {
@@ -43,7 +44,7 @@ export function inline(text) {
       else if (href.startsWith('mailto:') || href.startsWith('tel:')) out.push(<a key={`l${n++}`} href={href} className="link">{label}</a>);
       else if (isAllowedExternal(href)) out.push(<a key={`l${n++}`} href={href} className="link" rel="noopener noreferrer">{label}</a>);
       else {
-        if (dev()) console.error(`[Text] link refused (not a site path or an allowed host): ${href}`);
+        if (import.meta.env?.DEV) console.error(`[Text] link refused (not a site path or an allowed host): ${href}`);
         out.push(label);
       }
     }

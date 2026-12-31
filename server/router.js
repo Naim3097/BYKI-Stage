@@ -25,6 +25,9 @@ import { listOrders, orderDetail, orderAction } from './admin/orders.js';
 import { getStore, postStore } from './admin/store.js';
 import { health } from './admin/health.js';
 import { exportCsv } from './admin/export.js';
+import { runChecks } from './admin/checks.js';
+import { packingSlips } from './admin/slips.js';
+import { summary } from './admin/summary.js';
 import { requireCron, reconcile, daily } from './cron/jobs.js';
 
 const STORE_CACHE = 'public, max-age=0, s-maxage=15, stale-while-revalidate=15';
@@ -173,13 +176,30 @@ async function adminHealth(ctx, request, url) {
   return json(200, await health(ctx, url));
 }
 
+// The payment checks from the admin page (plan build P0-B): a write, so Origin and X-Action-Id as for the Store.
+async function adminRunChecks(ctx, request) {
+  const auth = await requireAdmin(ctx, request, { write: true });
+  await jsonBody(request, SMALL_BODY_MAX);
+  return json(200, await runChecks(ctx, auth));
+}
+
+async function adminSlips(ctx, request, url) {
+  await requireAdmin(ctx, request);
+  return json(200, await packingSlips(ctx, url));
+}
+
+async function adminSummary(ctx, request) {
+  await requireAdmin(ctx, request);
+  return json(200, await summary(ctx));
+}
+
 // ---- Retired V10 endpoints (07-tech-foundation.md §11.2) -----------------------------
 
 async function gone() {
   return json(410, { error: 'gone' });
 }
 
-const ACTIONS = 'mark-paid|mark-shipped|correct-details|cancel|refund|resolve|recheck|resend-email';
+const ACTIONS = 'mark-paid|mark-shipped|correct-details|cancel|refund|resolve|recheck|resend-email|note';
 
 export const ROUTES = [
   { name: '/api/store', pattern: /^\/api\/store$/, methods: { GET: getStoreRoute } },
@@ -197,6 +217,9 @@ export const ROUTES = [
   { name: '/api/admin/export.csv', admin: true, pattern: /^\/api\/admin\/export\.csv$/, methods: { GET: adminExport } },
   { name: '/api/admin/store', admin: true, pattern: /^\/api\/admin\/store$/, methods: { GET: adminStoreGet, POST: adminStorePost } },
   { name: '/api/admin/health', admin: true, pattern: /^\/api\/admin\/health$/, methods: { GET: adminHealth } },
+  { name: '/api/admin/run-checks', admin: true, pattern: /^\/api\/admin\/run-checks$/, methods: { POST: adminRunChecks } },
+  { name: '/api/admin/slips', admin: true, pattern: /^\/api\/admin\/slips$/, methods: { GET: adminSlips } },
+  { name: '/api/admin/summary', admin: true, pattern: /^\/api\/admin\/summary$/, methods: { GET: adminSummary } },
   { name: 'retired', pattern: /^\/api\/(analyze|dtc\/lookup|engine\/meta)$/, any: gone },
 ];
 

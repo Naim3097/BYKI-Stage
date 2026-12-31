@@ -96,3 +96,36 @@ test('daily alerts the owner once a day when a rule fails while COMMERCE_MODE is
   assert.match(alerts[0].text, /email/);
   assert.deepEqual(alerts[0].to, ['owner@example.test']);
 });
+
+test('the storefront sweep frees a failed hold behind LeanX bills that may still be paid', async (tt) => {
+  const lx = fakeLeanx();
+  const t = await makeApp({ env: LEANX_ENV, fetch: lx.fetch, sellLimit: 4 });
+  tt.after(t.cleanup);
+  const open = [];
+  for (const n of [1, 2, 3]) {
+    const r = await t.call('POST', '/api/orders', { body: orderBody({ customer: { email: `lx${n}@example.test` } }), key: true });
+    assert.equal(r.status, 201, r.text);
+    open.push(r.json.orderNo);
+  }
+  t.clock.advance(60_000); // the failed order falls due after the three LeanX orders
+  lx.mode.create = 'http_500';
+  const failed = await t.call('POST', '/api/orders', { body: orderBody({ customer: { email: 'lx4@example.test' } }), key: true });
+  assert.equal(failed.status, 502);
+  const stock = async () => (await t.admin('GET', '/api/admin/store')).json.stock;
+  const order = async (no) => (await t.admin('GET', `/api/admin/orders/${no}`)).json.order;
+  assert.equal((await stock()).reserved, 4);
+  assert.equal((await order(failed.json.orderNo)).payments[0].status, 'error');
+
+  t.clock.advance(31 * 60_000); // past every expiry, all four units reserved
+  const before = lx.statusCalls().length;
+  const s = await t.call('GET', '/api/store');
+  assert.equal(s.status, 200);
+  assert.equal(lx.statusCalls().length, before, 'the sweep asks LeanX nothing');
+  assert.equal((await order(failed.json.orderNo)).status, 'expired');
+  assert.equal((await stock()).reserved, 3);
+  for (const no of open) {
+    const o = await order(no);
+    assert.equal(o.status, 'pending_payment', no);
+    assert.equal(o.payments[0].status, 'pending', no);
+  }
+});

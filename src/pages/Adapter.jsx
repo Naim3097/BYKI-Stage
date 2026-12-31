@@ -2,8 +2,13 @@
 // key screen direction/final/product.html). Owner: the adapter page builder.
 //
 // Sections in the key screen's order (ruling C7): the hero (#overview), the chapter row, Buy (#order),
-// What you get (#box), What BYKI reads (#reads), Will it work with my car (#fitting), Why buy BYKI OBD,
-// Specifications, Warranty, Questions, then the phone's next-action bar.
+// What BYKI reads (#reads), Will it work with my car (#fitting), Why buy BYKI OBD, Specifications, Warranty,
+// Questions, then the phone's next-action bar.
+// - R1+ (plan §4.2): #box is gone. Its rows live in the purchase section (BUY's "In the box: {fact:adapter.box}."
+//   line, in every state) and in the sections below; the alias sends /adapter#box to #order. #reads holds the
+//   ledger's content: the scope, the four systems of a check and what BYKI does not read, as rows with status dots
+//   in the surface's ink roles. #questions: at most 6, each answer at most 40 words; #iphone is the iPhone answer.
+//   Word cuts toward 430 words (head 45, #reads 70, #specifications 60 with no lead, #questions 90).
 // - #lights stays out until the owner confirms the retail unit's lights (Q7; 06 A3), and so does its chapter.
 // - The buy module renders every commerce state; this page gives it its section, id and surface (contracts §6).
 // - Device pictures come only through src/data/media.js (ruling 18: no render note).
@@ -37,11 +42,14 @@ import { site } from '../site.config.js';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
 
-/** Old fragments this page still answers to (03 §3.2; ruling C7): care moved to the Guide. */
-export const aliases = { care: '/guide#care' };
+/** Old fragments this page still answers to (03 §3.2; ruling C7): care moved to the Guide, box to the purchase section. */
+export const aliases = { care: '/guide#care', box: '/adapter#order' };
 
-/** The questions, in 03b §6.2's order. The open-only ones (delivery, payment, refund) wait for the store. */
-const QUESTIONS = ['car', 'phones', 'iphone', 'free', 'warranty', 'carWarranty', 'parked'];
+/**
+ * The questions, in 03b §6.2's order, at most 6 (plan §4.2). The open-only ones (delivery, payment, refund) wait for
+ * the store; the warranty claim is #warranty's own link.
+ */
+const QUESTIONS = ['car', 'phones', 'iphone', 'free', 'carWarranty', 'parked'];
 
 /** A words line that may hold a link or **strong**, or null when its fact is empty. */
 const rich = (text) => (text ? <Text text={text} /> : null);
@@ -67,6 +75,7 @@ export default function Adapter() {
   const faq = QUESTIONS.map((key) => {
     const item = w.faq[key];
     return {
+      id: key === 'iphone' ? 'iphone' : undefined, // the #iphone anchor (plan §4.2; contracts 14.3)
       q: item.q,
       a: (
         <>
@@ -99,28 +108,18 @@ export default function Adapter() {
         <BuyModule variant="full" />
       </Chapter>
 
-      <Chapter id="box" surface="stage" end labelledBy="box-h">
-        <Ledger
-          a={<h2 className="t-head" id="box-h">{w.box.title}</h2>}
-          b={(
-            <Rows labelledBy="box-h">
-              {w.box.rows.filter((r) => r.desc).map((r) => (
-                <Row key={r.title} big title={r.title} desc={rich(r.desc)} />
-              ))}
-            </Rows>
-          )}
-        />
-      </Chapter>
-
+      {/* What BYKI reads (R1+): the scope, the four systems of a check, then what it does not read. Dots use the
+          surface's roles, so on paper they are the ink tokens. */}
       <Chapter id="reads" surface="paper" labelledBy="reads-h">
         <h2 className="t-head" id="reads-h">{w.reads.title}</h2>
+        <Text as="p" className="u-t2 sec__lead" text={w.reads.lead} />
         <Ledger
           className="sec__body"
           a={(
             <>
               <h3 className="t-sub reads__h3" id="reads-yes">{w.reads.yesTitle}</h3>
               <Rows labelledBy="reads-yes">
-                {w.reads.yes.filter(Boolean).map((t) => <DotRow key={t} tone="ok">{t}</DotRow>)}
+                {w.reads.yes.filter(Boolean).map((t) => <DotRow key={t} tone="ok"><Text text={t} /></DotRow>)}
               </Rows>
             </>
           )}
@@ -184,7 +183,6 @@ export default function Adapter() {
       <Chapter id="specifications" surface="paper" labelledBy="spec-h">
         <div className="spec-col">
           <h2 className="t-head" id="spec-h">{w.spec.title}</h2>
-          <Text as="p" className="u-t2 sec__lead" text={w.spec.lead} />
           <Spec className="sec__body" rows={w.spec.rows.map((r) => ({ id: r.k, k: r.k, v: r.v, note: rich(r.note) }))} />
         </div>
       </Chapter>

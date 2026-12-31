@@ -9,7 +9,6 @@
 // with the sample data. M8: the needle travels from the scale's start to 88 °C once, when it enters the view
 // (1,000 ms, transform only). Its CSS already shows the reading, so no script and reduced motion show 88 °C.
 import { useRef } from 'react';
-import { Readout } from '../../components/Readout.jsx';
 import { Status } from '../../components/Rows.jsx';
 import { useNeedle } from '../../lib/useMotion.js';
 
@@ -25,9 +24,12 @@ export function Ruler({ label, figure, unit, state, caption }) {
   useNeedle(needle, 'translateX(-100%)', 'translateX(0%)');
   return (
     <figure className="ruler marks">
-      <Readout xl className="ruler__ro" label={label} figure={figure} unit={unit}>
+      {/* Readout's markup for an XL readout (src/components/Readout.jsx), written here so the page loads no Readout chunk (R1+, C50). */}
+      <div className="ro ro--xl ruler__ro">
+        <p className="ro__label">{label}</p>
+        <p className="ro__fig">{figure}<span className="ro__unit">{unit}</span></p>
         <Status tone="ok" className="ruler__state">{state}</Status>
-      </Readout>
+      </div>
       <div className="scale" aria-hidden="true">
         <span className="scale__track" />
         <svg className="scale__ticks" viewBox="0 0 80 26" preserveAspectRatio="none" focusable="false">

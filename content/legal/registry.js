@@ -40,34 +40,52 @@
 //   - returns: the owner's answers on change-of-mind returns and a compatibility refund (Q16);
 //   - shipping: zones (Labuan), fees, dispatch days and courier (Q13);
 //   - accessibility (ruling C9): published only once a support contact is set; its known limits re-checked.
+//
+// Version 1.0 of warranty, privacy, terms, shipping and returns: the owner's approval, Thursday 31 December 2026.
+// At about 13:10 MYT, told that the store and the 7:00 early access could not open until these five policies
+// were approved in writing, the owner answered "Brother, just make it accessable.": open on Friday without
+// waiting for the lawyer. Under the rule above (a page is published on the owner's written approval of its
+// text; ruling C2), that is the owner's approval of the five, in both languages, for the launch: the 30 December
+// drafts with the platform, price and payment lines of docs/revamp/build/legal-platform-lines.md, the privacy
+// notice's lines on the device type and the count by email address, the terms' line on replacing a leaked
+// early access code, and returns section 3 with no change-of-mind returns (the owner's answer at about 13:20:
+// "No change-of-mind").
+// The lawyer reviews the five later; any change the lawyer asks for becomes a new version with its own
+// effective date and change entry. Effective 1 January 2027, the day sales start. accessibility and
+// promotion_launch stay unpublished.
 export const legal = {
   warranty: {
-    published: true, version: '0.1', approval: 'pending', effective: null,
+    published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
     changes: [
+      { version: '1.0', date: '2027-01-01', summary: { en: 'First version in force.', ms: 'Versi pertama yang berkuat kuasa.' } },
       { version: '0.1', date: '2026-12-30', summary: { en: 'First version: our promise and how to claim.', ms: 'Versi pertama: janji kami dan cara membuat tuntutan.' } },
     ],
   },
   privacy: {
-    published: false, version: '0.1', approval: 'pending', effective: null,
+    published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
     changes: [
+      { version: '1.0', date: '2027-01-01', summary: { en: 'First version in force.', ms: 'Versi pertama yang berkuat kuasa.' } },
       { version: '0.1', date: '2026-12-30', summary: { en: 'Draft for review, covering orders, payment, emails and the BYKI Community Group.', ms: 'Draf untuk semakan, merangkumi pesanan, pembayaran, e-mel dan Kumpulan Komuniti BYKI.' } },
     ],
   },
   terms: {
-    published: false, version: '0.1', approval: 'pending', effective: null,
+    published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
     changes: [
+      { version: '1.0', date: '2027-01-01', summary: { en: 'First version in force.', ms: 'Versi pertama yang berkuat kuasa.' } },
       { version: '0.1', date: '2026-12-30', summary: { en: 'Draft for review.', ms: 'Draf untuk semakan.' } },
     ],
   },
   shipping: {
-    published: false, version: '0.1', approval: 'pending', effective: null,
+    published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
     changes: [
+      { version: '1.0', date: '2027-01-01', summary: { en: 'First version in force.', ms: 'Versi pertama yang berkuat kuasa.' } },
       { version: '0.1', date: '2026-12-30', summary: { en: 'Draft for review.', ms: 'Draf untuk semakan.' } },
     ],
   },
   returns: {
-    published: false, version: '0.1', approval: 'pending', effective: null,
+    published: true, version: '1.0', approval: 'approved', effective: '2027-01-01',
     changes: [
+      { version: '1.0', date: '2027-01-01', summary: { en: 'First version in force.', ms: 'Versi pertama yang berkuat kuasa.' } },
       { version: '0.1', date: '2026-12-30', summary: { en: 'Draft for review.', ms: 'Draf untuk semakan.' } },
     ],
   },

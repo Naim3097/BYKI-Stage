@@ -8,7 +8,7 @@
 export default {
   meta: {
     title: 'Pembayaran | BYKI',
-    description: 'Halaman pembayaran BYKI OBD. Apabila pesanan dibuka, anda menyemak pesanan, mengisi butiran penghantaran dan membayar di halaman penyedia pembayaran.', // [NR]
+    description: 'Halaman pembayaran BYKI OBD. Apabila pesanan dibuka, anda menyemak pesanan, mengisi butiran penghantaran dan membayar.', // [NR] R1 (ORCH-to-BUY): true for LeanX and for bank transfer
     ogAlt: 'BYKI. Kereta anda ada suara. Anak panah cahaya hijau di atas latar hitam.', // [NR]
     updated: '2026-12-29',
   },
@@ -160,7 +160,7 @@ export default {
     },
     network: {
       heading: 'Kami tidak dapat menghubungi BYKI', // [NR]
-      text: 'Semak sambungan anda dan cuba lagi. Jika anda sudah menekan Bayar, anda tidak akan dikenakan bayaran dua kali.', // [NR]
+      text: 'Semak sambungan anda dan cuba lagi. Cubaan semula dengan butiran yang sama tidak membuat pesanan kedua.', // [NR] R1 (ORCH-to-BUY): true for both methods
     },
     other: {
       heading: 'Ada masalah di pihak kami', // [NR] [new]
@@ -190,7 +190,7 @@ export default {
     },
     soldOut: {
       heading: 'Habis dijual',
-      text: 'BYKI OBD habis dijual buat masa ini. Harga dan butang Beli akan dipaparkan semula di sini apabila stok baharu tiba.', // [NR]
+      text: 'BYKI OBD habis dijual buat masa ini.', // [NR] R1: no restock is promised
     },
     allReserved: {
       heading: 'Semua unit sedang dalam proses pembayaran', // [NR] [new]

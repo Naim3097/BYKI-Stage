@@ -38,6 +38,9 @@
   .buy--stage .buy__slot { min-block-size: 11rem; }   /* the XL readout */
   .buy[data-store="closed"] .buy__slot { display: none; }   /* closed never changes on the page: no room held */
   .buy__why { font-weight: 600; color: var(--t1); }
+  /* V-01: a press on the locked control moves focus to the reason line. The ring shows on any focus, as the error
+     summary's does (components.css .errsum:focus), so a tap or a click shows it too, not only the keyboard. */
+  .buy__why:focus { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
   .buy__lock.btn[aria-disabled="true"] { border-color: var(--lock); color: var(--t1); }   /* full contrast, never greyed (plan 3.1 rule 4) */
   /* The lock glyph: the brand-mark path (plan 3.0), its six points as a polygon. Decorative: no text, so never read. */
   .buy__lock::before {

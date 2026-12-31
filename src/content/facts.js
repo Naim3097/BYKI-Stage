@@ -122,8 +122,8 @@ export const facts = {
   'app.platforms': {
     en: 'Android phones and iPhone',
     ms: 'iPhone dan telefon Android', // [NR] Malay editor, R1 (31 December): "iPhone" first, so a table cell that holds only this fact no longer starts in lower case
-    source: 'Owner brief, 30 December 2026, item 1 ("iOS is ready as well"); ruling C37; plan §2.8 case 1 (both apps can be installed), the default until the owner answers input 3. Malay [NR]',
-    status: P, checked: D31, shown: 'The requirement block "Works with {fact:app.platforms}.": the purchase section, checkout, the checker, the App page and How It Works',
+    source: 'Owner input 3, answered "Yes, both" at about 09:31 on 31 December 2026: both apps can be installed at launch (plan §2.8 case 1). Owner brief, 30 December 2026, item 1 ("iOS is ready as well"); ruling C37. Malay [NR]',
+    status: C, checked: D31, shown: 'The requirement block "Works with {fact:app.platforms}.": the purchase section, checkout, the checker, the App page and How It Works',
   },
   'app.android': {
     ...ANDROID,
@@ -148,8 +148,8 @@ export const facts = {
   'app.iphone': {
     en: 'The BYKI app also works on iPhone.',
     ms: 'Aplikasi BYKI juga boleh digunakan pada iPhone.',
-    source: 'Ruling C37 (owner brief, 30 December 2026: "iOS is ready as well"); plan §2.8 case 1. Replaces the Android-only line of en.js:352. Malay [NR]',
-    status: P, checked: D31,
+    source: 'Owner input 3, answered "Yes, both" at about 09:31 on 31 December 2026 (plan §2.8 case 1). Ruling C37 (owner brief, 30 December 2026: "iOS is ready as well"). Replaces the Android-only line of en.js:352. Malay [NR]',
+    status: C, checked: D31,
     shown: 'Beside the phone requirement in lines not yet rewritten (R1 only). With one store, the line of plan §2.8',
   },
   'app.languages': { en: 'English and Bahasa Malaysia', ms: 'Bahasa Inggeris dan Bahasa Malaysia', source: 'en.js:324', status: C, checked: D, shown: 'Everywhere' },

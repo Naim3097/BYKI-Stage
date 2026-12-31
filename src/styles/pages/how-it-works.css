@@ -68,29 +68,73 @@
   }
 
   /* ---------------------------------------------------------------- The adapter (#port) and the link to the phone
-     One lit object per view (02 §7.3; ruling C22): the lit pins, the waves (W1) and the sedan (W2) never share a
-     view. Below 1024 px the link step has no picture (02 §11.1: the waves are desktop only), so the lazy waves
-     are never laid out or fetched there. From 1024 px the link step and the check are staggered takes: the words
-     in the text column (8 to 12), the picture a row lower in the proof column (1 to 6), --section apart. The
-     words of each step then stand between one lit object and the next: their midpoints are more than a view
-     apart at 1024 x 768, 1280 x 800 and 1440 x 900 under the header and the sticky row. */
+     The link (R1+, Concept B "The voice"): the words, then K1, a strip of the signal waves and the phone with the
+     checking screen. The words stand between the lit pins and K1 (ruling C22). Phones and tablets: stacked and
+     centred. From 1024 px one row: K1 on the left (about 420 px, cropped to the adapter), the waves as a ribbon
+     at the adapter's band, the phone on the right. The pictures are the existing files, cropped with object-fit
+     and faded into the stage with masks: nothing is redrawn. The chapter's lower padding grows by the 56 px that
+     #check's raised phone crosses into it (C59). */
   .p-how-it-works .hiw-port .port__svg { max-inline-size: 34rem; }
+  .p-how-it-works .hiw-adapter { padding-block-end: calc(var(--section) + 3.5rem); }
   .p-how-it-works .hiw-link { margin-block-start: var(--take); }
-  .p-how-it-works .hiw-link > .grid__proof { display: none; }
-  .p-how-it-works .hiw-waves img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .p-how-it-works .hiw-link__words { max-inline-size: 40rem; }
+  .p-how-it-works .voice { display: grid; justify-items: center; margin: var(--space-6) 0 0; }
+  .p-how-it-works .voice__k1 { inline-size: min(100%, 17.5rem); }
+  .p-how-it-works .voice__k1 img {
+    inline-size: 100%; aspect-ratio: 1; object-fit: cover; object-position: 100% 50%;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 92%, transparent), linear-gradient(transparent, #000 14%, #000 80%, transparent);
+    mask-composite: intersect;
+  }
+  .p-how-it-works .voice__waves { inline-size: 100%; margin-block: calc(-1 * var(--space-5)) var(--space-2); }
+  .p-how-it-works .voice__waves img {
+    inline-size: 100%; aspect-ratio: 5 / 1; object-fit: cover; object-position: 50% 50%;
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 30%, #000 70%, transparent);
+    mask-composite: intersect;
+  }
+  .p-how-it-works .voice__phone { display: grid; justify-items: center; gap: var(--space-5); text-align: center; --pf-w: 12.5rem; }
+  .p-how-it-works .voice__works { max-inline-size: 15rem; color: var(--t2); }
+  .p-how-it-works .hiw-note { margin-block-start: var(--space-6); text-align: center; font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
   @media (min-width: 64rem) {
-    .p-how-it-works .hiw-link > .grid__proof { display: block; }
-    .p-how-it-works .hiw-stagger { row-gap: var(--section); }
-    .p-how-it-works .hiw-stagger > .grid__text { grid-row: 1; }
-    .p-how-it-works .hiw-stagger > .grid__proof { grid-row: 2; }
+    .p-how-it-works .voice { grid-template-columns: 26rem minmax(0, 1fr) auto; align-items: center; justify-items: stretch; }
+    .p-how-it-works .voice__k1 { inline-size: 100%; }
+    .p-how-it-works .voice__waves { position: relative; inset-block-start: 3rem; margin: 0 -3rem; }
+    .p-how-it-works .voice__waves img { aspect-ratio: 3 / 1; }
+    .p-how-it-works .voice__phone { --pf-w: 13.75rem; }
+    .p-how-it-works .voice__works { max-inline-size: 13.75rem; }
+    .p-how-it-works .voice .hiw-note { grid-column: 1 / -1; justify-self: end; }
   }
 
-  /* ---------------------------------------------------------------- The check (#check): the sedan, scope as light on
-     a subject (06 §3.5 W2). A 2:1 box without its empty top below 1024 px, 16:9 under the words from 1024 px.
-     Then, on paper, what BYKI reads: the four systems as hairline rows. */
-  .p-how-it-works .hiw-sedan img { inline-size: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 100%; }
+  /* ---------------------------------------------------------------- The check (#check, P3 on paper)
+     Three phones in time order, the outer two turned to face the middle one, which stands 48 px higher and
+     crosses the stage's lower edge by 56 px (C59: the chapter's top padding is --section). One callout under
+     each phone, the note once. Below 768 px a P2 pair: results in front (turned -12 degrees), results-open
+     behind (+8, 85%, up and right, one stop darker), checking left out (the link shows it just above), and the
+     callouts under the pair. Then, on paper, what BYKI reads: the four systems as hairline rows. */
+  /* The phones' floors reach past the outer phones: clipped at the page's sides only (the raised phone still crosses up). */
+  .p-how-it-works .hiw-checks { overflow-x: clip; }
+  .p-how-it-works .hiw-check > .grid__proof { position: relative; margin-block-start: calc(-1 * var(--section) - 3.5rem); }
+  .p-how-it-works .fan { margin: 0; }
+  .p-how-it-works .fan__phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; align-items: start; }
+  .p-how-it-works .fan__p { --pf-w: min(88%, 13.5rem); }
+  .p-how-it-works .fan__p--1,
+  .p-how-it-works .fan__p--3 { margin-block-start: 3rem; }
+  .p-how-it-works .fan__p--2 { z-index: 1; }
+  .p-how-it-works .fan__calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); margin-block-start: var(--space-7); text-align: center; }
+  .p-how-it-works .fan__calls li { justify-self: center; max-inline-size: 13rem; font-weight: 600; line-height: 1.35; }
+  @media (max-width: 47.99rem) {
+    .p-how-it-works .fan__phones { grid-template-columns: minmax(0, 1fr); }
+    .p-how-it-works .fan__p--1 { display: none; }
+    .p-how-it-works .fan__p--2,
+    .p-how-it-works .fan__p--3 { grid-area: 1 / 1; }
+    .p-how-it-works .fan__p--2 { --pf-w: 12.5rem; --pf-r: -12deg; justify-self: start; margin-block-start: 4.5rem; margin-inline-start: 4%; }
+    .p-how-it-works .fan__p--3 { --pf-w: 10.625rem; --pf-r: 8deg; justify-self: end; margin-block-start: 0; filter: brightness(0.82); }
+    .p-how-it-works .fan__calls { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); margin-block-start: var(--space-6); text-align: start; }
+    .p-how-it-works .fan__calls li { justify-self: start; max-inline-size: none; }
+    .p-how-it-works .fan .hiw-note { text-align: start; }
+  }
   @media (min-width: 64rem) {
-    .p-how-it-works .hiw-sedan img { aspect-ratio: 16 / 9; }
+    .p-how-it-works .hiw-check > .grid__proof { grid-column: 1 / span 7; }
+    .p-how-it-works .hiw-check > .grid__text { grid-column: 9 / span 4; }
   }
 
   /* ---------------------------------------------------------------- The results (#results) */

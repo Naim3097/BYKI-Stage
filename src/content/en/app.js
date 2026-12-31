@@ -24,26 +24,29 @@ export default {
     updated: '2026-12-31',
   },
 
-  // 1. Head. The Play button only once site.playStore is set; "soon" only while it is empty (03 §5.2).
+  // 1. Head (R1+, plan §4.3): the H1, one line, the store links, the demo, then one phone with results-open and
+  // the app.screens note. The store links (R1.1): the App Store badge once site.appStore is set, the Google Play
+  // link once site.playStore is set, each on its own; ruling C55's store line only while neither is set.
   head: {
     title: 'The BYKI app', // plan §4.3: the H1 names no platform; the phones come from {fact:app.platforms} below
-    lead: 'The BYKI app works with the BYKI OBD adapter to read your car’s fault codes and engine data. It explains what it finds in plain language, in {fact:app.languages}. {fact:app.price}',
-    // [new] C37's first requirement line, then 03 §4.7: the adapter is required, stated in the first screen. The
-    // Android and iPhone lines are rows of #specifications (the iPhone row hides while app.ios is empty).
-    req: 'Works with {fact:app.platforms}. You need the [BYKI OBD adapter](/adapter).',
-    play: 'Get it on Google Play',
-    // Ruling C55's store line, shown only while site.playStore is empty: an action, never "soon" alone.
-    soon: 'The BYKI app is coming to Google Play and the App Store.',
+    // Plan §4.3's line: the platforms only through the fact (C37), "free, with nothing locked" as app.price says, and
+    // 03 §4.7's adapter requirement in the first screen. The Android and iPhone lines are rows of #specifications.
+    lead: 'For {fact:app.platforms}. Free, with nothing locked. Works with the [BYKI OBD adapter](/adapter).',
+    // Ruling C55's store line, shown only while neither store link is set: an action, never "soon" alone. R1+: the
+    // H1 above names the app.
+    soon: 'Coming to Google Play and the App Store.',
     updates: 'Join the [BYKI Community](/community) to hear first.', // ruling C55 (C29: interest goes to the community until launch)
-    guide: 'Read the user guide',
   },
 
+  // StoreLinks' words (badges.md §4): the App Store badge's own words (its alt) and the Google Play link's text.
+  stores: { appStore: 'Download on the App Store', playStore: 'Google Play' },
+
   // 2. Try the app without an adapter (03b §6.5 row 2, P, Q8). gate is never shown: the section renders only
-  // while the provisional fact app.sample is set, so the owner's go-live list covers it.
+  // while the provisional fact app.sample is set, so the owner's go-live list covers it. R1+ words; Bykie waits for R2.
   sample: {
     gate: '{fact:app.sample}',
     title: 'Try the app without an adapter',
-    text: 'No adapter yet? The app has a sample car with sample data, so you can see every screen first.',
+    text: 'A sample car shows you every screen first.',
   },
 
   // The screens (ruling C23): eight design images, four per language. Alt prefix from 06 A13; caption app.screens.
@@ -56,37 +59,29 @@ export default {
     other: 'Design image of the BYKI app: the Check Results screen in Bahasa Malaysia',
   },
 
-  // 3 to 12. The tour, in the order you use the app. Each feature: its name in the app (the H2), what it is,
-  // how it works, and its facts as label and value rows.
+  // 3 to 12. The tour, in the order you use the app. Each feature: its name in the app (the H2), what it is and
+  // its facts as label and value rows. R1+ word cuts (plan §4.3, toward 480 words): the how-it-works paragraphs
+  // went (each screen shows them), and so did the rows that repeat another section; every honesty line stays.
   check: {
     title: 'Check my car',
     lead: 'A full check of fault codes, cooling, battery and fuel.',
-    text: 'Tap Check my car. BYKI first reads the fault codes stored in your car, then monitors the engine. You can see each system as it is checked.',
     facts: [
       { k: 'Time', v: 'A check takes {fact:check.time}.' },
-      { k: 'Reads', v: 'Fault codes and the check-engine light status' }, // 03b §6.5 row 3 (launch fixes §14)
-      { k: 'Checks', v: 'Cooling, battery and fuel: {fact:check.count} in total' },
       { k: 'Engine off', v: '{fact:check.engineOff}' },
     ],
   },
   results: {
     title: 'Check Results',
-    lead: 'Results for engine, cooling, battery and fuel.',
-    text: 'The results screen lists each system with its status. Tap a system to see the reading behind the result and the normal range for that reading.',
     facts: [
-      { k: 'Normal', v: 'Shown with a green dot. No action is needed.' },
-      { k: 'Needs a look', v: 'Moved to the top of the list and opened for you' },
+      { k: 'Normal', v: 'No action is needed.' },
+      { k: 'Needs a look', v: 'Shown first, and opened for you' },
       { k: 'Not checked', v: '{fact:check.notChecked}' },
     ],
   },
   codes: {
     title: 'Fault codes',
     lead: 'Fault code meanings, symptoms and causes.',
-    text: 'Tap a fault code to see what it means, the symptoms you may notice, the common causes and how soon you should act.', // 03b §6.5 row 5: without "on your make of car"
     facts: [
-      { k: 'Confirmed', v: 'The car has detected the fault enough times to be sure' },
-      { k: 'Pending', v: 'Detected once. It may become confirmed.' },
-      { k: 'Permanent', v: 'Stays until the car passes its own tests.', note: 'A scanner cannot clear it.' },
       { k: 'Clear codes', v: '{fact:codes.clear}' },
     ],
     limit: '{fact:codes.limit}',
@@ -95,30 +90,24 @@ export default {
   live: {
     title: 'Live Data',
     lead: 'Engine readings shown against their normal range.',
-    text: 'Live Data helps you answer common questions: is the engine at the right temperature, is the battery charging, is the fuel mixture correct. Tap a reading to see a graph of its last two minutes.',
     facts: [
-      { k: 'Top of the page', v: 'Any reading that is outside its normal range' },
-      { k: 'Reading details', v: 'What the reading is, its normal range, and what high or low values mean' },
-      { k: 'All readings', v: '{fact:live.readings}' }, // 03b §6.5 row 6: no count
+      { k: 'At the top', v: 'Any reading outside its normal range' },
+      { k: 'Tap a reading', v: 'A graph of its last two minutes' },
     ],
   },
   drive: {
     title: 'Drive Mode',
-    lead: 'A display for use while driving.',
-    text: 'Drive Mode shows speed, engine load and coolant temperature in large type. It also shows your driving style as Eco, Normal or Power.',
+    lead: 'Speed, engine load and coolant temperature in large type.',
     facts: [
-      { k: 'Trip', v: 'Distance, time and share of Eco driving' },
-      { k: 'Screen', v: 'Can stay on while you drive' },
+      { k: 'Driving style', v: 'Eco, Normal or Power' },
     ],
     note: 'Mount your phone and keep your eyes on the road.',
   },
   ask: {
     title: 'Ask a mechanic',
     lead: 'Send your results to a mechanic on WhatsApp.',
-    text: 'Type your question and attach your check. BYKI opens WhatsApp with the message ready.',
     facts: [
-      { k: 'What is sent', v: 'Your question, your name, and your check results if you attach them' },
-      { k: 'Before sending', v: 'You can read the whole message' },
+      { k: 'What is sent', v: 'Your question, your name, and your check if you attach it' },
       { k: 'Sending', v: '{fact:ask.send}' },
       { k: 'Cost', v: '{fact:ask.free}' }, // [new] hidden until the owner confirms ask.free (ruling C5; 03b §6.5 row 8)
       { k: 'Your details', v: '{fact:ask.details}' }, // [new] label
@@ -127,16 +116,13 @@ export default {
   service: {
     title: 'Service and History',
     lead: 'Service reminder and check history.',
-    text: 'Enter the date and odometer reading of your last service, and BYKI counts down to the next one. Every completed check is saved so you can open it again later.',
     facts: [
       { k: 'Service interval', v: '{fact:service.interval}' },
-      { k: 'History', v: 'Each check with its fault codes, readings and date' },
     ],
   },
   language: {
     title: 'Languages',
     lead: 'Available in {fact:app.languages}.',
-    text: 'You can change the language in Settings at any time.',
     facts: [
       { k: 'Fault codes', v: '{fact:app.bmCodes}' },
     ],
@@ -146,57 +132,47 @@ export default {
     lead: '{fact:app.storage}.',
     facts: [
       { k: 'Account', v: '{fact:app.account}' }, // hidden until the owner confirms app.account (ruling C5)
-      { k: 'Sharing', v: 'Only what you choose to send on WhatsApp' },
       { k: 'Deleting', v: '{fact:app.delete}' },
     ],
     link: 'Privacy policy', // shown once /privacy is published
   },
 
-  // 13. Specifications (03b §6.5 row 13): no protocols row, no freeze frame, no counts.
+  // 13. Specifications (03b §6.5 row 13): no protocols row, no freeze frame, no counts. R1+: no lead (the Not checked
+  // line is #results'), and no row that repeats the head (price, adapter) or a feature (languages, readings, checks).
   spec: {
     title: 'BYKI app specifications',
-    lead: 'The readings available depend on what your car reports. Anything your car does not report is shown as Not checked.',
     rows: [
       // C37's requirement block as rows, labelled as on /compatibility: the iPhone row hides while app.ios is
       // empty (owner input 9).
       { k: 'Works with', v: '{fact:app.platforms}' },
       { k: 'Android', v: '{fact:app.android}' },
       { k: 'iPhone', v: '{fact:app.ios}' },
-      { k: 'Languages', v: '{fact:app.languages}' },
       // C37's neutral permission line (plan §4.3): no button label, because the iPhone's prompt may not say "Allow".
       { k: 'Connection', v: 'Bluetooth Low Energy', note: 'The first time you connect, allow BYKI to find the adapter when your phone asks.' },
-      { k: 'Adapter', v: '[BYKI OBD](/adapter)' },
       { k: 'Fault codes', v: '{fact:codes.types}', note: 'Check-engine light status · Clear codes' },
-      { k: 'Code library', v: '{fact:codes.library}' },
-      { k: 'Readings', v: '{fact:live.readings}' },
-      { k: 'Engine checks', v: 'Cooling, battery and fuel: {fact:check.count} in total' },
-      { k: 'Units', v: 'km/h, °C, km, V' },
       { k: 'Account', v: '{fact:app.account}' },
       { k: 'Internet', v: '{fact:app.offline}' },
-      { k: 'Price', v: '{fact:app.price}' },
     ],
   },
 
-  // 14. What BYKI reads and what it does not (03b §6.1 section 7 patches; the self-tests line is gated).
+  // 14. What BYKI reads and what it does not (03b §6.1 section 7 patches). R1+ words: the car types are /adapter's and
+  // /compatibility's line, the readings #live's.
   scope: {
-    title: 'What BYKI reads and what it does not',
+    title: 'What BYKI reads',
     yesTitle: 'BYKI reads',
     yes: [
-      'The engine and emissions systems of petrol OBD2 cars',
-      'Confirmed, pending and permanent fault codes',
-      'The live readings your car reports',
+      'The engine and emissions systems of petrol OBD2 cars', // the code types are a row of #specifications
     ],
     noTitle: 'BYKI does not read',
     no: [
       '{fact:scope.notRead}',
       'Coding, programming and service resets',
-      'Diesel cars, plug-in hybrids and fully electric cars',
     ],
   },
 
-  // The Play band (02 §12): only once site.playStore is set.
+  // The store band (02 §12): only once a store link is set, with the links that are set (R1.1).
   band: {
-    line: 'The BYKI app is on Google Play.', // [new]
+    line: 'Get the BYKI app.', // [new] R1.1: it names no store, so it is true with either link
     text: '{fact:app.price}',
   },
 };

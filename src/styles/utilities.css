@@ -74,12 +74,13 @@
   }
   @keyframes u-swap { from { opacity: 0; } }
 
-  /* R2: add .graphite, .mist and .forest to the second print line when a page first uses them (R1 uses none).
+  /* .graphite and .mist are in the second print line since R1+ (the launch Home uses both; SYS, 31 December). R2:
+     add .forest there when a page first uses it.
      The footer's brand column (the reversed logo would print white on white) and Apple's credit line, which shows
      only with the badge in that column, are not printed (request CHROME-to-SYS, 31 December). */
   @media print {
     .hdr, .sheet, .nextbar, .paybar, .chapbar, .skip, .testbar, .hero__media, .ftr__groups, .ftr__langs, .ftr__brand, .ftr__tm { display: none !important; }
-    html, body, .stage, .raised, .paper, .band, .band__light { background: #FFFFFF !important; color: #000000 !important; }
+    html, body, .stage, .raised, .paper, .graphite, .mist, .band, .band__light { background: #FFFFFF !important; color: #000000 !important; }
     a { color: #000000 !important; }
   }
 }

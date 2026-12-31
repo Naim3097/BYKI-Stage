@@ -55,10 +55,12 @@ function providerUrls(ctx, view, payment) {
   let callbackUrl = null;
   if (view.provider === 'leanx' && env.secrets.callback) {
     const sig = callbackSignature(env.secrets.callback, payment.providerRef);
-    callbackUrl = `${origin}/api/pay/leanx/callback?ref=${encodeURIComponent(payment.providerRef)}&sig=${sig}`;
+    // The path form (leanx.md L5): our reference and signature survive a query that LeanX adds or drops.
+    // The query form (?ref=&sig=) of bills made before stays accepted (server/payments/leanx.js verifyCallback).
+    callbackUrl = `${origin}/api/pay/leanx/callback/${encodeURIComponent(payment.providerRef)}/${sig}`;
     // Preview only: lets the sandbox reach a protected deployment (09 F7). Never on redirect_url.
     if (env.deployment === 'preview' && env.secrets.bypass) {
-      callbackUrl += `&x-vercel-protection-bypass=${encodeURIComponent(reveal(env.secrets.bypass))}`;
+      callbackUrl += `?x-vercel-protection-bypass=${encodeURIComponent(reveal(env.secrets.bypass))}`;
     }
   }
   return { returnUrl, callbackUrl };
@@ -79,9 +81,13 @@ export async function startPayment(ctx, view, payment) {
   try {
     created = await provider.createPayment({ order: view, payment, ...urls });
   } catch (err) {
+    // A refused payment page host is kept (the host only), so the owner sees what LEANX_PAYMENT_HOSTS needs.
+    const host = err instanceof ProviderError && typeof err.detail?.host === 'string' ? err.detail.host : null;
     if (!(err instanceof ProviderError)) ctx.log.error({ msg: 'provider_create_failed', orderNo: view.orderNo, err: describeError(err) });
-    else ctx.log.warn({ msg: 'provider_create_failed', orderNo: view.orderNo, code: err.code });
-    const t = await runTransition(ctx, view.id, { type: 'provider_failed', paymentId: payment.id, code: err?.code ?? 'error' });
+    else ctx.log.warn({ msg: 'provider_create_failed', orderNo: view.orderNo, code: err.code, ...(host ? { host } : {}) });
+    const t = await runTransition(ctx, view.id, {
+      type: 'provider_failed', paymentId: payment.id, code: err?.code ?? 'error', ...(host ? { host } : {}),
+    });
     return { ok: false, view: t.view ?? view };
   }
   const t = await runTransition(ctx, view.id, {
@@ -343,12 +349,19 @@ export async function expireIfDue(ctx, view, actor = 'system') {
 /**
  * Expires orders past expires_at (§9.9 reconcile step 2). A LeanX order with an open
  * attempt is checked first, so one that LeanX still reports pending is kept (up to 24 h).
+ * Without provider checks (the storefront's sweep), such LeanX orders are skipped and do not
+ * use up the limit: it looks further ahead and stops after `limit` orders it processed, so
+ * abandoned bills at the front cannot keep a failed hold behind them from being freed.
  */
 export async function expireDue(ctx, { limit = 50, started = Date.now(), checkProvider = true } = {}) {
   const store = ctx.store();
-  const ids = await store.ordersToExpire(ctx.now, limit);
+  const ids = await store.ordersToExpire(ctx.now, checkProvider ? limit : Math.min(limit * 10, 30));
   let expired = 0;
+  let considered = 0;
+  let processed = 0;
   for (const id of ids) {
+    if (!checkProvider && processed >= limit) break;
+    considered += 1;
     let view = await store.getOrderById(id);
     if (!view) continue;
     if (checkProvider && view.provider !== 'manual' && Date.now() - started < BUDGET_MS) {
@@ -361,10 +374,11 @@ export async function expireDue(ctx, { limit = 50, started = Date.now(), checkPr
       const last = view.payments.reduce((a, b) => (a && a.attempt > b.attempt ? a : b), null);
       if (last && ['initiated', 'pending'].includes(last.status)) continue; // leave it for a run that can ask LeanX
     }
+    processed += 1;
     const after = await expireIfDue(ctx, view, 'system');
     if (after.status === 'expired' && view.status !== 'expired') expired += 1;
   }
-  return { due: ids.length, expired };
+  return { due: considered, expired };
 }
 
 /** GET /api/orders/{publicId}: may run one status query (2.5 s) and read-time expiry. */

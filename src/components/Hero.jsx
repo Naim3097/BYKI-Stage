@@ -18,7 +18,10 @@
 //   a blend mode). Reduced motion and no script: the still.
 // - Props: image (an images.mjs module, device pictures only through src/data/media.js), narrow (optional
 //   art-directed phone crop), alt (ruling 18: "The BYKI OBD adapter" / "Penyesuai BYKI OBD"), sizes,
-//   note (a picture note; ruling 18 removed the render note, so normally none), sweep (false: no M1), id,
+//   note (a picture note; ruling 18 removed the render note, so normally none; the R1+ Home hero's is
+//   app.screens), aside (R1+, contracts.md §14.11: a node rendered inside the picture box after the picture and
+//   before the note, such as HOME's PhoneFrame and FloatChip; a PhoneFrame or FloatChip passed directly sits
+//   above the shade and the sweep, placed by the page's CSS; absent, nothing changes), sweep (false: no M1), id,
 //   labelledBy, className, and any data-* attribute. A page title (/adapter, About) is an H1 with
 //   hero__title hero__title--page (display size); Home's promise keeps the stage size.
 // - Only one lit phrase per view: the H1's .lit; the primary is the one green fill, so the header action
@@ -28,7 +31,7 @@ import { Picture } from './Picture.jsx';
 import { useSweep } from '../lib/useMotion.js';
 
 export function Hero({
-  image, narrow, alt, sizes = '100vw', note, sweep = true, labelledBy, className, children, ...rest
+  image, narrow, alt, sizes = '100vw', note, aside, sweep = true, labelledBy, className, children, ...rest
 }) {
   const media = useRef(null);
   useSweep(sweep ? media : NO_REF);
@@ -36,6 +39,7 @@ export function Hero({
     <section {...rest} className={['hero', 'stage', className].filter(Boolean).join(' ')} aria-labelledby={labelledBy}>
       <div className={sweep ? 'hero__media u-sweep' : 'hero__media'} ref={media}>
         <Picture image={image} narrow={narrow} alt={alt ?? ''} sizes={sizes} priority imgClassName="hero__img" />
+        {aside}
         {note ? <p className="hero__note">{note}</p> : null}
       </div>
       <div className="hero__copy wrap">

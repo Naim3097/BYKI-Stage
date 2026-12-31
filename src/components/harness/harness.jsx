@@ -4,7 +4,8 @@
 // root index.html, so nothing here reaches dist/.
 //   Open: http://localhost:5180/src/components/harness/index.html (the shared dev server), or any Vite dev
 //   server of this repo. Query: ?lang=ms (Malay site words), ?route=checkout (minimal chrome) or any route id,
-//   ?paybar=1 (the checkout pay bar on phones; also a switch in the Forms section).
+//   ?paybar=1 (the checkout pay bar on phones; also a switch in the Forms section), ?band=aside (the band with
+//   its R1+ aside, a MessageCard; also a switch in the R1+ section).
 // Sample texts below are harness placeholders in English, labelled as samples; product facts come only from
 // words files (commerce words here), never typed.
 import '../../styles/tokens.css';
@@ -44,6 +45,15 @@ import { Picture } from '../Picture.jsx';
 import { Tag, Panel, Page } from '../Status.jsx';
 import { StoreLinks, SocialLinks } from '../StoreLinks.jsx';
 import { useSwap } from '../../lib/swap.js';
+import { PhoneFrame } from '../PhoneFrame.jsx';
+import { FloatChip } from '../FloatChip.jsx';
+import { MessageCard } from '../MessageCard.jsx';
+import resultsOpenEn from '../../assets/img/app/screen-results-open.js';
+import resultsOpenMs from '../../assets/img/app/screen-ms-results-open.js';
+import checkingEn from '../../assets/img/app/screen-checking.js';
+import checkingMs from '../../assets/img/app/screen-ms-checking.js';
+import resultsEn from '../../assets/img/app/screen-results.js';
+import resultsMs from '../../assets/img/app/screen-ms-results.js';
 
 const S = 'Sample';
 
@@ -170,6 +180,123 @@ function R1Layer({ lang }) {
   );
 }
 
+// The R1+ app showcase (contracts.md §14.11): harness samples in both languages, never shipped. The chip repeats
+// a value on the results-open screen (art direction 16 §3.2); a page checks its own chip against its screen by eye.
+const R1P = {
+  en: {
+    h: 'R1+ app showcase',
+    lead: 'PhoneFrame, FloatChip and MessageCard, and the aside slots of Hero and Band. Sample words.',
+    note: 'App screens are design images. The released app may look slightly different.',
+    alt: {
+      resultsOpen: 'Design image of the BYKI app: sample, the results screen with one reading open',
+      checking: 'Design image of the BYKI app: sample, the checking screen',
+      results: 'Design image of the BYKI app: sample, the results screen',
+    },
+    chip: 'Cooling 98 °C',
+    tones: { warn: 'Sample: check soon', bad: 'Sample: fault' },
+    heroH: 'Sample hero: K1 with a phone and a chip in its picture box',
+    heroLead: 'Sample lead. The aside sits in the picture box, above the shade and the sweep; the page places it.',
+    floors: { stage: 'On stage: the green light pool', paper: 'On paper: a soft neutral shadow', mist: 'On mist: a soft neutral shadow' },
+    sizes: 'Sizes lg, md and sm, turned -12, 0 and 12 degrees',
+    band: 'Band aside',
+    bandStates: [{ value: 'plain', label: 'Plain band' }, { value: 'aside', label: 'Band with aside' }],
+    card: {
+      title: 'Ask a mechanic',
+      rows: [['To', 'A mechanic'], ['With', 'This check']],
+      question: 'Sample question',
+      text: 'The engine shakes when I stop at a light. What should I check?',
+      note: 'BYKI opens WhatsApp with this message. You press Send there.',
+    },
+  },
+  ms: { // [NR] harness samples, never shipped. The card's words are the Malay demo's (src/content/ms/demo.js, screens.ask).
+    h: 'Pameran aplikasi R1+',
+    lead: 'PhoneFrame, FloatChip dan MessageCard, serta slot aside Hero dan Band. Teks contoh.',
+    note: 'Skrin aplikasi ini ialah imej reka bentuk. Aplikasi yang dikeluarkan mungkin kelihatan sedikit berbeza.',
+    alt: {
+      resultsOpen: 'Imej reka bentuk aplikasi BYKI: contoh, skrin keputusan dengan satu bacaan dibuka',
+      checking: 'Imej reka bentuk aplikasi BYKI: contoh, skrin semakan',
+      results: 'Imej reka bentuk aplikasi BYKI: contoh, skrin keputusan',
+    },
+    chip: 'Penyejukan 98 °C',
+    tones: { warn: 'Contoh: semak nanti', bad: 'Contoh: rosak' },
+    heroH: 'Contoh hero: K1 dengan telefon dan cip dalam kotak gambar',
+    heroLead: 'Contoh pendahuluan. Aside berada dalam kotak gambar, di atas bayang dan sapuan cahaya; halaman menentukan kedudukannya.',
+    floors: { stage: 'Pada stage: kolam cahaya hijau', paper: 'Pada paper: bayang neutral yang lembut', mist: 'Pada mist: bayang neutral yang lembut' },
+    sizes: 'Saiz lg, md dan sm, dipusing -12, 0 dan 12 darjah',
+    band: 'Aside pada band',
+    bandStates: [{ value: 'plain', label: 'Band biasa' }, { value: 'aside', label: 'Band dengan aside' }],
+    card: {
+      title: 'Tanya mekanik',
+      rows: [['Kepada', 'Mekanik'], ['Bersama', 'Semakan ini']],
+      question: 'Soalan contoh',
+      text: 'Enjin bergegar apabila saya berhenti di lampu isyarat. Apa yang patut saya periksa?',
+      note: 'BYKI membuka WhatsApp dengan mesej ini. Anda yang tekan Hantar di sana.',
+    },
+  },
+};
+const SCREENS = {
+  en: { resultsOpen: resultsOpenEn, checking: checkingEn, results: resultsEn },
+  ms: { resultsOpen: resultsOpenMs, checking: checkingMs, results: resultsMs },
+};
+
+function Floor({ surface, w, x }) {
+  return (
+    <section className={`${surface} sec h-r1p-floor`} id={`r1p-${surface}`} aria-labelledby={`h-r1p-${surface}`}>
+      <div className="wrap">
+        <h3 className="t-sub" id={`h-r1p-${surface}`}>{w.floors[surface]}</h3>
+        <figure className="h-r1p-row sec__body">
+          <PhoneFrame screen={x.checking} alt={w.alt.checking} tilt={-12} size="lg" />
+          <PhoneFrame screen={x.results} alt={w.alt.results} />
+          <PhoneFrame screen={x.resultsOpen} alt={w.alt.resultsOpen} tilt={12} size="sm" />
+          <figcaption className="pic__cap h-r1p-cap">{w.note}</figcaption>
+        </figure>
+        <div className="h-r1p-chips">
+          <FloatChip tone="ok">{w.chip}</FloatChip>
+          <FloatChip tone="warn">{w.tones.warn}</FloatChip>
+          <FloatChip tone="bad">{w.tones.bad}</FloatChip>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function R1Plus({ lang, band, setBand }) {
+  const w = R1P[lang];
+  const x = SCREENS[lang];
+  return (
+    <>
+      <section className="paper sec" id="r1p" aria-labelledby="h-r1p">
+        <div className="wrap flow">
+          <h2 className="t-head" id="h-r1p">{w.h}</h2>
+          <p className="u-t2">{w.lead}</p>
+          <p className="u-t2">{w.sizes}</p>
+          <Seg label={w.band} value={band} onChange={setBand} options={w.bandStates} />
+        </div>
+      </section>
+      <Hero
+        image={device.image}
+        alt=""
+        sweep={false}
+        labelledBy="h-r1p-hero"
+        className="h-r1p-hero"
+        note={w.note}
+        aside={(
+          <>
+            <PhoneFrame screen={x.resultsOpen} alt={w.alt.resultsOpen} tilt={-12} size="lg" eager className="h-r1p-hero__phone" />
+            <FloatChip tone="ok" className="h-r1p-hero__chip">{w.chip}</FloatChip>
+          </>
+        )}
+      >
+        <h2 className="hero__title" id="h-r1p-hero">{w.heroH}</h2>
+        <p className="hero__lead t-lead">{w.heroLead}</p>
+      </Hero>
+      <Floor surface="stage" w={w} x={x} />
+      <Floor surface="paper" w={w} x={x} />
+      <Floor surface="mist" w={w} x={x} />
+    </>
+  );
+}
+
 const CHAPTERS = [
   { id: 'overview', label: 'Overview' },
   { id: 'readouts', label: 'Readouts' },
@@ -178,6 +305,7 @@ const CHAPTERS = [
   { id: 'forms', label: 'Forms' },
   { id: 'controls', label: 'Controls' },
   { id: 'r1', label: 'R1 layer' },
+  { id: 'r1p', label: 'R1+ showcase' },
   { id: 'lost', label: '404' },
 ];
 
@@ -189,6 +317,7 @@ function Harness() {
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
   const [payBar, setPayBar] = useState(params.get('paybar') === '1'); // the checkout pay bar, off unless asked for
+  const [band, setBand] = useState(params.get('band') === 'aside' ? 'aside' : 'plain'); // R1+: one band, with or without its aside
   const [fuel, setFuel] = useState();
   const [email, setEmail] = useState('name@example');
   const [touched, setTouched] = useState(true);
@@ -285,9 +414,9 @@ function Harness() {
         </div>
       </Chapter>
 
-      <Band line="Know before you go." lineLang="en">
+      <Band line="Know before you go." lineLang="en" id="band" aside={band === 'aside' ? <MessageCard words={R1P[lang].card} /> : undefined}>
         <h2 className="t-sub">The band: the page&apos;s one gradient</h2>
-        <p>Below 768 px only the line sits on the light; this body follows on the parent surface. From 768 px the words start at the middle.</p>
+        <p>Below 768 px only the line sits on the light; this body follows on the parent surface. From 768 px the words start at the middle. With an aside (R1+) the band is one gradient at every width; on phones the aside comes first.</p>
         <p><a className="link link--standalone" href="#overview">A standalone link on the band</a></p>
       </Band>
 
@@ -429,6 +558,8 @@ function Harness() {
       </section>
 
       <R1Layer lang={lang} />
+
+      <R1Plus lang={lang} band={band} setBand={setBand} />
 
       <section className="paper" id="lost" aria-label="404">
         <Lost />

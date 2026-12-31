@@ -18,7 +18,7 @@ Sebelum membeli, [semak keserasian](/ms/compatibility). Jika BYKI OBD tidak dapa
 
 ## 3. Tukar fikiran {#mind}
 
-Sama ada anda boleh memulangkan BYKI OBD kerana anda berubah fikiran, dan syaratnya, akan dinyatakan di sini sebelum jualan dibuka.
+Kami tidak menerima pemulangan jika anda berubah fikiran. Hak anda dalam bahagian 1, dan hak anda untuk membatalkan pesanan sebelum ia dihantar keluar dalam bahagian 4, tidak terjejas.
 
 ## 4. Membatalkan sebelum dihantar keluar {#cancel}
 

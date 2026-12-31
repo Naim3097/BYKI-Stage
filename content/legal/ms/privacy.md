@@ -2,7 +2,7 @@
 
 - **Laman web ini:** anda boleh membaca setiap halaman tanpa memberikan data peribadi kepada kami. Tiada akaun, tiada analitik dan tiada kuki pengiklanan.
 - **Pesanan:** kami menggunakan nama, nombor telefon bimbit, alamat e-mel dan alamat penghantaran anda untuk memproses, menghantar dan menyokong pesanan anda.
-- **Pembayaran:** anda membayar di halaman penyedia pembayaran kami. Kami tidak pernah menerima kata laluan perbankan atau butiran kad anda.
+- **Pembayaran:** anda membayar di halaman penyedia pembayaran kami atau melalui pindahan bank, seperti yang ditunjukkan di halaman pembayaran. Kami tidak pernah menerima kata laluan perbankan atau butiran kad anda.
 - **Aplikasi BYKI:** keputusan semakan anda kekal dalam telefon anda melainkan anda memilih untuk menghantarnya.
 - **Data anda:** kami tidak menjual data anda atau berkongsinya untuk pengiklanan. Kami menghantar mesej promosi hanya jika anda memintanya.
 
@@ -14,18 +14,18 @@ Untuk bertanya tentang data peribadi anda, [hubungi kami](/ms/support#contact).
 
 ## Pembayaran dan pesanan {#ordering}
 
-- **Apa yang kami kumpul:** nama, nombor telefon bimbit, alamat e-mel dan alamat penghantaran anda, barang dalam pesanan anda, serta status dan rujukan pembayaran daripada penyedia pembayaran kami.
+- **Apa yang kami kumpul:** nama, nombor telefon bimbit, alamat e-mel dan alamat penghantaran anda, barang dalam pesanan anda, status dan rujukan pembayaran daripada penyedia pembayaran kami atau bank kami, serta jenis peranti yang anda gunakan untuk membuat pesanan (Android, iOS, komputer atau lain-lain).
 - **Mengapa:** untuk memproses dan menghantar pesanan anda, menghantar e-mel yang diperlukan untuk pesanan anda, mengendalikan [tuntutan waranti](/ms/warranty#claim) dan menyimpan rekod yang dikehendaki oleh undang-undang.
 - **Wajib:** ya. Tanpa butiran ini, kami tidak dapat menerima pesanan anda.
-- **Siapa yang menerimanya:** penyedia pembayaran kami, LeanX, untuk memproses bayaran anda; kurier, yang memerlukan nama, nombor telefon bimbit dan alamat anda untuk menghantar bungkusan anda; perkhidmatan yang menghantar e-mel kami; dan syarikat yang mengendalikan laman web ini dan pangkalan data pesanan kami, iaitu Vercel dan Neon.
+- **Siapa yang menerimanya:** penyedia pembayaran kami, LeanX, untuk memproses bayaran anda jika anda membayar di halamannya; kurier, yang memerlukan nama, nombor telefon bimbit dan alamat anda untuk menghantar bungkusan anda; perkhidmatan yang menghantar e-mel kami; bank kami, jika kami membuat bayaran balik kepada anda melalui pindahan bank; dan syarikat yang mengendalikan laman web ini dan pangkalan data pesanan kami, iaitu Vercel dan Neon.
 - **Tempat ia disimpan:** pangkalan data pesanan kami terletak di Singapura. Sebahagian syarikat ini memproses data di luar Malaysia. Kami hanya berkongsi apa yang diperlukan oleh setiap syarikat untuk menjalankan tugasnya.
 - **Tempoh simpanan:** jika sesuatu pesanan tidak dibayar, kami memadam butiran peribadi anda daripadanya selepas 90 hari. Jika anda membayar, kami menyimpan pesanan itu selama tujuh tahun untuk rekod cukai dan perakaunan kami. Mesej yang dihantar oleh penyedia pembayaran kami tentang sesuatu bayaran dipadam selepas 180 hari.
 
-Untuk menghalang penyalahgunaan halaman pembayaran, pelayan kami mengira permintaan mengikut alamat internet anda dalam bentuk yang dikaburkan, bukan alamat itu sendiri. Kiraan ini dipadam selepas satu hari. Alamat dalam bentuk dikaburkan yang disimpan bersama sesuatu pesanan dipadam bersama butiran anda yang lain.
+Untuk menghalang penyalahgunaan halaman pembayaran, pelayan kami mengira permintaan mengikut alamat internet anda dalam bentuk yang dikaburkan, bukan alamat itu sendiri. Kiraan ini dipadam selepas satu hari. Alamat dalam bentuk dikaburkan yang disimpan bersama sesuatu pesanan dipadam bersama butiran anda yang lain. Kami juga mengira cubaan membuat pesanan mengikut alamat e-mel anda dalam bentuk yang dikaburkan, dan memadam kiraan itu selepas satu hari.
 
 ## Halaman pembayaran {#payment}
 
-Anda membayar di halaman selamat penyedia pembayaran kami, bukan di laman web ini. Penyedia pembayaran menerima nama, alamat e-mel dan nombor telefon bimbit anda untuk memproses bayaran. Kami tidak pernah menerima kata laluan perbankan atau butiran kad anda.
+Jika anda membayar di halaman selamat penyedia pembayaran kami, penyedia pembayaran menerima nama, alamat e-mel dan nombor telefon bimbit anda untuk memproses bayaran. Jika anda membayar melalui pindahan bank, penyata bank kami menunjukkan pindahan itu, yang boleh termasuk nama pembayar dan rujukan pembayaran. Walau apa pun cara pembayaran, anda tidak membayar di laman web ini, dan kami tidak pernah menerima kata laluan perbankan atau butiran kad anda.
 
 Pautan pembayaran boleh memaparkan nama dan alamat e-mel anda, jadi jangan kongsikannya dengan sesiapa.
 
@@ -61,7 +61,7 @@ Syarikat yang mengehos laman web ini, Vercel, menerima alamat internet dan jenis
 
 Pelayar anda menyimpan beberapa butiran dalam peranti anda sendiri:
 
-- **Pembayaran:** apa yang anda taip di halaman pembayaran disimpan dalam pelayar anda untuk tab itu sahaja, supaya ia tidak hilang jika anda kembali ke halaman sebelumnya. Ia dipadam apabila pesanan anda dibayar.
+- **Pembayaran:** apa yang anda taip di halaman pembayaran disimpan dalam pelayar anda untuk tab itu sahaja, supaya ia tidak hilang jika anda kembali ke halaman sebelumnya. Ia dipadam apabila tab itu menunjukkan pesanan anda telah dibayar, atau apabila anda menutup tab itu.
 - **Pesanan terakhir anda:** selepas anda membuat pesanan, pelayar anda menyimpan nombor pesanan itu dan pautan ke halaman statusnya untuk tab itu sahaja, supaya anda boleh mencarinya semula.
 - **Akses awal:** jika anda memasukkan kod akses awal dan kami menerimanya, pelayar anda menyimpannya untuk tab itu sahaja, sehingga anda menutup tab itu.
 

@@ -76,8 +76,33 @@ test('create bill failures are provider errors', async () => {
 });
 
 test('status mapping, with unknown for anything unlisted', () => {
-  const table = { SUCCESS: 'paid', PENDING: 'pending', 2011: 'pending', 2012: 'pending', 2111: 'not_found', FAILED: 'unknown', success: 'unknown', '': 'unknown', CANCELLED: 'unknown' };
+  const table = { SUCCESS: 'paid', PENDING: 'pending', 2011: 'pending', 2012: 'pending', 2111: 'not_found', FAILED: 'unknown', '': 'unknown', CANCELLED: 'unknown' };
   for (const [reported, state] of Object.entries(table)) assert.equal(mapLeanxStatus(reported), state, reported);
+});
+
+test('status words are matched whole, ignoring case and surrounding spaces', () => {
+  const table = {
+    success: 'paid', ' Success ': 'paid', '\tSUCCESS\n': 'paid', pending: 'pending', ' Pending': 'pending',
+    SUCCESSFUL: 'unknown', 'SUCCESS!': 'unknown', 'SUC CESS': 'unknown', 'success ful': 'unknown', PENDINGX: 'unknown', ' 2111 ': 'not_found',
+  };
+  for (const [reported, state] of Object.entries(table)) assert.equal(mapLeanxStatus(reported), state, JSON.stringify(reported));
+  assert.equal(mapLeanxStatus(2011), 'pending');
+  assert.equal(mapLeanxStatus(null), 'unknown');
+});
+
+test('a refused payment page host is kept in the error detail: the host only', async () => {
+  for (const [mode, host] of [['bad_host', 'payment.leanx.dev.evil.example'], ['http_url', 'payment.leanx.dev']]) {
+    const lx = fakeLeanx();
+    lx.mode.create = mode;
+    const err = await provider(lx).createPayment({ order, payment, returnUrl: 'https://x.example/', callbackUrl: null }).catch((e) => e);
+    assert.ok(err instanceof ProviderError, mode);
+    assert.equal(err.code, 'bad_payment_host', mode);
+    assert.deepEqual(err.detail, { host }, mode);
+  }
+  const lx = fakeLeanx();
+  lx.mode.create = 'http_500';
+  const other = await provider(lx).createPayment({ order, payment, returnUrl: 'https://x.example/', callbackUrl: null }).catch((e) => e);
+  assert.deepEqual(other.detail, {}, 'other failures carry no host');
 });
 
 test('queryStatus: success, pending, not found, POST then GET on 405, errors', async () => {
@@ -132,6 +157,18 @@ test('verifyCallback: our signed reference first, then the JWT', () => {
   assert.equal(p.verifyCallback({ url: url(payment.providerRef, sig), rawBody: lx.callbackBody(payment.providerRef, { key: 'wrong-key' }) }).error, 'unauthorized');
   const pathForm = new URL(`https://byki.example/api/pay/leanx/callback/${payment.providerRef}/${sig}`);
   assert.equal(p.verifyCallback({ url: pathForm, rawBody: body }).ok, true);
+  // The path form as vercel.json's /api rewrite delivers it, and with a query LeanX may add.
+  for (const u of [
+    `https://byki.example/api?path=pay/leanx/callback/${payment.providerRef}/${sig}`,
+    `https://byki.example/api/index?path=pay&path=leanx&path=callback&path=${payment.providerRef}&path=${sig}`,
+    `https://byki.example/api/pay/leanx/callback/${payment.providerRef}/${sig}?x-vercel-protection-bypass=b&invoice_no=X1`,
+  ]) {
+    const v = p.verifyCallback({ url: new URL(u), rawBody: body });
+    assert.equal(v.ok, true, u);
+    assert.equal(v.providerRef, payment.providerRef, u);
+  }
+  assert.equal(p.verifyCallback({ url: new URL(`https://byki.example/api?path=pay/leanx/callback/${payment.providerRef}/bad`), rawBody: body }).error, 'not_found');
+  assert.equal(p.verifyCallback({ url: new URL(`https://byki.example/api/pay/leanx/callback/${payment.providerRef}/bad`), rawBody: body }).error, 'not_found');
 });
 
 test('healthCheck reads the merchant name', async () => {

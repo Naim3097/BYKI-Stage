@@ -97,19 +97,29 @@ function adminOrder(ctx, view) {
   };
 }
 
-/** The actions the admin page offers in the current state (§11.5). The server checks again. */
+/**
+ * The actions the admin page offers in the current state (§11.5). The server checks again.
+ * A review with no money recorded (for example a LeanX status word the adapter does not know) has two exits
+ * (plan build P0-A): mark paid, for a LeanX payment staff can see in the LeanX portal, and cancel, which frees the
+ * unit when the portal shows no successful payment.
+ */
 export function allowedActions(view) {
   const open = OPEN_STATUSES.includes(view.status);
   const hasDuplicate = view.payments.some((p) => p.status === 'duplicate');
+  const noMoneyReview = view.status === 'needs_review' && !(view.paidSen > 0);
+  const anyAttempt = (states) => view.payments.some((p) => states.includes(p.status));
   return {
-    markPaid: view.provider === 'manual' && (open || view.status === 'expired' || view.status === 'cancelled'),
+    markPaid: (view.provider === 'manual' || view.provider === 'leanx')
+      && (open || view.status === 'expired' || view.status === 'cancelled'
+        || (view.provider === 'leanx' && noMoneyReview && !anyAttempt(['duplicate', 'refunded']))),
     accept: view.status === 'needs_review' && view.paidSen > 0,
     refund: view.status === 'paid' || (view.status === 'needs_review' && view.paidSen > view.refundedSen) || hasDuplicate,
-    cancel: open,
+    cancel: open || (noMoneyReview && !anyAttempt(['paid', 'duplicate', 'refunded'])),
     recheck: view.provider !== 'manual' && view.payments.length > 0,
     resendEmail: !view.personalDataErasedAt,
     correctDetails: view.status === 'paid' && view.fulfilment === 'unfulfilled' && !view.personalDataErasedAt,
     markShipped: view.status === 'paid' && view.fulfilment === 'unfulfilled',
+    note: !view.personalDataErasedAt,
   };
 }
 
@@ -252,6 +262,7 @@ const ACTION_KEYS = {
   resolve: ['action'],
   'resend-email': ['kind'],
   recheck: [],
+  note: ['text'],
 };
 
 const REFUSAL_CODES = new Set(['already_paid', 'already_shipped', 'not_allowed', 'zone_change', 'erased', 'no_stock',
@@ -285,6 +296,13 @@ export async function orderAction(ctx, rawOrderNo, action, body, auth) {
       if (!CUSTOMER_EMAIL_KINDS.includes(b.kind)) throw invalid({ kind: 'unknown' });
       event = { type: 'admin_resend', kind: b.kind };
       break;
+    case 'note': {
+      // Append-only (plan build P1-D): kept as an order event, so it stays after the personal data is erased.
+      const text = shortText(b.text, 500, { required: true });
+      if (text.error) throw invalid({ text: text.error });
+      event = { type: 'admin_note', text: text.value };
+      break;
+    }
     case 'recheck':
       return recheck(ctx, view, auth);
     default:

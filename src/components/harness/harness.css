@@ -1,4 +1,5 @@
 /* The harness's own demo rules (DEVELOPMENT ONLY; never shipped: only harness.jsx imports this file).
+   The R1+ showcase samples (contracts.md §14.11) are at the end.
    The R1 contract layer section (contracts.md §14.8): how a package uses --lock, --dim, --light-pool, .u-fade and a
    held status slot. The purchase section's real rules are BUY's, in src/styles/buy.css. */
 @layer pages {
@@ -17,4 +18,16 @@
   .h-buy.is-open .h-tile::after { opacity: 0; }
 
   .h-stores, .h-social ul { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+
+  /* The R1+ app showcase (contracts.md §14.11): sample placements only; each page places its own. */
+  .h-r1p-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-7) var(--space-8); padding-block-end: var(--space-6); }
+  .h-r1p-cap { flex-basis: 100%; }
+  .h-r1p-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-5); }
+  /* Phones: the aside stays clear of .hero__note (top right, up to 80% wide): the phone starts below it. */
+  .h-r1p-hero .h-r1p-hero__phone { --pf-w: 6rem; inset-inline-start: var(--margin); inset-block-start: 4.5rem; }
+  .h-r1p-hero .h-r1p-hero__chip { inset-inline-start: calc(var(--margin) + 7rem); inset-block-start: 6.5rem; }
+  @media (min-width: 64rem) {
+    .h-r1p-hero .h-r1p-hero__phone { --pf-w: unset; inset-inline-start: 50%; inset-block-start: 10%; }
+    .h-r1p-hero .h-r1p-hero__chip { inset-inline-start: calc(50% + 17.5rem); inset-block-start: 18%; }
+  }
 }

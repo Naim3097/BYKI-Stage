@@ -18,100 +18,67 @@ export default {
     updated: '2026-12-31',
   },
 
-  // 1. Hero. The promise is the same Malay line on both versions (ruling 14). No limit line follows the
-  // requirement line (C37).
+  // 1. Hero (R1+ launch hero, plan §4.1 §1). The promise is the same Malay line on both versions (ruling 14). No
+  // limit line follows the requirement line (C37). The lead starts from audit 13's rewrite 21: the reader's
+  // question first, at most 26 words, the current terms (penyesuai, aplikasi; the switch is R2), no duration
+  // (a time would come only from {fact:check.time}). The chip repeats the Malay screen's "Penyejukan" row.
   hero: {
     title: 'Kereta anda ada suara.',
     lit: 'ada suara.',
-    lead: 'Apabila lampu check engine menyala, BYKI membaca kod kerosakan yang disimpan oleh kereta anda dan menerangkannya dalam Bahasa Malaysia atau Bahasa Inggeris yang mudah. Semakan mengambil masa kira-kira satu minit, dengan penyesuai BYKI OBD dan aplikasi BYKI yang percuma.', // [NR]
+    lead: 'Lampu check engine menyala? Pasang BYKI OBD, dan aplikasi BYKI yang percuma menerangkan maksudnya dalam bahasa yang mudah.', // [NR] R1+
     req: '{fact:adapter.cars}\u00A0· Boleh digunakan pada {fact:app.platforms}\u00A0· {fact:app.languages}', // [NR] a no-break space keeps each dot at the end of its line
+    note: '{fact:app.screens}',
+    screen: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, dengan bacaan penyejukan dan bateri dibuka', // [NR] as src/content/ms/app.js screens.resultsOpen
+    chip: 'Penyejukan 98\u00A0°C',
   },
 
-  // 2. The light is on (#why).
-  light: {
-    label: 'Lampu check engine',
-    figure: 'Menyala', // [NR]
-    title: 'Lampu check engine menyala. Apa maksudnya?', // [NR]
-    text: 'Ini bermakna komputer enjin telah menyimpan kod kerosakan. Jika lampu menyala tetap, kereta biasanya selamat dipandu, tetapi baca kod itu dalam masa terdekat. Jika lampu berkelip, kurangkan kelajuan dan periksakan kereta dengan segera.', // [NR] R1 meaning fix (plan §5): "soon" is "dalam masa terdekat" (03b §2.2 rule 10), as on /obd2
-    link: 'Maksud lampu check engine',
+  // 2. #why (graphite, plan §4.1 §2): voice guide rules 1 to 4, short sentences; never that workshops are dishonest.
+  why: {
+    title: 'Tahu maksud kod enjin sebelum ke bengkel.', // [NR] R1+
+    text: 'Lampu itu tidak memberi sebab. BYKI membaca kodnya dan menerangkan kod biasa.', // [NR] R1+
+    pins: '{fact:check.systems}',
   },
 
-  // The method line stays English on both versions until N-1 is approved (03b §3); the page marks it lang="en".
-  method: 'Plug in. Scan. Understand.',
-  methodLit: 'Understand.',
+  // 3. The story (paper, plan §4.1 §3). The headings stay the English method line until N-1 is approved (03b §3);
+  // the page marks them lang="en". Time only from {fact:check.time} (C57).
+  story: [
+    {
+      title: 'Plug in.',
+      text: 'BYKI OBD dipasang pada port OBD2 di bawah papan pemuka anda.', // [NR] R1+
+      port: 'Port OBD2 dengan pin 4, 5 dan 16 ditandakan',
+    },
+    {
+      title: 'Scan.',
+      text: 'Semakan mengambil masa {fact:check.time}.', // [NR] R1+
+    },
+    {
+      title: 'Understand.',
+      text: 'Kod kerosakan biasa dalam bahasa mudah.', // [NR] R1+
+      limit: '{fact:codes.limit}',
+    },
+  ],
 
-  // 3. Chapter 1 (#plug-in). Ruling C5: no "no battery"; the power line is the old site's.
-  plug: {
-    title: 'Pasang BYKI OBD pada kereta anda', // [NR]
-    text: 'Port OBD2 terletak di bawah papan pemuka, di sebelah pemandu. BYKI OBD hanya muat satu arah dan mendapat kuasa daripada kereta. Hidupkan suis pencucuh dan sambung melalui aplikasi BYKI. Tiada PIN untuk dimasukkan.', // [NR]
-    port: 'Port OBD2 dengan pin 4, 5 dan 16 ditandakan',
-    caption: 'Port OBD2: 16 pin dalam dua baris',
-    link: 'Cara mencari port OBD2',
-  },
-
-  // 4. Chapter 2 (#scan).
-  check: {
-    title: 'Semak kereta anda dalam kira-kira satu minit',
-    text: 'Hidupkan enjin dan tekan Semak kereta saya. BYKI membaca kod kerosakan yang tersimpan, kemudian memeriksa sistem penyejukan, bateri dan campuran bahan api. Setiap sistem mendapat keputusannya sendiri.',
-    link: 'Cara semakan berfungsi',
-  },
-
-  // 5. Chapter 3 (#understand).
-  codes: {
-    title: 'Kod kerosakan diterangkan dalam bahasa mudah',
-    lead: 'Bagi setiap kod kerosakan yang disimpan oleh kereta anda, BYKI menunjukkan:',
-    facts: [
-      { title: 'Maksud', desc: '{fact:codes.makes}' },
-      { title: 'Tanda-tanda', desc: 'Apa yang mungkin anda perasan semasa memandu' },
-      { title: 'Punca biasa', desc: 'Apa yang biasanya menyebabkan kod ini' },
-      { title: 'Langkah anda', desc: 'Berapa segera kereta perlu diperiksa' },
-    ],
-    limit: '{fact:codes.limit}',
-    demo: 'Lihat semakan penuh dalam demo', // [NR]
-    read: 'Cara membaca kod kerosakan',
-  },
-
-  // 6. Ask a mechanic: the band. Ruling 15 and C16: the Malay line, in the same element as the English one.
+  // 4. Ask a mechanic: the band (plan §4.1 §4). Ruling 15 and C16: the Malay line, in the same element as the
+  // English one; it stays the fallback sentence until N-2 is approved (input 21). card: the MessageCard (C52),
+  // the demo's Malay Ask-a-mechanic message (src/content/ms/demo.js, ask), kept here (C50 T3).
+  // The ledger is gone (C51): /adapter#reads and /how-it-works#limits keep it; #get keeps the two limits.
   ask: {
     line: 'Anda dan mekanik anda bermula dengan maklumat yang sama.', // [NR]
-    title: 'Bawa maklumat yang sama kepada mekanik anda', // [NR]
+    title: 'Bawa semakan anda kepada mekanik.', // [NR] R1+
     text: 'Tanya mekanik dalam aplikasi BYKI menulis mesej WhatsApp dengan semakan anda dilampirkan, jika anda mahu. {fact:ask.send}', // [NR]
-    link: 'Lagi tentang Tanya mekanik',
+    card: {
+      title: 'Tanya mekanik',
+      rows: [['Kepada', 'Mekanik'], ['Bersama', 'Semakan ini']],
+      question: 'Soalan contoh',
+      text: 'Enjin bergegar apabila saya berhenti di lampu isyarat. Apa yang patut saya periksa?',
+    },
   },
 
-  // 7. What you get.
-  get: {
-    title: 'BYKI OBD dan aplikasi BYKI percuma',
-    rows: [
-      { title: 'BYKI OBD', desc: 'Penyesuai OBD2 Bluetooth untuk kereta petrol. {fact:adapter.power}' }, // [NR]
-      { title: 'Aplikasi BYKI', desc: '{fact:app.price}' },
-      { title: 'Waranti', desc: '{fact:adapter.warranty}. [Baca terma waranti](/warranty).' }, // [NR]
-      { title: 'Bahasa', desc: '{fact:app.languages}, dalam aplikasi dan di laman web ini.' }, // [NR]
-    ],
-  },
-
-  // What BYKI reads (#limits).
-  limits: {
-    title: 'Apa yang dibaca oleh BYKI dan apa yang tidak',
-    yesTitle: 'BYKI membaca',
-    yes: [
-      'Sistem enjin dan emisi bagi kereta petrol OBD2', // [NR]
-      'Kod kerosakan disahkan, belum pasti dan kekal',
-      'Bacaan langsung yang dilaporkan oleh kereta anda',
-    ],
-    noTitle: 'BYKI tidak membaca',
-    no: [
-      '{fact:scope.notRead}',
-      'Pengekodan, pengaturcaraan dan set semula servis',
-      'Kereta diesel, hibrid plug-in dan kereta elektrik sepenuhnya', // [NR]
-    ],
-  },
-
-  // 8. Will it work (#fits), with the quick check (03b §6.3; rulings C10 and C20).
+  // 5. Will it work (#fits, mist), with the quick check (03b §6.3; rulings C10 and C20).
   fit: {
-    title: 'Adakah BYKI berfungsi dengan kereta saya?', // [NR]
+    title: 'BYKI berfungsi dengan kereta saya?', // [NR] R1+: the question without -kah (audit 13's voice guide)
     // The phone sentences follow C37's requirement block; the iPhone line ({fact:app.ios}) is never inside it.
-    text: 'BYKI berfungsi dengan kereta petrol yang mempunyai port OBD2. {fact:cars.no} {fact:cars.hybrid} Aplikasi BYKI boleh digunakan pada {fact:app.platforms}. Di Android, aplikasi ini memerlukan {fact:app.android}.', // [NR] Malay editor, R1: "On Android, it needs", as the English
+    text: 'BYKI berfungsi dengan kereta petrol yang mempunyai port OBD2.', // R1+: the rule only, as the English
     guide: 'Baca panduan penuh', // the old site's home.start.link (772ca36 src/content/ms.js), kept by 03 §5.2
     form: {
       make: 'Jenama', // [NR]
@@ -133,12 +100,12 @@ export default {
     verdict: {
       notSupported: 'Tidak disokong', // [NR]
       notTested: 'Belum diuji', // [NR]
-      diesel: 'BYKI adalah untuk kereta petrol sahaja. Ia tidak menyokong kereta diesel.', // [NR]
+      diesel: 'BYKI untuk kereta petrol sahaja.', // [NR] R1+: shorter, as the English
       phev: 'BYKI tidak menyokong hibrid plug-in.', // [NR]
-      ev: 'BYKI tidak menyokong kereta elektrik. Kereta ini tiada komputer enjin untuk dibaca oleh BYKI.', // [NR]
-      hybrid: 'Kami belum menguji BYKI pada hibrid petrol, jadi kami tidak dapat memastikan sama ada ia berfungsi dengan kereta anda.', // [NR]
-      unknown: 'Tanpa tahun, kami tidak dapat mengetahui protokol OBD2 yang digunakan oleh kereta anda. Tahun kereta tertera pada geran kereta anda.', // [NR]
-      next: 'BYKI OBD bukan untuk kereta ini. Bengkel dengan alat imbas yang sesuai boleh memeriksanya.', // [NR]
+      ev: 'Kereta elektrik tiada komputer enjin untuk dibaca oleh BYKI.', // [NR] R1+
+      hybrid: 'Kami belum menguji BYKI pada hibrid petrol.', // [NR] R1+
+      unknown: 'Tanpa tahun, kami tidak dapat memastikannya. Tahun kereta tertera pada geran kereta anda.', // [NR] R1+
+      next: 'Bengkel dengan alat imbas yang sesuai boleh memeriksa kereta ini.', // [NR] R1+
     },
   },
 };

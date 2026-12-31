@@ -1,7 +1,8 @@
 // fill(): {name} tokens in a words string, filled at run time (contracts §5, §8). A module with no imports, so
 // a page that only fills tokens does not load the Text chunk (request obd2-002). Text.jsx re-exports it.
 
-const dev = () => Boolean(import.meta.env?.DEV);
+// C50 trim (BUILDS-1): the development messages test import.meta.env?.DEV in place, as Button.jsx does, so the
+// production build folds them away (a helper function kept every message in the shipped JS).
 
 /**
  * Fills {name} tokens from `values`. A token without a value makes the whole string null, so the line
@@ -20,6 +21,6 @@ export function fill(text, values) {
     }
     return String(v);
   });
-  if (missing && dev()) console.warn(`[Text] a {name} value is missing, so the line is hidden: "${s}"`);
+  if (missing && import.meta.env?.DEV) console.warn(`[Text] a {name} value is missing, so the line is hidden: "${s}"`);
   return missing ? null : out;
 }
