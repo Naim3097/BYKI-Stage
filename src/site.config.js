@@ -1,46 +1,48 @@
-// What the website says about BYKI as a company and how to reach it.
+// Owner settings: how to reach BYKI Auto Tech Sdn Bhd, and where the site lives (07 §6.1).
+// Plain data, plain Node ESM: the pages, src/content/facts.js and the server (server/app.js) all read it.
 //
-// A value left empty hides the thing that needs it: no number, no order button;
-// no price, no price line. Nothing on the site is a placeholder a visitor can see.
-// Fill these in before the site goes live. The words themselves are in src/content.
+// A value left empty hides everything that needs it: no number, no line, no link. Nothing on the site
+// is a placeholder a visitor can see. Fill these in only with the owner's confirmed details.
+// Prices are not here: they live in server/config/commerce.js and reach pages from /api/store.
 
 export const site = {
   company: 'BYKI Auto Tech Sdn Bhd',
-  // The site's address once it is live, without a slash at the end, e.g. 'https://byki.my'.
-  // Search engines are told this is where each page lives. Empty: the address the page is opened at.
+  // The site's origin once it is live, with no slash at the end, e.g. 'https://example.com'.
+  // Canonical links, share images and the sitemap use it. SITE_URL in the environment does the same;
+  // if both are set they must match. Empty: the build warns and uses the local preview address.
   url: '',
-  // Company registration number (SSM), shown in the footer and on the company page.
+  // Company registration number (SSM). Footer, About, Terms, receipts. Required before any sale.
   registration: '',
-  // Registered or business address, one line.
+  // Registered or business address, one line. Required before any sale.
   address: '',
-  // Where visitors write to.
+  // Where visitors write to. Footer, Support, legal pages, emails.
   email: '',
-  // WhatsApp number for orders and support: digits only with the country code, e.g. '60123456789'.
+  // Telephone for customers, written the way it should be shown. Footer, Support, legal pages.
+  phone: '',
+  // WhatsApp number for support: digits only with the country code. Contact only, never ordering.
   whatsapp: '',
-  // The app's page on Google Play, once it is published.
+  // The app's page on Google Play, once it is published (no sales before that, D21).
   playStore: '',
-
-  // BYKI OBD, the adapter.
-  adapter: {
-    // Price in ringgit, e.g. 49. Empty: the site shows no price.
-    price: '',
-    // Facts for the specification sheet. A fact left empty is not shown.
-    facts: {
-      size: '', // e.g. '48 × 32 × 25 mm'
-      weight: '', // e.g. '18 g'
-      temperature: '', // e.g. '-20 to 70 °C'
-      certification: '', // e.g. 'SIRIM'
-      box: { en: '', ms: '' }, // e.g. { en: 'BYKI OBD adapter, quick start card', ms: 'Penyesuai BYKI OBD, kad panduan ringkas' }
-    },
-  },
-
-  // The day the privacy page was last changed (year-month-day).
-  privacyUpdated: '2026-12-28',
+  // The app's page on the App Store (https://apps.apple.com/...), once it is published (ruling C37; D21 covers
+  // both stores, plan §2.8). Empty hides the App Store badge and every App Store link.
+  appStore: '',
+  // BYKI's social accounts, in the order the footer shows them (rulings C37, C54): { id, name, url } each,
+  // id one of instagram, facebook, tiktok, youtube, threads, x, linkedin (the glyph file public/social/<id>.svg),
+  // name the network's own name, url its https address. Add each url's host, with and without www., to
+  // externalHosts below. Empty: no social row and no sameAs.
+  social: [],
+  // The purchase section (rulings C38, C39). No price before the store opens (the owner, 31 December 2026).
+  // showPriceBeforeOpen may turn true only with the owner's written confirmation of both prices,
+  // promotion_launch published after the lawyer's approval, and SALES_APPROVED=yes.
+  sale: { showPriceBeforeOpen: false },
+  // Analytics: 'off' (launch), 'cookieless' or 'ga4' (07 §12). Anything but 'off' needs the owner's
+  // decision, a privacy page update and, for 'ga4', the consent banner.
+  analytics: { mode: 'off' },
 };
 
 /** A WhatsApp chat with BYKI, opened with a first message. Empty when no number is set. */
 export const whatsappLink = (text) =>
   (site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '');
 
-/** The pages in the main menu, in order. Their names are in src/content, under site.nav. */
-export const nav = ['app', 'adapter', 'compatibility', 'guide', 'obd2', 'support'];
+/** Hosts that words files may link to (07 §6.2 rule 2): Google Play, the App Store (ruling C37) and WhatsApp (chats, and the BYKI Community Group's invite, ruling C29; request community-001). Social hosts join once their accounts are set. */
+export const externalHosts = ['play.google.com', 'apps.apple.com', 'wa.me', 'api.whatsapp.com', 'chat.whatsapp.com'];

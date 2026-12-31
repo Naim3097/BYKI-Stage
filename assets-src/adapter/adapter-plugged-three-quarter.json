@@ -1,0 +1,2108 @@
+{
+  "id": "adapter-plugged-three-quarter",
+  "kind": "device-scene",
+  "source": "generated",
+  "status": "interim",
+  "statusNote": "interim until S6 is photographed. Salvage round 2 of retry candidate r1 by deterministic edits. Round 1 was reviewed independently; round 2 answers its three issues (the end-face grain, the sidecar shape, the junction and dim-pool wording; see checks.round1Issues). An independent review approved it on 29 December 2026, and it was staged the same day in docs/revamp/build/generated/adapter-plugged-three-quarter/ with its two previews. Every other file this sidecar names by file name alone (scripts, masks, grain files, measurements, the pre-lift PNG, views, tiles, crops, the contact sheet, the R2 reference crop and the review records) stays in the session scratchpad and is not staged; log.md, \"Round 2b\", says where. provenance.rawFile.path gives the raw file's location, where <scratch> is the session scratchpad.",
+  "page": [
+    "/adapter",
+    "/ms/adapter"
+  ],
+  "slot": [
+    {
+      "page": "/adapter",
+      "anchor": "#fitting",
+      "slot": "A4, #fitting",
+      "use": "phone and tablet",
+      "aspect": "3:2, the full frame",
+      "widths": [
+        768,
+        1080,
+        1440
+      ],
+      "cssWidth": null,
+      "cssWidthNote": "06 A4 sets the widths (768, 1080, 1440) and the cap, not a CSS width; the crop notes assume the figure fills the column on phones (16 px gutters) and the right half of the content column on desktop",
+      "cap": "60 KB",
+      "loading": "lazy",
+      "interim": "until S6 is photographed",
+      "figure": "a framed figure on paper with the C22 caption (\"Illustration\" / \"Ilustrasi\"): in the right half with the words on desktop, under the H2 on phones (shot list 5.1)",
+      "prep": {
+        "crop": null,
+        "lift": "#070707",
+        "feather": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "alphaClean": 0
+      }
+    },
+    {
+      "page": "/adapter",
+      "anchor": "#fitting",
+      "slot": "A4, #fitting",
+      "use": "desktop proof column",
+      "aspect": "16:9, a full-width crop of this master (no second generation)",
+      "widths": [
+        768,
+        1080,
+        1440
+      ],
+      "cssWidth": null,
+      "cssWidthNote": "06 A4 sets the widths (768, 1080, 1440) and the cap, not a CSS width; the crop notes assume the figure fills the column on phones (16 px gutters) and the right half of the content column on desktop",
+      "cap": "60 KB",
+      "loading": "lazy",
+      "interim": "until S6 is photographed",
+      "figure": "a framed figure on paper with the C22 caption (\"Illustration\" / \"Ilustrasi\"): in the right half with the words on desktop, under the H2 on phones (shot list 5.1)",
+      "prep": {
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 9984,
+          "height": 5616
+        },
+        "lift": "#070707",
+        "feather": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "alphaClean": 0
+      }
+    },
+    {
+      "page": "/ms/adapter",
+      "anchor": "#fitting",
+      "slot": "A4, #fitting",
+      "use": "phone and tablet",
+      "aspect": "3:2, the full frame",
+      "widths": [
+        768,
+        1080,
+        1440
+      ],
+      "cssWidth": null,
+      "cssWidthNote": "06 A4 sets the widths (768, 1080, 1440) and the cap, not a CSS width; the crop notes assume the figure fills the column on phones (16 px gutters) and the right half of the content column on desktop",
+      "cap": "60 KB",
+      "loading": "lazy",
+      "interim": "until S6 is photographed",
+      "figure": "a framed figure on paper with the C22 caption (\"Illustration\" / \"Ilustrasi\"): in the right half with the words on desktop, under the H2 on phones (shot list 5.1)",
+      "prep": {
+        "crop": null,
+        "lift": "#070707",
+        "feather": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "alphaClean": 0
+      }
+    },
+    {
+      "page": "/ms/adapter",
+      "anchor": "#fitting",
+      "slot": "A4, #fitting",
+      "use": "desktop proof column",
+      "aspect": "16:9, a full-width crop of this master (no second generation)",
+      "widths": [
+        768,
+        1080,
+        1440
+      ],
+      "cssWidth": null,
+      "cssWidthNote": "06 A4 sets the widths (768, 1080, 1440) and the cap, not a CSS width; the crop notes assume the figure fills the column on phones (16 px gutters) and the right half of the content column on desktop",
+      "cap": "60 KB",
+      "loading": "lazy",
+      "interim": "until S6 is photographed",
+      "figure": "a framed figure on paper with the C22 caption (\"Illustration\" / \"Ilustrasi\"): in the right half with the words on desktop, under the H2 on phones (shot list 5.1)",
+      "prep": {
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 9984,
+          "height": 5616
+        },
+        "lift": "#070707",
+        "feather": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "alphaClean": 0
+      }
+    }
+  ],
+  "job": "Show what BYKI OBD looks like in a real car: small, and seated flush in the port under the dashboard on the driver's side; powered by the port, with no cable; with its band and wordmark readable. A driver then knows what to look for and sees its size against the dashboard.",
+  "jobSource": "shot-list-adapter.md 5.1",
+  "alt": {
+    "en": "BYKI OBD plugged into the OBD2 port under the dashboard, on the driver's side",
+    "ms": "BYKI OBD dipasang pada port OBD2 di bawah papan pemuka, di sebelah pemandu"
+  },
+  "altStatus": {
+    "en": "final (06 A4 alt, shot list 5.8)",
+    "ms": "[NR]: a Malay draft that a native speaker must approve before it is published (03b label). The marker is kept here, not in the alt text."
+  },
+  "caption": {
+    "en": "Illustration: plugged in, in a typical position. Ports sit in different places in different cars.",
+    "ms": "Ilustrasi: dipasang pada kedudukan biasa. Kedudukan port berbeza-beza mengikut kereta."
+  },
+  "captionStatus": {
+    "en": "[new] string (C21), shot list 5.8; the C22 framed-figure caption",
+    "ms": "[NR]: Malay draft for a native speaker to approve; mark the line // [NR] in the words files (shot list 5.8)"
+  },
+  "files": {
+    "master": {
+      "file": "adapter-plugged-three-quarter.jpg",
+      "format": "JPEG quality 92, chroma 4:4:4, sRGB, no ICC, EXIF, XMP or IPTC",
+      "bytes": 3832051,
+      "sha256": "978ee6fd3a0a1b55cb7655a2766c90e79e40a24bc626c2505628959ab3a9f819",
+      "width": 9984,
+      "height": 6656,
+      "note": "Edits a to d (postProcessing), the #070707 lift and the edge feathers (prepApplied) are already applied."
+    },
+    "preview": {
+      "file": "adapter-plugged-three-quarter-1080.avif",
+      "format": "AVIF quality 55, effort 4, one encode from the master (lanczos3)",
+      "bytes": 5739,
+      "sha256": "f2093852f98053ef0bbdfc4d2ad8c86f9f3bcf31ec632bc0fc9f18ddf5645aa4",
+      "width": 1080,
+      "height": 720,
+      "decodedEdges2pc": {
+        "top": "8.1,8.1,8.1 p99 11",
+        "right": "7.7,7.9,7.8 p99 12",
+        "bottom": "7.3,7.6,7.5 p99 12",
+        "left": "7,7,7 p99 7"
+      }
+    },
+    "preview169": {
+      "file": "adapter-plugged-three-quarter-169-1080.avif",
+      "format": "AVIF quality 55, effort 4, one encode of the 16:9 box from the master (lanczos3)",
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 9984,
+        "height": 5616
+      },
+      "bytes": 5610,
+      "sha256": "100564f89b66711f77182e293db226947341102a713be43b2d2f1d8027b7a8f0",
+      "width": 1080,
+      "height": 608,
+      "decodedEdges2pc": {
+        "top": "7.9,7.9,7.9 p99 11",
+        "right": "7.6,7.7,7.7 p99 11",
+        "bottom": "7.1,7.3,7.2 p99 11",
+        "left": "7,7,7 p99 7"
+      }
+    }
+  },
+  "widths": [
+    768,
+    1080,
+    1440
+  ],
+  "quality": {
+    "avif": 55,
+    "webp": 80
+  },
+  "qualityNote": "quality.webp is 80, not the default 75 (orchestrator, 29 December 2026). At 75 the WebP files carried codec fringing on the unit: 0.497%, 0.591% and 0.507% of the saturated pixels fell outside the brand hues at 768, 1080 and 1440 px, against the 0.50% limit (shot-list-adapter 2.3). At 80 the same measure gives 0.403%, 0.338% and 0.279%. AVIF stays at 55 (0.110%, 0.110% and 0.098%). measuredBytes keeps the salvage step figures, taken at WebP 75; the manifest (1.9) records the page files.",
+  "prep": {
+    "crop": null,
+    "lift": "#070707",
+    "feather": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "alphaClean": 0
+  },
+  "prepApplied": {
+    "lift": "lighten blend with a #070707 plate: each channel = max(channel, 7) (06 A2)",
+    "feather": {
+      "top": "0 to 3% of the height (200 px)",
+      "right": "0 to 2% of the width (200 px)",
+      "bottom": "none (the strip passes unfeathered: 7.3,7.7,7.4 p99 12)",
+      "left": "none (7,7,7 p99 8)"
+    },
+    "curve": "weight rises with smoothstep from 0 at the edge to 1 at the given distance; out = 7 + (lifted - 7) x weight, per channel; the weights of the sides multiply",
+    "why": "top: the green-lit panel runs to the top edge (r1 raw top strip 9.4,11.0,9.9 p99 16, fail); right: the panel carries light to the right edge (raw 8.3,9.8,9.5 p99 17, and up to G 10.0 on 16:9 crops). Both feathers are far inside the kit precedents (8 to 12% of a side, 06 A2).",
+    "grain": "none (step e not needed): no banding at 200% at normal brightness on the decoded 1080 px AVIFs (3:2 and 16:9; avif1080-*-200.png, avif169-unit-200.png); a x2.5 boost shows smooth gradients on the end face and only AVIF block smoothing in the dark panel. The end face carries r1's own re-synthesised texture from edit a.",
+    "tool": "sharp 0.35.6 (libvips 8.18.8) on Node 24.19.0 in scratch scripts (postProcessing); no other retouching",
+    "crop169Box": {
+      "left": 0,
+      "top": 0,
+      "width": 9984,
+      "height": 5616
+    }
+  },
+  "crops": {
+    "objectPosition": "50% 55%: the unit's centre sits at x 50.0%, y 54.8% of the 3:2 frame (unit box x 3088 to 6890, y 2518 to 4783, 38.1% of the width). A CSS 16:9 crop of the 3:2 frame that matches the box below is object-position 50% 0%.",
+    "box169": {
+      "left": 0,
+      "top": 0,
+      "width": 9984,
+      "height": 5616
+    },
+    "widths169": [
+      768,
+      1080,
+      1440
+    ],
+    "widths169Note": "the 16:9 crop is encoded at the same widths as the frame (shot list 5.2); measuredBytes holds both sets",
+    "box169Why": "The shot list centres the 16:9 crop at top 520 unless the candidate needs otherwise. Here the panel brightens with depth, so a crop starting at 520 has a top strip of 9.86,11.45,10.47 p99 17 (fail) even after the frame's feather (s2-strips.mjs). At top 0 the crop shares the frame's feathered top edge (7.74,7.93,7.81 p99 11, pass) and keeps the unit (y 2518 to 4783) and the panel's lower edges (left lip near y 3,200; the diagonal trim edge on the right). The crop drops the bottom 1,040 px: the dark footwell and the pedal arm. The unit's centre sits at 65% of the crop height (56% at top 520).",
+    "adapter": {
+      "320": "Full 3:2 frame at the column width (about 288 px if the page keeps 16 px gutters): unit about 110 px wide, letters about 11 px tall. The wordmark reads as BYKI, only just; the band, the ribbed end and the panel above still place the unit. At 2x the 768 px file (3,365 B) serves it. Do not crop tighter: the panel above is what shows the unit is plugged in.",
+      "768": "Full frame; at about 736 px (16 px gutters) unit about 280 px wide, letters about 29 px tall; on 2x screens the 1440 px AVIF (10,419 B).",
+      "360-414": "Same frame at about 328 to 382 px: unit about 125 to 145 px wide, letters about 13 to 15 px tall; the wordmark reads clearly.",
+      "1024-1440": "The 16:9 box in the right half of the proof column. Assuming the figure is about 460 to 620 px wide: unit about 175 to 236 px, letters about 18 to 24 px tall. 1x screens take the 768 px file (3,310 B); 2x screens the 1080 or 1440 px file (5,610 or 10,065 B)."
+    },
+    "msAdapter": "the same frame, crop and notes as /adapter",
+    "narrowNote": "no narrow master: the 16:9 box above is a crop of this master. The narrow key is left out because validateSidecar rejects narrow: null."
+  },
+  "measuredBytes": {
+    "settings": "AVIF quality 55 effort 4; WebP quality 75 effort 6; lanczos3 from the master",
+    "avifEffort": 4,
+    "webpEffort": 6,
+    "3:2": {
+      "768": [
+        3365,
+        3808
+      ],
+      "1080": [
+        5739,
+        6388
+      ],
+      "1440": [
+        10419,
+        10728
+      ]
+    },
+    "16:9": {
+      "768": [
+        3310,
+        3650
+      ],
+      "1080": [
+        5610,
+        6268
+      ],
+      "1440": [
+        10065,
+        10104
+      ]
+    },
+    "box169": {
+      "left": 0,
+      "top": 0,
+      "width": 9984,
+      "height": 5616
+    },
+    "note": "pairs are [AVIF bytes, WebP bytes]. Limit: 60 KB (61,440 B) for every file, 3:2 and 16:9 at 768, 1080 and 1440 px (shot list 5.2). r2-accept.mjs, which resizes on its own path, gave 3:2 3,380 / 5,836 / 10,087 B and 16:9 3,272 / 5,603 / 10,000 B at the same settings. The AVIF effort (4) is kept here and in files.preview, since quality may hold only avif and webp. Calibration: K1 16:9 at 1440 px is 19,337 B (shot list 2.3)."
+  },
+  "checks": {
+    "reviewer": "self-check by the salvage step, round 2, 2026-12-29 (not the independent review that staging needs)",
+    "method": "the round-2 scripts r2-accept.mjs and adapter-check.mjs (shot list 2.3) with the round-2 boxes for r1 (adapter 0.3,0.361,0.696,0.729; wordmark 0.468,0.455,0.637,0.565), repeated with the salvage box 0.3085,0.3756,0.6911,0.7197, and band box 0.42,0.45,0.66,0.55 (the review did not record its band box; this one reproduces r1's 168.5); the independent reviewer's grain metric (rv-grain.mjs, copied unchanged as s2-rvgrain.mjs); salvage scripts for crops, strips, bytes, full-resolution hue counts, region diffs, the junction and the pool",
+    "round1Issues": {
+      "1 grain": "fixed: edit a's grain is rebuilt from r1's own high-passed face texture in mask-a-sample (no blurred-noise mix): a luma kernel and quantile table and a softer colour kernel fitted to r1's measured autocorrelation, with r1's per-channel amplitude and common share mapped across the face. In the lit part of the face (A, B, crisp, F, E) the delivered master's contrast is -2.0% to +3.8% of r1's raw PNG (A 0.1298 against 0.131; B 0.1401 against 0.135; the review's target 0.131 to 0.135), and the lag-2 to lag-4 autocorrelation is near 0 as in r1 (A, lags 2 to 4: master x 0.123/-0.032/-0.004, y -0.075/-0.03/-0.001; r1 x 0.232/0.05/0.04, y -0.081/0.036/-0.002; salvage 1 x 0.338/0.205/0.118, y 0.447/0.248/0.15). In the darkest part (C, D: G about 9.3 and 7.6) the master is -18.9% to -9.2% against r1 raw (0.0962 and 0.0921 against 0.1059 and 0.1135): JPEG q92 and the #070707 floor take out part of a fine grain that weak (the pre-lift PNG has 0.1116 and 0.1328, at or above r1's). So the grain is matched in the lit part and weaker than r1 in the darkest part; it is not called matched everywhere. Re-encoded and re-hashed (files).",
+      "2 shape": "fixed: widths is the flat list [768, 1080, 1440] (the 16:9 sizes are under crops.widths169 and measuredBytes); quality holds only avif and webp (the AVIF effort moved to measuredBytes.avifEffort and files.preview.format); the narrow key is left out (null fails; crops.narrowNote); provenance.seed is \"not exposed\" as shot list 1 asks. tools/images.mjs now lists device-scene in KINDS. validateSidecar returns no errors for this file (s2-validate.mjs, read only).",
+      "3 accuracy": "fixed in the text: line3Seated now describes the strip above the top layer as shadow, with the review's numbers and my own; line6Light.dimPool records the review's dim-pool readings and mine."
+    },
+    "line1Wordmark": "pass: pixel-identical to r1 in the word box (0 of 1,234,884 pixels changed), so the round-2 finding stands: four white letters B, Y, K and I in K1's letterforms, upright and centred on the long face. Letters box 1,388 x 597 px (r2-wordmark.mjs, beside byki-logo-reversed.svg in wordmark-vs-svg.png); the letters span about 45% of the long face (about 3,085 px). Letter height 384 to 391 px against the band's 828 to 842 px (46%); K1 measures the same 46% (71 of 153 px at x 1,440), so 5.7's \"a third of the band's height\" is looser than K1 itself. White share 27.5% in the word box (minimum 10%; K1 20.6%).",
+    "line2Product": "pass: outside edits a and b the unit is pixel-identical to r1 (0 of 5,798,574 pixels changed in the unit polygon less the two edit masks). Layers 18.1 / 61.3 / 20.6% at x 6,200 on this master (r2-profile.mjs, profile-6200.json: top layer 245 px, band 828 px, base layer 278 px; the round-2 review measured 18.4 / 60.9 / 20.7%); four ribs on the left end only; rounded vertical corners. Mask a stops 20 px inside the silhouette and fades in over 14 px, and stops at the line where the end face meets the base layer, so the silhouette, the corner radii and that edge are r1's own pixels (column profiles at x 4,000, 4,700, 5,200 and 5,800: the face ends at r1's own edge, y 4,550 to 4,766).",
+    "line3Seated": "pass after edit b: no plug tab, pins or seam, and no gap. The strip just above the black top layer is the panel in shadow: in the 264,224 px where mask-b-fill > 0.9, 97.58% have a largest channel of 8 or less after the lift (mean 7.09, 7.14, 7.12; SD 0.3, 0.43, 0.34). Before the lift the clone fill there averages 4.12, 6.2, 5.35 (SD 0.89, 1.22, 1.25), below the #070707 floor, so the lift flattens it to the floor and the panel's texture does not reach the top layer. The lit texture stops about 145 to 165 px above it, as in r1: at x 6,200 the dark run (9 px column mean, largest channel at most 8.5) is y 2699 to 2843 and the top layer lights from about y 2,850; at x 6,700 it is y 2765 to 2930. The independent review of salvage 1 measured the same: 97.6% of 264,224 px at 8 or less (G mean 7.14, SD 0.43), fill levels 4.4 to 7.0 before the lift, the floor at x 6,200 from y 2,700 to 2,840 with the top layer from 2,855, and at x 6,700 from 2,780 to 2,930. It reads as shadow under the panel, not a gap: no lip edge, tab or light line between panel and unit at 100% at normal brightness or with a x3 boost (b-junction-*.png). No cable anywhere in the frame.",
+    "line4NoStatusLight": "pass after edit a: the end face is one plain satin-black surface; the inset rectangle, its rim, its groove and the bevel highlight are gone; no LED, dot or glow (a-endface-*.png, normal and x3).",
+    "line5Band": {
+      "hue": 168.5,
+      "p5": 166.9,
+      "p95": 170.3,
+      "pixels": 46092,
+      "target": "167.3 +-8",
+      "pass": true,
+      "note": "unchanged from r1 (0 of 1,593,340 pixels changed in the band box); adapter-check.mjs gives the same 168.5"
+    },
+    "line6Light": {
+      "hueBrightest1pc": "152.1 (method A, 22,204 px) and 152.1 (method B, 7,971 px) in r2-accept.mjs with the round-2 box; 152.3 and 152 with the salvage box; 152 in adapter-check.mjs (22,981 px); target 152.8 +-6. r1 raw: 159.1 and 158.2 (A fails).",
+      "otherHues": "0.08% of saturated pixels at 2,048 px (limit 0.50%; r1 raw 3.53%), all of them inside the unit's box (15-degree buckets 165: 41, 180: 48, 195: 7): the unit's own teal-leaning rims, which edit c protects. Full resolution: 3,801 of 3,004,666 saturated pixels (0.127%), all in the unit's rows and columns (s2-offmap.mjs); the new end-face grain adds none (the same 3,801 as salvage 1); r1 raw 100,837 of 3,014,598 (3.34%).",
+      "whiteShare": "27.5% (minimum 10%)",
+      "dimPool": {
+        "independentReview": "the independent review of salvage 1: the dim pool measures 160.3 and 162.0 degrees (circular mean) in the delivered JPEG and 161.1 and 163.2 in the 1080 AVIF; the pre-lift PNG measured 156.2; encoding moved mean RGB by under 0.3 levels; the brightest 1% pass at 151.0 to 152.5. Round 2 changes no pixel outside the end face (salvage 1 and round 2 masters differ only inside x 3,192 to 6,807, y 4,024 to 4,767), so these readings stand. The review did not record its regions or thresholds, and my readings below use stated methods of my own, so they are different numbers, not a re-measurement of the same ones.",
+        "mine": {
+          "methodAllHues": "s2-poolany.mjs: s-weighted circular mean hue of every pixel with HSV s >= 0.2 and v >= 0.06 (any hue, as rv-huehist selects) outside the unit box grown by 2% of the frame",
+          "allHues": {
+            "adapter-plugged-three-quarter.jpg (round-2 box)": "155.92 (3,587,068 px)",
+            "preview-1080-decoded.png (round-2 box)": "155.75 (39,520 px)",
+            "final-prelift.png (round-2 box)": "154.16 (3,825,633 px)",
+            "adapter-plugged-three-quarter.jpg (salvage box)": "155.65 (3,908,591 px)",
+            "preview-1080-decoded.png (salvage box)": "155.54 (43,429 px)",
+            "final-prelift.png (salvage box)": "154.04 (4,148,852 px)"
+          },
+          "methodGreen": "s2-pool.mjs: green-dominant pixels (G the largest channel) with s > 0.15 outside the round-2 unit box grown by 2%: s-weighted circular mean, by V band (largest channel, levels), and the brightest 1% (r2-accept method B)",
+          "green": {
+            "prelift": {
+              "pixels": 35745103,
+              "hue": 136.07,
+              "brightest1pc": 152.27,
+              "byV": {
+                "8-11": 141.53,
+                "12-15": 146.85,
+                "16-23": 153.46,
+                "24-39": 152.15,
+                "40-255": 152.2
+              },
+              "meanAllRGB": [
+                5.965,
+                8.004,
+                6.907
+              ]
+            },
+            "prelift-lifted": {
+              "pixels": 20305357,
+              "hue": 146.11,
+              "brightest1pc": 151.77,
+              "byV": {
+                "8-11": 140.28,
+                "12-15": 145.99,
+                "16-23": 153.04,
+                "24-39": 151.93,
+                "40-255": 152.09
+              },
+              "meanAllRGB": [
+                8.256,
+                9.793,
+                9.019
+              ]
+            },
+            "master": {
+              "pixels": 19269717,
+              "hue": 147.49,
+              "brightest1pc": 152.07,
+              "byV": {
+                "8-11": 139.75,
+                "12-15": 149.14,
+                "16-23": 155.74,
+                "24-39": 152.2,
+                "40-255": 152.08
+              },
+              "meanAllRGB": [
+                8.26,
+                9.662,
+                9.01
+              ]
+            },
+            "avif1080": {
+              "pixels": 229762,
+              "hue": 153.75,
+              "brightest1pc": 150.96,
+              "byV": {
+                "8-11": 150.36,
+                "12-15": 155.32,
+                "16-23": 157.07,
+                "24-39": 151.33,
+                "40-255": 151.78
+              },
+              "meanAllRGB": [
+                8.352,
+                9.73,
+                9.136
+              ]
+            }
+          }
+        },
+        "reading": "the 2.3 check (brightest 1%) passes on the master (152.07) and on the 1080 AVIF (150.96); the dim part of the pool leans away from 152.8 (more yellow-green below 12 levels, 139.75 on the master; up to 155.74 at 16 to 23 levels), and the review reads it as more teal (160 to 163) by its own selection. Encoding moves the mean of all pixels outside the grown box by at most 0.13 levels per channel between the master and the 1080 AVIF."
+      },
+      "pass": true
+    },
+    "line7EdgesWeights": {
+      "master3x2": "top 7.9,8.2,8 p99 12 | right 7.6,7.9,7.7 p99 12 | bottom 7.3,7.7,7.4 p99 12 | left 7,7,7 p99 8",
+      "crop169": "top 7.7,7.9,7.8 p99 11 | right 7.4,7.6,7.5 p99 11 | bottom 7.1,7.3,7.2 p99 11 | left 7,7,7 p99 8",
+      "decodedAvif": "3:2 at 768: top 8.2,8.2,8.2 p99 11 | right 7.7,7.8,7.8 p99 11 | bottom 7.4,7.7,7.5 p99 12 | left 7,7,7 p99 8; at 1080: top 8.1,8.1,8.1 p99 11 | right 7.7,7.9,7.8 p99 12 | bottom 7.3,7.6,7.5 p99 12 | left 7,7,7 p99 7; at 1440: top 8.2,8.2,8.2 p99 11 | right 7.7,7.8,7.8 p99 11 | bottom 7.3,7.7,7.5 p99 12 | left 7,7,7 p99 7. 16:9 at 768: top 8,8,8 p99 11 | right 7.6,7.7,7.6 p99 10 | bottom 7.1,7.3,7.2 p99 11 | left 7,7,7 p99 8; at 1080: top 7.9,7.9,7.9 p99 11 | right 7.6,7.7,7.7 p99 11 | bottom 7.1,7.3,7.2 p99 11 | left 7,7,7 p99 7; at 1440: top 7.8,7.8,7.8 p99 10 | right 7.5,7.5,7.5 p99 10 | bottom 7.1,7.3,7.2 p99 10 | left 7,7,7 p99 7",
+      "rawBeforePrep": "r1: top 9.4,11.0,9.9 p99 16 (fail) | right 8.3,9.8,9.5 p99 17 | bottom 7.3,7.7,7.4 p99 12 | left 7.0,7.0,7.0 p99 8 (round-2 review, lifted)",
+      "limits": "each 2% strip after the #070707 lift: mean at most 10 per channel and p99 at most 24 (shot list 2.3)",
+      "bytes": "pass: largest file 10,419 B AVIF against 61,440 B",
+      "banding": "pass: none visible at 200% at normal brightness on the decoded 1080 px AVIFs (unit and panel views); a x2.5 boost shows smooth gradients on the end face and only AVIF block smoothing in the dark panel gradient",
+      "pass": true
+    },
+    "line8RhdAndContent": "pass with a note: no left-hand-drive cue. No steering column cover can be identified (the prompt asked for none), so its side cannot be checked; a trim seam runs diagonally on the right and a pedal arm sits low on the left. No badges, plates, people, hands, phones or screens; no text but the wordmark; no studio floor or reflection. Round 2 changes only the end face (the salvage-1 and round-2 masters differ in 1,305,359 pixels, all inside x 3,192 to 6,807, y 4,024 to 4,767), so salvage 1's whole-frame checks stand; in round 2 I looked at the whole master at 16% at normal brightness and with a x3 boost (master-1600*.png), at the 2,048 px tiles that hold the end face at 100% (b3 tiles t21-0, t22-0 and t23-0 with a x3 boost, and n1 tile t22-0 at normal brightness, shown at about 77%, the viewer limit; rv-tiles.mjs finds t31, t32, t33, t34 empty) and at the decoded 1080 px AVIF at 200%.",
+    "line9StockAiLook": "pass with a flag: matte textures; no flare, sparkle, glow halo or glossy saturation. Flag: two soft out-of-focus highlights on the pedal arm at the lower left (x 1,912 to 2,121, y 5,889 to 6,027; about 210 x 140 px at full size, about 23 x 15 px at 1080 px; brightest 39,40,42, dim neutral grey on #070707). They fall outside the 16:9 box and read as a glint on the arm, not decorative bokeh (the port image carries the same flag).",
+    "line10Owner": "not judged here (owner's judgement)",
+    "editIsolation": "raw against the edited image before the lift: end-face mask 1,464,856 of 1,499,288 pixels changed (max 33 levels); junction mask 292,014 of 335,123 (max 56); outside the unit 4,186,748 of 58,820,519 (max 11, the hue rotation); unit less the edit masks, word box and band box: 0 changed.",
+    "endFaceGrain": {
+      "metric": "the independent reviewer's rv-grain.mjs (copied unchanged as s2-rvgrain.mjs): green channel, residual (I - B) / max(1, B) with B a Gaussian blur of sigma 6 px; contrast = SD of the residual; normalised autocorrelation at lags 1 to 4 px along x and y. r1AsQ92Jpeg is r1's raw PNG encoded once with the master's JPEG settings (sharp, quality 92, 4:4:4, mozjpeg off), for comparison only.",
+      "summary": "In the lit part of the face (A, B, crisp, F, E) the delivered master's contrast is -2.0% to +3.8% of r1's raw PNG (A 0.1298 against 0.131; B 0.1401 against 0.135; the review's target 0.131 to 0.135), and the lag-2 to lag-4 autocorrelation is near 0 as in r1 (A, lags 2 to 4: master x 0.123/-0.032/-0.004, y -0.075/-0.03/-0.001; r1 x 0.232/0.05/0.04, y -0.081/0.036/-0.002; salvage 1 x 0.338/0.205/0.118, y 0.447/0.248/0.15). In the darkest part (C, D: G about 9.3 and 7.6) the master is -18.9% to -9.2% against r1 raw (0.0962 and 0.0921 against 0.1059 and 0.1135): JPEG q92 and the #070707 floor take out part of a fine grain that weak (the pre-lift PNG has 0.1116 and 0.1328, at or above r1's). So the grain is matched in the lit part and weaker than r1 in the darkest part; it is not called matched everywhere.",
+      "jpegNote": "JPEG q92 raises r1's own sigma-6 contrast by about 10% (A 0.131 -> 0.1437, B 0.135 -> 0.1521) but leaves this grain nearly unchanged (A 0.1317 -> 0.1298), so the amplitude gain 1.05 was set against r1's raw PNG, the review's reference. Against r1 encoded the same way, the master is -12.1% to +1.7% in the lit part (A, B, crisp, F, E).",
+      "notCopied": "r1's soft colour mottle, which gives lag-2 to lag-4 autocorrelation of 0.2 to 0.3 in the soft and dark parts (E: x 0.304/0.243/0.219), is reproduced only as far as the measured colour kernel carries it; its blotches are the generator's texture, and the brief asks for one plain satin surface.",
+      "spots": {
+        "A": {
+          "rect": [
+            3750,
+            4250,
+            300,
+            150
+          ],
+          "where": "the reviewer's A, lit left of the face",
+          "r1RawPng": {
+            "contrast": 0.131,
+            "meanG": 27,
+            "acX": [
+              0.655,
+              0.232,
+              0.05,
+              0.04
+            ],
+            "acY": [
+              0.366,
+              -0.081,
+              0.036,
+              -0.002
+            ]
+          },
+          "r1AsQ92Jpeg": {
+            "contrast": 0.1437,
+            "meanG": 27,
+            "acX": [
+              0.599,
+              0.168,
+              0.031,
+              0.037
+            ],
+            "acY": [
+              0.304,
+              -0.088,
+              0.036,
+              -0.01
+            ]
+          },
+          "thisMasterJpeg": {
+            "contrast": 0.1298,
+            "meanG": 27.2,
+            "acX": [
+              0.6,
+              0.123,
+              -0.032,
+              -0.004
+            ],
+            "acY": [
+              0.416,
+              -0.075,
+              -0.03,
+              -0.001
+            ]
+          },
+          "thisPreLiftPng": {
+            "contrast": 0.1317,
+            "meanG": 27.1,
+            "acX": [
+              0.578,
+              0.116,
+              -0.039,
+              -0.014
+            ],
+            "acY": [
+              0.382,
+              -0.081,
+              -0.028,
+              -0.004
+            ]
+          },
+          "salvage1MasterJpeg": {
+            "contrast": 0.1173,
+            "meanG": 27.1,
+            "acX": [
+              0.659,
+              0.338,
+              0.205,
+              0.118
+            ],
+            "acY": [
+              0.771,
+              0.447,
+              0.248,
+              0.15
+            ]
+          },
+          "contrastVsR1Raw": "-0.9%"
+        },
+        "B": {
+          "rect": [
+            4500,
+            4150,
+            400,
+            150
+          ],
+          "where": "the reviewer's B, middle of the face",
+          "r1RawPng": {
+            "contrast": 0.135,
+            "meanG": 20.8,
+            "acX": [
+              0.548,
+              0.07,
+              -0.063,
+              -0.009
+            ],
+            "acY": [
+              0.423,
+              -0.044,
+              -0.04,
+              -0.008
+            ]
+          },
+          "r1AsQ92Jpeg": {
+            "contrast": 0.1521,
+            "meanG": 20.8,
+            "acX": [
+              0.501,
+              0.024,
+              -0.057,
+              0
+            ],
+            "acY": [
+              0.355,
+              -0.066,
+              -0.023,
+              -0.011
+            ]
+          },
+          "thisMasterJpeg": {
+            "contrast": 0.1401,
+            "meanG": 20.9,
+            "acX": [
+              0.623,
+              0.154,
+              -0.017,
+              -0.004
+            ],
+            "acY": [
+              0.424,
+              -0.063,
+              -0.009,
+              -0.011
+            ]
+          },
+          "thisPreLiftPng": {
+            "contrast": 0.1392,
+            "meanG": 20.9,
+            "acX": [
+              0.582,
+              0.133,
+              -0.02,
+              -0.007
+            ],
+            "acY": [
+              0.39,
+              -0.061,
+              -0.006,
+              -0.015
+            ]
+          },
+          "salvage1MasterJpeg": {
+            "contrast": 0.1254,
+            "meanG": 20.7,
+            "acX": [
+              0.679,
+              0.354,
+              0.21,
+              0.123
+            ],
+            "acY": [
+              0.767,
+              0.443,
+              0.236,
+              0.129
+            ]
+          },
+          "contrastVsR1Raw": "+3.8%"
+        },
+        "crisp": {
+          "rect": [
+            3900,
+            4215,
+            600,
+            100
+          ],
+          "where": "the crisp diagonal band",
+          "r1RawPng": {
+            "contrast": 0.16,
+            "meanG": 25.3,
+            "acX": [
+              0.596,
+              0.137,
+              -0.037,
+              -0.037
+            ],
+            "acY": [
+              0.339,
+              -0.123,
+              -0.014,
+              0
+            ]
+          },
+          "r1AsQ92Jpeg": {
+            "contrast": 0.1795,
+            "meanG": 25.3,
+            "acX": [
+              0.525,
+              0.082,
+              -0.04,
+              -0.033
+            ],
+            "acY": [
+              0.258,
+              -0.116,
+              0.002,
+              -0.002
+            ]
+          },
+          "thisMasterJpeg": {
+            "contrast": 0.1578,
+            "meanG": 25.5,
+            "acX": [
+              0.614,
+              0.138,
+              -0.028,
+              -0.01
+            ],
+            "acY": [
+              0.404,
+              -0.079,
+              -0.006,
+              -0.004
+            ]
+          },
+          "thisPreLiftPng": {
+            "contrast": 0.1591,
+            "meanG": 25.4,
+            "acX": [
+              0.586,
+              0.132,
+              -0.026,
+              -0.009
+            ],
+            "acY": [
+              0.38,
+              -0.078,
+              -0.008,
+              -0.007
+            ]
+          },
+          "salvage1MasterJpeg": {
+            "contrast": 0.1219,
+            "meanG": 25.5,
+            "acX": [
+              0.661,
+              0.343,
+              0.212,
+              0.133
+            ],
+            "acY": [
+              0.77,
+              0.447,
+              0.237,
+              0.127
+            ]
+          },
+          "contrastVsR1Raw": "-1.4%"
+        },
+        "F": {
+          "rect": [
+            3420,
+            4250,
+            250,
+            80
+          ],
+          "where": "the bright left tip",
+          "r1RawPng": {
+            "contrast": 0.1609,
+            "meanG": 30.6,
+            "acX": [
+              0.699,
+              0.299,
+              0.102,
+              0.066
+            ],
+            "acY": [
+              0.45,
+              -0.018,
+              -0.002,
+              -0.036
+            ]
+          },
+          "r1AsQ92Jpeg": {
+            "contrast": 0.1739,
+            "meanG": 30.6,
+            "acX": [
+              0.645,
+              0.24,
+              0.083,
+              0.059
+            ],
+            "acY": [
+              0.375,
+              -0.036,
+              0.013,
+              -0.028
+            ]
+          },
+          "thisMasterJpeg": {
+            "contrast": 0.1606,
+            "meanG": 30.4,
+            "acX": [
+              0.627,
+              0.165,
+              -0.005,
+              0.002
+            ],
+            "acY": [
+              0.412,
+              -0.073,
+              -0.011,
+              0.013
+            ]
+          },
+          "thisPreLiftPng": {
+            "contrast": 0.162,
+            "meanG": 30.3,
+            "acX": [
+              0.608,
+              0.164,
+              -0.003,
+              0.002
+            ],
+            "acY": [
+              0.397,
+              -0.071,
+              -0.015,
+              0.011
+            ]
+          },
+          "salvage1MasterJpeg": {
+            "contrast": 0.128,
+            "meanG": 30.4,
+            "acX": [
+              0.656,
+              0.33,
+              0.211,
+              0.15
+            ],
+            "acY": [
+              0.75,
+              0.417,
+              0.234,
+              0.143
+            ]
+          },
+          "contrastVsR1Raw": "-0.2%"
+        },
+        "E": {
+          "rect": [
+            4200,
+            4420,
+            400,
+            100
+          ],
+          "where": "lower middle, soft (out of focus)",
+          "r1RawPng": {
+            "contrast": 0.0499,
+            "meanG": 22,
+            "acX": [
+              0.5,
+              0.304,
+              0.243,
+              0.219
+            ],
+            "acY": [
+              0.482,
+              0.284,
+              0.194,
+              0.139
+            ]
+          },
+          "r1AsQ92Jpeg": {
+            "contrast": 0.0481,
+            "meanG": 22,
+            "acX": [
+              0.658,
+              0.398,
+              0.294,
+              0.262
+            ],
+            "acY": [
+              0.619,
+              0.352,
+              0.228,
+              0.161
+            ]
+          },
+          "thisMasterJpeg": {
+            "contrast": 0.0489,
+            "meanG": 22.8,
+            "acX": [
+              0.64,
+              0.296,
+              0.112,
+              0.06
+            ],
+            "acY": [
+              0.55,
+              0.176,
+              0.095,
+              0.077
+            ]
+          },
+          "thisPreLiftPng": {
+            "contrast": 0.0474,
+            "meanG": 22.7,
+            "acX": [
+              0.564,
+              0.201,
+              0.075,
+              0.061
+            ],
+            "acY": [
+              0.477,
+              0.115,
+              0.087,
+              0.057
+            ]
+          },
+          "salvage1MasterJpeg": {
+            "contrast": 0.1233,
+            "meanG": 23,
+            "acX": [
+              0.668,
+              0.354,
+              0.226,
+              0.133
+            ],
+            "acY": [
+              0.769,
+              0.444,
+              0.235,
+              0.132
+            ]
+          },
+          "contrastVsR1Raw": "-2.0%"
+        },
+        "C": {
+          "rect": [
+            5400,
+            4350,
+            400,
+            150
+          ],
+          "where": "dark lower right",
+          "r1RawPng": {
+            "contrast": 0.1059,
+            "meanG": 9.3,
+            "acX": [
+              0.434,
+              0.211,
+              0.146,
+              0.123
+            ],
+            "acY": [
+              0.389,
+              0.152,
+              0.119,
+              0.095
+            ]
+          },
+          "r1AsQ92Jpeg": {
+            "contrast": 0.1049,
+            "meanG": 9.3,
+            "acX": [
+              0.603,
+              0.282,
+              0.179,
+              0.162
+            ],
+            "acY": [
+              0.524,
+              0.204,
+              0.154,
+              0.117
+            ]
+          },
+          "thisMasterJpeg": {
+            "contrast": 0.0962,
+            "meanG": 9.3,
+            "acX": [
+              0.662,
+              0.375,
+              0.191,
+              0.111
+            ],
+            "acY": [
+              0.586,
+              0.272,
+              0.156,
+              0.108
+            ]
+          },
+          "thisPreLiftPng": {
+            "contrast": 0.1116,
+            "meanG": 9.3,
+            "acX": [
+              0.562,
+              0.201,
+              0.085,
+              0.074
+            ],
+            "acY": [
+              0.479,
+              0.124,
+              0.098,
+              0.065
+            ]
+          },
+          "salvage1MasterJpeg": {
+            "contrast": 0.1194,
+            "meanG": 9.4,
+            "acX": [
+              0.694,
+              0.401,
+              0.217,
+              0.125
+            ],
+            "acY": [
+              0.737,
+              0.469,
+              0.256,
+              0.128
+            ]
+          },
+          "contrastVsR1Raw": "-9.2%"
+        },
+        "D": {
+          "rect": [
+            6000,
+            4450,
+            300,
+            150
+          ],
+          "where": "darkest right end",
+          "r1RawPng": {
+            "contrast": 0.1135,
+            "meanG": 8.1,
+            "acX": [
+              0.385,
+              0.171,
+              0.113,
+              0.107
+            ],
+            "acY": [
+              0.369,
+              0.159,
+              0.111,
+              0.083
+            ]
+          },
+          "r1AsQ92Jpeg": {
+            "contrast": 0.1101,
+            "meanG": 8.1,
+            "acX": [
+              0.592,
+              0.276,
+              0.163,
+              0.142
+            ],
+            "acY": [
+              0.546,
+              0.235,
+              0.16,
+              0.112
+            ]
+          },
+          "thisMasterJpeg": {
+            "contrast": 0.0921,
+            "meanG": 7.6,
+            "acX": [
+              0.664,
+              0.393,
+              0.215,
+              0.125
+            ],
+            "acY": [
+              0.616,
+              0.337,
+              0.21,
+              0.155
+            ]
+          },
+          "thisPreLiftPng": {
+            "contrast": 0.1328,
+            "meanG": 7.5,
+            "acX": [
+              0.558,
+              0.2,
+              0.072,
+              0.058
+            ],
+            "acY": [
+              0.465,
+              0.111,
+              0.095,
+              0.067
+            ]
+          },
+          "salvage1MasterJpeg": {
+            "contrast": 0.0986,
+            "meanG": 7.6,
+            "acX": [
+              0.689,
+              0.42,
+              0.236,
+              0.136
+            ],
+            "acY": [
+              0.715,
+              0.458,
+              0.261,
+              0.139
+            ]
+          },
+          "contrastVsR1Raw": "-18.9%"
+        }
+      },
+      "lumaStats": {
+        "note": "s2-grainstat.mjs, luminance residual after a sigma-6 high-pass (contrast = SD / mean), the same rectangles as salvage 1",
+        "face1": {
+          "name": "face1",
+          "rect": [
+            4400,
+            4250,
+            300,
+            200
+          ],
+          "sigma": 6,
+          "skew": 0.582,
+          "kurt": 6.86,
+          "meanY": 20.36,
+          "residStdY": 2.193,
+          "contrast": 0.1077,
+          "residStdRGB": [
+            2.333,
+            2.251,
+            2.362
+          ],
+          "acX": [
+            0.618,
+            0.15,
+            -0.027,
+            -0.017,
+            -0.007,
+            -0.021,
+            -0.019,
+            0,
+            0.003,
+            0.001
+          ],
+          "acY": [
+            0.42,
+            -0.066,
+            -0.021,
+            -0.005,
+            -0.053,
+            -0.01,
+            0.019,
+            -0.009,
+            -0.011,
+            -0.008
+          ]
+        },
+        "face2": {
+          "name": "face2",
+          "rect": [
+            5500,
+            4350,
+            300,
+            150
+          ],
+          "sigma": 6,
+          "skew": 0.114,
+          "kurt": 3.6,
+          "meanY": 8.7,
+          "residStdY": 0.713,
+          "contrast": 0.082,
+          "residStdRGB": [
+            0.778,
+            0.825,
+            1.179
+          ],
+          "acX": [
+            0.614,
+            0.295,
+            0.116,
+            0.061,
+            0.033,
+            0.008,
+            -0.006,
+            -0.008,
+            -0.009,
+            -0.013
+          ],
+          "acY": [
+            0.504,
+            0.147,
+            0.054,
+            0.039,
+            -0.007,
+            -0.017,
+            -0.008,
+            -0.021,
+            -0.03,
+            -0.028
+          ]
+        },
+        "face3": {
+          "name": "face3",
+          "rect": [
+            3700,
+            4250,
+            250,
+            150
+          ],
+          "sigma": 6,
+          "skew": 0.564,
+          "kurt": 5.08,
+          "meanY": 24.97,
+          "residStdY": 3.61,
+          "contrast": 0.1446,
+          "residStdRGB": [
+            3.619,
+            3.637,
+            3.68
+          ],
+          "acX": [
+            0.595,
+            0.114,
+            -0.035,
+            -0.007,
+            -0.007,
+            -0.029,
+            -0.026,
+            -0.005,
+            -0.004,
+            -0.009
+          ],
+          "acY": [
+            0.418,
+            -0.077,
+            -0.041,
+            -0.012,
+            -0.056,
+            -0.021,
+            0.03,
+            0.007,
+            -0.025,
+            -0.012
+          ]
+        },
+        "face4": {
+          "name": "face4",
+          "rect": [
+            6100,
+            4420,
+            200,
+            100
+          ],
+          "sigma": 6,
+          "skew": 0.344,
+          "kurt": 3.05,
+          "meanY": 7.48,
+          "residStdY": 0.546,
+          "contrast": 0.073,
+          "residStdRGB": [
+            0.535,
+            0.572,
+            0.553
+          ],
+          "acX": [
+            0.646,
+            0.358,
+            0.164,
+            0.07,
+            0.039,
+            0.018,
+            0.007,
+            -0.011,
+            -0.011,
+            -0.014
+          ],
+          "acY": [
+            0.535,
+            0.21,
+            0.066,
+            0.012,
+            -0.019,
+            -0.052,
+            -0.042,
+            -0.042,
+            -0.048,
+            -0.027
+          ]
+        },
+        "base1": {
+          "name": "base1",
+          "rect": [
+            4950,
+            3800,
+            300,
+            150
+          ],
+          "sigma": 6,
+          "skew": 0.916,
+          "kurt": 4.86,
+          "meanY": 55.02,
+          "residStdY": 7.188,
+          "contrast": 0.1306,
+          "residStdRGB": [
+            7.08,
+            7.281,
+            7.282
+          ],
+          "acX": [
+            0.624,
+            0.3,
+            0.188,
+            0.121,
+            -0.013,
+            -0.146,
+            -0.192,
+            -0.177,
+            -0.141,
+            -0.104
+          ],
+          "acY": [
+            0.714,
+            0.425,
+            0.295,
+            0.196,
+            0.107,
+            0.019,
+            -0.05,
+            -0.082,
+            -0.09,
+            -0.087
+          ]
+        },
+        "base2": {
+          "name": "base2",
+          "rect": [
+            5900,
+            3950,
+            300,
+            150
+          ],
+          "sigma": 6,
+          "skew": 1.151,
+          "kurt": 7.02,
+          "meanY": 44.62,
+          "residStdY": 6.656,
+          "contrast": 0.1492,
+          "residStdRGB": [
+            6.789,
+            6.631,
+            7.029
+          ],
+          "acX": [
+            0.524,
+            0.144,
+            0.065,
+            0.052,
+            -0.037,
+            -0.121,
+            -0.14,
+            -0.119,
+            -0.097,
+            -0.077
+          ],
+          "acY": [
+            0.616,
+            0.301,
+            0.199,
+            0.124,
+            0.06,
+            0.014,
+            -0.007,
+            -0.014,
+            -0.025,
+            -0.024
+          ]
+        },
+        "face1raw": {
+          "name": "face1raw",
+          "rect": [
+            4400,
+            4250,
+            300,
+            200
+          ],
+          "sigma": 6,
+          "skew": 0.966,
+          "kurt": 8.47,
+          "meanY": 20.38,
+          "residStdY": 2.087,
+          "contrast": 0.1024,
+          "residStdRGB": [
+            2.237,
+            2.162,
+            2.218
+          ],
+          "acX": [
+            0.546,
+            0.105,
+            -0.028,
+            0,
+            -0.002,
+            -0.022,
+            -0.023,
+            -0.018,
+            -0.015,
+            -0.009
+          ],
+          "acY": [
+            0.404,
+            -0.001,
+            0.016,
+            0.013,
+            -0.024,
+            -0.023,
+            -0.008,
+            -0.003,
+            -0.015,
+            -0.028
+          ]
+        },
+        "face2raw": {
+          "name": "face2raw",
+          "rect": [
+            5500,
+            4350,
+            300,
+            150
+          ],
+          "sigma": 6,
+          "skew": -0.027,
+          "kurt": 3.35,
+          "meanY": 8.1,
+          "residStdY": 0.868,
+          "contrast": 0.1071,
+          "residStdRGB": [
+            1.113,
+            0.935,
+            1.309
+          ],
+          "acX": [
+            0.396,
+            0.196,
+            0.134,
+            0.115,
+            0.074,
+            0.038,
+            0.033,
+            0.029,
+            0.04,
+            0.034
+          ],
+          "acY": [
+            0.334,
+            0.118,
+            0.101,
+            0.084,
+            0.035,
+            0.007,
+            0.003,
+            -0.001,
+            0.002,
+            -0.003
+          ]
+        },
+        "face3raw": {
+          "name": "face3raw",
+          "rect": [
+            3700,
+            4250,
+            250,
+            150
+          ],
+          "sigma": 6,
+          "skew": 1.037,
+          "kurt": 6.19,
+          "meanY": 24.89,
+          "residStdY": 3.612,
+          "contrast": 0.1451,
+          "residStdRGB": [
+            3.588,
+            3.669,
+            3.681
+          ],
+          "acX": [
+            0.657,
+            0.231,
+            0.055,
+            0.053,
+            0.037,
+            -0.015,
+            -0.041,
+            -0.032,
+            -0.029,
+            -0.038
+          ],
+          "acY": [
+            0.351,
+            -0.109,
+            0.021,
+            -0.026,
+            -0.129,
+            -0.002,
+            0.05,
+            -0.024,
+            0.001,
+            0.023
+          ]
+        }
+      }
+    },
+    "flags": [
+      "Grain: matched to r1 in the lit part of the face, weaker than r1 in the darkest part (C, D) after JPEG and the lift (checks.endFaceGrain). Under a x3 boost at 200% the texture reads as fine speckle like r1's crisp band (a-grain-*.png); the 14 px feather where r1's own edge pixels meet the new texture shows no line.",
+      "End face, right third (x > 6,000): r1's face there is only 6 to 10 levels (spot D: r1 G mean 8.1), so after the #070707 lift its lower silhouette merges with the background. Any lifted version of r1 does the same; mask a keeps r1's own pixels within 20 px of the silhouette.",
+      "Junction: the strip above the top layer is the panel in shadow at the #070707 floor, with no lip edge or tab; the round-1 review counts it as shadow, not a gap (line3Seated).",
+      "Dim pool: the review reads the dim part of the light at 160 to 163 degrees; the 2.3 brightest-1% check passes (line6Light.dimPool).",
+      "The prompt asked for no pedals; a dim pedal arm shows low on the left in the 3:2 frame (see line 9). It is cut from the 16:9 box.",
+      "The 16:9 top is 0, not the centred 520 (crops.box169Why)."
+    ]
+  },
+  "postProcessing": {
+    "summary": "Four deterministic edits on r1's raw PNG, in the order a, b, c, d (e skipped). No generation, no AI fill, no Higgsfield call: 0 credits. Round 2 changes only edit a's grain; b, c and d and every mask are as in salvage 1 (same hashes).",
+    "tool": "Node 24.19.0, sharp 0.35.6 (libvips 8.18.8)",
+    "command": "node --max-old-space-size=8192 s2-edit.mjs <rawFile> <masks> <out> adapter-plugged-three-quarter --feather 0.03,0.02,0,0 --ampgain 1.05",
+    "args": [
+      "--feather",
+      "0.03,0.02,0,0",
+      "--ampgain",
+      "1.05",
+      "--png",
+      "<out>/trial/final-prelift.png"
+    ],
+    "argsNote": "--png only wrote the pre-lift PNG used for the measurements (final-prelift.png); it does not change the outputs. In these commands <rawFile> is the raw file in provenance.rawFile, and <masks> and <out> are the salvage step's masks folder and working folder, which are not staged",
+    "grainBuild": {
+      "commands": [
+        "node s2-facetex.mjs <rawFile> <masks>/mask-a-sample.png --ch 1 --sigma 6 --erode 12 --lag 8 --box 3700,4210,5000,4325 --out <masks>/r1-face-target.json",
+        "node s2-chromatarget.mjs <rawFile> <masks>/mask-a-sample.png <masks>/r1-face-chroma-target.json --erode 12 --lag 8",
+        "node s2-grainkernel.mjs <masks>/r1-face-target.json <masks>/grain-kernel.json --K 8 --iter 6 --seed 7 --size 768",
+        "node s2-grainkernel.mjs <masks>/r1-face-chroma-target.json <masks>/grain-kernel-chroma.json --K 8 --iter 6 --seed 7 --size 768",
+        "node s2-grainmap.mjs <rawFile> <masks> <masks>/grain-kernel.json <masks>/grain --kernelc <masks>/grain-kernel-chroma.json (defaults: --scale 40 --sw 24 --erode 8 --base edit --grooveK 0.75 --grooveDil 12 --rejK 8 --rejC 2 --lineT 0)"
+      ],
+      "reproduced": "a rerun of the five commands into a separate folder wrote byte-identical files (same sha256 for all seven)",
+      "targets": {
+        "lumaCrispBand": {
+          "contrast": 0.1502,
+          "skew": 0.833,
+          "kurt": 4.6,
+          "acX": [
+            0.5879,
+            0.124,
+            -0.0354,
+            -0.0146
+          ],
+          "acY": [
+            0.3727,
+            -0.0941,
+            -0.0221,
+            -0.0104
+          ],
+          "crossChannel": {
+            "rg": 0.916,
+            "bg": 0.934,
+            "rb": 0.937,
+            "stdRGB": [
+              0.2426,
+              0.1502,
+              0.1847
+            ]
+          },
+          "levelRGB": [
+            14.76,
+            23.77,
+            19.77
+          ]
+        },
+        "colour": {
+          "stdRminusG": 1.11,
+          "stdBminusG": 1.128,
+          "acX": [
+            0.62673,
+            0.2962,
+            0.19192,
+            0.1437
+          ],
+          "acY": [
+            0.64865,
+            0.32207,
+            0.17764,
+            0.09084
+          ],
+          "pixels": 768818
+        }
+      },
+      "kernels": {
+        "luma": {
+          "beta": 0.56343,
+          "rho6": 0.98402,
+          "achieved": {
+            "acX": [
+              0.588,
+              0.123,
+              -0.037,
+              -0.017
+            ],
+            "acY": [
+              0.372,
+              -0.093,
+              -0.019,
+              -0.009
+            ],
+            "skew": 0.757,
+            "kurt": 4.1,
+            "seed": 8
+          }
+        },
+        "colour": {
+          "beta": 0.47886,
+          "rho6": 0.90526,
+          "achieved": {
+            "acX": [
+              0.629,
+              0.297,
+              0.192,
+              0.145
+            ],
+            "acY": [
+              0.65,
+              0.323,
+              0.178,
+              0.088
+            ],
+            "skew": 0,
+            "kurt": 2.87,
+            "seed": 8
+          }
+        }
+      },
+      "maps": {
+        "inMaskA": {
+          "ampMin": [
+            0.685,
+            0.702,
+            0.807
+          ],
+          "ampMax": [
+            5.066,
+            5.111,
+            5.122
+          ],
+          "ampMean": [
+            1.627,
+            1.575,
+            1.796
+          ],
+          "rhoRange": [
+            0.252,
+            0.973
+          ],
+          "rhoMean": 0.671
+        },
+        "pixels": {
+          "base": 1339124,
+          "groovePixelsDropped": 145230,
+          "linePixelsDropped": 0,
+          "used": 1193894,
+          "blocksDropped": 7
+        },
+        "q": 0.08278
+      }
+    },
+    "effectiveParameters": {
+      "a": {
+        "field": {
+          "sigmaPx": 64,
+          "farSigmaPx": 200,
+          "blockPx": 4,
+          "robustDroppedBlocks": 9
+        },
+        "grain": {
+          "kernel": "grain-kernel.json",
+          "kernelChroma": "grain-kernel-chroma.json",
+          "K": 8,
+          "ampMap": "grain-amp.png",
+          "ampScale": 40,
+          "ampGain": 1.05,
+          "rhoMap": "grain-rho.png",
+          "seeds": {
+            "z": 20261229,
+            "w": [
+              20261230,
+              20261231,
+              20261232
+            ],
+            "z2": 20261329,
+            "w2": [
+              20261330,
+              20261331,
+              20261332
+            ]
+          },
+          "featherCompensation": "amp_c * (sqrt(rho) z2 + sqrt(1-rho) w2_c) * sqrt(2m(1-m))"
+        }
+      },
+      "b": {
+        "k": 1,
+        "tclamp": [
+          0.6,
+          1.4
+        ],
+        "dx": -700,
+        "dy": -291
+      },
+      "c": {
+        "target": 152.8,
+        "hues": [
+          164,
+          170,
+          205,
+          211
+        ]
+      },
+      "d": {
+        "lift": 7,
+        "feather": {
+          "top": 0.03,
+          "right": 0.02,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "e": {
+        "grain": "off"
+      }
+    },
+    "deterministic": "a second run wrote a byte-identical master, preview and pre-lift PNG (same sha256)",
+    "seconds": 31.6,
+    "scripts": {
+      "s2-edit.mjs": "193cae4d121faf51f97e1c8a78015a8cd7a711c28e011a2d15c6a186df6d8151",
+      "s2-masks.mjs": "98cd457b3a806103b257022a35235f83f10151750d7b92bd7e9d0feefae00eca",
+      "s2-geom.mjs": "7aab0e81222160adcb79672c4b4b1ffecb4cf0aefd0d9d787cc8d38bdfec2bf0",
+      "s2-topedge.mjs": "3fb14a956ea899902837bb80cdcf9ed06df3162f5d39eaf274c263802f64b60b",
+      "s2-liptrace.mjs": "7d6736c9aa3e207b58d6451e32b4a569da99000e9f8721d7501b59a9551c55b4",
+      "s2-siltrace.mjs": "311450783d4bdcb50c1df4e56aae4c051229214c00418a86b78b67f7265755e9",
+      "s2-neartrace.mjs": "f00e6e0874c41405204f355057351662742c1ae464fab56368c0cb1e67bb9f0f",
+      "s2-facetex.mjs": "029ec6dd80df2b5b989378314e653a67e119fab7524ab97920bf96285fe3e44c",
+      "s2-chromatarget.mjs": "7d565f22fbde09f8070eb06193c4e8b76cdda9f2fdbec73face361a6858f84fa",
+      "s2-grainkernel.mjs": "bdf93ba898efaf9526b0cfcf378e7cb6363f8e0d1511504a770760a83e030497",
+      "s2-grainmap.mjs": "6d00eb0186d18f13f896bf0881fd1ff42e6b5d45ca874b37afa4840c1bccced9",
+      "s2-cropcheck.mjs": "9636245d59f8987e60e4ad40a5b918ba2c2bf27d5df7f45caea996f1a0a62db8",
+      "s2-strips.mjs": "37e44ab58b4b4831f93a7b9e49015f17718b62ea01712cea1697741fb30bfa6b",
+      "s2-bytes.mjs": "9a5cb421243988f02b2b7a0f2af32996576ce4d736e051ebb54b96b40aa84e57",
+      "s2-diff.mjs": "9a4db6cbb724db41dd1853dc6a5284d1ea951d34c674c0a8fb10cf6f18860c45",
+      "s2-pairdiff.mjs": "5553f46e93b894750d01fa602e233eb40ad64fc0d5e3fba0d5d8e7f7d5102a2e",
+      "s2-grainstat.mjs": "c2fe6afe3b73e6406e5d1827f7f333326a6b78ab72233a01b3b5cfb9b9337826",
+      "s2-rvgrain.mjs": "52f909fc848e8fa80381942594d4a9fb19d6e510184b06e686c9f08173485cf5",
+      "s2-offmap.mjs": "682901790b36c249203661d2897f40de03a195fe435f639fc96d49ba70d68708",
+      "s2-pool.mjs": "6672ce10a13f10cddee68d06ba171d86fc3390927b62883f4cdaf7ee9c4a9997",
+      "s2-poolany.mjs": "7db7fd427a7471c2109fc5c42eabb052c3263ddabba6fba7037f613eed8a546b",
+      "s2-juncstat.mjs": "eaea73eec03d24c4bdfc995ccb77429de2c4ab9f0f68b10df1bf657ea212ab08",
+      "s2-contact.mjs": "1d109841daf24d681580d86f8f7181b856fd169cfb7d7216eb5c1955239a6342",
+      "s2-ba.mjs": "0b72602297720f93e2fafe1606b01096eb59babbfe4d50ddaa0d891b5f75d11c",
+      "s2-grid.mjs": "cee9308e523b23e12cd95532153a1035150e42febf8f2ab8d8849b6c2594b650",
+      "s2-validate.mjs": "55ff0c52569f0a08297adc3ad748df16d21271a2a938f3786ae77e1c33127813",
+      "s2-sidecar.mjs": "44bc7d4f2f7c4780d61cfcb56b78084b804c08a8d9bee5eaae5cf2a5ed7524af"
+    },
+    "scriptDir": "not staged (the salvage step's working files)",
+    "maskGeometry": {
+      "file": "geom.json",
+      "sha256": "572c8385bfaeabd99f59c3d257733a178cf7882be67ff7ceb2dd00c12d6d9ad2",
+      "how": "traced on the raw: the end face's silhouette (s2-siltrace.mjs, s2-neartrace.mjs) and the line where it meets the base layer (half-crossing of the arc and trough plus 6 to 8 px), the top edge of the black top layer (s2-topedge.mjs) and the panel's lip above the gap (s2-liptrace.mjs); combined by s2-geom.mjs; a 149-point unit polygon about 12 px generous; checked on overlays. Unchanged from salvage 1."
+    },
+    "masks": {
+      "mask-a-edit.png": {
+        "sha256": "c13d52fa1240e832dc1ab398939b75bd17082c5eb1140f08444de2cedee5265c",
+        "bytes": 424387,
+        "nonzeroPx": 1499288,
+        "definition": "end face edit weight: smoothstep 0..14 px below the keep line x smoothstep 20..34 px inside the silhouette"
+      },
+      "mask-a-sample.png": {
+        "sha256": "4ac4563d884570889c0660c699e56fda9fadef9721f729c925f829c0a0787884",
+        "bytes": 196317,
+        "nonzeroPx": 855337,
+        "definition": "clean face sample: >= 90 px below the keep line and >= 115 px inside the silhouette"
+      },
+      "mask-b-fill.png": {
+        "sha256": "91bc5a5f19270fe896777b79a1aa193bcfd02496bc45bb1983d91236f5132324",
+        "bytes": 330905,
+        "nonzeroPx": 335123,
+        "definition": "junction fill weight: smoothstep lip-24..lip-8 x (1 - smoothstep ytop-22..ytop-15) x taper 3960..4110 / 6650..6800"
+      },
+      "mask-b-sample.png": {
+        "sha256": "e531b026fc08bdae131ab5b820ec06a5b0ee9c2fafa19204ff2d156d69251f25",
+        "bytes": 195930,
+        "nonzeroPx": 90893,
+        "definition": "band sample rows lip-40..lip-8 for the band level per column"
+      },
+      "mask-b-shade.png": {
+        "sha256": "a6d568dff53daf423b1938f399326891afdba90fd6e289790849682b3f912a69",
+        "bytes": 236081,
+        "nonzeroPx": 335123,
+        "definition": "fill shade f = 1 - 0.4 x smoothstep(ytop-50 .. ytop-18), where the fill weight > 0 (contact shadow above the top layer)"
+      },
+      "mask-c-protect.png": {
+        "sha256": "c667b22d3ec1f26e8452afce920a33d899f20a11b7763c1c965ccbc8b820bddb",
+        "bytes": 711049,
+        "nonzeroPx": 8727303,
+        "definition": "unit polygon, 1 inside and to 70 px outside, smoothstep to 0 at 130 px; rotation weight = 1 - mask"
+      },
+      "mask-c-tight.png": {
+        "sha256": "86d712041468a0637044ef3bd83949d6f5a36151b872e246fba2d64fa45bc3ed",
+        "bytes": 406842,
+        "nonzeroPx": 7511480,
+        "definition": "unit polygon, 1 inside and to 12 px outside, smoothstep to 0 at 20 px; neutralise weight = 1 - mask"
+      }
+    },
+    "maskFormat": "full-frame 9984 x 6656 8-bit grey PNG; weight = value / 255; built by s2-masks.mjs from geom.json (a rebuild gives the same hashes as salvage 1)",
+    "grainFiles": {
+      "r1-face-target.json": {
+        "sha256": "83090bf01e652a9ab13070eff732fbc1746926c62e5ecd1d4967c3b4d43e8990",
+        "bytes": 5949,
+        "what": "r1's own face texture, crisp band (green channel, sigma-6 residual, x 3,700 to 5,000, y 4,210 to 4,325 inside mask-a-sample eroded 12 px): contrast, 2D autocorrelation to lag 8 and the residual quantile table (513 mid-point quantiles)"
+      },
+      "r1-face-chroma-target.json": {
+        "sha256": "41c32ac342fa7bfd3990ebb5f41e5353ffefb4e58cb858b46bf77aaed0de11ac",
+        "bytes": 5476,
+        "what": "r1's face colour part (r_R - r_G and r_B - r_G of the sigma-6 residuals, pooled over mask-a-sample eroded 12 px): 2D autocorrelation to lag 8 and SDs"
+      },
+      "grain-kernel.json": {
+        "sha256": "e1848d51bdca43a9e59e8cfc13d0b844def458d9915ee08c395b54fcd299bdf3",
+        "bytes": 8708,
+        "what": "the luma kernel (17 x 17, spectral factorisation of r1's autocorrelation on a 64 x 64 grid, 6 correction passes through the quantile table) and the quantile table"
+      },
+      "grain-kernel-chroma.json": {
+        "sha256": "90fb0bcb28408056d34c54c626cfa2d53ac012b53497f22c4eef06db87ee88c6",
+        "bytes": 8426,
+        "what": "the colour kernel (17 x 17, same method, Gaussian)"
+      },
+      "grain-amp.png": {
+        "sha256": "19cd09bb7311be92f1f814ce4a88720d0b01815cab29fa7807a4623f61a8ea8d",
+        "bytes": 859030,
+        "what": "per-channel grain amplitude across the face, value / 40 = SD in 8-bit levels (RGB, full frame), measured on r1 (sigma-6 residual power, grooves excluded, normalised convolution sigma 24 px)"
+      },
+      "grain-rho.png": {
+        "sha256": "5e3173d3f9e3947c3253c41db1ac2595d4e7921bac85105472891bcf46e0875e",
+        "bytes": 580964,
+        "what": "common share rho across the face, value / 255 (grey, full frame), measured on r1 as cross-channel covariance over mean power"
+      },
+      "grain-maps.json": {
+        "sha256": "b403182a07e2062b22d0b3ac271c4cc80e3c749da4d819839430d86393a02445",
+        "bytes": 3224,
+        "what": "record of the two maps: parameters, pixel counts and per-channel means inside mask-a-edit"
+      }
+    },
+    "edits": [
+      {
+        "step": "a",
+        "name": "end face: one plain satin-black surface",
+        "masks": [
+          "mask-a-edit.png",
+          "mask-a-sample.png"
+        ],
+        "files": [
+          "grain-kernel.json",
+          "grain-kernel-chroma.json",
+          "grain-amp.png",
+          "grain-rho.png"
+        ],
+        "method": "a smooth light field S per channel is fitted to the clean face pixels (mask-a-sample: at least 90 px from the base-layer edge and 115 px from the silhouette); r1's own face texture is re-synthesised on it and blended in through mask-a-edit (m): E_c = S_c + amp_c x (sqrt(rho) x z + sqrt(1 - rho) x w_c); out = raw x (1 - m) + E x m + amp_c x (sqrt(rho) x z2 + sqrt(1 - rho) x w2_c) x sqrt(2m(1 - m)). z, z2: common fields (white noise through the luma kernel, mapped through r1's quantile table, restandardised); w_c, w2_c: per-channel Gaussian fields through the colour kernel; amp_c and rho read from grain-amp.png and grain-rho.png at each pixel. The last term restores the grain variance a linear cross-fade of two independent textures loses inside the feather.",
+        "parameters": {
+          "field": "normalised convolution on a 4 x 4 px block grid, Gaussian sigma 16 blocks (64 px); one robust pass drops blocks whose luminance differs from the first fit by more than 3 + 0.2 x level (9 blocks dropped); where sample cover is thin it blends to a sigma-200 px fit with alpha = clamp(cover / 0.25); bilinear upsampling (unchanged from salvage 1)",
+          "grain": {
+            "model": "r1 face texture: common field = luma kernel + quantile table (grain-kernel.json); per-channel fields = colour kernel, Gaussian (grain-kernel-chroma.json); per-channel amplitude (grain-amp.png) and common share (grain-rho.png); additive",
+            "kernelFile": "grain-kernel.json",
+            "kernelSha256": "e1848d51bdca43a9e59e8cfc13d0b844def458d9915ee08c395b54fcd299bdf3",
+            "kernelChromaFile": "grain-kernel-chroma.json",
+            "kernelChromaSha256": "90fb0bcb28408056d34c54c626cfa2d53ac012b53497f22c4eef06db87ee88c6",
+            "K": 8,
+            "ampMap": "grain-amp.png",
+            "ampMapSha256": "19cd09bb7311be92f1f814ce4a88720d0b01815cab29fa7807a4623f61a8ea8d",
+            "rhoMap": "grain-rho.png",
+            "rhoMapSha256": "5e3173d3f9e3947c3253c41db1ac2595d4e7921bac85105472891bcf46e0875e",
+            "ampScale": 40,
+            "ampGain": 1.05,
+            "prng": "mulberry32 + Box-Muller, row-major over the edit box grown by K",
+            "seeds": {
+              "z": 20261229,
+              "w": [
+                20261230,
+                20261231,
+                20261232
+              ],
+              "z2": 20261329,
+              "w2": [
+                20261330,
+                20261331,
+                20261332
+              ]
+            },
+            "featherCompensation": "amp_c * (sqrt(rho) z2 + sqrt(1-rho) w2_c) * sqrt(2m(1-m))",
+            "fields": {
+              "z": {
+                "seed": 20261229,
+                "preStd": 1.00112,
+                "mappedMean": -0.00226,
+                "mappedStd": 0.98518
+              },
+              "w": [
+                {
+                  "seed": 20261230,
+                  "preStd": 0.99907
+                },
+                {
+                  "seed": 20261231,
+                  "preStd": 0.99767
+                },
+                {
+                  "seed": 20261232,
+                  "preStd": 1.00117
+                }
+              ],
+              "z2": {
+                "seed": 20261329,
+                "preStd": 0.99941,
+                "mappedMean": -0.00232,
+                "mappedStd": 0.98451
+              }
+            },
+            "meanAmplitudeRGB": [
+              1.709,
+              1.654,
+              1.886
+            ],
+            "meanRho": 0.671,
+            "maxCompensationWeight": 0.707
+          },
+          "ampGainWhy": "with gain 1 the delivered JPEG measured 0.124 at A and 0.134 at B (trial t4) against r1's 0.131 and 0.135; 1.05 gives 0.130 and 0.140",
+          "edgeKeep": "mask-a-edit = smoothstep(0 to 14 px below the base-layer line) x smoothstep(20 to 34 px inside the silhouette): r1's pixels are kept within 20 px of the silhouette and at the base-layer edge"
+        },
+        "result": {
+          "maskPixels": 1499288,
+          "changedPixels": 1464856,
+          "meanAbsChange": 2.43,
+          "maxChange": 33,
+          "editBox": [
+            3198,
+            4029,
+            6816,
+            4763
+          ]
+        }
+      },
+      {
+        "step": "b",
+        "name": "top junction: no plug tab, no gap",
+        "masks": [
+          "mask-b-fill.png",
+          "mask-b-sample.png",
+          "mask-b-shade.png"
+        ],
+        "method": "a healing clone: the gap between the panel's lip and the top layer (x 3,960 to 6,800) is refilled with the panel's own level per column, shaded toward the top layer, carrying the luminance texture of panel taken 700 px left and 291 px up: out = raw x (1 - m) + L x f x t x m. The fill is darker than #070707 for most of its area, so after the lift it reads as the panel in shadow (line3Seated).",
+        "parameters": {
+          "level": "L per column and channel = median of the panel rows lip-40 to lip-8 (mask-b-sample), filled at the ends and smoothed along x with Gaussian sigma 75 px",
+          "shade": "f = 1 - 0.4 x smoothstep(ytop-50 to ytop-18) (mask-b-shade): a slight contact shadow",
+          "texture": {
+            "source": "pixel (x-700, y-291)",
+            "luminanceRatio": "Y / Gaussian8(Y)",
+            "gainK": 1,
+            "clamp": [
+              0.6,
+              1.4
+            ],
+            "range": [
+              0.6,
+              1.4
+            ]
+          },
+          "fillWeight": "mask-b-fill = smoothstep(lip-24 to lip-8) x (1 - smoothstep(ytop-22 to ytop-15)) x taper smoothstep(3,960 to 4,110) x (1 - smoothstep(6,650 to 6,800)); the top layer's own edge pixels are kept",
+          "levelSamples": {
+            "smoothingSigmaPx": 75,
+            "at4500": [
+              4.35,
+              6.39,
+              5.32
+            ],
+            "at5300": [
+              4.39,
+              6.98,
+              6.83
+            ],
+            "at6000": [
+              4.74,
+              6.9,
+              6.21
+            ]
+          }
+        },
+        "result": {
+          "maskPixels": 335123,
+          "changedPixels": 292014,
+          "meanAbsChange": 2.06,
+          "maxChange": 56,
+          "fillBox": [
+            3964,
+            2395,
+            6796,
+            2932
+          ],
+          "repeatCheck": "no repeat pattern at 100% (the source is a single offset patch, used once, at 1.0 gain and clamped to 0.6 to 1.4)"
+        }
+      },
+      {
+        "step": "c",
+        "name": "light colour: teal pool to the kit green, outside the unit",
+        "masks": [
+          "mask-c-protect.png",
+          "mask-c-tight.png"
+        ],
+        "method": "in HSV (which keeps max and min, so HSL lightness and saturation are kept) every hue from 170 to 205 is set to 152.8, with smoothstep ramps over 164 to 170 and 205 to 211 so no seam shows; weight 1 - protect. Then any pixel still saturated (s > 0.35, v > 0.12) with hue outside 120 to 175 is moved to grey at its HSL lightness, weight 1 - tight",
+        "parameters": {
+          "target": 152.8,
+          "hueRamp": {
+            "from": 164,
+            "fullFrom": 170,
+            "fullTo": 205,
+            "to": 211
+          },
+          "protect": "mask-c-protect = 1 inside the unit polygon and to 70 px outside it, smoothstep to 0 at 130 px (grown by about 1% of the frame width, 100 px at the half-way point); the band (about 167) is never touched",
+          "tight": "mask-c-tight = 1 inside the unit polygon and to 12 px, 0 at 20 px",
+          "neutralise": {
+            "rule": "s > 0.35 and v > 0.12 and hue outside 120..175",
+            "to": "grey at HSL lightness (max+min)/2",
+            "pixels": 20
+          }
+        },
+        "result": {
+          "pixelsRotated": 6767179,
+          "pixelsRotatedFully": 3735067,
+          "pixelsNeutralised": 20
+        }
+      },
+      {
+        "step": "d",
+        "name": "06 A2 lift and edge feathers",
+        "masks": [],
+        "method": "max(channel, 7) (#070707 lighten); feathers: smoothstep 0 at the edge -> 1 at the distance; sides multiply; out = 7 + (lifted - 7) * weight",
+        "parameters": {
+          "top": 0.03,
+          "right": 0.02,
+          "bottom": 0,
+          "left": 0,
+          "units": "fractions of the height (top, bottom) and width (left, right)"
+        },
+        "result": "every 2% strip passes on the master, on the 16:9 box and on all six decoded AVIFs (checks.line7EdgesWeights)"
+      },
+      {
+        "step": "e",
+        "name": "1 to 2% monochrome grain",
+        "applied": false,
+        "why": "no banding at 200% on the decoded 1080 px AVIF (q55, effort 4) at normal brightness"
+      }
+    ],
+    "reviewAids": {
+      "contactSheet": {
+        "file": "contact-sheet.jpg",
+        "what": "raw | edited master | K1 | row 28's end face (crop 395,320,210x118), 1,620 px wide",
+        "sha256": "5c0fb0078d439b6cd210db5e9716114af0ec3cf0ea06e1a5a65ecf081f545d11"
+      },
+      "beforeAfter": "100% crops, raw above, master below, at normal brightness and x3: a-endface-left/mid/right, b-junction-left/tab/right; 200% grain crops a-grain-corner-200 (the reviewer's corner, x 3,240, y 4,140, 550 x 380) and a-grain-mid-200, raw against master and salvage 1 against master (-s1-vs-s2-boost3); c-pool (50%, normal and x2); d-top-feather-boost3 and d-right-feather-boost3 (50%); wordmark-vs-svg.png",
+      "masks": "the mask PNGs (postProcessing.masks) and the grain files (postProcessing.grainFiles)",
+      "tiles": "n1 (normal) and b3 (x3): rv-tiles.mjs, 2,048 px, each split into halves of 2,048 x 1,024",
+      "views": "master-1600 and master-1600-b3 (whole frame), avif1080-unit-200, avif1080-unit-200-b25, avif1080-panel-200, avif169-unit-200 (decoded AVIFs at 200%)",
+      "measure": "every JSON record named in checks"
+    }
+  },
+  "provenance": {
+    "tool": "Higgsfield",
+    "model": "nano_banana_3 (requested as auto, the connector default; auto resolved to nano_banana_3)",
+    "date": "2026-12-29",
+    "jobId": "652c221d-d113-4d3b-bc0b-c9165d341b02",
+    "prompt": "Photograph, at night, of the OBD2 adapter shown in the first and second images, fully plugged in under the dashboard of a right-hand-drive car, in a close three-quarter view. In the first and second images the adapter is unplugged, with its black connector on top. Here that whole connector is pushed into the car's socket inside the dashboard and cannot be seen at all: only the adapter's body below it is visible, and the top of the body is pressed straight against the underside of the lower dashboard panel, like a small box pushed up against a ceiling. The panel touches the body's black top layer along its whole length, with no gap and no connector, plug, pins, socket opening, pocket or recess showing around it. Show that exact adapter body, unchanged in shape, proportions, colours, lettering and finish: a small rectangular block a little over twice as long as it is tall, with rounded vertical corners, in three layers: a thin matte black top layer against the panel, a wide satin band in the reference's deep green that takes about three fifths of the height, and a black base at the outer end. Four or five fine vertical ribs run across the narrow left end of the band only; the long face is smooth. The band's long side carries the white wordmark BYKI, centred, in exactly the reference's letterforms: a squared B with a chamfered top-right corner, a rounded bottom-right corner, an upper slot open to the left and a closed lower slot; a Y whose right arm is a separate short diagonal stroke; a K made of a short lower stem piece and a left-pointing chevron; and a plain upright I; all four letters white. The adapter hangs straight down from the panel. Its outer end, facing the floor, is one flat, smooth, plain matte black surface, with no inset, frame, rim, groove, window, light, hole, label or text. The camera is low in the footwell, a little below the band, looking up at about 15 degrees with a 100 mm macro lens. The adapter is turned as in the first image: its long side with the band and the wordmark faces the camera at about 30 degrees, and the ribbed narrow end shows on the left. The wordmark reads upright, level and sharp, left to right, with the tops of the letters toward the panel. The adapter fills about 40% of the frame width, just right of centre. The scene is as dark as the third image. One small, soft pool of emerald green light (hex 09C771), the green of the light in the third image, not the bluer green of the band and not teal, comes from out of frame low behind the adapter, rims its edges and lights only the matte, finely textured black panel close around it; a faint neutral fill from the front falls on the adapter only, keeping the wordmark white and the black body's detail visible. Beyond about one adapter-width from it everything is unlit and falls off to pure black (hex 070707), so the outer edges of the frame are black on all four sides, with no visible texture, trim, pedals or steering column; the darkness comes from the light falling off, not from a vignette. f/8, the adapter pin-sharp, low noise, photographic, realistic, restrained, not glossy. Use the third image only for the interior's materials and its low-key green light, not for its camera angle, framing or socket.",
+    "negativePrompt": "Negative constraints: no adapter design other than the one in the references and no generic OBDII dongle; no change to the adapter's shape, proportions, colours, ribs or finish; no visible connector, plug, plug shell, black trapezoid block, pins, socket, socket opening, pocket, recess or gap between the adapter's body and the panel: the body's top layer touches the panel; no ribs on the long face; no inset panel, frame, rim, groove, window, light, hole, label or text on the outer end; no misspelt, mirrored, distorted, partial or extra letters, no second wordmark or logo, and no green letter: every letter of the wordmark is white; no LED, status light, glowing dot, lit window or light coming from the adapter; no cable, wire, phone, screen, app, scan tool or other device; no text, letters, numbers or symbols anywhere except the adapter's own wordmark (no labels, stickers or markings on the trim); no ruler marks, measurement lines, grids or star-shaped glints like those around the product in the first image, and no arrows, chevrons or light streaks in the scene; no studio backdrop, tabletop, floor reflection or pedestal: the adapter is inside a car; no car badges, logos, emblems, steering wheel, steering-wheel hub, pedals, knobs, grey or silver trim rings, or number plates; no people, hands, feet or faces; no left-hand-drive cues; no warm, red, blue, teal or cyan light, and no light other than the emerald green light and a faint neutral fill on the adapter; no lit or textured dashboard near the edges of the frame; no lens flare, bokeh, sparkles, glow halos or haze; no vignette frame; no glossy, saturated stock-AI look.",
+    "negativePromptNote": "the model has no negative-prompt field, so this text was appended to the prompt after one space and sent as one prompt (prompt-sent-v2.txt equals prompt, space, negative). Staging reproduced the server's references_read hash from these texts (log.md R2.3: 5,319 characters for call B).",
+    "promptSource": "log.md R2.6, shot 2 retry (call B); identical to the round-2 review folder's prompt-v2.txt and negative-v2.txt (3,241 and 1,643 characters)",
+    "references": [
+      {
+        "ref": "R1",
+        "order": 1,
+        "what": "K1, the Brand Kit p.40 render, uncropped: the real unit (ruling 18)",
+        "file": "docs/revamp/brand-kit/images/page-40-img1-2000x1126.jpg",
+        "pixels": "2000 x 1126",
+        "bytes": 168554,
+        "sha256": "5d627ab2efa4415b05ca0a3253a4704dca883b93ff749e74d8081f5f6961d29a",
+        "mediaId": "d6b3cda2-ac93-40f4-94e0-4659360e45c1"
+      },
+      {
+        "ref": "R2",
+        "order": 2,
+        "what": "the row-27 device-only crop: the unit only, no box, chevrons or techno type",
+        "file": "row27-device-crop.png, cut from docs/revamp/brand-kit/images/page-37-img1-1800x1200.jpg at left 1200, top 572 (lossless PNG, no metadata; not staged, log.md R2.1)",
+        "pixels": "490 x 348",
+        "bytes": 193517,
+        "sha256": "a8d6754b18f229e6afd23ace2aaf1c9fb8f72becca6074411fdc2574790ba812",
+        "mediaId": "407994e1-2f4f-4351-b0de-16eaadb1309b"
+      },
+      {
+        "ref": "R3",
+        "order": 3,
+        "what": "the staged port image, for the interior's materials and low-key green light only",
+        "file": "docs/revamp/build/generated/port-under-dash-rhd/port-under-dash-rhd.jpg",
+        "pixels": "9984 x 6656",
+        "bytes": 1938773,
+        "sha256": "6824242a3b4207b0587d26de2e2ab7c79d729a360819851aefaa0ff37cb9d0aa",
+        "mediaId": "0b84ea15-5da1-4d6a-bfcb-a5a443011a8a"
+      }
+    ],
+    "referencesNote": "media ids from log.md R2.1: each file uploaded once (media_upload, PUT, media_confirm) and reused by both retries. Not uploaded: kit row 28 and any crop of K1.",
+    "seed": "not exposed",
+    "seedNote": "the connector exposes no seed (shot list 1: record the seed as \"not exposed\"); the job id identifies the generation",
+    "settings": {
+      "model": "auto",
+      "use_case": "product",
+      "aspect_ratio": "3:2",
+      "resolution": "8k",
+      "thinking_level": "high",
+      "output_format": "png",
+      "count": 1,
+      "jobs": "four jobs of count 1 (indices 0 to 3) from one quote; r1 is one of them",
+      "enable_web_search": false,
+      "enable_image_search": false,
+      "medias": "R1, R2, R3, in that order",
+      "outputSize": "9984 x 6656 PNG"
+    },
+    "batch": "round 2, shot 2 retry (call B), candidate r1 of four (r1 to r4); quote:KB86u0VDvCUMTN4vDO20FQ (6.25 credits a candidate); 25 credits for the four by balance reading (8,637.66 before, 8,612.66 after; ledger 05:20:18 to 05:20:19 UTC), log.md R2.2 and R2.3",
+    "history": "the first round (four candidates) and this retry all failed review; r1 was the nearest miss (other hues 3.53%, a plug sliver with a slight gap at the top, an inset rimmed panel on the end face). Salvage round 1 edited r1 (a to d); its independent review raised three issues (end-face grain too coarse, sidecar shape, line 3 and dim-pool wording). This file is r1 after salvage round 2 (postProcessing), which answers them.",
+    "rawFile": {
+      "path": "<scratch>/work/imagery2/raw/adapter-plugged-three-quarter/retry/adapter-plugged-three-quarter-r1.png",
+      "bytes": 47349478,
+      "sha256": "187cebdc58037bca6d15214f1274e11b3b3fe0ef3e7e25d1a6b39e8953cf6672",
+      "width": 9984,
+      "height": 6656,
+      "format": "PNG",
+      "reviewRecord": "retry-review.json: 47,349,478 B, sha256 187cebdc58037bca6d15214f1274e11b3b3fe0ef3e7e25d1a6b39e8953cf6672"
+    },
+    "inputs": "R1, R2 and R3 as image references (above); the prompt names no person, business or contact detail",
+    "licence": "generated under the owner's Higgsfield plan; commercial terms to be confirmed by the owner (06 2.8: only from a plan whose terms give BYKI commercial rights)",
+    "ruling": "01-rulings.md ruling 18 (K1 is the real unit) and ruling 19's adapter clause (owner's instruction, 29 December 2026)",
+    "generatedBy": "generated by Claude at the owner's request",
+    "editedBy": "edited by Claude (salvage rounds 1 and 2) with the deterministic scripts in postProcessing; no generation"
+  }
+}

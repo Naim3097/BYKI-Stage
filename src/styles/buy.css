@@ -1,0 +1,35 @@
+/* BYKI website · src/styles/buy.css · layer components (07 §7.1). Owner: BUY (refinement plan 9.1).
+   The buy module (src/commerce/BuyModule.jsx, BuyLive.jsx), moved byte for byte out of components.css on
+   31 December (plan 9.2 S0). src/main.jsx imports it after components.css and before footer.css, so these rules
+   come after every rule of components.css in the layer.
+   House rules: no nesting, no @import, BEM names, roles instead of raw colours (forced-colour keywords and
+   print excepted), rem for type and space, px only for hairlines, strokes and outlines.
+   Hover and press states change instantly: only light moves. */
+
+/* ================================================================== components */
+@layer components {
+
+  /* ---------------------------------------------------------------- Buy module (every commerce state, 03b §6.2, 05 §3.1) */
+  .buy { container-type: inline-size; }
+  .buy__in { display: grid; gap: var(--space-5); }
+  .buy__main,
+  .buy__detail { display: grid; gap: var(--space-5); align-content: start; min-inline-size: 0; }
+  .buy__h { font-size: var(--step-head); font-weight: 700; line-height: var(--lh-head); letter-spacing: var(--track-head); color: var(--t1); }
+  .buy__text { color: var(--t2); }
+  .buy__qty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+  .buy__qty-label { font-weight: 600; }
+  .buy__hint,
+  .buy__pay { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+  @container (min-width: 44rem) {
+    .buy__in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--gutter); align-items: start; }
+  }
+
+  /* The buy module (src/commerce/BuyModule.jsx): the heading at display size on the /adapter stage; the price on its baseline. */
+  .buy--stage .buy__h {
+    font-size: var(--step-display); font-weight: 800; line-height: var(--lh-display); letter-spacing: var(--track-display);
+  }
+  .buy .ro__fig { align-items: baseline; }
+  .buy .ro--xl .ro__cond { max-inline-size: 38ch; }
+  .buy__detail .row--text { color: var(--t2); }
+  .buy__detail .row--text .limit { color: var(--t1); }
+}

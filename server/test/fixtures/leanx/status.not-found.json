@@ -1,0 +1,9 @@
+{
+  "_note": "Error code 2111 Record Not Found from the Error codes page; the body shape around it is assumed.",
+  "response_code": 2111,
+  "description": "Record Not Found",
+  "app_version": "/api/v1",
+  "data": null,
+  "breakdown_errors": "",
+  "token": ""
+}

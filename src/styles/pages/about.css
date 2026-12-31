@@ -1,0 +1,90 @@
+/* src/styles/pages/about.css · layer pages (07 §7.1). Owner: the about-partner builder.
+   /about and /ms/about, "The values" (02 §12.2; 03b §6.10): the opening on the stage (the glass arrow and the
+   promise once), then paper. Every rule sits in @layer pages under .p-about. Colours come only through the
+   surface roles; the hero, rows, spec sheet and links are the shared ones from components.css. */
+
+@layer pages {
+  /* ---------------------------------------------------------------- The opening (06 §3.11 B1)
+     Phones and tablets: Home's band, positioned so the arrow's vertex sits at about 34% of the width on a phone
+     and 40% on a tablet, its arms cut by the right edge. */
+  .p-about .about-hero .hero__img { object-position: 60% 50%; }
+
+  /* From 1024 px: the picture is fitted to the stage's height and anchored by its right edge, then moved right
+     only as far as it takes to put the vertex (source x 980 of 2400, 40.83%) one gutter right of the copy
+     column. Where the fitted picture is narrower than the stage it leaves a strip of stage on the left, which
+     matches the picture's lifted edge (#070707). The media box is the query container, so 100cqh is the stage's
+     height and 177.78cqh the picture's width. */
+  @media (min-width: 64rem) {
+    .p-about .about-hero .hero__media { container-type: size; }
+    .p-about .about-hero .hero__img {
+      --copy-end: calc(max(0px, (100cqw - var(--w-max)) / 2) + var(--margin) + min(var(--w-hero), 52vw) + var(--gutter));
+      inset-block: 0;
+      inset-inline: max(100cqw - 177.7778cqh, var(--copy-end) - 72.5926cqh) auto;
+      inline-size: 177.7778cqh;
+      block-size: 100%;
+    }
+  }
+
+  /* The promise, once (02 §12.2), under the page title: one lit phrase, kept on one line. */
+  .p-about .about-promise {
+    margin-block-start: var(--space-4); max-inline-size: 16ch;
+    font-size: var(--step-head); font-weight: 800; line-height: var(--lh-head); letter-spacing: var(--track-head);
+    color: var(--t1); text-wrap: balance;
+  }
+  .p-about .about-promise .lit { white-space: nowrap; }
+  @media (min-width: 64rem) {
+    .p-about .about-promise { max-inline-size: none; }
+  }
+
+  /* ---------------------------------------------------------------- #why with Bykie "Portrait" (06 §3.11 B2)
+     180 px tall on phones (above the heading), 200 px on tablets and 240 px on desktop (beside the words), with
+     clear space of a tenth of its height (kit p33). */
+  .p-about .about-why { row-gap: var(--space-5); }
+  .p-about .about-why__img { inline-size: auto; block-size: 11.25rem; }
+  .p-about .about-why__p { max-inline-size: 38em; }
+  @media (min-width: 48rem) {
+    .p-about .about-why__words { grid-column: 1 / span 5; grid-row: 1; }
+    .p-about .about-why__bykie { grid-column: 6 / span 3; grid-row: 1; justify-self: center; margin-block: 1.25rem; }
+    .p-about .about-why__img { block-size: 12.5rem; }
+  }
+  @media (min-width: 64rem) {
+    .p-about .about-why__words { grid-column: 1 / span 6; }
+    .p-about .about-why__bykie { grid-column: 8 / span 5; margin-block: 1.5rem; }
+    .p-about .about-why__img { block-size: 15rem; }
+  }
+
+  /* ---------------------------------------------------------------- #values: the word big, the sentence beside it
+     A ledger of hairline rows. Each word fits its column at 320 px: the term is the container, so the type is
+     at most 16% of the column's width. */
+  .p-about .values { border-block-start: var(--hairline) solid var(--hair); }
+  .p-about .values__row {
+    display: grid; row-gap: var(--space-3); column-gap: var(--gutter);
+    padding-block: var(--space-5) var(--space-6); border-block-end: var(--hairline) solid var(--hair);
+  }
+  .p-about .values__word { container-type: inline-size; }
+  .p-about .values__w {
+    display: block; font-size: min(var(--step-display), 16cqi); font-weight: 800; line-height: var(--lh-display);
+    letter-spacing: var(--track-display); color: var(--t1);
+  }
+  .p-about .values__text { max-inline-size: 34em; font-size: var(--step-lead); line-height: var(--lh-lead); color: var(--t2); }
+  @media (min-width: 64rem) {
+    .p-about .values__row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+    .p-about .values__word { grid-column: 1 / span 6; }
+    .p-about .values__text { grid-column: 8 / span 5; }
+  }
+
+  /* #workshops: the words keep a reading measure in the ledger's right half. */
+  .p-about .about-col > p { max-inline-size: 38em; }
+
+  /* ---------------------------------------------------------------- What BYKI does not do: large rows, never
+     small print (02 §5). The ring hangs on the first line's centre. */
+  .p-about .about-not .row--dot {
+    padding-block: var(--space-4); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub);
+    letter-spacing: var(--track-sub); color: var(--t1);
+  }
+  .p-about .about-not .row--dot > .dot { margin-block-start: calc(0.655em - 0.25rem); }
+
+  /* Our products: plain rows, the product names are the links. The adapter's type starts its line, so the
+     first letter is a capital in both languages (the Malay fact reads "penyesuai ..."). */
+  .p-about .about-products .row__desc::first-letter { text-transform: uppercase; }
+}

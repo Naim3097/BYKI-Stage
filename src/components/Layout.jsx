@@ -1,196 +1,111 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import logo from '../assets/brand/logo.webp';
-import { Go, LocaleProvider, languages, pathIn, plainPath, useLocale } from '../i18n.jsx';
-import { nav, site } from '../site.config.js';
-import { Button, ChevRight, GlyphClose, GlyphMenu, Label } from './kit.jsx';
+// Every page's frame (07 §3.2, §7.1): the skip link, the test-mode bar, the draft bar, the header,
+// <main id="main">, the footer. The root element carries the page classes: site, p-<route id>, p-<scope> and
+// the surface (stage or paper) under the header. Owner: the design-system builder (from Phase 4).
+// - The test-mode bar (ruling C13; 02 §9.21) shows on preview and development builds only: testBar is a
+//   build-time value, so the server HTML already holds it and it never shifts the layout.
+// - The test-mode and draft bars are each a region named by their own sentence, so no content sits outside a
+//   landmark (axe "region"); the sentence keeps role="note".
+// - startView() (src/lib/view.js) watches what is in view for the header action (M5), the chapter name (M6)
+//   and the next-action bar; startFocusClear() (src/lib/focusClear.js) keeps keyboard focus clear of the
+//   sticky header and the phone bars (WCAG 2.4.11).
+//
+// After each navigation it sets the title and <html lang>, scrolls and moves focus (07 §3.2):
+// - push or replace: to the fragment's target (focus on it, or on its first heading), else to the top
+//   with focus on the H1;
+// - Back and Forward: the stored scroll position, focus untouched;
+// - a fragment link on the same page: scroll to the target, focus as above.
+// It also runs reveal() for the new page (src/lib/reveal.js).
+import { useEffect } from 'react';
+import { useLocation } from '../router/index.jsx';
+import { languages } from '../i18n/index.js';
+import { isPublished, offerKey } from '../routes.js';
+import { useWords, usePageWords } from '../content/index.js';
+import { usePage } from '../lib/page.js';
+import { reveal } from '../lib/reveal.js';
+import { testBar } from '../lib/env.js';
+import { startView } from '../lib/view.js';
+import { startFocusClear } from '../lib/focusClear.js';
+import { Header } from './Header.jsx';
+import { Footer } from './Footer.jsx';
 
-/** The language switch: plain words. The same page opens in the other language. */
-function Languages({ full, className = '', tabIndex }) {
-  const { lang, c } = useLocale();
-  const { pathname, hash } = useLocation();
-  const plain = plainPath(pathname);
-  return (
-    <nav className={`lang ${className}`} aria-label={c.site.language}>
-      {languages.map((l, i) => (
-        <Fragment key={l.id}>
-          {i > 0 && <span className="lang__dot" aria-hidden="true">·</span>}
-          {l.id === lang ? (
-            <span className="is-here" aria-current="true" lang={l.tag}>{full ? l.name : l.short}</span>
-          ) : (
-            <Link to={`${pathIn(l.id, plain)}${hash}`} lang={l.tag} hrefLang={l.tag} tabIndex={tabIndex}
-              aria-label={full ? undefined : l.name} title={full ? undefined : l.name}>
-              {full ? l.name : l.short}
-            </Link>
-          )}
-        </Fragment>
-      ))}
-    </nav>
-  );
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
+
+function focusWithoutScroll(el) {
+  if (!el) return;
+  if (!el.matches(FOCUSABLE)) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
 }
 
-function Header() {
-  const { c, path } = useLocale();
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (!open) return undefined;
-    const key = (e) => e.key === 'Escape' && setOpen(false);
-    const wide = window.matchMedia('(min-width: 941px)');
-    const close = () => wide.matches && setOpen(false);
-    window.addEventListener('keydown', key);
-    wide.addEventListener('change', close);
-    return () => {
-      window.removeEventListener('keydown', key);
-      wide.removeEventListener('change', close);
-      document.body.style.overflow = '';
-    };
-  }, [open]);
-
-  return (
-    <>
-      <header className={`head${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
-        <div className="wrap head__in">
-          <Go to="/" className="head__logo" aria-label={c.site.home}>
-            <img src={logo} alt="BYKI" width="720" height="186" />
-          </Go>
-          <nav className="head__nav" aria-label={c.site.mainNav}>
-            {nav.map((key) => (
-              <NavLink key={key} to={path(`/${key}`)} className={({ isActive }) => (isActive ? 'is-here' : undefined)}>
-                {c.site.nav[key]}
-              </NavLink>
-            ))}
-          </nav>
-          <Languages className="head__lang" />
-          <Button to="/adapter#order" small className="head__cta">{c.site.order}</Button>
-          <button type="button" className="head__menu" aria-expanded={open} aria-controls="menu"
-            aria-label={open ? c.site.menuClose : c.site.menuOpen} onClick={() => setOpen(!open)}>
-            {open ? <GlyphClose /> : <GlyphMenu />}
-          </button>
-        </div>
-      </header>
-      <div id="menu" className={`menu${open ? ' is-open' : ''}`} aria-hidden={!open}>
-        <nav aria-label={c.site.mainNav}>
-          <ul className="rows">
-            {[...nav, 'about'].map((key) => (
-              <li key={key}>
-                <Go className="row" to={`/${key}`} tabIndex={open ? 0 : -1}>
-                  <span className="row__name">{c.site.nav[key]}</span>
-                  <ChevRight className="row__chev" />
-                </Go>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="menu__foot">
-          <Languages full className="menu__lang" tabIndex={open ? 0 : -1} />
-          <Button to="/adapter#order" tabIndex={open ? 0 : -1}>{c.site.order}</Button>
-        </div>
-      </div>
-    </>
-  );
+function targetOf(hash) {
+  if (!hash || hash === '#') return null;
+  let id = hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { /* keep it as it is */ }
+  return document.getElementById(id);
 }
 
-function Footer() {
-  const { c } = useLocale();
-  const f = c.site.foot;
-  const cols = [
-    [f.product, [['/app', f.app], ['/adapter', f.adapter], ['/compatibility', f.compatibility]]],
-    [f.help, [['/guide', f.guide], ['/obd2', f.obd2], ['/support', f.support]]],
-    [f.company, [['/about', f.about], ['/privacy', f.privacy]]],
-  ];
-  return (
-    <footer className="foot">
-      <div className="wrap">
-        <div className="foot__top">
-          <div className="foot__brand">
-            <Go to="/" aria-label={c.site.home}><img src={logo} alt="BYKI" width="720" height="186" loading="lazy" /></Go>
-            <p>{c.site.brandLine}</p>
-          </div>
-          {cols.map(([name, links]) => (
-            <nav className="foot__col" key={name} aria-label={name}>
-              <Label>{name}</Label>
-              {links.map(([to, text]) => <Go key={to} to={to}>{text}</Go>)}
-            </nav>
-          ))}
-        </div>
-        <div className="foot__base">
-          <p>© {new Date().getFullYear()} {site.company}{site.registration && ` (${site.registration})`} · {f.origin}</p>
-          <Languages full />
-        </div>
-      </div>
-    </footer>
-  );
+/** Scrolls to a fragment's target and focuses it, or the first heading inside it. */
+function goToTarget(el) {
+  el.scrollIntoView({ block: 'start' });
+  focusWithoutScroll(el.matches(FOCUSABLE) || /^H[1-6]$/.test(el.tagName) ? el : el.querySelector('h1, h2, h3, h4, h5, h6') ?? el);
 }
 
-function Frame() {
-  const { c } = useLocale();
-  const { pathname, hash } = useLocation();
+export function Layout({ children }) {
+  const { route, lang, params } = usePage();
+  const site = useWords('site');
+  const meta = usePageWords().meta ?? {};
+  const loc = useLocation();
 
-  // A new page opens at its top; a link to a part of a page goes to that part,
-  // gliding when the part is on the page already open.
-  const last = useRef(null);
-  useEffect(() => {
-    const same = last.current === pathname;
-    last.current = pathname;
-    if (hash) {
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const go = () => document.getElementById(hash.slice(1))
-        ?.scrollIntoView({ block: 'start', behavior: same && !calm ? 'smooth' : 'auto' });
-      const t = setTimeout(go, same ? 0 : 80);
-      return () => clearTimeout(t);
-    }
-    if (!same) window.scrollTo(0, 0);
-    return undefined;
-  }, [pathname, hash]);
+  useEffect(() => startView(), []);
+  useEffect(() => startFocusClear(), []);
 
-  // Each part of a page comes in once, as it is reached.
   useEffect(() => {
-    const parts = document.querySelectorAll('[data-reveal]:not(.is-in)');
-    if (!('IntersectionObserver' in window)) {
-      parts.forEach((p) => p.classList.add('is-in'));
-      return undefined;
-    }
-    const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          seen.unobserve(e.target);
+    document.documentElement.lang = languages[lang].lang;
+    if (meta.title) document.title = meta.title;
+    const main = document.getElementById('main');
+    const { action } = loc;
+    if (action === 'pop') {
+      window.scrollTo(0, loc.y ?? 0);
+    } else if (action === 'push' || action === 'replace' || action === 'hash') {
+      if (loc.scroll !== false) {
+        const target = targetOf(loc.hash);
+        if (target) goToTarget(target);
+        else if (action !== 'hash') {
+          window.scrollTo(0, 0);
+          focusWithoutScroll(main?.querySelector('h1'));
         }
-      }),
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-    );
-    parts.forEach((p) => seen.observe(p));
-    return () => seen.disconnect();
-  }, [pathname]);
+      }
+    }
+    // 'first' and 'native' (the skip link): the browser has already put the page where it belongs.
+    return reveal(main ?? document);
+  }, [loc.key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Unpublished legal pages exist only outside production; they say so on every view.
+  const draft = route.publishFlag
+    ? !isPublished(route.publishFlag)
+    : route.id === 'promotions' && !isPublished(offerKey(params.offer));
+
+  // A scope named like its route (checkout) adds no second class.
+  const cls = ['site', `p-${route.id}`, route.scope && route.scope !== route.id && `p-${route.scope}`, route.stage === 'black' ? 'stage' : 'paper']
+    .filter(Boolean).join(' ');
 
   return (
-    <div className="page">
-      <a className="skip" href="#main">{c.site.skip}</a>
+    <div className={cls}>
+      <a className="skip" href="#main">{site.chrome.skip}</a>
+      {testBar ? (
+        <div className="testbar raised" role="region" aria-labelledby="testbar-test">
+          <span className="dot dot--warn" aria-hidden="true" />
+          <span id="testbar-test" role="note">{site.bars.test}</span>
+        </div>
+      ) : null}
+      {draft ? (
+        <div className="testbar raised" role="region" aria-labelledby="testbar-draft">
+          <span className="dot dot--warn" aria-hidden="true" />
+          <span id="testbar-draft" role="note">{site.bars.draft}</span>
+        </div>
+      ) : null}
       <Header />
-      <main id="main"><Outlet /></main>
+      <main id="main">{children}</main>
       <Footer />
     </div>
-  );
-}
-
-/** The frame every page sits in, in one language. */
-export default function Layout({ lang }) {
-  return (
-    <LocaleProvider lang={lang}>
-      <Frame />
-    </LocaleProvider>
   );
 }

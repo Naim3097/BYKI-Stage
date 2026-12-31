@@ -1,0 +1,74 @@
+/* src/styles/pages/support.css · layer pages (07 §7.1). Owner: the guide and support builder.
+   /support and /ms/support, "The paper", task first (02 §12.2; 03b §6.9). From the key screen
+   direction/final/support.html and its flows.css rules, scoped under .p-support. Every rule sits in @layer pages;
+   colours come only through the surface roles. The shared parts (questions, path rows, spec rows, pictures) are
+   styled in components.css; this file lays them out. Ruling C28: the task and path links carry no underline at
+   rest, only on hover and keyboard focus (the key screen underlined them). */
+
+@layer pages {
+  /* ---------------------------------------------------------------- Head and task rows
+     Bykie "Present" opens a hand toward the rows (02 §11.1): beside the H1 on phones, left of the lead and the
+     rows from 768 px, in columns 1 to 3 from 1024 px. Never flipped (06 §3.10), never under 120 px tall (kit p33),
+     so 5.25rem wide on phones. Under 360 px a long Malay word ("Sokongan", 190 px) is wider than the H1's column
+     beside him (180 px at 320 px) and would break: there the H1 takes the whole row and he opens a hand toward
+     the lead instead. */
+  .p-support .shead { padding-block: var(--space-6) var(--take); }
+  .p-support .shead > .wrap {
+    display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: var(--space-4);
+    max-inline-size: none; padding-inline: 0;
+  }
+  .p-support .shead h1 { grid-column: 1 / -1; grid-row: 1; }
+  .p-support .shead__fig { grid-column: 1; grid-row: 2; align-self: start; margin-block-start: var(--space-5); }
+  .p-support .shead__img { display: block; inline-size: 100%; block-size: auto; }
+  .p-support .shead .head__lead { grid-column: 2; grid-row: 2; margin-block-start: var(--space-5); max-inline-size: 38em; }
+  .p-support .shead__tasks { grid-column: 1 / -1; grid-row: 3; margin-block-start: var(--space-6); }
+  @media (min-width: 22.5rem) {
+    .p-support .shead h1 { grid-column: 2; align-self: end; }
+    .p-support .shead__fig { grid-row: 1; align-self: end; margin-block-start: 0; }
+    .p-support .shead .head__lead { grid-column: 1 / -1; }
+  }
+  .p-support .tasks { border-block-start: var(--hairline) solid var(--hair); }
+  .p-support .tasks > li { border-block-end: var(--hairline) solid var(--hair); }
+  .p-support .tasks__link {
+    display: flex; align-items: center; min-block-size: 3.75rem; padding-block: var(--space-3);
+    color: var(--t1); font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub);
+    text-decoration-line: none; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+  }
+  .p-support .tasks__link:hover,
+  .p-support .tasks__link.is-hover,
+  .p-support .tasks__link:focus-visible,
+  .p-support .tasks__link.is-focus { text-decoration-line: underline; }
+  @media (min-width: 48rem) {
+    .p-support .shead > .wrap { grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--space-6); }
+    .p-support .shead__fig { grid-row: 1 / span 3; align-self: start; margin-block-start: var(--space-2); }
+    .p-support .shead .head__lead { grid-column: 2; }
+    .p-support .shead__tasks { grid-column: 2; }
+  }
+  @media (min-width: 64rem) {
+    .p-support .shead { padding-block: var(--space-8) var(--section); }
+    .p-support .shead > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .p-support .shead__fig {
+      grid-column: 1 / span 3; grid-row: 1 / span 3; align-self: center; justify-self: center;
+      inline-size: min(100%, 15rem); margin: 0;
+    }
+    .p-support .shead h1,
+    .p-support .shead .head__lead,
+    .p-support .shead__tasks { grid-column: 5 / -1; }
+    .p-support .shead__tasks { margin-block-start: var(--space-7); }
+    .p-support .tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+
+  /* ---------------------------------------------------------------- Sections: the heading left, paths and questions right
+     Phones rely on space between sections; from 1024 px a hairline opens each one, so hairlines never double. */
+  .p-support .sec { padding-block: var(--take); margin-block-start: 0; }
+  .p-support .sec:last-child { padding-block-end: var(--section); }
+  @media (min-width: 64rem) {
+    .p-support .sec { border-block-start: var(--hairline) solid var(--hair); }
+  }
+  .p-support .paths + .faq { margin-block-start: 0; border-block-start: 0; }   /* links and questions read as one list */
+  .p-support .sec__h { max-inline-size: 20ch; }
+  .p-support .sec .grid { row-gap: var(--space-5); }
+  .p-support .support__more { margin-block-start: var(--space-4); }
+  .p-support .contact__rows,
+  .p-support .contact__status { margin-block-start: var(--space-5); }
+}

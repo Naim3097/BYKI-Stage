@@ -1,60 +1,214 @@
-import adapter from '../assets/art/adapter.webp';
-import Order from '../components/Order.jsx';
-import { Button, Chevrons, Facts, Spec, Steps, TextLink } from '../components/kit.jsx';
-import { Band, PageHead } from '../components/page.jsx';
-import { useLocale, usePage } from '../i18n.jsx';
+// /adapter and /ms/adapter: BYKI OBD, the product and buy page, "The object study" (03b §6.2; 02 §12;
+// key screen direction/final/product.html). Owner: the adapter page builder.
+//
+// Sections in the key screen's order (ruling C7): the hero (#overview), the chapter row, Buy (#order),
+// What you get (#box), What BYKI reads (#reads), Will it work with my car (#fitting), Why buy BYKI OBD,
+// Specifications, Warranty, Questions, then the phone's next-action bar.
+// - #lights stays out until the owner confirms the retail unit's lights (Q7; 06 A3), and so does its chapter.
+// - The buy module renders every commerce state; this page gives it its section, id and surface (contracts §6).
+// - Device pictures come only through src/data/media.js (ruling 18: no render note).
+// - Every value in the specifications is a fact; rows, lines and table rows whose fact is empty are left out
+//   (ruling 16, C10), so nothing in brackets ever shows.
+// - Motion: M1 on the hero picture only (02 §12). The second "Check compatibility" (#fitting) yields to an
+//   earlier primary in view (02 §12.3).
+// - Until the store opens (ruling C29) nothing on this page sells: #order is the buy module's pre-launch block,
+//   whose primary leads to /community, and the hero's primary is the header's state action (useAction():
+//   "Check compatibility" while the commerce hint is closed, "Buy BYKI OBD" to #order once it is open; request
+//   adapter-002 covers the hours between an open deployment and the opening), so no other link is a buy link.
+// - #fitting carries the A4 picture (generated/manifest.md §1): a framed figure on paper with its C22
+//   caption, beside the words from 1024 px (a 16:9 crop of the same file) and under the H2 on phones (3:2).
+import '../styles/pages/adapter.css';
+import { Hero } from '../components/Hero.jsx';
+import { Chapters } from '../components/Chapters.jsx';
+import { Chapter, Ledger } from '../components/Sections.jsx';
+import { Rows, Row, DotRow, Limit } from '../components/Rows.jsx';
+import { Spec } from '../components/Spec.jsx';
+import { Questions } from '../components/Questions.jsx';
+import { Actions, ButtonLink } from '../components/Button.jsx';
+import { BuyBar } from '../commerce/BuyBar.jsx';
+import { Picture } from '../components/Picture.jsx';
+import { Text } from '../components/Text.jsx';
+import { Link } from '../components/Link.jsx';
+import { useAction } from '../components/Header.jsx';
+import { BuyModule } from '../commerce/BuyModule.jsx';
+import { device } from '../data/media.js';
+import fitted from '../assets/img/adapter/adapter-plugged-three-quarter.js';
 import { site } from '../site.config.js';
+import { useWords } from '../content/index.js';
+import { usePage } from '../lib/page.js';
+
+/** Old fragments this page still answers to (03 §3.2; ruling C7): care moved to the Guide. */
+export const aliases = { care: '/guide#care' };
+
+/** The questions, in 03b §6.2's order. The open-only ones (delivery, payment, refund) wait for the store. */
+const QUESTIONS = ['car', 'phones', 'iphone', 'free', 'warranty', 'carWarranty', 'parked'];
+
+/** A words line that may hold a link or **strong**, or null when its fact is empty. */
+const rich = (text) => (text ? <Text text={text} /> : null);
+
+/**
+ * The A4 figure's rendered width: the column below 1024 px (the page margin is 20 px to 5vw a side), then
+ * the ledger's right half (columns 8 to 12 of 12: 36vw), which stops growing with the 1920 px wrap.
+ */
+const FIT_SIZES = '(min-width: 120rem) 692px, (min-width: 64rem) 36vw, 90vw';
 
 export default function Adapter() {
-  const { c } = useLocale();
-  const t = c.adapter;
-  usePage(t.meta);
+  const { lang } = usePage();
+  const w = useWords('adapter');
+  const s = useWords('site');
+  // The state's one action, exactly as the header shows it (03 §1.3; C29): "Check compatibility" while the
+  // commerce hint is closed, "Buy BYKI OBD" to #order once it is open.
+  const action = useAction();
+
+  const chapters = w.meta.chapters.map(({ id, label, short }) => ({ id, label, ...(short && short !== label ? { short } : {}) }));
+  // "Help in your language" promises an answer, so it waits for a way to ask (03b §6.2).
+  const contact = Boolean(site.email || site.phone || site.whatsapp);
+
+  const faq = QUESTIONS.map((key) => {
+    const item = w.faq[key];
+    return {
+      q: item.q,
+      a: (
+        <>
+          <Text as="p" text={item.a} />
+          {key === 'car' ? (
+            <p><Link className="link link--standalone" to="/compatibility">{s.actions.compatibility}</Link></p>
+          ) : null}
+        </>
+      ),
+    };
+  });
 
   return (
     <>
-      <PageHead
-        label={t.head.label}
-        title={t.head.h}
-        lead={t.head.lead}
-        media={(
-          <div className="adapter-stage adapter-stage--head">
-            <Chevrons count={3} from={0.5} to={0} className="adapter-stage__chevrons" />
-            <img src={adapter} alt={c.site.adapterAlt} width="434" height="561" />
+      <Hero image={device.image} alt={device.alt[lang]} id="overview" labelledBy="hero-h">
+        <h1 className="hero__title hero__title--page" id="hero-h">{w.hero.title}</h1>
+        <Text as="p" className="hero__lead t-lead" text={w.hero.lead} />
+        <Text as="p" className="hero__req" text={w.hero.req} />
+        {w.hero.limit ? <Limit className="hero__limit">{w.hero.limit}</Limit> : null}
+        <Actions stack className="hero__actions">
+          <ButtonLink to={action.to}>{action.label}</ButtonLink>
+          <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+        </Actions>
+      </Hero>
+
+      <Chapters items={chapters} />
+
+      {/* Buy: every commerce state (02 §9.10). The next-action bar steps aside while it is in view. */}
+      <Chapter id="order" surface="stage" take data-aside="">
+        <BuyModule variant="full" />
+      </Chapter>
+
+      <Chapter id="box" surface="stage" end labelledBy="box-h">
+        <Ledger
+          a={<h2 className="t-head" id="box-h">{w.box.title}</h2>}
+          b={(
+            <Rows labelledBy="box-h">
+              {w.box.rows.filter((r) => r.desc).map((r) => (
+                <Row key={r.title} big title={r.title} desc={rich(r.desc)} />
+              ))}
+            </Rows>
+          )}
+        />
+      </Chapter>
+
+      <Chapter id="reads" surface="paper" labelledBy="reads-h">
+        <h2 className="t-head" id="reads-h">{w.reads.title}</h2>
+        <Ledger
+          className="sec__body"
+          a={(
+            <>
+              <h3 className="t-sub reads__h3" id="reads-yes">{w.reads.yesTitle}</h3>
+              <Rows labelledBy="reads-yes">
+                {w.reads.yes.filter(Boolean).map((t) => <DotRow key={t} tone="ok">{t}</DotRow>)}
+              </Rows>
+            </>
+          )}
+          b={(
+            <>
+              <h3 className="t-sub reads__h3" id="reads-no">{w.reads.noTitle}</h3>
+              <Rows labelledBy="reads-no">
+                {w.reads.no.filter(Boolean).map((t) => <DotRow key={t} tone="none">{t}</DotRow>)}
+              </Rows>
+            </>
+          )}
+        />
+      </Chapter>
+
+      {/* The H2, then the picture, then the words on phones; the words left and the picture right from 1024 px. */}
+      <Chapter id="fitting" surface="paper" end labelledBy="fit-h">
+        <div className="grid fit">
+          <h2 className="t-head fit__h" id="fit-h">{w.fitting.title}</h2>
+          <div className="fit__fig">
+            <Picture
+              image={fitted}
+              alt={w.fitting.figure.alt}
+              caption={w.fitting.figure.caption}
+              sizes={FIT_SIZES}
+              imgClassName="fit__img"
+            />
           </div>
-        )}
-      >
-        <div className="actions">
-          <Button to="#order">{c.site.order}</Button>
-          <Button to="#specifications" kind="glass">{t.head.spec}</Button>
+          <div className="fit__words flow">
+            <Text as="p" className="u-t2" text={w.fitting.text} />
+            <Text as="p" text={w.fitting.port} />
+            <Actions>
+              {/* A primary while the store is closed (product.html: data-primary-in closed, sold out, paused). */}
+              <ButtonLink to="/compatibility" variant={action.open ? 'secondary' : 'primary'} yieldTo={!action.open}>
+                {s.actions.compatibility}
+              </ButtonLink>
+              <Link className="link link--standalone" to="/compatibility#port">{w.fitting.portLink}</Link>
+            </Actions>
+          </div>
         </div>
-      </PageHead>
+      </Chapter>
 
-      <Band label={t.lights.label} title={t.lights.h} lead={t.lights.lead}>
-        <Facts items={t.lights.facts} />
-      </Band>
+      <Chapter surface="stage" end labelledBy="why-h">
+        <Ledger
+          a={(
+            <div className="flow">
+              <h2 className="t-head" id="why-h">{w.why.title}</h2>
+              <Text as="p" className="u-t2" text={w.why.lead} />
+            </div>
+          )}
+          b={(
+            <Rows>
+              <Row big title={w.why.connects.title} desc={rich(w.why.connects.desc)} />
+              <Row big title={w.why.warranty.title} desc={rich(w.why.warranty.desc)} />
+              {contact ? <Row big title={w.why.help.title} desc={rich(w.why.help.desc)} /> : null}
+              {w.why.certified.desc ? <Row big title={w.why.certified.title} desc={rich(w.why.certified.desc)} /> : null}
+            </Rows>
+          )}
+        />
+      </Chapter>
 
-      <Band id="fitting" label={t.fitting.label} title={t.fitting.h}
-        aside={<TextLink to="/compatibility#port">{t.fitting.link}</TextLink>}>
-        <Steps items={t.fitting.steps} />
-      </Band>
+      <Chapter id="specifications" surface="paper" labelledBy="spec-h">
+        <div className="spec-col">
+          <h2 className="t-head" id="spec-h">{w.spec.title}</h2>
+          <Text as="p" className="u-t2 sec__lead" text={w.spec.lead} />
+          <Spec className="sec__body" rows={w.spec.rows.map((r) => ({ id: r.k, k: r.k, v: r.v, note: rich(r.note) }))} />
+        </div>
+      </Chapter>
 
-      <Band id="specifications" label={t.spec.label} title={t.spec.h} lead={t.spec.lead}
-        aside={<TextLink to="/compatibility">{t.spec.link}</TextLink>}>
-        <Spec rows={t.spec.rows(site.adapter.facts)} />
-      </Band>
+      <Chapter id="warranty" surface="paper" labelledBy="war-h">
+        <div className="spec-col flow">
+          <h2 className="t-head" id="war-h">{w.warranty.title}</h2>
+          <Text as="p" className="u-t2" text={w.warranty.text} />
+          <p className="links">
+            <Link className="link link--standalone" to="/warranty">{w.warranty.terms}</Link>
+            <Link className="link link--standalone" to="/warranty#claim">{w.warranty.claim}</Link>
+          </p>
+        </div>
+      </Chapter>
 
-      <Band id="care" label={t.care.label} title={t.care.h}>
-        <ul className="plain">
-          {t.care.items.map((line) => <li key={line}>{line}</li>)}
-        </ul>
-      </Band>
+      <Chapter id="questions" surface="paper" end labelledBy="faq-h">
+        <div className="faq-col">
+          <h2 className="t-head" id="faq-h">{w.faq.title}</h2>
+          <Questions className="sec__body" items={faq} />
+          <Link className="link link--standalone" to="/guide#start">{w.faq.install}</Link>
+        </div>
+      </Chapter>
 
-      <Band id="warranty" label={t.warranty.label} title={t.warranty.h}>
-        <p className="lead">{t.warranty.lead}</p>
-        <TextLink to="/support#contact">{t.warranty.link}</TextLink>
-      </Band>
-
-      <Order />
+      <BuyBar />
     </>
   );
 }

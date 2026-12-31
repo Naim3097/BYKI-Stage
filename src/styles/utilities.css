@@ -1,0 +1,85 @@
+/* BYKI website · src/styles/utilities.css · layer utilities (07 §7.1). !important is allowed here only.
+   Cut from docs/revamp/direction/final/base.css. */
+
+/* ================================================================== utilities */
+@layer utilities {
+  [hidden] { display: none !important; }
+  .u-sr {
+    position: absolute !important; inline-size: 1px !important; block-size: 1px !important;
+    margin: -1px !important; padding: 0 !important; overflow: hidden !important;
+    clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+  }
+  .u-nowrap { white-space: nowrap !important; }
+  .u-t2 { color: var(--t2) !important; }
+  .u-t3 { color: var(--t3) !important; }
+  html.is-locked { overflow: hidden !important; }
+
+  /* The light sweep (07 §10.2): one band of light crosses its host once, parallel to the K arm (141.34deg).
+     The host must be positioned and clip overflow. Starts when the host gets .is-in (the hero adds it after
+     img.decode()). End state, reduced motion and no script: no band. */
+  .u-sweep::after {
+    content: ""; position: absolute; inset-block: 0; inset-inline: -50%; z-index: 2; pointer-events: none;
+    opacity: 0; transform: translate3d(-50%, 0, 0); background: var(--sweep-band);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .u-sweep.is-in::after { animation: u-sweep var(--dur-sweep) var(--ease-io) var(--delay-sweep) 1 both; }
+  }
+  @keyframes u-sweep {
+    0% { opacity: 0; transform: translate3d(-50%, 0, 0); }
+    16% { opacity: 1; }
+    84% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(50%, 0, 0); }
+  }
+
+  /* One scan pass over an example check (kit p23 scan line). The rows never hide. End state: no line. */
+  .u-scan { position: relative; overflow: hidden; }
+  .u-scan::before {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    opacity: 0; transform: translate3d(0, 0, 0); background: var(--scan-line);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .u-scan.is-in::before { animation: u-scan var(--dur-scan) linear 1 both; }
+  }
+  @keyframes u-scan {
+    0% { opacity: 0; transform: translate3d(0, 0, 0); }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(0, 100%, 0); }
+  }
+
+  /* Something takes its light once (pins 4, 5 and 16). The lit state is the default, so no script and reduced
+     motion show it lit; with script (.js-reveal on html, 07 §10.1) it waits until .is-in. Only the lighting
+     moves: the transition belongs to the lit state, so the wait (when .js-reveal arrives) starts unlit at once. */
+  .js-reveal .u-lightup:not(.is-in) .u-lightup__on { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .u-lightup.is-in .u-lightup__on { transition: opacity var(--dur-light) var(--ease-out); }
+  }
+
+  /* An image of light fades in once, opacity only (the light arrow behind the demo phone). Never used on text. */
+  .js-reveal .u-light:not(.is-in) { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .u-light.is-in { transition: opacity var(--dur-reveal) var(--ease-out); }
+  }
+
+  /* State changes (plan 3.3 kind 5, rulings C38, C48, C55). Reduced motion, no script and the first render: the
+     end state at once. .u-swap: the new content fades in over --dur-swap; add it only after a change (useSwap in
+     src/lib/swap.js) and key the element on the state, so it mounts anew. .u-fade: the element's opacity, and its
+     ::before and ::after, follow the state's CSS over --dur-light (the locked product's overlay and light pool at
+     opening); the element must stay mounted across the change. */
+  @media (prefers-reduced-motion: no-preference) {
+    .u-swap { animation: u-swap var(--dur-swap) var(--ease-out); }
+    .u-fade,
+    .u-fade::before,
+    .u-fade::after { transition: opacity var(--dur-light) var(--ease-out); }
+  }
+  @keyframes u-swap { from { opacity: 0; } }
+
+  /* R2: add .graphite, .mist and .forest to the second print line when a page first uses them (R1 uses none).
+     The footer's brand column (the reversed logo would print white on white) and Apple's credit line, which shows
+     only with the badge in that column, are not printed (request CHROME-to-SYS, 31 December). */
+  @media print {
+    .hdr, .sheet, .nextbar, .paybar, .chapbar, .skip, .testbar, .hero__media, .ftr__groups, .ftr__langs, .ftr__brand, .ftr__tm { display: none !important; }
+    html, body, .stage, .raised, .paper, .band, .band__light { background: #FFFFFF !important; color: #000000 !important; }
+    a { color: #000000 !important; }
+  }
+}

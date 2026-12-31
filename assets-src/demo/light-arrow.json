@@ -1,0 +1,11 @@
+{
+  "id": "K5",
+  "kind": "atmosphere",
+  "source": "Brand Kit v2.0, p23 (also p34, p42), row 9, designer file blur.jpg (docs/revamp/brand-kit/images/page-23-img1-2400x1350.jpg), copied unchanged",
+  "job": "Light behind the demo phone, with no object (kit p23 screen rule). 768 px and up only (06 A5).",
+  "usedOn": ["/demo (06 §3.4 D1, eager from 768 px, not priority)"],
+  "alt": { "en": "", "ms": "" },
+  "widths": [768, 1080, 1440, 1920],
+  "prep": { "crop": null, "lift": "#070707", "feather": { "top": 0.12, "right": 0, "bottom": 0.12, "left": 0 }, "alphaClean": 0 },
+  "notes": "06 §4.2: feather the top and bottom 12%. The vertex sits at source x 1040 of 2400 (object-position 43% 50%). Decorative (06 A13)."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "K2",
+  "kind": "device",
+  "source": "Brand Kit v2.0, p40, row 37, designer file device.jpg (docs/revamp/brand-kit/images/page-40-img1-2000x1126.jpg), copied unchanged; the same master as K1",
+  "job": "The product line's thumbnail on /checkout (05 §3.2 row 3). 1:1 crop around the adapter.",
+  "usedOn": ["/checkout (06 §3.14, the K thumbnail)"],
+  "importVia": "src/data/media.js (device.thumb); pages never import this module directly (06 A7, ruling C15)",
+  "alt": { "en": "", "ms": "" },
+  "widths": [160, 240, 360],
+  "prep": { "crop": [985, 150, 1845, 1010], "lift": "#070707", "feather": { "top": 0, "right": 0, "bottom": 0, "left": 0 }, "alphaClean": 0 },
+  "notes": "06 §3.14: alt is empty because the product name sits beside the thumbnail. Crop 860 x 860 source px (06 §4.2)."
+}

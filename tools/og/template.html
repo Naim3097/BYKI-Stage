@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- The share card (06 §8.1), rendered by tools/og.mjs with Chrome at 1200 x 630, DPR 1, then saved as a
+     JPEG at quality 82. A development tool: it is never served, so its script runs inline.
+     Canvas: #070707, or the kit gradient. Safe box: x 60 to 1140, y 48 to 582. One logo per card, 150 px
+     wide. One line of copy: Plus Jakarta Sans 700, line height 1.06, letter spacing -0.025em, #FCFCFC, at most
+     three lines, with at most one phrase in #09C771 on black. Stills are lifted at render time with
+     mix-blend-mode: lighten and feathered with mask-image where they meet the canvas.
+     Never on a card: a pill or button, a price, date, offer or warranty claim, the device, lit Bykie poses on
+     black, an eyebrow, an em dash, a second logo or a ruler. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BYKI share card</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #070707; position: relative; }
+  body.gradient { background: linear-gradient(to bottom right, #09D974 0%, #017031 50%, #01280B 100%); }
+  .logo { position: absolute; width: 150px; height: auto; display: block; }
+  .still { position: absolute; display: block; mix-blend-mode: lighten; }
+  .line {
+    position: absolute; left: 60px; margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; line-height: 1.06; letter-spacing: -0.025em;
+    color: #FCFCFC; font-kerning: normal; text-wrap: balance;
+  }
+  .line .lit { color: #09C771; }
+  .line .lit.break { display: block; }
+  .readout { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); padding: 40px 48px 34px; }
+  .readout__label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C2BD; margin: 0 0 6px; }
+  .readout__figure { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 150px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: #FCFCFC; margin: 0; }
+  .corner { position: absolute; width: 28px; height: 28px; border: 0 solid #09C771; }
+  .corner.tl { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; }
+  .corner.tr { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+  .corner.bl { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; }
+  .corner.br { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+</style>
+</head>
+<body>
+<script>
+  // renderCard(card) builds the card; tools/og.mjs passes absolute file URLs for fonts and images.
+  window.renderCard = async function renderCard(card) {
+    const fonts = document.createElement('style');
+    fonts.textContent = card.fonts.map((f) => `@font-face { font-family: 'Plus Jakarta Sans'; src: url('${f.url}') format('woff2'); font-weight: 200 800; font-style: normal; unicode-range: ${f.range}; }`).join('\n');
+    document.head.appendChild(fonts);
+    document.documentElement.lang = card.lang;
+    document.body.className = card.surface === 'gradient' ? 'gradient' : '';
+
+    if (card.still) {
+      const s = card.still;
+      const img = document.createElement('img');
+      img.className = 'still';
+      img.alt = '';
+      img.src = s.url;
+      img.style.height = `${s.height}px`;
+      img.style.top = `${s.top ?? 0}px`;
+      img.style.right = `${s.right ?? 0}px`;
+      const masks = [];
+      if (s.feather?.left) masks.push(`linear-gradient(to right, transparent 0, #000 ${s.feather.left}px)`);
+      if (s.feather?.top) masks.push(`linear-gradient(to bottom, transparent 0, #000 ${s.feather.top}px)`);
+      if (s.feather?.right) masks.push(`linear-gradient(to left, transparent 0, #000 ${s.feather.right}px)`);
+      if (s.feather?.bottom) masks.push(`linear-gradient(to top, transparent 0, #000 ${s.feather.bottom}px)`);
+      if (masks.length) {
+        img.style.maskImage = masks.join(', ');
+        img.style.maskComposite = masks.map(() => 'intersect').join(', ');
+        img.style.webkitMaskImage = masks.join(', ');
+      }
+      document.body.appendChild(img);
+    }
+
+    const logo = document.createElement('img');
+    logo.className = 'logo';
+    logo.alt = 'BYKI';
+    logo.src = card.logo.url;
+    logo.style.left = `${card.logo.x}px`;
+    logo.style.top = `${card.logo.y}px`;
+    document.body.appendChild(logo);
+
+    if (card.readout) {
+      const box = document.createElement('div');
+      box.className = 'readout';
+      box.innerHTML = '<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>';
+      const label = document.createElement('p');
+      label.className = 'readout__label';
+      label.textContent = card.readout.label;
+      const figure = document.createElement('p');
+      figure.className = 'readout__figure';
+      figure.textContent = card.readout.figure;
+      box.append(label, figure);
+      document.body.appendChild(box);
+    }
+
+    const line = document.createElement('h1');
+    line.className = 'line';
+    line.lang = card.lang;
+    line.style.fontSize = `${card.fontSize}px`;
+    line.style.maxWidth = `${card.maxWidth}px`;
+    if (card.box.top !== undefined) line.style.top = `${card.box.top}px`;
+    else line.style.bottom = `${card.box.bottom}px`;
+    const at = card.lit ? card.line.indexOf(card.lit) : -1;
+    if (at >= 0) {
+      const before = card.line.slice(0, at);
+      const after = card.line.slice(at + card.lit.length);
+      if (before) line.append(document.createTextNode(card.breakBeforeLit ? before.trimEnd() : before));
+      const lit = document.createElement('span');
+      lit.className = `lit${card.breakBeforeLit ? ' break' : ''}`;
+      if (card.surface === 'gradient') lit.className = card.breakBeforeLit ? 'break' : '';
+      lit.textContent = card.lit;
+      line.append(lit);
+      if (after) line.append(document.createTextNode(after));
+    } else {
+      line.textContent = card.line;
+    }
+    document.body.appendChild(line);
+
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : new Promise((ok, no) => { i.onload = ok; i.onerror = () => no(new Error(`image failed: ${i.src}`)); }))));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    const r = line.getBoundingClientRect();
+    const lineHeight = parseFloat(getComputedStyle(line).lineHeight);
+    const lines = Math.round(r.height / lineHeight);
+    const safe = { left: 60, top: 48, right: 1140, bottom: 582 };
+    return {
+      lines,
+      box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+      overflow: lines > 3 || r.left < safe.left - 0.5 || r.top < safe.top - 0.5 || r.right > safe.right + 0.5 || r.bottom > safe.bottom + 0.5 || line.scrollWidth > line.clientWidth + 1,
+      fontsLoaded: document.fonts.check(`700 ${card.fontSize}px 'Plus Jakarta Sans'`),
+    };
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "invoice_no": "BP-TEST-0000001",
+  "client_data": {
+    "merchant_invoice_no": "__REF__",
+    "uuid": "00000000-0000-4000-8000-000000000000",
+    "order_id": "None"
+  },
+  "invoice_status_id": 2,
+  "invoice_type_id": 1,
+  "invoice_type": "NORMAL_COLLECTION",
+  "invoice_status": "SUCCESS",
+  "amount": "__AMOUNT__",
+  "payment_model_reference_id": 1,
+  "rate_type_reference_id": 2,
+  "payment_service_id": 89,
+  "client_redirect_url": "https://example.test/checkout/status",
+  "client_callback_url": "https://example.test/api/pay/leanx/callback",
+  "client_transaction_details": null,
+  "prefund_collection": { "item": null, "response_code": 2100 },
+  "description": null,
+  "card_token": null,
+  "fpx_buyer_name": "TEST BUYER",
+  "fpx_transaction_id": "0000000000000000",
+  "fpx_debit_auth_code": "00",
+  "fpx_credit_auth_code": "00",
+  "fpx_debit_status": "Approved",
+  "transaction_response_time": "01 January 27 09:06:00 AM",
+  "original_transaction_response_time": "2027-01-01 09:06:00"
+}

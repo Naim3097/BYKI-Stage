@@ -1,0 +1,191 @@
+/* src/styles/pages/demo.css · layer pages (07 §7.1). Owner: the demo page builder (the demo builder, 07 §2.2).
+   /demo, "The instrument" (04 §3 to §7; 02 §9.19): the bar, the page head, the step list, the stage and the panel,
+   ported from the key screen direction/final/flows.css. The phone and the app inside it: src/demo/demo.css. */
+
+@layer pages {
+
+  .p-demo .demo { overflow-x: clip; }   /* clips the light arrow; clip, not hidden, so the sticky bar and phone still stick */
+  .p-demo .demo__noscript { padding-block: var(--space-5); color: var(--t2); }
+
+  /* Below 960 px: the two-row sticky bar under the header carries the label, the step and Back and Next (C10). */
+  .p-demo .demo__bar .chapbar__in { column-gap: var(--space-3); }
+  .p-demo .demo__bar .simlabel { max-inline-size: none; }   /* the label always has its own row, whatever the font (base caps p at 68ch) */
+  .p-demo .demo__bar .chapbar__step { flex: 1 1 7rem; min-inline-size: 0; line-height: 1.35; }
+  .p-demo .demo__bar .chapbar__nav .btn--sm { padding-inline: var(--space-3); }
+  /* Narrow phones: tighter pills and a narrower step, so Back and Next stay on the step's row, under the label,
+     in Malay too ("Kembali", "Seterusnya" at 360 px); the step text wraps beside them instead. */
+  @media (max-width: 22.99rem) {
+    .p-demo .demo__bar .chapbar__step { flex-basis: 4.5rem; }
+    .p-demo .demo__bar .chapbar__nav .btn--sm { padding-inline: var(--space-2); }
+  }
+  @media (min-width: 60rem) {
+    .p-demo .demo__bar { display: none; }
+  }
+
+  .p-demo .demo__head { padding-block: var(--space-6) var(--space-5); }
+  .p-demo .demo__lead { margin-block-start: var(--space-3); max-inline-size: 40em; }
+  .p-demo .demo__method { margin-block-start: var(--space-3); font-size: var(--step-sub); font-weight: 700; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1); }
+  .p-demo .demo__langnote { margin-block-start: var(--space-1); }
+  @media (max-width: 37.49rem) {
+    .p-demo .demo__lead { font-size: var(--step-body); line-height: var(--lh-body); }
+  }
+  @media (min-width: 64rem) {
+    .p-demo .demo__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .p-demo .demo__title { grid-column: 1 / span 5; }
+    .p-demo .demo__intro { grid-column: 6 / -1; }
+    .p-demo .demo__lead { margin-block-start: 0; }
+  }
+
+  /* Body: one column below 960 px (phone, panel, then the step list); from 960 px the step list is a row of six,
+     the label and phone are sticky in the left 5 of 12 columns and the panel takes the right 7 (04 §3.2). */
+  .p-demo .demo__body { display: flex; flex-direction: column; gap: var(--space-6); padding-block: var(--space-4) var(--section); }
+  .p-demo .demo__panel { order: 2; min-inline-size: 0; }
+  .p-demo .demo-rail { order: 3; }   /* phones: the full list after the panel (04 §3.2); in the DOM it stays before the phone */
+  .p-demo .demo__label { display: none; }
+
+  /* The phone fit (04 §4.1; key screen fitPhone): k = min(1, w / 393, max(0.77, avail / 640)), H = clamp(640, avail / k, 852) px.
+     w is the stage's width less the bezel; avail is the screen's height under the header and the bar (from 960 px: under the
+     header and the label), less 24 px and the bezel. Worked out here, not in JavaScript, so the phone's box is right before
+     hydration and never shifts (04 §11): the stage is the query container (100cqi is its width), tan(atan2(a, b)) is a / b as
+     a number, and 100svh keeps the phone still while a phone's address bar hides. --bar-h and --label-h are the usual
+     heights of the bar and the label; DemoApp corrects them if they measure differently. */
+  .p-demo .demo {
+    --label-h: calc(var(--step-note) * var(--lh-note));
+    --bar-h: calc(2 * var(--space-2) + var(--label-h) + var(--space-1) + var(--target) + var(--hairline));
+  }
+  .p-demo .demo__stage {
+    --k: 0.85; --h: 700px;   /* browsers without container units or tan(): a fixed size that fits a 360 px screen */
+    --bezel: 0px;
+    --top: calc(var(--hdr) + var(--bar-h));
+    order: 1; position: relative; display: flex; flex-direction: column; align-items: center;
+  }
+  @media (max-width: 37.49rem) {
+    .p-demo .demo__stage { margin-inline: calc(0.5rem - var(--margin)); }   /* no bezel: the screen bleeds to 8 px from each edge */
+  }
+  @media (min-width: 37.5rem) {
+    .p-demo .demo__stage { --bezel: 22px; }
+  }
+  @media (min-width: 60rem) {
+    .p-demo .demo__body {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-5);
+      align-items: start; padding-block-start: 0;
+    }
+    .p-demo .demo-rail { grid-column: 1 / -1; grid-row: 1; }
+    .p-demo .demo__stage {
+      --top: calc(var(--hdr) + var(--space-4) + var(--label-h) + var(--space-3));
+      grid-column: 1 / span 5; grid-row: 2; position: sticky; inset-block-start: calc(var(--hdr) + var(--space-4));
+    }
+    .p-demo .demo__panel { grid-column: 6 / -1; grid-row: 2; padding-block-start: var(--space-6); padding-inline-start: var(--space-5); }
+    .p-demo .demo__label { display: flex; inline-size: calc(393px * var(--k) + 22px); margin-block-end: var(--space-3); }
+  }
+  /* Too short for the phone at k = 0.77: the page scrolls past it. The key screen lets go below a 24 px margin
+     under the phone (about 660 px tall); here the margin may shrink to nothing first, so from 640 px tall the
+     label stays in view with the phone (04 §14 T7). */
+  @media (min-width: 60rem) and (max-height: 39.875rem) {
+    .p-demo .demo__stage { position: relative; inset-block-start: auto; }
+  }
+  @supports (inline-size: calc(1cqi * tan(atan2(1px, 1px)))) {
+    .p-demo .demo__stage {
+      container-type: inline-size;
+      --avail: calc(100svh - var(--top) - 24px - var(--bezel));
+      --k: min(1, tan(atan2(100cqi - var(--bezel), 393px)), max(0.77, tan(atan2(var(--avail), 640px))));
+      --h: clamp(640px, var(--avail) / var(--k), 852px);
+    }
+  }
+
+  /* The step list: an ordered list of six buttons, all clickable (04 §3.4). Current by weight; done with a green dot. */
+  .p-demo .demo-rail__h { margin-block-end: var(--space-2); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }
+  .p-demo .demo-rail__list { border-block-start: var(--hairline) solid var(--hair); }
+  .p-demo .demo-rail__btn {
+    display: flex; align-items: center; gap: var(--space-3); inline-size: 100%; min-block-size: 3rem; padding: var(--space-2) 0;
+    border: 0; border-block-end: var(--hairline) solid var(--hair); background: none;
+    color: var(--t3); font-size: var(--step-body); font-weight: 500; line-height: 1.3; text-align: start; cursor: pointer;
+  }
+  .p-demo .demo-rail__n { flex: none; min-inline-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .p-demo .demo-rail__name { min-inline-size: 0; }
+  .p-demo .demo-rail__btn:hover { color: var(--t1); }
+  .p-demo .demo-rail__btn.is-done { color: var(--t2); }
+  .p-demo .demo-rail__btn[aria-current="step"] { color: var(--t1); font-weight: 700; }
+  @media (min-width: 60rem) {
+    .p-demo .demo-rail__h { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .p-demo .demo-rail__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--space-4); border-block: var(--hairline) solid var(--hair); }
+    .p-demo .demo-rail__btn { gap: var(--space-2); border-block-end: 0; font-size: var(--step-note); }
+  }
+
+  /* ---------------------------------------------------------------- The panel beside the phone (04 §7) */
+  .p-demo .demo-step > * + * { margin-block-start: var(--space-4); }
+  .p-demo .demo-step__h { max-inline-size: 18ch; }
+  .p-demo .demo-step__h:focus { outline: none; }
+  .p-demo .demo-step > .demo-step__cap { margin-block-start: var(--space-3); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
+  .p-demo .demo-step__p { color: var(--t2); }
+  .p-demo .demo-step__note { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
+  .p-demo .demo-step > .demo-step__note + .demo-step__note { margin-block-start: var(--space-2); }
+  .p-demo .demo-step > .demo-step__sub { margin-block-start: var(--space-6); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }
+  .p-demo .demo-step > .demo-step__sub + * { margin-block-start: var(--space-3); }
+  .p-demo .demo-ol { border-block-start: var(--hairline) solid var(--hair); }
+  .p-demo .demo-ol > li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--space-3); padding-block: var(--space-3); border-block-end: var(--hairline) solid var(--hair); color: var(--t2); }
+  .p-demo .demo-ol__n { font-weight: 700; color: var(--t3); font-variant-numeric: tabular-nums; }
+  /* The device at step 1 (06 D2, K1). Graded to the kit black at its edges (02 §11.2; 06 K1 bakes no fade into the
+     file): the render's floor glow reaches its bottom and right edges, so those fade out, and the top a little;
+     its left edge is already the stage's black. On phones only: from 768 px the light arrow stands behind the phone,
+     and one lit object per view holds (02 §4 principle 5, §12.2; ruling C22). */
+  .p-demo .demo-fig { display: block; max-inline-size: 28rem; }
+  .p-demo .demo-fig img {
+    inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, #000 0 84%, rgb(0 0 0 / 0.55) 93%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 72%, rgb(0 0 0 / 0.5) 87%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, #000 0 84%, rgb(0 0 0 / 0.55) 93%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 72%, rgb(0 0 0 / 0.5) 87%, transparent);
+    mask-composite: intersect;
+  }
+  @media (min-width: 48rem) {
+    .p-demo .demo-fig { display: none; }
+  }
+  .p-demo .demo-try,
+  .p-demo .demo-acts { border-block-start: var(--hairline) solid var(--hair); }
+  .p-demo .demo-step > .demo-scope { margin-block-start: var(--space-6); }
+  .p-demo .demo-try > li { border-block-end: var(--hairline) solid var(--hair); }
+  .p-demo .demo-ctl { min-inline-size: 0; margin-block-start: var(--space-6); padding: 0; border: 0; }
+  .p-demo .demo-ctl legend { padding: 0; font-size: var(--step-note); font-weight: 700; line-height: var(--lh-note); color: var(--t1); }
+  .p-demo .demo-ctl .seg { margin-block-start: var(--space-1); gap: 0; }
+  .p-demo .demo-ctl .seg__opt { padding-inline: var(--space-2); font-size: var(--step-note); }
+  .p-demo .demo-ctl .seg__item:first-child .seg__opt { padding-inline-start: 0; }
+  .p-demo .demo-ctl .seg__input:disabled + .seg__opt { cursor: not-allowed; }
+  .p-demo .demo-ctl .demo-step__note { margin-block-start: var(--space-1); }
+  .p-demo .demo-btns { margin-block-start: var(--space-3); }
+  .p-demo .demo-step .spec { margin-block-start: var(--space-5); }
+  .p-demo .demo__nav { display: none; }
+  @media (min-width: 60rem) {
+    .p-demo .demo__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-block-start: var(--space-7); padding-block-start: var(--space-5); border-block-start: var(--hairline) solid var(--hair); }
+  }
+
+  /* A hairline row that offers one action: a text button, and the sentence that explains it (key screen .actrow).
+     A standalone control, so no underline at rest (brief §3, ruling C28): it shows on hover and on keyboard focus,
+     with the focus ring (base.css), as on /support's task rows. */
+  .p-demo .actrow { padding-block: var(--space-2) var(--space-4); border-block-end: var(--hairline) solid var(--hair); }
+  .p-demo .actrow__btn {
+    display: inline-flex; align-items: center; min-block-size: var(--target); padding: 0; border: 0; background: none;
+    color: var(--t1); font-size: var(--step-body); font-weight: 600; line-height: 1.35; text-align: start; cursor: pointer;
+    text-decoration-line: none; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  }
+  .p-demo .actrow__btn:hover,
+  .p-demo .actrow__btn.is-hover,
+  .p-demo .actrow__btn:focus-visible,
+  .p-demo .actrow__btn.is-focus { text-decoration-line: underline; }
+  .p-demo .actrow__d { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); max-inline-size: 60ch; }
+  .p-demo .actrow__list { display: grid; gap: var(--space-1); margin-block-start: var(--space-2); }
+  .p-demo .actrow__list li { display: grid; grid-template-columns: 0.75rem minmax(0, 1fr); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+  .p-demo .actrow__list li::before { content: ""; inline-size: 0.3125rem; block-size: 0.3125rem; margin-block-start: 0.6em; border-radius: 50%; background: var(--t3); }
+
+  /* Step 5: the decoder beside the open code sheet (02 §9.9; 04 §7) */
+  .p-demo .decoder { border-block-start: var(--hairline) solid var(--hair); }
+  .p-demo .decoder__row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: var(--space-4); align-items: baseline; padding-block: var(--space-4); border-block-end: var(--hairline) solid var(--hair); }
+  .p-demo .decoder__fig { font-size: var(--step-fig); font-weight: 700; line-height: 1.05; letter-spacing: var(--track-fig); font-variant-numeric: tabular-nums; color: var(--t1); }
+  .p-demo .decoder__label { display: block; font-size: var(--step-label); font-weight: 700; line-height: 1.4; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--t3); }
+  .p-demo .decoder__name { display: block; margin-block-start: var(--space-1); font-weight: 600; color: var(--t1); }
+  .p-demo .decoder__desc { display: block; font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+
+  /* Step 6: the closing band, the page's one gradient (02 §9.18, §12.3) */
+  .p-demo .demo__close .band__words .actions { margin-block-start: var(--space-5); }
+  .p-demo .demo__close .band__words .links { margin-block-start: var(--space-2); }
+  .p-demo .demo__close .band__words .demo__disclose { font-size: var(--step-note); line-height: var(--lh-note); }
+}

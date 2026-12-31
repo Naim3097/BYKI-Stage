@@ -6,17 +6,26 @@
   "description": "The website of BYKI, by BYKI Auto Tech Sdn Bhd.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "check": "node tools/check_content.mjs && node tools/check_code.mjs && node tools/check_demo.mjs",
+    "build": "npm run check && vite build && vite build --ssr src/entry-server.jsx && node tools/prerender.mjs && node tools/check_dist.mjs && node tools/budget.mjs",
     "preview": "vite preview",
-    "check": "node tools/check_content.mjs"
+    "test": "node --test \"server/**/*.test.js\" \"src/**/*.test.js\" \"tools/**/*.test.mjs\"",
+    "test:tz": "node server/test/run-tz.mjs",
+    "test:pg": "node --test \"server/test/pg/*.test.js\"",
+    "verify": "npm test && npm run build",
+    "images": "node tools/images.mjs",
+    "og": "node tools/og.mjs"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.7"
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.6"
   }
 }

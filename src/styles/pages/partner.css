@@ -1,0 +1,28 @@
+/* src/styles/pages/partner.css · layer pages (07 §7.1). Owner: the about-partner builder.
+   /partner/<slug> and /ms/partner/<slug>, "The paper" (02 §12.2; 03 §1.2): the workshop's name and its one
+   permitted photo, then what BYKI is and how to start. No motion. Every rule sits in @layer pages under
+   .p-partner. Colours come only through the surface roles; the head, spec sheet, steps and path rows are the
+   shared ones from components.css. */
+
+@layer pages {
+  /* The breadcrumb (03 §6.4): Home, then this page, at note size above the H1. The link keeps a 44 px target. */
+  .p-partner .crumbs { margin-block-end: var(--space-3); }
+  .p-partner .crumbs__list { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+  .p-partner .crumbs__item { display: inline-flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
+  .p-partner .crumbs__link { color: var(--t2); }
+  .p-partner .crumbs__link:hover { color: var(--t1); }
+  .p-partner .crumbs__sep { color: var(--t3); }
+
+  /* The workshop's name can be long: it wraps, and it never runs past the margin. */
+  .p-partner .partner-head h1 { max-inline-size: 18ch; }
+
+  /* The one permitted photo, 3:2, under the lead and no wider than the reading column (06 §3.13). */
+  .p-partner .partner-photo { margin-block-start: var(--space-6); max-inline-size: var(--w-read); }
+  .p-partner .partner-photo__img { inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+  /* The head is followed directly by paper sections: the first keeps the section rhythm without doubling it. */
+  .p-partner .partner-head + .partner-sec { padding-block-start: var(--space-6); }
+
+  /* The path rows under the steps. */
+  .p-partner .partner-more { margin-block-start: var(--space-6); }
+}

@@ -1,0 +1,11 @@
+{
+  "_note": "Development sample values only, for trying the store locally with COMMERCE_CONFIG_PATH. These are not delivery fees, couriers or dispatch days BYKI has decided (Q13). Never use this file on Vercel: COMMERCE_CONFIG_PATH is refused there.",
+  "version": "dev-sample.1",
+  "shipping": {
+    "west": { "feeSen": 1000 },
+    "east": { "feeSen": 1800 }
+  },
+  "couriers": [
+    { "id": "sample-post", "name": "Sample Post (development)", "trackingUrl": "https://tracking.example.com/?n={tracking}" }
+  ]
+}

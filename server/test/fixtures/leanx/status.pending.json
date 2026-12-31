@@ -1,0 +1,21 @@
+{
+  "_note": "ASSUMED shape: the docs show only SUCCESS. PENDING as an invoice_status value appears in the docs' status list; the exact body is unconfirmed (U4).",
+  "response_code": 2000,
+  "description": "SUCCESS",
+  "app_version": "/api/v1",
+  "data": {
+    "transaction_details": {
+      "invoice_no": "__REF__",
+      "fpx_invoice_no": null,
+      "amount": "__AMOUNT__",
+      "invoice_status": "PENDING",
+      "providerTypeReference": "FPX",
+      "bank_provider": null,
+      "category_code": "WEBPAY",
+      "fee_by_customer": false
+    },
+    "customer_details": { "name": "Test Buyer", "phone_number": "0120000000", "email": "buyer@example.test" }
+  },
+  "breakdown_errors": "",
+  "token": ""
+}

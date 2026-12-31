@@ -1,0 +1,57 @@
+/* BYKI website · src/commerce/buy-section.css · layer components (07 §7.1). Owner: BUY (refinement plan 9.1).
+   The locked purchase section (ruling C38; plan 3.5): the product tile, the product lines, the status slot, the reason
+   line and the locked Buy control. Imported by src/commerce/BuyModule.jsx, so it loads only on the pages that show the
+   section (Home, /adapter, /community), never in the global CSS (C50: BUY's global CSS stays within 50 B). It comes
+   after the global CSS, so its rules follow every rule of components.css and buy.css in the layer.
+   House rules: no nesting, no @import, BEM names, roles instead of raw colours, rem for type and space. The tile's
+   crop is ART's (requests/ART-to-BUY.md): K1 at 4:3, object-position 100% 50%, the whole adapter at every width. */
+
+/* ================================================================== components */
+@layer components {
+
+  /* ---------------------------------------------------------------- The tile: K1 on a stage-coloured tile, dimmed 30% while locked */
+  .buy__tile { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--black); }
+  .buy__tile picture,
+  .buy__tile img { display: block; inline-size: 100%; block-size: 100%; }
+  .buy__tile img { object-fit: cover; object-position: 100% 50%; }
+  .buy__tile::before,
+  .buy__tile::after { content: ""; position: absolute; pointer-events: none; }
+  /* The light pool under K1 (C38, plan 3.2): absent while locked, on from early access. */
+  .buy__tile::before { inset: 62% 0 -12% 14%; background: var(--light-pool); mix-blend-mode: screen; opacity: 0; }
+  .buy__tile::after { inset: 0; background: var(--dim); }
+  .buy[data-store="early_access"] .buy__tile::before,
+  .buy[data-store="open"] .buy__tile::before { opacity: 1; }
+  .buy[data-store="early_access"] .buy__tile::after,
+  .buy[data-store="open"] .buy__tile::after { opacity: 0; }
+  /* In a stage section the tile's lower edge feathers into the stage (the floor haze would leave a hard line); never on
+     paper. The section's own surface decides (Chapter: section.<surface> > .wrap > the section), not the page's. */
+  .stage > .wrap > .buy .buy__tile { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  /* bridge (C59): the tile crosses 56 px up into the previous section of a different surface. */
+  .buy--bridge .buy__tile { z-index: 1; margin-block-start: calc(-1 * var(--section) - 3.5rem); }
+  .sec--take > .wrap > .buy--bridge .buy__tile { margin-block-start: calc(-1 * var(--take) - 3.5rem); }
+
+  /* ---------------------------------------------------------------- The words, the status, the reason line and the control */
+  .buy__fact { color: var(--t2); }
+  .buy__text + .buy__fact { margin-block-start: calc(var(--space-3) - var(--space-5)); }   /* the platforms line sits under the lead */
+  .buy__status { display: grid; gap: var(--space-4); }
+  .buy__slot { min-block-size: 7.75rem; }   /* the compact price readout's height, so the price arriving moves nothing */
+  .buy--stage .buy__slot { min-block-size: 11rem; }   /* the XL readout */
+  .buy[data-store="closed"] .buy__slot { display: none; }   /* closed never changes on the page: no room held */
+  .buy__why { font-weight: 600; color: var(--t1); }
+  .buy__lock.btn[aria-disabled="true"] { border-color: var(--lock); color: var(--t1); }   /* full contrast, never greyed (plan 3.1 rule 4) */
+  /* The lock glyph: the brand-mark path (plan 3.0), its six points as a polygon. Decorative: no text, so never read. */
+  .buy__lock::before {
+    content: ""; flex: none; inline-size: 0.875rem; block-size: 0.875rem; background: currentColor; forced-color-adjust: none;
+    clip-path: polygon(63.42% 0, 99.76% 0, 36.34% 50%, 99.76% 100%, 63.42% 100%, 0 50%);
+  }
+  .buy__go { position: relative; overflow: hidden; }   /* the one sweep at opening (.u-sweep) */
+
+  @container (min-width: 44rem) {
+    .buy__tile { grid-row: span 2; }
+    .buy__in > .buy__main,
+    .buy__in > .buy__detail { grid-column: 2; }
+  }
+  @container (min-width: 60rem) {
+    .buy--stage .buy__slot { min-block-size: 13.5rem; }
+  }
+}

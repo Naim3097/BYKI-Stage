@@ -1,0 +1,11 @@
+{
+  "id": "K3",
+  "kind": "scene",
+  "source": "Brand Kit v2.0, p3, row 3, designer file car.jpg (docs/revamp/brand-kit/images/page-03-img1-2400x1350.jpg), copied unchanged",
+  "job": "Scope as light on a subject: a generic dark sedan with no badge and a vertical green scan line.",
+  "usedOn": ["/compatibility opening (06 §3.7 C1, priority when in the first view)", "/how-it-works \"What BYKI reads\" (06 §3.5 W2)"],
+  "alt": { "en": "", "ms": "" },
+  "widths": [768, 1080, 1440, 1920],
+  "prep": { "crop": null, "lift": "#070707", "feather": { "top": 0.1, "right": 0, "bottom": 0.08, "left": 0 }, "alphaClean": 0 },
+  "notes": "06 §4.2: feather the top 10% (the scan line reaches the edge) and the bottom 8% (the wet floor). Decorative (06 A13)."
+}

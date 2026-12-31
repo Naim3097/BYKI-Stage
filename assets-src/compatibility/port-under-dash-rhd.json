@@ -1,0 +1,275 @@
+{
+  "id": "port-under-dash-rhd",
+  "kind": "scene",
+  "source": "generated",
+  "page": [
+    "/compatibility",
+    "/guide"
+  ],
+  "slot": [
+    {
+      "page": "/compatibility",
+      "anchor": "#port",
+      "slot": "C3, port locations (later), 06 §3.7",
+      "aspect": "3:2 at every width",
+      "cssWidth": 800,
+      "cap": "40 KB",
+      "loading": "lazy",
+      "interim": "until S7 is photographed (after Q14)",
+      "prep": {
+        "crop": null,
+        "lift": "#070707",
+        "feather": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "alphaClean": 0
+      }
+    },
+    {
+      "page": "/guide",
+      "anchor": "#start",
+      "slot": "step 1 \"Plug in BYKI OBD\", the Later slot kept for S6a, 06 §3.9",
+      "aspect": "4:3, a centred crop of this master keeping 88.9% of the width and the full height (no second generation)",
+      "cssWidth": 768,
+      "cap": "40 KB",
+      "loading": "lazy",
+      "interim": "until S6a to S6c are photographed",
+      "prep": {
+        "crop": {
+          "left": 555,
+          "top": 0,
+          "width": 8875,
+          "height": 6656
+        },
+        "lift": "#070707",
+        "feather": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "alphaClean": 0
+      }
+    }
+  ],
+  "job": "Show where the OBD2 port usually is: under the dashboard on the driver's side of a right-hand-drive car, beside the steering column, above the pedals.",
+  "alt": {
+    "en": "The OBD2 port under the dashboard on the driver's side, beside the steering column and above the pedals",
+    "ms": "Port OBD2 di bawah papan pemuka di bahagian pemandu, berhampiran batang stereng dan di atas pedal"
+  },
+  "altStatus": {
+    "en": "final (shot list 3.2)",
+    "ms": "[NR]: a Malay draft that a native speaker must approve before it is published (03b label). The marker is kept here, not in the alt text."
+  },
+  "files": {
+    "master": {
+      "file": "port-under-dash-rhd.jpg",
+      "format": "JPEG quality 92, chroma 4:4:4, sRGB, no ICC, EXIF or XMP",
+      "bytes": 1938773,
+      "sha256": "6824242a3b4207b0587d26de2e2ab7c79d729a360819851aefaa0ff37cb9d0aa",
+      "width": 9984,
+      "height": 6656,
+      "note": "Lift and edge feathers are already applied (prepApplied). Rejected candidates are not in the repo."
+    },
+    "preview": {
+      "file": "port-under-dash-rhd-1080.avif",
+      "format": "AVIF quality 55, effort 4 (07 §9.1 settings), one encode from the master",
+      "bytes": 4627,
+      "sha256": "a2d44a21374e55f964f2188a4683621c436b0166db0090099ffc379ca238e96d",
+      "width": 1080,
+      "height": 720,
+      "decodedEdges2pc": {
+        "top": "7.0,7.0,7.0 p99 8",
+        "right": "7.1,7.1,7.1 p99 9",
+        "bottom": "7.3,7.3,7.3 p99 12",
+        "left": "7.0,7.0,7.0 p99 7"
+      }
+    }
+  },
+  "widths": [
+    480,
+    768,
+    1080,
+    1440,
+    1920
+  ],
+  "quality": {
+    "avif": 55,
+    "webp": 75
+  },
+  "prep": {
+    "crop": null,
+    "lift": "#070707",
+    "feather": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "alphaClean": 0
+  },
+  "prepApplied": {
+    "lift": "lighten blend with a #070707 plate: each channel = max(channel, 7) (06 A2)",
+    "feather": {
+      "top": "none (no light reaches the top edge)",
+      "right": "0 to 5% of the width",
+      "bottom": "0 to 6% of the height",
+      "left": "0 to 10% of the width"
+    },
+    "curve": "weight rises with smoothstep from 0 at the edge to 1 at the given distance; out = 7 + (lifted - 7) x weight, per channel; the weights of the sides multiply",
+    "why": "bottom: the pedal pads carry green light into the edge; right: the kick panel does; left: the column-cover lip would cross the left edge of the /guide 4:3 crop (raw p99 25 there). All within the kit precedents (8 to 12% of a side, 06 A2).",
+    "grain": "none. No banding at 200% on the decoded 1080 px AVIF; grain baked into a 9,984 px master would be averaged away by the resize, so any dither belongs after the resize in tools/images.mjs.",
+    "tool": "sharp 0.35.6 (libvips 8.18.8) in a scratch script; no other retouching",
+    "crop43Box": {
+      "left": 555,
+      "top": 0,
+      "width": 8875,
+      "height": 6656
+    }
+  },
+  "crops": {
+    "objectPosition": "50% 49%: the socket centre sits at x 50.2%, y 49.3% of the 3:2 frame and at x 50.3% of the 4:3 crop, so any centred crop keeps it",
+    "compatibility": {
+      "320": "Full 3:2 frame at the column width (about 288 px if the page keeps 16 px gutters). The socket is about 14% of the width (about 40 px); its two rows are only just distinguishable, but the column-cover lip (upper left) and the pedals (bottom) still place it. Do not crop tighter: that cuts the column cover and pedals, and new edges would need their own feather.",
+      "768": "Full frame at up to 768 px; socket about 108 px wide; two rows of eight read clearly (checked on the decoded AVIF).",
+      "360-414": "Same frame; socket about 45 to 55 px wide; the rows begin to read as two rows.",
+      "1024-1440": "Capped at 800 px; socket about 112 px wide. On 2x screens the 1440 px (7,521 B) or 1920 px (11,538 B) AVIF stays far under the 40 KB cap."
+    },
+    "guide": {
+      "320": "Centred 4:3 crop at the column width (about 288 px). The socket is about 16% of the width (about 45 px); the rows are only just distinguishable; the column-cover lip and the kick panel stay in frame.",
+      "box": {
+        "left": 555,
+        "top": 0,
+        "width": 8875,
+        "height": 6656
+      },
+      "360-414": "Same crop; socket about 50 to 60 px wide; rows read as two rows.",
+      "768-1440": "Capped at 768 px; socket about 121 px wide; two rows read; the column-cover edge (upper left) and the kick (door) panel (right, dim) remain. On 2x screens the 1536 px AVIF is 10,054 B."
+    }
+  },
+  "measuredBytes": {
+    "settings": "AVIF quality 55 effort 4; WebP quality 75 effort 6; from the master",
+    "3:2": {
+      "480": [
+        1763,
+        1908
+      ],
+      "768": [
+        3132,
+        3612
+      ],
+      "800": [
+        3162,
+        3746
+      ],
+      "1080": [
+        4627,
+        5808
+      ],
+      "1440": [
+        7521,
+        9398
+      ],
+      "1600": [
+        8749,
+        11052
+      ],
+      "1920": [
+        11538,
+        14668
+      ]
+    },
+    "4:3": {
+      "480": [
+        2121,
+        2142
+      ],
+      "768": [
+        3511,
+        4004
+      ],
+      "1080": [
+        5956,
+        6778
+      ],
+      "1440": [
+        8821,
+        10758
+      ],
+      "1536": [
+        10054,
+        12368
+      ]
+    },
+    "note": "pairs are [AVIF bytes, WebP bytes]. Limits: 40 KB at 800 px (3:2) and 768 px (4:3); a scene at most 60 KB at 1080 px (06 §7.4)."
+  },
+  "checks": {
+    "reviewer": "imagery step, reviewer 2 of 2, 2026-12-29",
+    "geometry": "pass: 16 openings, eight in the top row and eight in the bottom row, same pitch, rows aligned and centred; trapezoid face, top edge longer than the bottom; latch tab at the bottom centre; contacts show in 6 top and 7 bottom openings; nothing plugged in (checked at 100%)",
+    "rhdCues": "pass: column-cover lip at the upper left of the socket, kick panel down the right side, two pedals below the socket; no wheel hub, no centre screen",
+    "text": "pass: none. 20 tiles of 2048 px: 16 with visible detail viewed with a x3 boost at 94% (the viewer limit), 4 empty (99.9th percentile of the brightest channel at most 12); faint floor and dash-edge textures re-checked at 100% with x4 to x8 boosts",
+    "peopleLogosDevices": "pass: no people, hands or feet; no logo, badge, plate, adapter or other device; no recognisable car model",
+    "light": {
+      "pool": "pass: one green pool centred on the socket; no lamp in frame; nothing else lit",
+      "hueBrightest1pc": "150.5 deg in the finished master (target 152.8 +-6); 150.6 in the raw",
+      "otherHues": "0.34% of saturated pixels in the finished master (limit 0.50%). The raw candidate measured 1.69%, 85% of it on the brake-pedal pad at the bottom edge (hue 90 to 120), which the bottom feather dims; what remains is mostly teal-cyan along the column-cover lip",
+      "tealEdge165to175": "1.25% (watch above 5%)",
+      "white": "only the clipped specular cores of the contacts are near-white (0.008% of the frame, mean 246,253,248); in every band from 30 to 249 green is the top channel in 99 to 100% of pixels",
+      "warm": "a faint warm tint in the raw upper-right corner (about 2 to 3 levels) sits below #070707 and is removed by the lift"
+    },
+    "edges2pc": {
+      "master3x2": "top 7.0,7.0,7.0 p99 9 | right 7.1,7.1,7.1 p99 10 | bottom 7.3,7.4,7.3 p99 13 | left 7.0,7.0,7.0 p99 7",
+      "crop4x3": "top 7.0,7.1,7.0 p99 9 | right 7.1,7.9,7.3 p99 14 | bottom 7.2,7.4,7.2 p99 13 | left 7.1,7.4,7.3 p99 19",
+      "decodedAvif": "3:2 at 800: top 7.0 p99 8, right 7.1 p99 10, bottom 7.3,7.4,7.2 p99 13, left 7.0 p99 8; 4:3 at 768: top 7.0 p99 8, right 7.2,7.8,7.5 p99 12, bottom 7.3,7.4,7.3 p99 12, left 7.1,7.3,7.2 p99 20",
+      "rawBeforePrep": "top 7.0,7.0,7.0 p99 9 | right 7.8,9.4,8.4 p99 29 (fail) | bottom 9.2,11.5,9.5 p99 49 (fail) | left 7.1,7.3,7.2 p99 22; 4:3 left p99 25 (fail)",
+      "limits": "mean at most 10 per channel and p99 at most 24 (shot list 3.2); mean 7,7,7 +-1 (06 §7.4)"
+    },
+    "crop4x3": "pass: keeps the socket, the column-cover edge and the kick (door) panel; the kick panel is dim",
+    "rowsAt768": "pass: two rows of eight read on the decoded 768 px 4:3 and 800 px 3:2 AVIFs",
+    "banding": "pass: none visible at 200% at normal brightness on the decoded 1080 px AVIF q55; a x4 diagnostic boost shows only AVIF block smoothing in tones 7 to 12",
+    "bytes": "pass: 3,162 B (3:2, 800 px) and 3,511 B (4:3, 768 px) against 40 KB; 4,627 B at 1080 px against 60 KB",
+    "stockAiLook": "pass with a flag: matte textures; no flare, sparkle, glossy saturation or vignette frame. Flag: two small soft out-of-focus highlights on the brake-pedal arm (about 55 px each at full size, about 4 px at 800 px, brightest 79,117,96) read as a glint on the arm at web sizes, not as decorative bokeh",
+    "stageForOwner": "owner to judge against kit rows 9 and 37: a #070707 stage with one green pool at the right hue, but the lit mid-tones are paler (saturation about 0.3 to 0.4 here; about 0.5 to 0.75 in the row 37 render and 0.8 to 0.93 in the row 9 light arrow)",
+    "promptDeviations": "the socket fills about 14% of the width, not the third the prompt asked; the pedals are softer than the f/11 asked"
+  },
+  "provenance": {
+    "tool": "Higgsfield",
+    "model": "nano_banana_3 (requested as auto, the connector default; auto resolved to nano_banana_3)",
+    "date": "2026-12-29",
+    "prompt": "Low-key photograph, almost entirely black, inside a right-hand-drive car, looking up under the dashboard from the driver's footwell with a 24 mm lens held close to an empty OBD2 diagnostic socket, the standard 16-pin OBD-II connector. The socket fills about a third of the frame width, just right of centre: a black plastic connector set into the lower dashboard panel, facing the camera. Its face is a trapezoid, wider at the top than at the bottom, holding exactly sixteen small rectangular contact openings in two straight rows: eight openings in the top row and eight in the bottom row, evenly spaced like a ruler, the two rows aligned one above the other, with silver metal contacts just visible inside. Nothing is plugged into it. The car is completely dark: no daylight, no street light, no cabin light, no fill light, and no white, warm, orange, red or blue light anywhere. The only light is one small, soft pool of pure emerald green light (hex 09C771), a cool green, not yellow-green or lime and not teal or blue, coming from out of frame low on the left and falling across the socket, so the socket's rim, its openings and the contacts catch green highlights. The pool fades to pure black (hex 070707) a short distance from the socket. Beyond it, three shapes show only as faint green-rimmed edges against black: the plain curved underside of the steering column cover at the upper left, with no ignition, key slot, switches or levers; the edge of the driver's door kick panel down the right side, with the door closed and its gap black; and the tops of two plain rubber pedals at the bottom. The outer edges of the frame are black on all four sides; the darkness comes from the light falling off, not from a vignette. Matte textured black plastic, fine film grain, f/11, sharp from the socket to the pedals, a real photograph, restrained, not CGI and not glossy. No text, letters, numbers, symbols or logos anywhere, no buttons, switches or knobs, no steering wheel hub, no people, hands or feet, no cables, phone, screen or device, no lens flare, sparkles or bokeh.",
+    "negativePrompt": "Negative constraints: no object other than the underside of the dashboard, the socket, the steering column cover, the door kick panel and two pedals; nothing plugged into the socket (no adapter, plug, cap, scan tool, cable, phone or other electronic device); no text, letters or numbers (no pin numbers, moulded lettering, fuse-box labels, stickers or warning labels); no logos, badges, emblems or number plates, and no steering-wheel hub; no ignition switch, key slot, buttons, switches, knobs, levers or door hinges; no watermark; no people, hands, feet, shoes, faces or silhouettes, and no customers; no app screens or lit displays; no visible lamp, torch, LED or LED panel; no white, warm, orange, yellow, red or blue light, and no ambient or fill light; no evenly lit interior; no arrows, chevrons, shapes, lines or grids; no lens flare, stars, sparkles or bokeh; no glass panels, no neon tubes, no smoke columns or haze; no blue, teal, cyan, purple or yellow-green cast; no vignette frame; no glossy, saturated stock-AI look.",
+    "negativePromptNote": "the model has no negative-prompt field, so this text was appended to the prompt after one space and sent as one prompt",
+    "seed": "not exposed",
+    "seedNote": "the connector exposes no seed; the job id identifies the generation",
+    "settings": {
+      "model": "auto",
+      "use_case": "product",
+      "aspect_ratio": "3:2",
+      "resolution": "8k",
+      "thinking_level": "high",
+      "output_format": "png",
+      "count": 4,
+      "enable_web_search": false,
+      "enable_image_search": false,
+      "medias": "none (text-to-image only)",
+      "outputSize": "9984 x 6656 PNG, 3 channels, sRGB, no metadata"
+    },
+    "jobId": "012c1c15-db39-465b-9088-3ed6d076ff2d",
+    "batch": "retry round, candidate r1 of four (r1 to r4), from quote quote:SlMZxGrln4btBUwQqhTGJg; 25 credits for the four by balance reading (8,740.16 before, 8,715.16 after)",
+    "history": "the first round (the art direction prompt, four candidates) all failed review; this one regeneration used the revised prompt above",
+    "rawFile": {
+      "bytes": 51446560,
+      "sha256": "9657b406986aabc49391f44d69242761bedf90122f0080d8f7ddbd88d72a0eea",
+      "width": 9984,
+      "height": 6656,
+      "format": "PNG"
+    },
+    "inputs": "text-to-image only: no Brand Kit image, device picture or app screen was uploaded, and the prompt names no person, business or contact detail",
+    "licence": "generated under the owner's Higgsfield plan; commercial terms to be confirmed by the owner (06 §2.8: only from a plan whose terms give BYKI commercial rights)",
+    "ruling": "01-rulings.md ruling 19 (owner's instruction, 29 December 2026)",
+    "generatedBy": "generated by Claude at the owner's request"
+  }
+}

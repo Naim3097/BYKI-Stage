@@ -1,0 +1,151 @@
+/* BYKI website · src/styles/chrome.css · layer components (07 §7.1). Owner: CHROME (refinement plan 9.1).
+   The header, the phone menu, the chapter row and the demo label bar, moved byte for byte out of
+   components.css on 31 December (plan 9.2 S0). src/main.jsx imports this file before components.css, so these
+   rules keep their place at the start of the layer: a later rule of equal weight in components.css still wins
+   (the forced-colours block there covers .hdr--lit .hdr__act). The header extras (checkout chrome, the short
+   action) are still in components.css.
+   House rules: no nesting, no @import, BEM names, roles instead of raw colours (forced-colour keywords and
+   print excepted), rem for type and space, px only for hairlines, strokes and outlines.
+   Hover and press states change instantly: only light moves. */
+
+/* ================================================================== components */
+@layer components {
+
+  /* ---------------------------------------------------------------- Header (03 §2.1, §2.4) */
+  .hdr {
+    position: sticky; inset-block-start: 0; z-index: var(--z-header);
+    block-size: var(--hdr); background: var(--surface); color: var(--t1);
+    border-block-end: var(--hairline) solid transparent;
+  }
+  .hdr.is-scrolled { border-block-end-color: var(--hair); }
+  .hdr__in {
+    display: flex; align-items: center; gap: var(--space-2);
+    block-size: 100%; max-inline-size: var(--w-max); margin-inline: auto; padding-inline: var(--margin);
+  }
+  .hdr__logo { flex: none; display: inline-flex; align-items: center; min-block-size: var(--target); margin-inline-end: auto; }
+  .hdr__logo img { inline-size: 5.5rem; block-size: auto; }   /* 88 px; the kit minimum is 80 px */
+  .hdr__nav { display: none; }
+  .hdr__chap {
+    display: none; flex: 1 1 auto; min-inline-size: 0; min-block-size: var(--target);
+    padding-inline: var(--space-2); border: 0; background: none;
+    color: var(--t1); font-size: var(--step-nav); font-weight: 600;
+  }
+  .hdr__chap-now { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hdr--chap .hdr__chap { display: inline-flex; align-items: center; justify-content: center; }
+  .hdr--chap .hdr__logo { margin-inline-end: 0; }
+  @media (max-width: 37.49rem) {
+    .hdr--chap .hdr__logo img { inline-size: 5rem; }   /* the kit minimum, 80 px (kit p9): chapter names up to 124 px fit at 360, 84 px at 320 (measured) */
+  }
+  .hdr__lang {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-block-size: var(--target); min-inline-size: var(--target);
+    color: var(--t2); font-size: var(--step-nav); font-weight: 600; text-decoration: none;
+  }
+  .hdr__lang:hover,
+  .hdr__lang.is-hover { color: var(--t1); }
+  .hdr__lang-long { display: none; }
+  .btn.hdr__act { display: none; white-space: nowrap; }
+  .btn.hdr__act--open { display: inline-flex; }          /* below 600 px the action shows only when ordering is open (03 §2.4) */
+  .hdr--lit .hdr__act { background: var(--act); border-color: var(--act); color: var(--act-ink); }
+  .hdr--lit .hdr__act:hover,
+  .hdr--lit .hdr__act.is-hover { background: var(--act-hover); border-color: var(--act-hover); }
+  .hdr__menu {
+    display: inline-flex; align-items: center; justify-content: flex-end;
+    min-block-size: var(--target); min-inline-size: var(--target); padding-inline: var(--space-2) 0;
+    border: 0; background: none; color: var(--t1); font-size: var(--step-nav); font-weight: 600;
+  }
+  .hdr__menu:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  @media (min-width: 37.5rem) {
+    .hdr__logo img { inline-size: 6rem; }
+    .btn.hdr__act { display: inline-flex; }
+  }
+  @media (min-width: 64rem) {
+    .hdr__logo img { inline-size: 7rem; }
+    .hdr__nav { display: flex; align-items: center; gap: var(--space-5); }
+    .hdr__lang { margin-inline-start: var(--space-4); }
+    .hdr__lang-short { display: none; }
+    .hdr__lang-long { display: inline; }
+    .hdr__act { margin-inline-start: var(--space-2); }
+    .hdr__menu,
+    .hdr--chap .hdr__chap { display: none; }
+    .hdr--chap .hdr__logo { margin-inline-end: auto; }
+  }
+  @media (min-width: 80rem) {
+    .hdr__nav { gap: var(--space-6); }
+  }
+  /* Current item by weight, not a bar (03 §2.1). The hidden bold copy reserves the width, so nothing shifts. */
+  .hdr__link {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    min-block-size: var(--target); color: var(--t2); font-size: var(--step-nav); font-weight: 600; text-decoration: none;
+  }
+  .hdr__link::after,
+  .chapbar__link::after,
+  .seg__opt::after { content: attr(data-label); block-size: 0; overflow: hidden; visibility: hidden; font-weight: 800; }
+  .hdr__link:hover,
+  .hdr__link.is-hover { color: var(--t1); }
+  .hdr__link[aria-current="page"] { color: var(--t1); font-weight: 800; }
+
+  /* ---------------------------------------------------------------- Phone menu (03 §2.5) */
+  .sheet {
+    position: fixed; inset: var(--hdr) 0 0; z-index: var(--z-sheet);
+    overflow: auto; overscroll-behavior: contain; background: var(--surface); color: var(--t1);
+  }
+  .sheet.is-opening { animation: sheet-in var(--dur-sheet) var(--ease-out) both; }
+  .sheet__in {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-5);
+    min-block-size: 100%; padding: var(--space-5) var(--margin) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  }
+  .sheet__main { display: flex; flex-direction: column; }
+  .sheet__link {
+    display: flex; align-items: center; min-block-size: 3rem;
+    color: var(--t2); font-size: var(--step-menu); font-weight: 700; line-height: 1.15; letter-spacing: var(--track-head); text-decoration: none;
+  }
+  .sheet__link:hover,
+  .sheet__link.is-hover { color: var(--t1); }
+  .sheet__link[aria-current="page"],
+  .sheet__link[aria-current="location"] { color: var(--t1); font-weight: 800; }
+  .sheet__more,
+  .sheet__langs { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .sheet__small {
+    display: inline-flex; align-items: center; min-block-size: var(--target);
+    color: var(--t2); font-size: var(--step-body); font-weight: 600; text-decoration: none;
+  }
+  .sheet__small:hover { color: var(--t1); }
+  .sheet__small[aria-current="true"],
+  .sheet__small[aria-current="page"] { color: var(--t1); font-weight: 700; }
+  .sheet__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .sheet__close {
+    min-block-size: var(--target); min-inline-size: var(--target); padding-inline: var(--space-4) 0;
+    border: 0; background: none; color: var(--t1); font-size: var(--step-body); font-weight: 600;
+  }
+  @media (min-width: 64rem) {
+    .sheet { display: none; }
+  }
+  @keyframes sheet-in { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ---------------------------------------------------------------- Chapter row (desktop, long pages) and demo label bar */
+  .chapbar {
+    position: sticky; inset-block-start: var(--hdr); z-index: var(--z-sticky);
+    background: var(--surface); color: var(--t1); border-block-end: var(--hairline) solid var(--hair);
+  }
+  .chapbar__in {
+    display: flex; align-items: center; gap: var(--space-1) var(--space-5); flex-wrap: wrap;
+    max-inline-size: var(--w-max); min-block-size: 3rem; margin-inline: auto; padding: var(--space-1) var(--margin);
+  }
+  .chapbar__link {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    min-block-size: var(--target); color: var(--t2); font-size: var(--step-note); font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .chapbar__link:hover { color: var(--t1); }
+  .chapbar__link[aria-current="location"] { color: var(--t1); font-weight: 800; }
+  .chapbar--links { display: none; }               /* desktop only: phones show the chapter name in the header */
+  @media (min-width: 64rem) {
+    .chapbar--links { display: block; }
+  }
+  .chapbar--sim .chapbar__in { padding-block: var(--space-2); }
+  .chapbar--sim .simlabel { flex: 1 0 100%; }
+  .chapbar__step { flex: 1 1 auto; font-size: var(--step-note); font-weight: 500; color: var(--t2); }
+  .chapbar__nav { display: flex; gap: var(--space-2); }
+  .simlabel { display: inline-flex; align-items: baseline; gap: var(--space-2); font-size: var(--step-note); font-weight: 600; line-height: var(--lh-note); color: var(--t1); }
+  .simlabel__step { font-size: var(--step-note); font-weight: 500; color: var(--t2); }
+}

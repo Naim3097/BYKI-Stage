@@ -1,0 +1,118 @@
+/* src/styles/pages/compatibility.css · layer pages (07 §7.1). Owner: the compatibility page builder.
+   /compatibility and /ms/compatibility, "The checker" (02 §12.2; key screen direction/final/compatibility.html
+   and flows.css "Compatibility"): the opening and the verdict on the stage, the questions and the reference
+   sections on paper. Every rule sits in @layer pages under .p-compatibility; colours come only through the
+   surface roles. Shared parts (fields, radios, the error summary, the port drawing, rows, spec rows, the
+   ledger table, pictures, buttons) are styled in components.css; this file lays them out. */
+
+@layer pages {
+  /* The header action would point at this page (03 §2.4: none here). Page-local until request
+     compatibility-002 lets the header leave it out; the open store's "Buy BYKI OBD" stays. */
+  .p-compatibility .btn.hdr__act:not(.hdr__act--open) { display: none; }
+
+  .p-compatibility main { padding-block-end: var(--section); }   /* the last section before the footer, whichever is shown */
+
+  /* ---------------------------------------------------------------- 1. The opening on the stage
+     The kit's sedan with its scan line (02 §11.1), fading into the stage; the question as H1 over its foot. */
+  .p-compatibility .opening { position: relative; isolation: isolate; overflow: hidden; }
+  .p-compatibility .opening__media {
+    position: relative; z-index: 0; block-size: clamp(11.5rem, 52vw, 22rem);
+    -webkit-mask-image: linear-gradient(#000 0 64%, transparent); mask-image: linear-gradient(#000 0 64%, transparent);
+  }
+  .p-compatibility .opening__img {
+    position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none;
+    object-fit: cover; object-position: 54% 62%;
+  }
+  .p-compatibility .opening__copy { position: relative; z-index: 1; margin-block-start: -1.75rem; padding-block-end: var(--space-7); }
+  .p-compatibility .opening__h { max-inline-size: 15ch; }
+  .p-compatibility .opening__lead { margin-block-start: var(--space-4); max-inline-size: 34em; }
+  @media (min-width: 64rem) {
+    .p-compatibility .opening { display: flex; align-items: center; min-block-size: 28rem; }
+    .p-compatibility .opening__media {
+      position: absolute; inset: 0 0 0 30%; block-size: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%);
+    }
+    .p-compatibility .opening__img { object-position: 60% 62%; }
+    .p-compatibility .opening__copy { inline-size: 100%; margin-block-start: 0; padding-block: var(--space-8); }
+    .p-compatibility .opening__text { max-inline-size: min(36rem, 44vw); }
+  }
+
+  /* ---------------------------------------------------------------- 2. The checker on paper
+     Three numbered questions (one column, three from 1024 px), then one button and the privacy line. */
+  .p-compatibility .checker { padding-block: var(--take); }
+  /* One lit object per view (02 §4 principle 5): with a verdict under it, the checker is at least one view tall,
+     so the opening's scan line and the verdict's lit pins never share a view. Without it, views taller than the
+     questions (768 x 1366, and 1680 x 1050 and up) held both. The questions stay at the top: nothing above the
+     verdict moves when it appears. */
+  .p-compatibility .checker:has(+ .verdict) { min-block-size: calc(100lvh - var(--hdr)); }
+  .p-compatibility .checker__noscript { margin-block-end: var(--space-6); color: var(--t2); max-inline-size: 42rem; }
+  .p-compatibility .checker__errsum { margin-block-end: var(--space-6); }
+  .p-compatibility .checker__qs { display: grid; gap: var(--space-6); }
+  .p-compatibility .q { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .p-compatibility .q__legend {
+    display: flex; align-items: baseline; gap: var(--space-3); margin-block-end: var(--space-4); padding: 0;
+    font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1);
+  }
+  .p-compatibility .q__n { min-inline-size: 1.25rem; font-weight: 800; color: var(--t3); font-variant-numeric: tabular-nums; }
+  .p-compatibility .q__fields { display: grid; gap: var(--space-5); }
+  .p-compatibility .q__sub { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .p-compatibility .q__sub > legend { margin-block-end: var(--space-1); padding: 0; }
+  .p-compatibility .q .field { max-inline-size: none; }
+  .p-compatibility .q > .field__hint { margin-block-start: calc(-1 * var(--space-2)); }   /* the fuel question's vehicles line sits under its legend */
+  .p-compatibility .checker__go {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5);
+    margin-block-start: var(--space-7); padding-block-start: var(--space-5); border-block-start: var(--hairline) solid var(--hair);
+  }
+  .p-compatibility .checker__note { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+  .p-compatibility .checker__failed { margin-block-start: var(--space-4); }
+  @media (min-width: 64rem) {
+    .p-compatibility .checker__qs { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+
+  /* ---------------------------------------------------------------- The verdict on the stage
+     A dot and a word with the reasons, then what to do; pins 4, 5 and 16 lit beside it (M2).
+     Ruling C22: the lit pins and the port photo in #port never share a view. Two things keep them a full view
+     apart at every size: the drawing sits at the top of the section (above the words on phones, beside their
+     top from 1024 px), and the section is at least one view tall (the largest view, under the header). The
+     photo then starts more than one view below the drawing, because #port's own padding and words above the
+     photo are taller than the verdict's padding and drawing. */
+  .p-compatibility .verdict { padding-block: var(--take); min-block-size: calc(100lvh - var(--hdr)); }
+  .p-compatibility .verdict__grid { row-gap: var(--space-6); }
+  .p-compatibility .verdict__words { max-inline-size: 42rem; }   /* one measure on tablets, where the column spans the grid */
+  .p-compatibility .verdict__proof { order: -1; }
+  .p-compatibility .verdict__proof .port__svg { max-inline-size: 18rem; }
+  .p-compatibility .verdict__proof figcaption { max-inline-size: 26rem; }
+  .p-compatibility .verdict__car { font-size: var(--step-note); font-weight: 600; line-height: var(--lh-note); color: var(--t2); }
+  .p-compatibility .verdict__h { margin-block-start: var(--space-2); }
+  .p-compatibility .verdict__why { margin-block-start: var(--space-4); font-size: var(--step-lead); font-weight: 500; line-height: var(--lh-lead); color: var(--t1); max-inline-size: 34em; }
+  .p-compatibility .verdict__lines {
+    display: grid; gap: var(--space-3); margin-block-start: var(--space-5); padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--hair); color: var(--t2);
+  }
+  .p-compatibility .verdict__actions { margin-block-start: var(--space-6); }
+  .p-compatibility .verdict__notice + .verdict__btns { margin-block-start: var(--space-5); }
+  .p-compatibility .verdict__links { margin-block-start: var(--space-3); }
+  .p-compatibility .verdict__small { margin-block-start: var(--space-4); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); max-inline-size: 52ch; }
+  .p-compatibility .verdict__small + .verdict__small { margin-block-start: var(--space-2); }
+  @media (min-width: 64rem) {
+    .p-compatibility .verdict__words { grid-column: 1 / span 6; grid-row: 1; }
+    .p-compatibility .verdict__proof { order: 0; grid-column: 8 / span 5; grid-row: 1; align-self: start; }
+    .p-compatibility .verdict__proof .port__svg { max-inline-size: 24rem; }
+  }
+
+  /* ---------------------------------------------------------------- 3 to 8. The reference sections on paper */
+  .p-compatibility .sec .grid { row-gap: var(--space-5); }
+  .p-compatibility .sec__h { max-inline-size: 18ch; }
+
+  /* #port: the generated photo under the words, with its "Illustration" caption (ruling C22). */
+  .p-compatibility .port-photo { margin-block-start: var(--space-6); }
+  .p-compatibility .port-photo__img { inline-size: 100%; block-size: auto; }
+
+  /* #reads: two labelled lists of rows. */
+  .p-compatibility .reads__label { margin-block: var(--space-6) var(--space-2); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }
+  .p-compatibility .reads__label:first-child { margin-block-start: 0; }
+
+  /* #help: one secondary action, then the links. */
+  .p-compatibility .help__actions { margin-block-start: var(--space-5); }
+  .p-compatibility .help__links { margin-block-start: var(--space-3); }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "byki-website-tools",
+  "private": true,
+  "type": "module",
+  "description": "Development tools only (07 §13.1): images, share cards, the demo font subset and QA. Install with npm --prefix tools install. Not a workspace: Vercel never installs it, and npm run build needs nothing from it.",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.66.1",
+    "sharp": "~0.35.6",
+    "subset-font": "~2.10.0"
+  }
+}

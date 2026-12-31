@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BYKI orders</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<!-- The admin page (05 §11.5; 07 §2.2). Owner: the commerce UI builder. Staff only, English, no build step: plain
+     HTML, CSS and one module script, under the strict CSP vercel.json gives /admin/*. It holds no secret: the admin
+     token is typed in at sign-in, kept in this tab's sessionStorage, cleared after 30 minutes without use, and sent
+     only as Authorization: Bearer to /api/admin/*. The sign-in fields have no name attribute, and the CSP for /admin
+     says form-action 'none': if Enter is pressed before admin.js runs, the browser sends nothing, so the token never
+     reaches an address, the history or a request log (Phase 4c security review). admin.js reads the fields by id. -->
+<body>
+<header class="top">
+  <h1 class="top__h">BYKI orders</h1>
+  <p class="top__env" id="env" hidden></p>
+  <p class="top__who" id="who" hidden></p>
+  <button class="btn btn--quiet" id="signout" type="button" hidden>Sign out</button>
+</header>
+
+<main id="main">
+  <section class="panel" id="signin" aria-labelledby="signin-h">
+    <h2 id="signin-h">Sign in</h2>
+    <p class="note">Use the admin token from the deployment’s settings. It stays in this tab only and is forgotten after 30 minutes without use.</p>
+    <form id="signin-form" class="form" novalidate>
+      <div class="field">
+        <label for="signin-token">Admin token</label>
+        <input id="signin-token" type="password" autocomplete="off" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="signin-name">Your name</label>
+        <span class="hint" id="signin-name-h">Written in the order history beside every action you take</span>
+        <input id="signin-name" type="text" autocomplete="name" maxlength="40" aria-describedby="signin-name-h" required>
+      </div>
+      <p class="msg" id="signin-msg" role="alert" hidden></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <nav class="tabs" aria-label="Admin sections">
+      <button class="tab" type="button" data-view="needs_action" aria-pressed="true">Needs action</button>
+      <button class="tab" type="button" data-view="to_ship" aria-pressed="false">To ship</button>
+      <button class="tab" type="button" data-view="shipped" aria-pressed="false">Shipped</button>
+      <button class="tab" type="button" data-view="all" aria-pressed="false">All orders</button>
+      <button class="tab" type="button" data-view="store" aria-pressed="false">Store</button>
+      <button class="tab" type="button" data-view="health" aria-pressed="false">Health</button>
+    </nav>
+    <p class="msg" id="app-msg" role="status" hidden></p>
+    <div id="view" class="view" tabindex="-1"></div>
+  </div>
+</main>
+</body>
+</html>

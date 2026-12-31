@@ -1,8 +1,9 @@
-// OBD2 as the standards publish it (SAE J1962, J1979, J2012; ISO 9141-2, 14230-4, 15765-4).
-// Numbers and names of standards only. The words that explain them are in src/content, under obd2.
-
-/** Pins every OBD2 car wires: the two grounds and battery power. */
-export const alwaysPins = [4, 5, 16];
+// OBD2 as the standards publish it (SAE J1962, J1979, J2012; ISO 9141-2, 14230-4, 15765-4). Owner: the obd2 builder.
+// Numbers and names of standards only. The words that explain them are in src/content/{en,ms}/obd2.js.
+// From 772ca36 src/data/obd2.js, with three changes: the services' "In BYKI" column follows the Q8 gate (03 §5.2;
+// 03b §6.8); the standard titles of the common codes moved to ./obd2-codes.json, which the decoder loads on first
+// use (07 §14), and the picker's four examples keep their titles here, so the first view renders without it; the
+// always-wired pins (4, 5, 16) went, as the drawing lights only a protocol's pins and the words name those three.
 
 /** The five protocols an OBD2 car may use, and the pins each one uses. */
 export const protocols = [
@@ -13,10 +14,15 @@ export const protocols = [
   { id: 'vpw', name: 'J1850 VPW', standard: 'SAE J1850', pins: [2] },
 ];
 
-/** The ten OBD2 services, and whether BYKI uses each. */
+/**
+ * The ten OBD2 services, and whether the BYKI app uses each: true (Yes), false (No), null (nothing stated).
+ * Two wait on Q8, the release app (03 §5.2; brief gate 8):
+ *   02 Freeze frame: false, "No", until Q8 confirms it (03b §6.8); then true.
+ *   09 Vehicle information: null, nothing claimed either way, until Q8 confirms the VIN (03 §5.2, line 496).
+ */
 export const services = [
-  ['01', true], ['02', true], ['03', true], ['04', true], ['05', false],
-  ['06', false], ['07', true], ['08', false], ['09', true], ['0A', true],
+  ['01', true], ['02', false], ['03', true], ['04', true], ['05', false],
+  ['06', false], ['07', true], ['08', false], ['09', null], ['0A', true],
 ];
 
 /** The live readings drivers use most: the standard number (PID) and the unit. */
@@ -25,37 +31,37 @@ export const readings = [
   ['0F', '°C'], ['10', 'g/s'], ['0E', '°'], ['42', 'V'], ['2F', '%'], ['1F', 's'], ['33', 'kPa'], ['46', '°C'],
 ];
 
-/** The standard titles of the codes drivers meet most, as SAE J2012 words them (English in every market). */
-export const commonCodes = {
-  P0101: 'Mass or Volume Air Flow Sensor "A" Circuit Range/Performance',
-  P0113: 'Intake Air Temperature Sensor 1 Circuit High',
-  P0117: 'Engine Coolant Temperature Sensor 1 Circuit Low',
-  P0118: 'Engine Coolant Temperature Sensor 1 Circuit High',
-  P0128: 'Coolant Thermostat (Coolant Temperature Below Thermostat Regulating Temperature)',
-  P0130: 'O2 Sensor Circuit (Bank 1 Sensor 1)',
-  P0135: 'O2 Sensor Heater Circuit (Bank 1 Sensor 1)',
-  P0171: 'System Too Lean (Bank 1)',
-  P0172: 'System Too Rich (Bank 1)',
-  P0300: 'Random/Multiple Cylinder Misfire Detected',
-  P0301: 'Cylinder 1 Misfire Detected',
-  P0302: 'Cylinder 2 Misfire Detected',
-  P0303: 'Cylinder 3 Misfire Detected',
-  P0304: 'Cylinder 4 Misfire Detected',
-  P0325: 'Knock Sensor 1 Circuit (Bank 1 or Single Sensor)',
-  P0335: 'Crankshaft Position Sensor "A" Circuit',
-  P0340: 'Camshaft Position Sensor "A" Circuit (Bank 1 or Single Sensor)',
-  P0401: 'Exhaust Gas Recirculation Flow Insufficient Detected',
-  P0420: 'Catalyst System Efficiency Below Threshold (Bank 1)',
-  P0442: 'Evaporative Emission System Leak Detected (Small Leak)',
-  P0455: 'Evaporative Emission System Leak Detected (Large Leak)',
-  P0500: 'Vehicle Speed Sensor "A"',
-  P0505: 'Idle Control System',
-  P0562: 'System Voltage Low',
-  P0563: 'System Voltage High',
-  P0700: 'Transmission Control System (MIL Request)',
-  U0100: 'Lost Communication With ECM/PCM "A"',
-  U0101: 'Lost Communication With TCM',
-};
+/**
+ * The code picker (02 §3; 03 §4.1): four examples and their standard titles, as SAE J2012 words them
+ * (English in every market; the page sets lang="en" on them, 04 §6.11). The first is shown on load.
+ */
+export const examples = [
+  ['P0171', 'System Too Lean (Bank 1)'],
+  ['P0300', 'Random/Multiple Cylinder Misfire Detected'],
+  ['P0420', 'Catalyst System Efficiency Below Threshold (Bank 1)'],
+  ['U0100', 'Lost Communication With ECM/PCM "A"'],
+];
+
+/** The codes the BYKI demo explains at its step "understand" (04 §5.7). Other codes link to the demo's start. */
+export const demoCodes = ['P0171', 'P0300'];
+
+let loading = null;
+
+/**
+ * The standard titles of the 28 codes drivers meet most (./obd2-codes.json, as SAE J2012 words them), loaded
+ * once, on first use (07 §14). Resolves to { code: title }. A failed load can be tried again.
+ */
+export function loadTitles() {
+  if (!loading) {
+    loading = import('./obd2-codes.json')
+      .then((m) => (m.default && typeof m.default === 'object' ? m.default : {}))
+      .catch((err) => {
+        loading = null;
+        throw err;
+      });
+  }
+  return loading;
+}
 
 /** Whether a code's meaning is set by the standard or by the car's manufacturer. */
 function standardCode(system, second, third) {
@@ -78,5 +84,5 @@ export function readCode(text) {
   let area = null;
   if (standard && system === 'P') area = 'powertrain';
   if (standard && system === 'U' && second === '0') area = 'network';
-  return { code, system, second, third, last: code.slice(3), standard, area, title: commonCodes[code] || null };
+  return { code, system, second, third, last: code.slice(3), standard, area };
 }

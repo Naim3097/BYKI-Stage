@@ -1,0 +1,63 @@
+/* BYKI website · src/styles/footer.css · layer components (07 §7.1). Owner: CHROME (refinement plan 9.1).
+   The footer (src/components/Footer.jsx), its room above the phone bars and 404.html's bare footer, moved byte
+   for byte out of components.css on 31 December (plan 9.2 S0). src/main.jsx imports it after buy.css: these
+   are the last rules of the layer.
+   House rules: no nesting, no @import, BEM names, roles instead of raw colours (forced-colour keywords and
+   print excepted), rem for type and space, px only for hairlines, strokes and outlines.
+   Hover and press states change instantly: only light moves. */
+
+/* ================================================================== components */
+@layer components {
+
+  /* ---------------------------------------------------------------- Footer (ruling C54, plan 3.5): raised; the brand column, four groups, the base row.
+     The seam (C59): a 1 px hairline on top where the page ends on a light surface (every page but two), and a
+     64 px ramp from the stage's black into raised where it ends dark (/community's last section and /demo), with
+     no text inside the ramp. Static CSS. The two pages are named, not found with :has(), to keep the CSS small;
+     R2 brings the edges of every page. */
+  .ftr { padding-block: clamp(3rem, 2rem + 3vw, 4.5rem) var(--space-5); border-block-start: var(--hairline) solid var(--hair); background: var(--surface); color: var(--t1); }
+  .p-community .ftr,
+  .p-demo .ftr { padding-block-start: var(--space-8); border-block-start: 0; background-image: linear-gradient(var(--black), var(--surface) 4rem); }
+  .ftr__in { display: grid; gap: var(--space-6) var(--gutter); }
+  /* The brand column: the logo 112 px wide on phones and 144 px from 48rem, in its 44 px link (.link--standalone);
+     12 px below the link the tagline, outside the clear space (X = 40/584 of the width: 8 and 10 px); then the
+     store and social rows: 12 px between rows and 24 px between links, more than Apple's 10 px clear space round the
+     badge (badges.md §3). */
+  .ftr__brand { display: grid; align-content: start; justify-items: start; gap: var(--space-3); }
+  .ftr__logo img { inline-size: 7rem; }
+  .ftr__stores,
+  .ftr__social ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+  .ftr__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--gutter); }
+  @media (min-width: 48rem) {
+    .ftr__groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ftr__logo img { inline-size: 9rem; }
+  }
+  @media (min-width: 64rem) {
+    .ftr__in { grid-template-columns: 1fr 2fr; }
+    .ftr__base { grid-column: 1 / -1; }
+    .ftr__langs { margin-inline-start: auto; }
+  }
+  .ftr__h { margin-block-end: var(--space-1); font-size: var(--step-note); font-weight: 700; line-height: 1.4; letter-spacing: 0; color: var(--t1); }
+  .ftr__link { display: flex; align-items: center; min-block-size: var(--target); color: var(--t2); font-size: var(--step-note); text-decoration: none; }
+  .ftr__link:hover,
+  .ftr__link.is-hover { color: var(--t1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .ftr__base {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6);
+    padding-block-start: var(--space-4); border-block-start: var(--hairline) solid var(--hair);
+    font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3);
+  }
+  .ftr__company { color: var(--t2); }
+  .ftr__tm { flex-basis: 100%; max-inline-size: none; }   /* Apple's credit line, only while the App Store badge shows: its own row (p's text measure would keep it on the row) */
+  .ftr__langs { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+  .ftr__langs a { display: inline-flex; align-items: center; min-block-size: var(--target); color: var(--t2); text-decoration: none; }
+  .ftr__langs a:hover { color: var(--t1); }
+  .ftr__langs a[aria-current="true"] { color: var(--t1); font-weight: 600; }
+
+  /* The phone bars: the fixed bar never covers the footer, and the room it leaves is footer, not a strip of page. */
+  @media (max-width: 63.99rem) {
+    html.has-bar .ftr { padding-block-end: calc(var(--space-5) + var(--bar) + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* 404.html's footer: the company line alone (src/components/Lost.jsx LostDocument). The client 404 keeps the full footer. */
+  .ftr--bare { padding-block: var(--space-2) var(--space-5); }
+  .ftr--bare .ftr__base { border-block-start: 0; }
+}

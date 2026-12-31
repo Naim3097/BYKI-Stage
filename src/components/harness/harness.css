@@ -1,0 +1,20 @@
+/* The harness's own demo rules (DEVELOPMENT ONLY; never shipped: only harness.jsx imports this file).
+   The R1 contract layer section (contracts.md §14.8): how a package uses --lock, --dim, --light-pool, .u-fade and a
+   held status slot. The purchase section's real rules are BUY's, in src/styles/buy.css. */
+@layer pages {
+  .h-r1__tags { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .h-lock.btn[aria-disabled="true"] { border-color: var(--lock); color: var(--t1); cursor: default; }
+  .h-r1__slot { min-block-size: 13rem; }
+
+  .h-tile { position: relative; overflow: hidden; aspect-ratio: 4 / 3; max-inline-size: 32rem; background: var(--black); }
+  .h-tile__img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; object-position: 100% 50%; }
+  .h-tile::before {
+    content: ""; position: absolute; inset: auto 8% 4% 46%; block-size: 34%; z-index: 1; pointer-events: none;
+    background: var(--light-pool); mix-blend-mode: screen; opacity: 0;
+  }
+  .h-tile::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--dim); }
+  .h-buy.is-open .h-tile::before { opacity: 1; }
+  .h-buy.is-open .h-tile::after { opacity: 0; }
+
+  .h-stores, .h-social ul { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+}

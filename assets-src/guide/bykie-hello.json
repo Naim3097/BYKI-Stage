@@ -1,0 +1,11 @@
+{
+  "id": "K7",
+  "kind": "mascot",
+  "source": "Brand Kit v2.0, p28 (also p31, p33), row 13, designer file 02-wave.png (docs/revamp/brand-kit/images/page-28-img1-686x1100.png), copied unchanged",
+  "job": "Bykie \"Hello\" as the guide at /guide#start, on paper (06 A8).",
+  "usedOn": ["/guide#start (06 §3.9 G1, lazy; eager without priority if in the first desktop view)"],
+  "alt": { "en": "", "ms": "" },
+  "heights": [400, 560, 800],
+  "prep": { "crop": null, "lift": null, "feather": null, "alphaClean": 2 },
+  "notes": "06 §4.2: no crop, no lift; alpha 1 and 2 cleared to 0 (the near-invisible specks). Kit p33: at least 120 px tall, clear space of 10% of its height from the layout, one per layout, never cropped through the head, never flipped. Decorative (06 A13)."
+}

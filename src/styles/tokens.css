@@ -1,80 +1,331 @@
-/* BYKI's kit, as the app has it (lib/ui/byki_tokens.dart, byki_plain.dart):
-   one soft blue-grey field, ink words, hairlines, one green. */
+@layer reset, tokens, base, layout, components, pages, utilities;
 
+/* BYKI website · src/styles/tokens.css · the first stylesheet on every page (07 §7.1).
+   The values behind docs/revamp/02-creative-direction.md §6 to §10, copied from
+   docs/revamp/direction/final/tokens.css with only the font URLs changed.
+   Names marked [07] are fixed by 07-tech-foundation.md §7.2; the rest are added by 02.
+   Contrast ratios are WCAG 2.x, measured with the script described in 02 §7.7. */
+
+/* ------------------------------------------------------------------ Fonts
+   Plus Jakarta Sans, variable weight 200 to 800, SIL Open Font License (../assets/fonts/LICENSE).
+   The files live in src/assets/fonts/; Vite emits them as hashed first-party assets (07 §8.1), and
+   src/entry-server.jsx imports the latin file with ?url for the preload, so the hash matches.
+   Preload the latin file only (27,704 B). latin-ext (20,200 B) loads when a page needs it. */
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter-Variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Metric-matched fallback, so the swap does not shift the layout (07 §8.2, measured in Chrome). */
+@font-face {
+  font-family: "PJS Fallback";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 500;
+  size-adjust: 103.8%;
+  ascent-override: 100%;
+  descent-override: 21.39%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "PJS Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 100%;
+  ascent-override: 103.8%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
 }
 
-:root {
-  /* The field behind every page. */
-  --field-top: #eaeffb;
-  --field: #e3eafa;
-  --field-deep: #d9e3f6;
-  --sheet: #eff3fc;
+@layer tokens {
+  :root {
+    /* ---------------------------------------------------------- Kit colours (kit p15, p16) */
+    --black: #070707;            /* [07] BYKI Black */
+    --white: #FCFCFC;            /* [07] BYKI White */
+    --green: #09C771;            /* [07] BYKI Green: light, the one primary action, resolved, one phrase on black */
+    --deep: #017031;             /* [07] Deep Green: resolved status on paper (6.09:1 on white) */
+    --green-bright: #09D974;     /* Bright Green: gradient start, primary hover on black (10.73:1 with black text) */
+    --green-dark: #01280B;       /* Dark Green: gradient end */
+    --gradient: linear-gradient(to bottom right, #09D974 0%, #017031 50%, #01280B 100%); /* the only gradient, one band per page */
 
-  /* Words. */
-  --ink: #101318;
-  --body: #555d6f;
-  --light: #6b7486;
-  --faint: #8d95a5;
-  --hair: #c9d3e4;
-  --tick: #9aa6ba;
-  --track: #c3cedf;
-  --ring: #7b8496;
+    /* ---------------------------------------------------------- Neutrals and states where the kit is silent (00 §3.1) */
+    --raised: #0E1110;           /* footer, sticky bars on black */
+    --grey-body: #B4BBB7;        /* body on black 10.30:1 */
+    --grey-meta: #98A19C;        /* secondary on black 7.59:1; secondary button edge */
+    --grey-quiet: #59605C;       /* meta on white 6.29:1; field edge on white */
+    --grey-ink: #3A413E;         /* body on white 10.21:1; disabled edge on black */
+    --hair-on-black: #252A28;    /* hairlines on black (1.38:1, decorative only) */
+    --hair-on-white: #D5DAD7;    /* hairlines on white (1.38:1, decorative only) */
+    --edge-off-white: #C4CAC6;   /* disabled edge on white */
+    --green-press: #08B566;      /* primary pressed on black, 7.49:1 with black text */
+    --ink-hover: #252A28;        /* primary hover on white, white text 14.21:1 */
+    --ink-press: #3A413E;        /* primary pressed on white, white text 10.21:1 */
+    --white-hover: #E2E8E4;      /* primary hover on the band, black text 16.21:1 */
+    --white-press: #D5DAD7;
+    --amber: #F08A0B;            /* warning on black 8.01:1 */
+    --red: #FF5A64;              /* problem on black 6.62:1 */
+    --amber-ink: #99570A;        /* warning on white 5.50:1 */
+    --red-ink: #BE1F37;          /* problem on white 5.95:1 */
+    /* The refinement (ruling C44, plan 3.1). The surfaces graphite, mist and forest are classes below. The ink
+       tokens of light surfaces are --grey-ink, --grey-quiet, --deep, --amber-ink and --red-ink, through the roles. */
+    --chip: rgb(7 7 7 / 0.72);   /* a chip's backing over glow (3.1 rule 5); its solid fallback is --raised */
+    --dim: rgb(7 7 7 / 0.3);     /* the locked product's overlay, about -0.5 EV (C38) */
 
-  /* The one green. */
-  --green: #0ea54a;
-  --green-ink: #0b6b32;
-  --brand: #28b55f;
-  --button: linear-gradient(135deg, #0c8444 0%, #056c3a 100%);
-  --button-shade: rgba(5, 108, 58, 0.28);
+    /* ---------------------------------------------------------- Type (kit p19, p20; 07 §7.3)
+       Fluid from 360 to 1440 px wide; every max is at most 2.5 times its min (WCAG 1.4.4). */
+    --font: "Plus Jakarta Sans", "PJS Fallback", system-ui, sans-serif;            /* [07] */
+    --step-stage: clamp(2.875rem, 1.5rem + 6.111vw, 7rem);          /* 46 to 112 px, ratio 2.43: one hero line per page */
+    --step-display: clamp(2.5rem, 1.75rem + 3.333vw, 4.75rem);      /* [07] 40 to 76 px: kit Display */
+    --step-head: clamp(1.75rem, 1.4167rem + 1.481vw, 2.75rem);      /* [07] 28 to 44 px: kit Headline */
+    --step-sub: clamp(1.25rem, 1.125rem + 0.556vw, 1.625rem);       /* [07] 20 to 26 px: kit Subhead */
+    --step-lead: clamp(1.0625rem, 0.9792rem + 0.37vw, 1.3125rem);   /* [07] 17 to 21 px: lead-ins, weight 500 */
+    --step-body: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem);        /* [07] 16 to 18 px: kit Body */
+    --step-note: clamp(0.875rem, 0.8542rem + 0.093vw, 0.9375rem);   /* [07] 14 to 15 px: captions, hints, notes */
+    --step-label: 0.8125rem;                                         /* [07] 13 px caps +0.18em: data readouts only */
+    --step-fig: clamp(1.625rem, 1.375rem + 1.111vw, 2.375rem);      /* [07] 26 to 38 px: readout figures */
+    --step-xl: clamp(3.75rem, 2.3333rem + 6.296vw, 8rem);           /* 60 to 128 px: the one XL readout per page */
+    --step-menu: 1.75rem;                                            /* 28 px: phone menu, first group */
+    --step-nav: 0.9375rem;                                           /* 15 px: header links and the header action */
+    --step-button: 1rem;                                             /* 16 px buttons below 1024 px */
+    --step-button-l: 1.125rem;                                       /* 18 px buttons from 1024 px (kit Button) */
 
-  /* Tones: shown only where something is off. */
-  --amber: #f08a0b;
-  --amber-ink: #99570a;
-  --red: #e02d43;
-  --red-ink: #be1f37;
+    --lh-stage: 1;
+    --lh-display: 1.05;          /* 80 / 76 */
+    --lh-head: 1.14;             /* 50 / 44 */
+    --lh-sub: 1.31;              /* 34 / 26 */
+    --lh-lead: 1.55;
+    --lh-body: 1.6;              /* 29 / 18 */
+    --lh-note: 1.5;
+    --track-stage: -0.03em;
+    --track-display: -0.025em;   /* kit -25 */
+    --track-head: -0.015em;      /* kit -15 */
+    --track-sub: -0.005em;       /* kit -5 */
+    --track-label: 0.18em;       /* kit +180 */
+    --track-fig: -0.02em;
+    --track-xl: -0.035em;
 
-  /* Glass: the one raised surface. */
-  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.5));
-  --glass-rim: rgba(255, 255, 255, 0.9);
-  --shade: 59, 77, 104;
+    /* ---------------------------------------------------------- Space (rem, so the reader's font size scales the page) */
+    --space-1: 0.25rem;          /* [07] 4 */
+    --space-2: 0.5rem;           /* [07] 8 */
+    --space-3: 0.75rem;          /* [07] 12 */
+    --space-4: 1rem;             /* [07] 16 */
+    --space-5: 1.5rem;           /* [07] 24 */
+    --space-6: 2rem;             /* [07] 32 */
+    --space-7: 3rem;             /* [07] 48 */
+    --space-8: 4rem;             /* [07] 64 */
+    --margin: clamp(1.25rem, 5vw, 6rem);                   /* page margin: 20 at 360 and 390, 38.4 at 768, 64 at 1280, 72 at 1440, 96 at 1920 */
+    --gutter: clamp(1rem, 2.5vw, 3rem);                    /* [07] 16 at 360 and 390, 19.2 at 768, 32 at 1280, 36 at 1440, 48 at 1920 */
+    --section: clamp(3.5rem, 1.3333rem + 9.63vw, 10rem);   /* [07] 56 to 160: between chapters */
+    --take: clamp(2.5rem, 1.1667rem + 5.926vw, 6.5rem);    /* 40 to 104: between takes inside a chapter */
+    --band-pad: clamp(2.5rem, 0.8333rem + 7.407vw, 7.5rem); /* 40 to 120: inside the gradient band */
+    --hdr: 3.5rem;               /* [07] header 56 px; 72 px from 1024 px (below) */
+    --bar: 4.5rem;               /* phone next-action bar, without the safe area */
+    --target: 2.75rem;           /* 44 px: pills, menu items, standalone links, steppers */
+    --btn-h: 3rem;               /* 48 px pill below 1024 px */
+    --btn-h-l: 3.5rem;           /* 56 px pill from 1024 px (kit Button) */
+    --field-h: 3.25rem;          /* 52 px inputs (05 asks for at least 48) */
 
-  --press: rgba(255, 255, 255, 0.4);
+    /* ---------------------------------------------------------- Shape and lines */
+    --radius-pill: 62.5rem;      /* [07] pills: buttons only (decision 2) */
+    --radius-field: 0.25rem;     /* inputs and the error summary */
+    --hairline: 1px;             /* rows, rules */
+    --stroke: 1.5px;             /* button and field edges, rings, corner marks (kit p25) */
+    --focus-width: 2px;          /* 07 §7.4 */
+    --focus-offset: 3px;
 
-  /* Layout. */
-  --wide: 1200px;
-  --pad: clamp(22px, 5vw, 64px);
-  --gap: clamp(72px, 10.5vw, 148px);
-  --head: 68px;
+    /* ---------------------------------------------------------- Light (no shadows: depth comes from light, kit p23) */
+    --angle: 38.66deg;           /* atan(69 / 86.251): the K arm, 5 across and 4 down (kit p8, p22) */
+    --angle-band: 141.34deg;     /* a CSS gradient at this angle draws stripes parallel to the K's upper arm */
+    --sweep-band:
+      linear-gradient(141.34deg, transparent 46.5%, rgb(9 217 116 / 0.16) 49%, rgb(196 255 222 / 0.32) 50%, rgb(9 217 116 / 0.16) 51%, transparent 53.5%),
+      linear-gradient(141.34deg, transparent 38%, rgb(9 199 113 / 0.1) 50%, transparent 62%);
+    --light-pool: radial-gradient(closest-side, rgb(9 199 113 / 0.42), rgb(9 199 113 / 0)); /* under the demo phone, and under K1 once the store opens (C38) */
+    --hero-shade:                /* desktop hero: the copy side stays in shadow, the stage fades to black below */
+      linear-gradient(180deg, rgb(7 7 7 / 0) 74%, #070707),
+      linear-gradient(90deg, rgb(7 7 7 / 0.7), rgb(7 7 7 / 0.34) 34%, rgb(7 7 7 / 0) 52%);
+    --scan-line: linear-gradient(#09C771, #09C771) top / 100% 1.5px no-repeat; /* one scan pass (kit p23 scan line) */
+    --shadow: none;
 
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-}
+    /* ---------------------------------------------------------- Motion (07 §10; decision 7: 1.2 s or less, once, one moving thing per view) */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);   /* [07] lights coming on, sheets, the needle */
+    --ease-io: cubic-bezier(0.45, 0, 0.2, 1);     /* [07] the sweep */
+    --dur-sheet: 240ms;          /* menu and chapter sheets, opacity only */
+    --dur-light: 400ms;          /* pins 4, 5 and 16 take their light; the purchase section's overlay and pool at opening (C38) */
+    --dur-swap: 240ms;           /* a state swap: a status change, the 7:00 and 9:00 changes (C55, plan 3.3) */
+    --dur-reveal: 600ms;         /* [07] opacity-only reveal of a light image (never text) */
+    --dur-needle: 1000ms;        /* the coolant needle settles */
+    --dur-sweep: 1100ms;         /* [07] name fixed; 02 sets 1,100 ms */
+    --dur-scan: 1200ms;          /* one scan pass, linear */
+    --delay-sweep: 150ms;        /* after the hero image has decoded */
 
-/* The same parts at night (the app's Drive Mode). */
-.night {
-  --ink: #f3f6fa;
-  --body: #a3adba;
-  --light: #8d97a5;
-  --faint: #6e7886;
-  --hair: #262d35;
-  --tick: #566170;
-  --track: #39424d;
-  --ring: #77818f;
-  --green: #28c76f;
-  --green-ink: #3dd884;
-  --amber-ink: #ffb648;
-  --red: #ff5a64;
-  --red-ink: #ff8088;
-  --glass: rgba(255, 255, 255, 0.08);
-  --glass-rim: rgba(255, 255, 255, 0.18);
-  --press: rgba(255, 255, 255, 0.08);
-  --shade: 0, 0, 0;
-  background: #05080b;
-  color: var(--ink);
+    /* ---------------------------------------------------------- Layers */
+    --z-raise: 1;
+    --z-sticky: 20;              /* chapter row, demo label bar */
+    --z-bar: 30;                 /* phone next-action bar, checkout pay bar */
+    --z-sheet: 35;               /* phone menu and chapter list, under the header */
+    --z-header: 40;
+    --z-skip: 60;
+
+    /* ---------------------------------------------------------- Widths */
+    --w-max: 120rem;             /* 1920: the composition stops growing here */
+    --w-text: 68ch;              /* running text (07 §7.3) */
+    --w-read: 46rem;             /* legal, guide and checkout reading column */
+    --w-limit: 52ch;             /* limit sentences */
+    --w-hero: 42.5rem;           /* hero copy column on desktop */
+    --w-field: 32rem;            /* one field */
+    /* Breakpoints used in media queries (custom media is not available without a build step):
+       30rem (480 px) hero actions stop stacking · 37.5rem (600 px) header gains the action
+       · 48rem (768 px) 8 columns, band words move into the band · 64rem (1024 px) 12 columns and the desktop header
+       · 80rem (1280 px) wider nav gaps. */
+  }
+
+  @media (min-width: 64rem) {
+    :root { --hdr: 4.5rem; }
+  }
+
+  /* ---------------------------------------------------------- Surfaces set the roles (07 §7.2)
+     Components read roles only. On .paper and .mist no text role resolves to green (decision 3).
+     Graphite and forest take the stage's roles, mist the paper's (ruling C44: every pair checked against plan 3.1).
+     --lock is the locked Buy control's outline (plan 3.1 rule 4): #98A19C on the darks, #59605C on the lights. */
+  :root,
+  .stage,
+  .graphite,
+  .forest {
+    --surface: var(--black);
+    --t1: #FCFCFC;               /* 19.63:1 */
+    --t2: #B4BBB7;               /* 10.30:1 */
+    --t3: #98A19C;               /* 7.59:1 */
+    --hair: #252A28;
+    --ring: #98A19C;             /* hollow status ring, limit ring: 7.59:1 */
+    --ok: #09C771;               /* 9.04:1 */
+    --warn: #F08A0B;             /* 8.01:1 */
+    --bad: #FF5A64;              /* 6.62:1 */
+    --focus: #09C771;            /* 9.04:1, 07 §7.4 */
+    --lit: #09C771;              /* the one emphasised phrase */
+    --act: #09C771;              /* the one primary action */
+    --act-ink: #070707;          /* 9.04:1 on --act */
+    --act-hover: #09D974;        /* 10.73:1 */
+    --act-press: #08B566;        /* 7.49:1 */
+    --edge: #98A19C;             /* secondary button and field edge */
+    --edge-hover: #FCFCFC;
+    --edge-off: #3A413E;
+    --field: #0E1110;
+    --mark: #09C771;             /* corner marks (kit p25) */
+    --lock: #98A19C;             /* 7.59:1 on stage, 6.43:1 on graphite */
+  }
+  /* Graphite, a quieter dark for explanation: white 16.64, t2 8.72, t3 6.43, green 7.66, amber 6.78, red 5.61.
+     Forest, the signal travelling: white 15.63, t2 8.20, t3 6.04, green 7.19, amber 6.37, red 5.27 on its flat
+     area. Its arcs (#0A3A22, R2) never sit under text: red there is 4.20. */
+  .graphite { --surface: #181D1B; }
+  .forest { --surface: var(--green-dark); }
+  .raised {
+    --surface: var(--raised);
+    --t1: #FCFCFC;               /* 18.50:1 */
+    --t2: #B4BBB7;               /* 9.70:1 */
+    --t3: #98A19C;               /* 7.15:1 */
+    --hair: #252A28;
+    --ring: #98A19C;
+    --ok: #09C771;               /* 8.51:1 */
+    --warn: #F08A0B;             /* 7.54:1 */
+    --bad: #FF5A64;              /* 6.24:1 */
+    --focus: #09C771;
+    --lit: #09C771;
+    --act: #09C771;
+    --act-ink: #070707;
+    --act-hover: #09D974;
+    --act-press: #08B566;
+    --edge: #98A19C;
+    --edge-hover: #FCFCFC;
+    --edge-off: #3A413E;
+    --field: #070707;
+    --mark: #09C771;
+    --lock: #98A19C;
+  }
+  .paper,
+  .mist {
+    --surface: var(--white);
+    --t1: #070707;               /* 19.63:1 */
+    --t2: #3A413E;               /* 10.21:1 */
+    --t3: #59605C;               /* 6.29:1 */
+    --hair: #D5DAD7;
+    --ring: #59605C;
+    --ok: #017031;               /* 6.09:1: deep green, never #09C771 */
+    --warn: #99570A;             /* 5.50:1 */
+    --bad: #BE1F37;              /* 5.95:1 */
+    --focus: #070707;
+    --lit: #070707;              /* no green text on white: emphasis is weight */
+    --act: #070707;
+    --act-ink: #FCFCFC;          /* 19.63:1 */
+    --act-hover: #252A28;        /* 14.21:1 */
+    --act-press: #3A413E;        /* 10.21:1 */
+    --edge: #59605C;             /* 6.29:1 */
+    --edge-hover: #070707;
+    --edge-off: #C4CAC6;
+    --field: #FCFCFC;
+    --mark: #017031;
+    --lock: #59605C;             /* 6.29:1 on paper, 5.70:1 on mist; never #98A19C on paper (2.59) */
+  }
+  /* Mist, a softer light for figures and calm states: black 17.78, ink 9.24, quiet 5.70, deep 5.51, amber ink
+     4.98, red ink 5.39. Green #09C771 is never text or a thin mark on it (1.97). */
+  .mist { --surface: #EDF2EE; }
+  /* The band: white words on the kit gradient. White large text needs gradient position t >= 0.23 (3.00:1),
+     white body text t >= 0.40 (4.62:1), with t = 0.5 x (x / width + y / height) measured at the text's top-left corner.
+     Below 768 px only .band__light (the one large line) sits on the gradient; the band's body copy follows on the
+     parent surface and keeps the parent's roles. From 768 px the whole .band is the gradient. */
+  .band__light {
+    --surface: var(--gradient);
+    --t1: #FCFCFC;
+    --t2: #FCFCFC;
+    --t3: #FCFCFC;
+    --hair: rgb(252 252 252 / 0.45);
+    --ring: #FCFCFC;
+    --ok: #FCFCFC;
+    --warn: #FCFCFC;
+    --bad: #FCFCFC;
+    --focus: #FCFCFC;
+    --lit: #FCFCFC;
+    --act: #FCFCFC;
+    --act-ink: #070707;          /* 19.63:1 */
+    --act-hover: #E2E8E4;        /* 16.21:1 */
+    --act-press: #D5DAD7;
+    --edge: #FCFCFC;
+    --edge-hover: #FCFCFC;
+    --edge-off: rgb(252 252 252 / 0.5);
+    --field: transparent;
+    --mark: #FCFCFC;
+  }
+  @media (min-width: 48rem) {
+    .band {
+      --surface: var(--gradient);
+      --t1: #FCFCFC;
+      --t2: #FCFCFC;
+      --t3: #FCFCFC;
+      --hair: rgb(252 252 252 / 0.45);
+      --ring: #FCFCFC;
+      --ok: #FCFCFC;
+      --warn: #FCFCFC;
+      --bad: #FCFCFC;
+      --focus: #FCFCFC;
+      --lit: #FCFCFC;
+      --act: #FCFCFC;
+      --act-ink: #070707;
+      --act-hover: #E2E8E4;
+      --act-press: #D5DAD7;
+      --edge: #FCFCFC;
+      --edge-hover: #FCFCFC;
+      --edge-off: rgb(252 252 252 / 0.5);
+      --field: transparent;
+      --mark: #FCFCFC;
+    }
+  }
 }

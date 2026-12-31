@@ -1,0 +1,223 @@
+/* BYKI website · src/demo/demo.css · layer pages, scoped under .p-demo (07 §7.1, §8.3). Owner: the demo builder.
+   The demo phone: its frame and fit (04 §4.1) and the app design inside it (04 §4.2, §4.3), ported from the key
+   screen direction/final/flows.css (ruling C4). Inter is declared here, so it loads only with /demo (ruling C6).
+   flows.js's successor (src/demo/*.jsx) sets --k and --h on .demo__stage with style.setProperty (07 §5.2). */
+
+@font-face {
+  font-family: "Inter";
+  src: url("./inter-demo.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer pages {
+
+  /* ---------------------------------------------------------------- The phone: a 393 x --h design-px screen scaled by --k
+     from the top left, inside a wrapper that reserves 393k x Hk CSS px (04 §4.1). */
+  .p-demo .dphone { position: relative; isolation: isolate; }
+  .p-demo .dphone::before {   /* phones: the still light pool under the phone (--light-pool, "under the demo phone only") */
+    content: ""; position: absolute; z-index: -1; inset: 58% -22% -14%; background: var(--light-pool); pointer-events: none;
+  }
+  .p-demo .dphone__light { display: none; }
+  .p-demo .dphone__fit {
+    position: relative; overflow: hidden;
+    inline-size: calc(393px * var(--k)); block-size: calc(var(--h) * var(--k));
+    border-radius: calc(28px * var(--k)); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  .p-demo .dphone__screen {
+    position: absolute; inset-block-start: 0; inset-inline-start: 0;
+    inline-size: 393px; block-size: var(--h); transform: scale(var(--k)); transform-origin: 0 0;
+  }
+  @media (min-width: 37.5rem) {
+    .p-demo .dphone__bezel { padding: 11px; border-radius: calc(46px * var(--k) + 11px); background: #0B0E12; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08); }
+    .p-demo .dphone__fit { border-radius: calc(46px * var(--k)); box-shadow: none; }
+  }
+  @media (min-width: 48rem) {
+    .p-demo .dphone::before { display: none; }
+    /* The kit's p23 light arrow (02 §11.1, M9). Its point, 44 % across the image, sits 16 px left of the phone; the
+       arms open to the right behind it. Masks fade every edge, so the image's own black never meets the stage. */
+    .p-demo .dphone__light {
+      display: block; position: absolute; z-index: -1; inset-block-start: 0; inset-inline-start: -1rem;
+      block-size: 100%; inline-size: auto; max-inline-size: none; aspect-ratio: 16 / 9; translate: -44% 0;
+      object-fit: cover; pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 37%, #000 43%, #000 70%, transparent 82%), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent 37%, #000 43%, #000 70%, transparent 82%), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+      mask-composite: intersect;
+    }
+  }
+
+  /* ---------------------------------------------------------------- Inside the phone: the app design (04 §4.2, §4.3)
+     Small labels 13 px in #5A6274 (02 §9.19). Inter only here. At k >= 0.77 the smallest text (13 design px) renders at
+     10 CSS px or more, so only the statement's light line needs a max() (04 §4.1). */
+  .p-demo .app {
+    --a-ink: #101318; --a-body: #555D6F; --a-light: #6B7486; --a-label: #5A6274; --a-hair: #C9D3E4; --a-ring: #7B8496; --a-track: #C3CEDF;
+    --a-green: #0EA54A; --a-green-ink: #0B6B32; --a-amber: #F08A0B; --a-amber-ink: #99570A; --a-red: #E02D43; --a-red-ink: #BE1F37;
+    overflow: hidden; color-scheme: light;
+    background: linear-gradient(180deg, #EAEFFB 0%, #E3EAFA 45%, #D9E3F6 100%);
+    color: var(--a-ink); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px; line-height: 22px; font-weight: 400; letter-spacing: 0; text-align: start;
+  }
+  .p-demo .app :focus-visible { outline: 2px solid var(--a-ink); outline-offset: 2px; }
+  .p-demo :where(.app) :where(p, h3, ul, ol, dl, dt, dd, li, pre) { margin: 0; padding: 0; max-inline-size: none; }
+  .p-demo :where(.app) :where(ul, ol) { list-style: none; }
+  .p-demo :where(.app) button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .p-demo :where(.app) h3 { color: var(--a-ink); text-wrap: initial; }
+  .p-demo .app__layer { position: absolute; inset: 0; }
+
+  .p-demo .app__scr { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .p-demo .app__scr.is-fading { animation: app-fade 160ms var(--ease-out) both; }
+  .p-demo .app__hdr { flex: none; display: flex; align-items: center; gap: 14px; min-block-size: 102px; padding: 58px 20px 0; }
+  .p-demo .app__round {
+    flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px;
+    border: 1px solid rgb(255 255 255 / 0.75); border-radius: 50%; background: rgb(255 255 255 / 0.5);
+    box-shadow: 0 9px 19px rgb(59 77 104 / 0.09), 0 1px 3px rgb(59 77 104 / 0.05); color: var(--a-ink);
+  }
+  .p-demo .app__round svg { inline-size: 20px; block-size: 20px; }
+  .p-demo .app__title { flex: 1 1 auto; min-inline-size: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .p-demo .app__title:focus { outline: none; }
+  .p-demo .app__tag { flex: none; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--a-amber-ink); }
+  .p-demo .app__tag::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--a-amber); }
+  .p-demo .app__body {
+    flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 18px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  }
+  .p-demo .app__body::-webkit-scrollbar { display: none; }
+  .p-demo .app__caps { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--a-label); }
+  .p-demo .app__caps--gap { margin-block-start: 22px; }
+  .p-demo .app__stmt { margin-block-start: 8px; font-size: 27px; line-height: 33px; letter-spacing: -0.02em; }
+  .p-demo .app__stmt:first-child { margin-block-start: 0; }
+  .p-demo .app__stmt:focus { outline: none; }
+  .p-demo .app__stmt-a { display: block; font-weight: 300; color: var(--a-light); font-size: max(27px, calc(24px / var(--k))); }
+  .p-demo .app__stmt-b { display: block; font-weight: 700; color: var(--a-ink); }
+  .p-demo .app__list { margin-block-start: 26px; border-block-start: 1px solid var(--a-hair); }
+  .p-demo .app__list--tight { margin-block-start: 6px; }
+  .p-demo .app__item { display: flex; align-items: center; gap: 12px; inline-size: 100%; min-block-size: 55px; border-block-end: 1px solid var(--a-hair); }
+  .p-demo .app__item-label { flex: 1 1 auto; min-inline-size: 0; font-weight: 500; }
+  .p-demo .app__val { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .p-demo .app__val--note { max-inline-size: 58%; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--a-body); text-align: end; }
+  .p-demo .app__unit { font-size: 13px; font-weight: 400; color: var(--a-body); }
+  .p-demo .app__ico { flex: none; display: block; inline-size: 18px; block-size: 18px; }
+  .p-demo .app__icoslot { flex: none; display: grid; place-items: center; inline-size: 18px; block-size: 18px; }
+  .p-demo .app__chev { flex: none; inline-size: 18px; block-size: 18px; color: var(--a-body); }
+  .p-demo .app__prog { position: relative; block-size: 2px; margin-block-start: 26px; background: var(--a-hair); overflow: hidden; }
+  .p-demo .app__prog-fill { position: absolute; inset: 0; background: var(--a-green); transform-origin: 0 50%; transform: scaleX(0); transition: transform 300ms var(--ease-out); }
+  .p-demo .app__prog + .app__list { margin-block-start: 18px; }
+  .p-demo .app__olist { margin-block-start: 22px; border-block-start: 1px solid var(--a-hair); }
+  .p-demo .app__olist > li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 12px; padding-block: 16px; border-block-end: 1px solid var(--a-hair); font-weight: 500; }
+  .p-demo .app__num { font-size: 13px; line-height: 22px; font-weight: 600; color: var(--a-label); font-variant-numeric: tabular-nums; }
+  .p-demo .app__note { font-size: 13px; line-height: 18px; color: var(--a-body); }
+  .p-demo .app__note--gap { margin-block-start: 16px; }
+  .p-demo .app__note + .app__note { margin-block-start: 6px; }
+  .p-demo .app__quote { margin-block-start: 6px; padding: 14px 16px; border: 1px solid rgb(255 255 255 / 0.75); border-radius: 18px; background: rgb(255 255 255 / 0.5); }
+  .p-demo .app__pre { margin-block-start: 14px; padding: 14px 16px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 18px; background: rgb(255 255 255 / 0.6); font: inherit; font-size: 13px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .p-demo .app__pre + .app__note { margin-block-start: 12px; }
+  .p-demo .app__dock { flex: none; display: flex; gap: 10px; padding: 12px 20px 34px; }
+  .p-demo .app__btn {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-inline-size: 0; min-block-size: 52px; padding: 0 12px;
+    border-radius: 18px; font-size: 16px; line-height: 20px; font-weight: 600; text-align: center;
+  }
+  .p-demo :where(.app) .app__btn--primary {
+    flex-grow: 1.35; border: 1px solid rgb(255 255 255 / 0.5); background: linear-gradient(135deg, #0C8444, #056C3A);
+    box-shadow: 0 8px 18px rgb(5 108 58 / 0.28); color: #FFFFFF;
+  }
+  .p-demo :where(.app) .app__btn--secondary {
+    border: 1px solid rgb(255 255 255 / 0.9); background: linear-gradient(180deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.5));
+    box-shadow: 0 8px 17px rgb(59 77 104 / 0.08), 0 1px 3px rgb(59 77 104 / 0.04); color: var(--a-ink);
+  }
+  .p-demo .app__btn--clear { color: var(--a-red-ink); }
+
+  /* Results: hero card, result rows, code rows, range scale, scope note (04 §6.10) */
+  .p-demo .app__hero {
+    display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 20px 18px;
+    border: 1px solid rgb(255 255 255 / 0.72); border-radius: 24px;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.34));
+    box-shadow: 0 11px 24px rgb(59 77 104 / 0.11), 0 1px 4px rgb(59 77 104 / 0.05);
+  }
+  .p-demo .app__badge { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 50%; background: linear-gradient(135deg, #F2596B, #D21F3A); }
+  .p-demo .app__badge--grey { background: linear-gradient(135deg, #B9C2D1, #8C97AB); }
+  .p-demo .app__badge svg { inline-size: 18px; block-size: 18px; }
+  .p-demo .app__hero-lead { font-size: 13px; line-height: 18px; color: var(--a-body); }
+  .p-demo .app__hero-h { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .p-demo .app__hero-sub { margin-block-start: 2px; font-size: 13px; line-height: 18px; color: var(--a-body); }
+  .p-demo .app__res { margin-block-start: 8px; border-block-start: 1px solid var(--a-hair); }
+  .p-demo .app__res > li { border-block-end: 1px solid var(--a-hair); }
+  .p-demo .app__rbtn,
+  .p-demo .app__rstatic { display: flex; align-items: center; gap: 12px; inline-size: 100%; min-block-size: 55px; }
+  .p-demo .app__dot { flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; }
+  .p-demo .app__dot--green { background: var(--a-green); }
+  .p-demo .app__dot--red { background: var(--a-red); }
+  .p-demo .app__dot--hollow { border: 1.5px solid var(--a-ring); }
+  .p-demo .app__rlabel { flex: 1 1 auto; min-inline-size: 0; font-weight: 500; }
+  .p-demo .app__rnote { flex: none; max-inline-size: 60%; font-size: 13px; line-height: 18px; color: var(--a-body); text-align: end; }
+  .p-demo .app__rbtn[aria-expanded="true"] .app__chev { transform: rotate(180deg); }
+  .p-demo .app__open { padding: 0 0 16px 20px; }
+  .p-demo .app__open--codes { padding-block-end: 8px; }
+  .p-demo .app__state { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; line-height: 20px; font-weight: 600; }
+  .p-demo .app__state::before { content: ""; flex: none; inline-size: 7px; block-size: 7px; border-radius: 50%; }
+  .p-demo .app__state--green { color: var(--a-green-ink); }
+  .p-demo .app__state--green::before { background: var(--a-green); }
+  .p-demo .app__state--red { color: var(--a-red-ink); }
+  .p-demo .app__state--red::before { background: var(--a-red); }
+  .p-demo .app__state--amber { color: var(--a-amber-ink); }
+  .p-demo .app__state--amber::before { inline-size: 6px; block-size: 6px; border: 1.5px solid var(--a-ring); }
+  .p-demo .app__state--warn { color: var(--a-amber-ink); }
+  .p-demo .app__state--warn::before { background: var(--a-amber); }
+  .p-demo .app__grid { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; margin-block-start: 6px; font-size: 13px; line-height: 19px; }
+  .p-demo .app__grid dt,
+  .p-demo .app__grid dd { padding-block: 13px; border-block-end: 1px solid var(--a-hair); }
+  .p-demo .app__grid dt { color: var(--a-body); }
+  .p-demo .app__grid dd { color: var(--a-ink); }
+  .p-demo .app__grid > :nth-last-child(-n + 2) { border-block-end: 0; }
+  .p-demo .app__codebtn { display: flex; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 44px; }
+  .p-demo .app__code-id { flex: none; inline-size: 48px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .p-demo .app__code-t { flex: 1 1 auto; min-inline-size: 0; font-size: 15px; line-height: 20px; }
+  .p-demo .app__scale { margin-block-start: 12px; }
+  .p-demo .app__track { position: relative; block-size: 10px; }
+  .p-demo .app__track::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 4px; block-size: 2px; background: var(--a-hair); }
+  .p-demo .app__band { position: absolute; inset-block-start: 3px; block-size: 4px; border-radius: 2px; background: var(--a-track); }
+  .p-demo .app__mark { position: absolute; inset-block-start: 0; inline-size: 10px; block-size: 10px; margin-inline-start: -5px; border-radius: 50%; background: var(--a-ink); }
+  .p-demo .app__ends { display: flex; justify-content: space-between; margin-block-start: 6px; font-size: 13px; line-height: 18px; color: var(--a-body); font-variant-numeric: tabular-nums; }
+  .p-demo .app__scope { margin-block-start: 16px; }
+
+  /* Sheets (04 §6.9 to §6.13): role=dialog, a grabber, a 44 px close; capped at H - 60 and scrolling inside. */
+  .p-demo .app__scrim { position: absolute; inset: 0; z-index: 5; background: rgb(46 62 96 / 0.3); }
+  .p-demo .app__sheet {
+    position: absolute; z-index: 6; inset-inline: 0; inset-block-end: 0; display: flex; flex-direction: column;
+    max-block-size: calc(var(--h) - 60px); border-radius: 28px 28px 0 0; background: #EFF3FC;
+    box-shadow: 0 -10px 32px rgb(59 77 104 / 0.2);
+  }
+  .p-demo .app__sheet--code { block-size: min(792px, calc(var(--h) - 60px)); }
+  .p-demo .app__sheet.is-entering { animation: app-sheet-in var(--dur-sheet) var(--ease-out) both; }
+  .p-demo .app__scrim.is-entering { animation: app-fade var(--dur-sheet) var(--ease-out) both; }
+  .p-demo .app__grab { flex: none; inline-size: 38px; block-size: 4px; margin: 10px auto 0; border-radius: 2px; background: #B7C2D6; }
+  .p-demo .app__sheet-hd { flex: none; position: relative; block-size: 30px; }
+  .p-demo .app__x { position: absolute; inset-block-start: -8px; inset-inline-end: 12px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; color: var(--a-ink); }
+  .p-demo .app__x svg { inline-size: 18px; block-size: 18px; }
+  .p-demo .app__sheet-body { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 8px; scrollbar-width: none; }
+  .p-demo .app__sheet-body::-webkit-scrollbar { display: none; }
+  .p-demo .app__sheet-title { margin-block-start: 4px; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .p-demo .app__sheet-body > .app__sheet-title:first-child { margin-block-start: 0; }
+  .p-demo .app__sheet-title:focus { outline: none; }
+  .p-demo .app__code { margin-block-start: 2px; font-size: 76px; line-height: 84px; font-weight: 700; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .p-demo .app__limit { margin-block-start: 10px; font-size: 13px; line-height: 18px; color: var(--a-body); }
+  .p-demo .app__lead { margin-block-start: 10px; font-size: 16px; line-height: 22px; color: var(--a-ink); }
+  .p-demo .app__sheet .app__dock { padding-block-start: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p-demo .app__scr.is-fading,
+    .p-demo .app__sheet.is-entering,
+    .p-demo .app__scrim.is-entering { animation: none; }
+    .p-demo .app__prog-fill { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .p-demo .app__dot,
+    .p-demo .app__band,
+    .p-demo .app__mark { forced-color-adjust: none; }
+    .p-demo .app__btn { border: 1px solid ButtonText; }
+  }
+}
+
+@keyframes app-sheet-in { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
+@keyframes app-fade { from { opacity: 0; } to { opacity: 1; } }

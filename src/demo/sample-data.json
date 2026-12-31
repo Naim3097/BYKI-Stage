@@ -1,0 +1,1210 @@
+{
+  "en": {
+    "meta": {
+      "title": "BYKI demo sample data",
+      "version": 2,
+      "updated": "2026-12-29",
+      "lang": "en",
+      "note": "Sample data, not from a real car. Drives /demo, /ms/demo and the Home teaser. Every reading encodes exactly in SAE J1979 units (04-demo-spec.md section 6). To rename the car, change car.modelName in both languages. Gates stay false until the owner confirms the release build."
+    },
+    "gates": {
+      "freezeFrame": false,
+      "whenSet": false,
+      "readiness": false,
+      "outOfRange": false,
+      "warmUp": false,
+      "unknownCode": false,
+      "classicPin": false,
+      "adapterWords": false
+    },
+    "options": {
+      "devicePicture": true,
+      "liveData": false,
+      "teaserInteractive": false,
+      "askMechanic": true
+    },
+    "timing": {
+      "appCheckSeconds": 60,
+      "demoCheckSeconds": 8,
+      "lookingMs": 1200,
+      "connectingMs": 600,
+      "codesMs": 1000,
+      "watchMs": 7000,
+      "tickMs": 1000,
+      "teaserCheckMs": 3000
+    },
+    "label": {
+      "stage": "Simulation · Sample data · Not your car",
+      "phone": "Sample data"
+    },
+    "car": {
+      "modelName": "Sample car: 1.3 L petrol sedan, 2019",
+      "statementName": "your sample car",
+      "named": false,
+      "caption": "Readings are simulated and do not describe any real car or model.",
+      "captionNamed": "Readings are simulated and do not describe this model."
+    },
+    "adapter": {
+      "name": "{fact:adapter.bluetoothName}",
+      "link": "Bluetooth LE"
+    },
+    "vehicle": {
+      "fuel": "petrol",
+      "protocol": "ISO 15765-4 CAN, 11-bit, 500 kbaud",
+      "protocolCode": "A6",
+      "supportedReadings": 35,
+      "checkEngineLight": true,
+      "confirmedCodes": 1,
+      "pendingCodes": 1,
+      "permanentCodes": 0,
+      "voltsEngineOff": 12.4,
+      "voltsRunning": 14.1,
+      "distanceSinceClearedKm": 1240
+    },
+    "units": {
+      "celsius": "°C",
+      "volt": "V",
+      "percent": "%",
+      "rpm": "rpm",
+      "kpa": "kPa",
+      "speed": "km/h",
+      "degree": "°"
+    },
+    "ranges": {
+      "coolant": { "normalMin": 75, "normalMax": 110, "scaleMin": 40, "scaleMax": 120 },
+      "voltage": { "normalMin": 12.8, "normalMax": 15.0, "scaleMin": 11, "scaleMax": 16 },
+      "fuelTrim": { "normalMin": -20, "normalMax": 20, "scaleMin": -35, "scaleMax": 35 },
+      "rpm": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 7000 },
+      "load": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 100 },
+      "throttle": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 100 },
+      "intakePressure": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 105 },
+      "intakeAir": { "normalMin": null, "normalMax": null, "scaleMin": -40, "scaleMax": 110 }
+    },
+    "readings": [
+      { "id": "coolant", "pid": "05", "label": "Coolant", "value": 88, "short": null, "long": null, "unit": "celsius", "raw": ["41 05 80"] },
+      { "id": "voltage", "pid": "42", "label": "Battery", "value": 14.1, "short": null, "long": null, "unit": "volt", "raw": ["41 42 37 14"] },
+      { "id": "fuelTrim", "pid": "06+07", "label": "Fuel trim", "value": 14, "short": 3.1, "long": 10.9, "unit": "percent", "raw": ["41 06 84", "41 07 8E"] },
+      { "id": "rpm", "pid": "0C", "label": "Engine speed", "value": 745, "short": null, "long": null, "unit": "rpm", "raw": ["41 0C 0B A4"] },
+      { "id": "load", "pid": "04", "label": "Load", "value": 22, "short": null, "long": null, "unit": "percent", "raw": ["41 04 38"] },
+      { "id": "throttle", "pid": "11", "label": "Throttle", "value": 15, "short": null, "long": null, "unit": "percent", "raw": ["41 11 26"] },
+      { "id": "intakePressure", "pid": "0B", "label": "Intake pressure", "value": 33, "short": null, "long": null, "unit": "kpa", "raw": ["41 0B 21"] },
+      { "id": "intakeAir", "pid": "0F", "label": "Intake air", "value": 36, "short": null, "long": null, "unit": "celsius", "raw": ["41 0F 4C"] }
+    ],
+    "traces": {
+      "everySeconds": 5,
+      "coolant": [88, 88, 89, 89, 90, 90, 89, 88, 87, 86, 86, 87, 88],
+      "voltage": [14.1, 14.1, 14.2, 14.1, 14.0, 14.1, 14.1, 14.2, 14.1, 14.1, 14.0, 14.1, 14.1],
+      "fuelTrim": [14, 14, 15, 14, 13, 14, 16, 15, 14, 13, 12, 13, 14]
+    },
+    "codes": [
+      {
+        "code": "P0171",
+        "status": "confirmed",
+        "dot": "red",
+        "caps": "Engine",
+        "title": "System too lean",
+        "rowTitle": "System too lean, bank 1",
+        "statusWord": "Confirmed",
+        "standardTitle": "System Too Lean (Bank 1)",
+        "answers": [
+          ["What it is", "Too much air or too little fuel reaches the engine."],
+          ["You may notice", "Rough idle. Hesitation. More fuel used."],
+          ["Often", "An air leak, a weak fuel pump or a dirty injector."],
+          ["Confirmed", "The car is sure of this fault, and keeps the light on for it."],
+          ["What to do", "Have it checked soon."]
+        ],
+        "limit": "A code says where the car saw a problem, not which part failed. A mechanic can find the cause.",
+        "decoder": [
+          ["P", "Powertrain", "Engine, gearbox and emissions"],
+          ["0", "Standard", "Same meaning on every make"],
+          ["1", "Fuel and air metering", ""],
+          ["71", "Fault 71 in this area", ""]
+        ],
+        "whenSet": [["Fuel trim", "+24 %"], ["Coolant", "91 °C"], ["Speed", "62 km/h"]],
+        "summaryLine": "P0171 System too lean, bank 1 (confirmed)",
+        "raw": "43 01 01 71"
+      },
+      {
+        "code": "P0300",
+        "status": "pending",
+        "dot": "hollow",
+        "caps": "Engine",
+        "title": "Misfire",
+        "rowTitle": "Misfire, early warning",
+        "statusWord": "Early warning",
+        "standardTitle": "Random/Multiple Cylinder Misfire Detected",
+        "answers": [
+          ["What it is", "Some cylinders did not burn their fuel properly, and not always the same one."],
+          ["You may notice", "Shaking at idle or when pulling away. Less power."],
+          ["Often", "Worn spark plugs, a weak ignition coil or an air leak."],
+          ["Early warning", "Seen on one drive. If it happens again, it may become confirmed."],
+          ["If it flashes", "If the check-engine light starts flashing, reduce speed and have the car checked immediately."],
+          ["What to do", "Have it checked soon."]
+        ],
+        "limit": "A code says where the car saw a problem, not which part failed. A mechanic can find the cause.",
+        "decoder": [
+          ["P", "Powertrain", "Engine, gearbox and emissions"],
+          ["0", "Standard", "Same meaning on every make"],
+          ["3", "Ignition system or misfire", ""],
+          ["00", "Fault 00 in this area", ""]
+        ],
+        "whenSet": [],
+        "summaryLine": "P0300 Misfire (early warning)",
+        "raw": "47 01 03 00"
+      }
+    ],
+    "systems": [
+      { "id": "engine", "name": "Engine", "needsEngine": false, "gate": null, "reading": null, "range": null, "dot": "red", "valueText": "1 code", "stateWord": null, "line": "Check-engine light is on", "scaleLabel": null, "rangeText": null, "meaning": null, "todo": null },
+      { "id": "cooling", "name": "Cooling", "needsEngine": true, "gate": null, "reading": "coolant", "range": "coolant", "dot": "green", "valueText": null, "stateWord": "Normal", "line": "Held between 86 and 90 °C for the whole minute", "scaleLabel": "Coolant 88 °C. Normal range 75 to 110 °C when warm.", "rangeText": "75 to 110 °C when warm", "meaning": "The engine is at its normal working temperature.", "todo": "Nothing for now." },
+      { "id": "battery", "name": "Battery", "needsEngine": true, "gate": null, "reading": "voltage", "range": "voltage", "dot": "green", "valueText": null, "stateWord": "Charging", "line": "Held between 14.0 and 14.2 V for the whole minute", "scaleLabel": "Battery 14.1 V, charging. Normal range 12.8 to 15.0 V with the engine running.", "rangeText": "12.8 to 15.0 V with the engine running", "meaning": "The charging system is working while the engine runs.", "todo": "Nothing for now." },
+      { "id": "fuel", "name": "Fuel", "needsEngine": true, "gate": null, "reading": "fuelTrim", "range": "fuelTrim", "dot": "green", "valueText": null, "stateWord": "Normal", "line": "Held between +12 and +16 % for the whole minute", "scaleLabel": "Fuel trim plus 14 %. Normal range minus 20 to plus 20 %.", "rangeText": "Within ±20 %", "meaning": "The engine computer is adding extra fuel to keep the mixture right. This is inside the normal band.", "todo": "Nothing for now." },
+      { "id": "warmUp", "name": "Warm-up", "needsEngine": true, "gate": "warmUp", "reading": null, "range": null, "dot": "hollow", "valueText": "After a 15 minute drive", "stateWord": null, "line": null, "scaleLabel": null, "rangeText": null, "meaning": null, "todo": null }
+    ],
+    "words": {
+      "back": "Back",
+      "close": "Close",
+      "cancel": "Cancel",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "on": "On",
+      "off": "Off",
+      "looking": "Looking",
+      "notGiven": "Not given",
+      "bluetooth": "Bluetooth",
+      "adapter": "Adapter",
+      "car": "Car",
+      "permission": "Permission",
+      "faultCodes": "Fault codes",
+      "stepDone": "Done",
+      "stepChecking": "Checking",
+      "stepWaiting": "Waiting",
+      "stepStopped": "Stopped here",
+      "needsEngine": "Needs the engine running",
+      "notRead": "Not read",
+      "standardTitle": "Standard title",
+      "saw": "What BYKI saw",
+      "normalRange": "Normal range",
+      "meaning": "What it means",
+      "todo": "What to do",
+      "copySummary": "Copy summary",
+      "checkedJustNow": "Checked just now",
+      "checkedEngineOff": "Checked just now, engine off",
+      "checkedStopped": "Checked just now, stopped early"
+    },
+    "screens": {
+      "home": {
+        "statement": ["Plug in your BYKI,", "then connect"],
+        "connect": "Connect"
+      },
+      "connect": {
+        "title": "Connect",
+        "looking": ["Looking for", "your BYKI"],
+        "found": ["One adapter found,", "choose yours"],
+        "connecting": ["Connecting to", "{adapter}"],
+        "lookAgain": "Look again"
+      },
+      "connected": {
+        "statement": ["Connected to", "{car}"],
+        "disconnect": "Disconnect",
+        "check": "Check my car"
+      },
+      "checking": {
+        "title": "Checking your sample car",
+        "codes": ["Reading", "the fault codes"],
+        "watch": ["Watching the engine,", "sped up for this demo"],
+        "done": ["Check finished,", "see the results"],
+        "doneEngineOff": ["Fault codes read,", "the engine is off"],
+        "progress": "Check progress",
+        "progressCodes": "Reading the fault codes",
+        "progressWatch": "Watching the engine",
+        "progressDone": "Finished",
+        "stop": "Stop check",
+        "seeResults": "See results"
+      },
+      "wait": {
+        "statement": ["The car is not answering,", "turn the ignition on"],
+        "note": "The engine can stay off. Push-start: press START twice, foot off the brake.",
+        "itIsOn": "It is on"
+      },
+      "stop": {
+        "title": "Stop the check?",
+        "textWatch": "Fault codes are read. The engine readings are not finished yet.",
+        "textCodes": "The fault codes are not read yet.",
+        "stop": "Stop",
+        "keep": "Keep checking"
+      },
+      "results": {
+        "title": "Check Results",
+        "headline": "1 fault code found",
+        "light": "Check-engine light is on",
+        "stoppedLead": "You stopped the check,",
+        "stoppedHeadline": "check stopped early",
+        "stoppedSub": "Fault codes were read",
+        "engineOffLead": "1 fault code found, but",
+        "engineOffHeadline": "the engine was off",
+        "engineOffSub": "Readings were not checked",
+        "scope": "Engine and emissions only. ABS, airbag and immobiliser faults are not read.",
+        "again": "Check again",
+        "ask": "Ask a mechanic"
+      },
+      "code": {
+        "clear": "Clear codes",
+        "ask": "Ask a mechanic"
+      },
+      "clear": {
+        "title": "Clear the fault codes?",
+        "rows": [
+          ["The fault", "Is not fixed. If it is still there, the code comes back."],
+          ["Self-tests", "Start again, and finish as you drive."],
+          ["Now", "Park. Engine off, ignition on."]
+        ],
+        "cancel": "Cancel",
+        "confirm": "Clear codes",
+        "demoRow": ["This demo", "Nothing was cleared. The sample codes stay, so you can keep exploring."],
+        "close": "Close"
+      },
+      "ask": {
+        "title": "Ask a mechanic",
+        "statement": ["Ask a mechanic", "on WhatsApp"],
+        "to": "To",
+        "toValue": "A mechanic",
+        "with": "With",
+        "withValue": "This check",
+        "withCount": "1 fault code",
+        "question": "Sample question",
+        "questionText": "The engine shakes when I stop at a light. What should I check?",
+        "note": "BYKI opens WhatsApp with this message. You press Send there.",
+        "demoNote": "Nothing is sent from this demo.",
+        "see": "See the message"
+      },
+      "message": {
+        "title": "The message",
+        "note": "In the app, the message also includes your name, and it opens in WhatsApp. You press Send there. Nothing is sent from this demo.",
+        "close": "Close"
+      },
+      "summary": {
+        "title": "Copy summary",
+        "note": "Marked as sample data, so nobody mistakes it for a real car.",
+        "copy": "Copy",
+        "copied": "Copied",
+        "close": "Close",
+        "fallback": "Copying is not available here. Select the text and copy it."
+      },
+      "live": {
+        "title": "Live Data",
+        "state": "Live",
+        "pause": "Pause",
+        "groupEngine": "Engine",
+        "all": "All {n} readings",
+        "normal": "Normal"
+      }
+    },
+    "branches": {
+      "notFound": {
+        "statement": ["No adapter found,", "check three things"],
+        "items": ["Pushed in firmly, under the dashboard", "Ignition on", "Phone within two metres"],
+        "pin": "If the phone asks for a PIN: 1234.",
+        "lookAgain": "Look again"
+      },
+      "bluetoothOff": {
+        "statement": ["Bluetooth is off,", "turn it on"],
+        "turnOn": "Turn on Bluetooth"
+      },
+      "permission": {
+        "statement": ["Allow BYKI", "to find the adapter"],
+        "note": "Your phone asks for permission to find the adapter. BYKI uses it for that only.",
+        "allow": "Allow"
+      }
+    },
+    "summary": {
+      "head": "BYKI check (sample data, not a real car)",
+      "light": "Check-engine light: on",
+      "readings": "Cooling 88 °C · Charging 14.1 V · Fuel trim +14 %",
+      "readingsEngineOff": "Cooling, battery and fuel: not checked, engine off",
+      "readingsStopped": "Cooling, battery and fuel: not read, check stopped early",
+      "scope": "Engine and emissions only."
+    },
+    "freezeFrame": {
+      "code": "P0171",
+      "whenSetTitle": "When it was set",
+      "allReadings": "All 11 readings",
+      "title": "Freeze Frame",
+      "lead": "Kept by the car at that moment. Not live.",
+      "thenAndNow": "Now: +14 %. When the code was set: +24 %. The car keeps that moment so a mechanic can see it.",
+      "rows": [
+        { "label": "Speed", "value": 62, "unit": "speed", "raw": "42 0D 00 3E" },
+        { "label": "Engine speed", "value": 2150, "unit": "rpm", "raw": "42 0C 00 21 98" },
+        { "label": "Load", "value": 48, "unit": "percent", "raw": "42 04 00 7A" },
+        { "label": "Throttle", "value": 31, "unit": "percent", "raw": "42 11 00 4F" },
+        { "label": "Fuel system", "value": "Closed loop", "unit": "", "raw": "42 03 00 02 00" },
+        { "label": "Short-term fuel trim", "value": -1.6, "unit": "percent", "raw": "42 06 00 7E" },
+        { "label": "Long-term fuel trim", "value": 25.8, "unit": "percent", "raw": "42 07 00 A1" },
+        { "label": "Coolant", "value": 91, "unit": "celsius", "raw": "42 05 00 83" },
+        { "label": "Intake air", "value": 38, "unit": "celsius", "raw": "42 0F 00 4E" },
+        { "label": "Intake pressure", "value": 54, "unit": "kpa", "raw": "42 0B 00 36" },
+        { "label": "Timing advance", "value": 12.0, "unit": "degree", "raw": "42 0E 00 98" }
+      ]
+    },
+    "readiness": {
+      "title": "Emission self-tests",
+      "count": "8 of 8",
+      "state": "Ready",
+      "cleared": "Codes last cleared 1,240 km ago",
+      "monitors": ["Misfire", "Fuel system", "Components", "Catalyst", "Evaporative system", "Oxygen sensor", "Oxygen sensor heater", "EGR / VVT"],
+      "done": "Done",
+      "notOnCar": "Not on this car: heated catalyst, secondary air, A/C refrigerant",
+      "neutral": "The self-tests start again whenever codes are cleared. Until they finish, a fault may not have been found yet.",
+      "raw": ["41 01 81 07 E5 00", "41 31 04 D8"]
+    },
+    "unknownCode": {
+      "code": "P1602",
+      "caps": "Engine",
+      "title": "The car maker’s own code",
+      "statusWord": "Confirmed",
+      "answers": [
+        ["What it is", "A code the car maker defines for its own systems."],
+        ["Meaning", "Not in BYKI yet, so BYKI will not guess."],
+        ["Next", "A workshop scan tool can read it on your car."]
+      ]
+    },
+    "adapterWords": {
+      "toggle": "Show the adapter’s words",
+      "caption": "An illustration of the OBD2 standard. The app does this by itself and does not show it.",
+      "columns": ["Sent", "Reply", "Plain meaning"],
+      "groups": [
+        {
+          "title": "When you connect",
+          "rows": [
+            ["ATZ", "ELM327 v1.5", "The adapter restarts and names its chip"],
+            ["ATE0", "OK", "Stop repeating commands back"],
+            ["ATS1", "OK", "Put spaces between bytes"],
+            ["ATSP0", "OK", "Find the car’s protocol automatically"],
+            ["0100", "41 00 BE 3E A8 13", "The car answers and lists the readings it supports"],
+            ["ATDPN", "A6", "Found: ISO 15765-4 CAN, 11-bit, 500 kbaud"],
+            ["ATRV", "{volts}", "Voltage at the OBD2 port, engine off"]
+          ]
+        },
+        {
+          "title": "During the check",
+          "rows": [
+            ["0101", "41 01 81 07 E5 00", "Check-engine light on, 1 confirmed code"],
+            ["03", "43 01 01 71", "Stored code: P0171"],
+            ["07", "47 01 03 00", "Early-warning code: P0300"],
+            ["0A", "4A 00", "No permanent codes"],
+            ["0105", "41 05 80", "Coolant 88 °C"],
+            ["0142", "41 42 37 14", "{voltsRunning} with the engine running"],
+            ["0106", "41 06 84", "Short-term fuel trim +3.1 %"],
+            ["0107", "41 07 8E", "Long-term fuel trim +10.9 %"],
+            ["010C", "41 0C 0B A4", "Engine speed 745 rpm"]
+          ]
+        }
+      ]
+    },
+    "page": {
+      "metaTitle": "Try the BYKI app in your browser",
+      "description": "A simulation of the BYKI app with sample data. Connect, check a car and open a fault code to see what BYKI shows. It never connects to a real car.",
+      "title": "Try BYKI on a sample car",
+      "lead": "See what the BYKI app does in a car, step by step: connect, check, read the results and decide what to do next. The demo runs in your browser with sample data. Nothing connects to a car.",
+      "method": "Plug in. Scan. Understand.",
+      "langNote": "You can switch between English and Bahasa Malaysia at any step.",
+      "phoneHeading": "BYKI app, simulated with sample data",
+      "scope": [
+        ["Cars", "{fact:cars.yes}. {fact:cars.no} {fact:cars.hybrid}"],
+        ["Reads", "{fact:scope.reads}. {fact:scope.notRead}"],
+        ["Phone", "{fact:app.phone}. {fact:app.iphone}"]
+      ],
+      "nav": {
+        "label": "Demo steps",
+        "back": "Back",
+        "next": "Next",
+        "restart": "Start again",
+        "leave": "Leave the demo",
+        "stepOf": "Step {n} of {total}",
+        "done": "done",
+        "current": "current step",
+        "pause": "Pause",
+        "resume": "Resume",
+        "skip": "Skip the wait"
+      },
+      "steps": [
+        {
+          "id": "connect",
+          "name": "Connect",
+          "heading": "Plug in, ignition on, connect",
+          "caption": "Simulation. Nothing connects to a car.",
+          "items": [
+            "Plug in BYKI OBD. The OBD2 port is under the dashboard on the driver’s side. The adapter only fits one way, and its Power light turns on.",
+            "Turn the ignition on. The engine can stay off.",
+            "In the BYKI app, tap Connect and choose {adapter}."
+          ],
+          "notes": [
+            "First time only, your phone asks for permission to find the adapter.",
+            "Push-start: press START twice, foot off the brake."
+          ]
+        },
+        {
+          "id": "detect",
+          "name": "Detection",
+          "heading": "What happened when you connected",
+          "caption": "Simplified. The adapter and the car choose the protocol by themselves, and the app shows only the result. Your car may use another OBD2 protocol.",
+          "items": [
+            "The app does not show this part. It shows Connected.",
+            "BYKI does not detect the make or model. You enter your car once, when you set up the app."
+          ],
+          "notes": []
+        },
+        {
+          "id": "check",
+          "name": "Check",
+          "heading": "Start the engine, then check",
+          "caption": "Sped up for this demo: about a minute in the app, 8 seconds here.",
+          "items": [
+            "In your car: start the engine and let it idle. Then tap Check my car.",
+            "BYKI reads the fault codes first, then watches the engine for about one minute."
+          ],
+          "notes": [
+            "With the engine off, BYKI reads fault codes only. Cooling, battery and fuel need the engine running.",
+            "The adapter has power even with the car off. Most cars answer only with the ignition on."
+          ]
+        },
+        {
+          "id": "results",
+          "name": "Results",
+          "heading": "Results for engine, cooling, battery and fuel",
+          "caption": "Engine and emissions only. ABS, airbag and immobiliser faults are not read.",
+          "items": [
+            "Tap a row to see the reading behind it and its normal range.",
+            "The fuel reading is inside its normal band now. The code was stored earlier, during a drive.",
+            "Battery shows the charging voltage while the engine runs."
+          ],
+          "notes": []
+        },
+        {
+          "id": "understand",
+          "name": "Understand",
+          "heading": "Read a fault code in plain words",
+          "caption": "A code says where the car saw a problem, not which part failed. A mechanic can find the cause.",
+          "items": [
+            "Open a code to read what it means, what you may notice and what to do.",
+            "BYKI does not join two codes into one diagnosis.",
+            "BYKI reads the check-engine light as on or off. A flashing light is something you see on the dashboard."
+          ],
+          "notes": []
+        },
+        {
+          "id": "next",
+          "name": "Next steps",
+          "heading": "What you can do now",
+          "caption": "Nothing is sent from this demo.",
+          "items": [],
+          "notes": []
+        }
+      ],
+      "detect": {
+        "rows": [
+          ["Adapter", "Found: {adapter}"],
+          ["Car’s engine computer", "Answered"],
+          ["Protocol", "ISO 15765-4 CAN, 11-bit, 500 kbaud"],
+          ["Voltage at the OBD2 port", "{volts}, engine off"],
+          ["Readings this car reports", "35"],
+          ["The car, as entered in the app", "{model}"]
+        ]
+      },
+      "carControl": {
+        "legend": "Sample car",
+        "options": [["off", "Off"], ["ignition", "Ignition on, engine off"], ["running", "Engine running"]],
+        "note": "In the demo, the sample car’s engine is already running. Choose another state to see what changes.",
+        "busy": "Wait until the check finishes to change this."
+      },
+      "results": {
+        "inWordsTitle": "The results in words",
+        "inWords": "Engine: 1 fault code and 1 early warning. Cooling, battery and fuel: normal.",
+        "inWordsEngineOff": "Engine: 1 fault code and 1 early warning. Cooling, battery and fuel: not checked, because the engine was off.",
+        "inWordsStopped": "Engine: 1 fault code and 1 early warning. Cooling, battery and fuel: not read, because the check stopped early."
+      },
+      "compare": {
+        "legend": "Show the same check with the engine",
+        "options": [["running", "Running"], ["off", "Off"]],
+        "noteOff": "With the engine off, BYKI reads fault codes only. Cooling, battery and fuel need the engine running."
+      },
+      "understand": {
+        "decoderTitle": "How to read {code}",
+        "decoderParts": ["System", "Defined by", "Area", "Fault"],
+        "decoderLink": "Type your own code"
+      },
+      "next": {
+        "actions": [
+          ["ask", "Ask a mechanic", "BYKI writes a message with this check attached and opens WhatsApp. You press Send there."],
+          ["copy", "Copy summary", "Copy the result as text, to show any workshop."],
+          ["clear", "Clear codes", "Clearing does not fix the fault. If it is still there, the code comes back. Clear after the repair, with the engine off and the ignition on, then check again."],
+          ["again", "Check again", "Run the check again, for example after a repair."]
+        ],
+        "askPoints": [
+          "Nothing is sent until you press Send in WhatsApp.",
+          "BYKI never sells your details."
+        ],
+        "alsoInApp": "Also in the app: History saves every completed check on your phone, and Service counts down to your next service.",
+        "noPrices": "BYKI does not estimate repair prices."
+      },
+      "whatIf": {
+        "title": "Try a problem",
+        "notFound": "No adapter found",
+        "bluetoothOff": "Bluetooth is off",
+        "permission": "First time: permission",
+        "unknownCode": "A code BYKI does not know",
+        "systemNote": "On a real phone, your phone shows its own request at this point."
+      },
+      "closing": {
+        "line": "Know before you go. You and your mechanic now see the same information.",
+        "heading": "Will BYKI work with my car?",
+        "text": "BYKI reads the engine and emissions systems of petrol cars with an OBD2 port, using a phone that meets the requirements.",
+        "disclosure": "Everything in this demo was sample data, and the check was sped up.",
+        "primary": "Check compatibility",
+        "buy": "Buy BYKI OBD",
+        "join": "Join the BYKI Community",
+        "code": "Order with your code",
+        "secondary": "Start again",
+        "guide": "Read the user guide",
+        "decoder": "Type your own code"
+      },
+      "noscript": "The demo needs JavaScript. In short: BYKI reads the fault codes, then watches the engine for about one minute, and explains each result in plain words."
+    },
+    "announce": {
+      "step": "Step {n} of {total}: {name}",
+      "looking": "Looking for the adapter",
+      "found": "One adapter found: {adapter}",
+      "connecting": "Connecting to {adapter}",
+      "connected": "Connected to {car}.",
+      "notFound": "No adapter found. Check three things.",
+      "bluetoothOff": "Bluetooth is off.",
+      "permission": "BYKI needs permission to find the adapter.",
+      "codes": "Reading the fault codes",
+      "codesRead": "Fault codes read: 1 code and 1 early warning",
+      "watching": "Watching the engine, sped up for this demo",
+      "paused": "Check paused",
+      "resumed": "Check resumed",
+      "done": "Check finished. 1 fault code found. Check-engine light is on.",
+      "doneEngineOff": "Fault codes read. The engine is off, so cooling, battery and fuel were not checked.",
+      "stopped": "Check stopped early. Fault codes were read.",
+      "notAnswering": "The car is not answering. Turn the ignition on.",
+      "compareOff": "Showing the same check with the engine off",
+      "compareRunning": "Showing the same check with the engine running",
+      "copied": "Summary copied",
+      "notCleared": "Nothing was cleared. This is a demo.",
+      "restarted": "Demo restarted at step 1"
+    },
+    "teaser": {
+      "caption": "Example check. In a car, the check runs with the engine on.",
+      "cta": "Try the demo",
+      "speed": "Sped up for this demo: about a minute in the app, 3 seconds here.",
+      "codeCaption": "Example: the same fault code in English and Bahasa Malaysia.",
+      "fullCheck": "See a full check in the demo",
+      "resultsLabel": "Check results",
+      "codeLabel": "Fault code"
+    }
+  },
+  "ms": {
+    "meta": {
+      "title": "BYKI demo sample data",
+      "version": 2,
+      "updated": "2026-12-29",
+      "lang": "ms",
+      "note": "Sample data, not from a real car. Drives /demo, /ms/demo and the Home teaser. Every reading encodes exactly in SAE J1979 units (04-demo-spec.md section 6). To rename the car, change car.modelName in both languages. Gates stay false until the owner confirms the release build."
+    },
+    "gates": {
+      "freezeFrame": false,
+      "whenSet": false,
+      "readiness": false,
+      "outOfRange": false,
+      "warmUp": false,
+      "unknownCode": false,
+      "classicPin": false,
+      "adapterWords": false
+    },
+    "options": {
+      "devicePicture": true,
+      "liveData": false,
+      "teaserInteractive": false,
+      "askMechanic": true
+    },
+    "timing": {
+      "appCheckSeconds": 60,
+      "demoCheckSeconds": 8,
+      "lookingMs": 1200,
+      "connectingMs": 600,
+      "codesMs": 1000,
+      "watchMs": 7000,
+      "tickMs": 1000,
+      "teaserCheckMs": 3000
+    },
+    "label": {
+      "stage": "Simulasi · Data contoh · Bukan kereta anda",
+      "phone": "Data contoh"
+    },
+    "car": {
+      "modelName": "Kereta contoh: sedan petrol 1.3 L, 2019",
+      "statementName": "kereta contoh anda",
+      "named": false,
+      "caption": "Bacaan ini disimulasikan dan tidak menggambarkan mana-mana kereta atau model sebenar.",
+      "captionNamed": "Bacaan adalah simulasi dan tidak menggambarkan model ini."
+    },
+    "adapter": {
+      "name": "{fact:adapter.bluetoothName}",
+      "link": "Bluetooth LE"
+    },
+    "vehicle": {
+      "fuel": "petrol",
+      "protocol": "ISO 15765-4 CAN, 11-bit, 500 kbaud",
+      "protocolCode": "A6",
+      "supportedReadings": 35,
+      "checkEngineLight": true,
+      "confirmedCodes": 1,
+      "pendingCodes": 1,
+      "permanentCodes": 0,
+      "voltsEngineOff": 12.4,
+      "voltsRunning": 14.1,
+      "distanceSinceClearedKm": 1240
+    },
+    "units": {
+      "celsius": "°C",
+      "volt": "V",
+      "percent": "%",
+      "rpm": "rpm",
+      "kpa": "kPa",
+      "speed": "km/j",
+      "degree": "°"
+    },
+    "ranges": {
+      "coolant": { "normalMin": 75, "normalMax": 110, "scaleMin": 40, "scaleMax": 120 },
+      "voltage": { "normalMin": 12.8, "normalMax": 15.0, "scaleMin": 11, "scaleMax": 16 },
+      "fuelTrim": { "normalMin": -20, "normalMax": 20, "scaleMin": -35, "scaleMax": 35 },
+      "rpm": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 7000 },
+      "load": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 100 },
+      "throttle": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 100 },
+      "intakePressure": { "normalMin": null, "normalMax": null, "scaleMin": 0, "scaleMax": 105 },
+      "intakeAir": { "normalMin": null, "normalMax": null, "scaleMin": -40, "scaleMax": 110 }
+    },
+    "readings": [
+      { "id": "coolant", "pid": "05", "label": "Penyejuk", "value": 88, "short": null, "long": null, "unit": "celsius", "raw": ["41 05 80"] },
+      { "id": "voltage", "pid": "42", "label": "Bateri", "value": 14.1, "short": null, "long": null, "unit": "volt", "raw": ["41 42 37 14"] },
+      { "id": "fuelTrim", "pid": "06+07", "label": "Fuel trim", "value": 14, "short": 3.1, "long": 10.9, "unit": "percent", "raw": ["41 06 84", "41 07 8E"] },
+      { "id": "rpm", "pid": "0C", "label": "Kelajuan enjin", "value": 745, "short": null, "long": null, "unit": "rpm", "raw": ["41 0C 0B A4"] },
+      { "id": "load", "pid": "04", "label": "Beban enjin", "value": 22, "short": null, "long": null, "unit": "percent", "raw": ["41 04 38"] },
+      { "id": "throttle", "pid": "11", "label": "Pendikit", "value": 15, "short": null, "long": null, "unit": "percent", "raw": ["41 11 26"] },
+      { "id": "intakePressure", "pid": "0B", "label": "Tekanan masukan", "value": 33, "short": null, "long": null, "unit": "kpa", "raw": ["41 0B 21"] },
+      { "id": "intakeAir", "pid": "0F", "label": "Suhu udara masuk", "value": 36, "short": null, "long": null, "unit": "celsius", "raw": ["41 0F 4C"] }
+    ],
+    "traces": {
+      "everySeconds": 5,
+      "coolant": [88, 88, 89, 89, 90, 90, 89, 88, 87, 86, 86, 87, 88],
+      "voltage": [14.1, 14.1, 14.2, 14.1, 14.0, 14.1, 14.1, 14.2, 14.1, 14.1, 14.0, 14.1, 14.1],
+      "fuelTrim": [14, 14, 15, 14, 13, 14, 16, 15, 14, 13, 12, 13, 14]
+    },
+    "codes": [
+      {
+        "code": "P0171",
+        "status": "confirmed",
+        "dot": "red",
+        "caps": "Enjin",
+        "title": "Sistem terlalu kurus (lean)",
+        "rowTitle": "Sistem terlalu kurus (lean), bank 1",
+        "statusWord": "Disahkan",
+        "standardTitle": "System Too Lean (Bank 1)",
+        "answers": [
+          ["Apa itu", "Terlalu banyak udara atau terlalu sedikit bahan api sampai ke enjin."],
+          ["Tanda-tanda", "Enjin tidak stabil ketika melahu. Tersekat-sekat ketika memecut. Bahan api lebih cepat habis."],
+          ["Punca biasa", "Kebocoran udara, pam bahan api lemah atau injektor kotor."],
+          ["Disahkan", "Kereta pasti tentang kerosakan ini, dan lampu terus menyala kerananya."],
+          ["Langkah anda", "Periksakan dalam masa terdekat."]
+        ],
+        "limit": "Kod menunjukkan di mana kereta mengesan masalah, bukan bahagian yang rosak. Mekanik boleh mencari puncanya.",
+        "decoder": [
+          ["P", "Powertrain", "Enjin, kotak gear dan emisi"],
+          ["0", "Standard", "Maksud yang sama pada setiap jenama"],
+          ["1", "Pemeteran bahan api dan udara", ""],
+          ["71", "Kerosakan 71 dalam kawasan ini", ""]
+        ],
+        "whenSet": [["Fuel trim", "+24 %"], ["Penyejuk", "91 °C"], ["Kelajuan", "62 km/j"]],
+        "summaryLine": "P0171 Sistem terlalu kurus (lean), bank 1 (disahkan)",
+        "raw": "43 01 01 71"
+      },
+      {
+        "code": "P0300",
+        "status": "pending",
+        "dot": "hollow",
+        "caps": "Enjin",
+        "title": "Misfire",
+        "rowTitle": "Misfire, amaran awal",
+        "statusWord": "Amaran awal",
+        "standardTitle": "Random/Multiple Cylinder Misfire Detected",
+        "answers": [
+          ["Apa itu", "Sesetengah silinder tidak membakar bahan api dengan betul, dan bukan silinder yang sama setiap kali."],
+          ["Tanda-tanda", "Enjin bergegar ketika melahu atau ketika mula bergerak. Kuasa berkurang."],
+          ["Punca biasa", "Spark plug yang haus, coil pencucuh yang lemah atau kebocoran udara."],
+          ["Amaran awal", "Dikesan pada satu pemanduan. Jika berulang, ia mungkin menjadi kod disahkan."],
+          ["Jika berkelip", "Jika lampu check engine mula berkelip, kurangkan kelajuan dan periksakan kereta dengan segera."],
+          ["Langkah anda", "Periksakan dalam masa terdekat."]
+        ],
+        "limit": "Kod menunjukkan di mana kereta mengesan masalah, bukan bahagian yang rosak. Mekanik boleh mencari puncanya.",
+        "decoder": [
+          ["P", "Powertrain", "Enjin, kotak gear dan emisi"],
+          ["0", "Standard", "Maksud yang sama pada setiap jenama"],
+          ["3", "Sistem pencucuhan atau misfire", ""],
+          ["00", "Kerosakan 00 dalam kawasan ini", ""]
+        ],
+        "whenSet": [],
+        "summaryLine": "P0300 Misfire (amaran awal)",
+        "raw": "47 01 03 00"
+      }
+    ],
+    "systems": [
+      { "id": "engine", "name": "Enjin", "needsEngine": false, "gate": null, "reading": null, "range": null, "dot": "red", "valueText": "1 kod", "stateWord": null, "line": "Lampu check engine menyala", "scaleLabel": null, "rangeText": null, "meaning": null, "todo": null },
+      { "id": "cooling", "name": "Penyejukan", "needsEngine": true, "gate": null, "reading": "coolant", "range": "coolant", "dot": "green", "valueText": null, "stateWord": "Biasa", "line": "Kekal antara 86 dan 90 °C sepanjang minit itu", "scaleLabel": "Penyejuk 88 °C. Julat normal 75 hingga 110 °C apabila panas.", "rangeText": "75 hingga 110 °C apabila panas", "meaning": "Enjin berada pada suhu kerja biasanya.", "todo": "Tiada apa-apa buat masa ini." },
+      { "id": "battery", "name": "Bateri", "needsEngine": true, "gate": null, "reading": "voltage", "range": "voltage", "dot": "green", "valueText": null, "stateWord": "Mengecas", "line": "Kekal antara 14.0 dan 14.2 V sepanjang minit itu", "scaleLabel": "Bateri 14.1 V, mengecas. Julat normal 12.8 hingga 15.0 V dengan enjin hidup.", "rangeText": "12.8 hingga 15.0 V dengan enjin hidup", "meaning": "Sistem pengecasan berfungsi semasa enjin hidup.", "todo": "Tiada apa-apa buat masa ini." },
+      { "id": "fuel", "name": "Bahan api", "needsEngine": true, "gate": null, "reading": "fuelTrim", "range": "fuelTrim", "dot": "green", "valueText": null, "stateWord": "Biasa", "line": "Kekal antara +12 dan +16 % sepanjang minit itu", "scaleLabel": "Fuel trim tambah 14 %. Julat normal tolak 20 hingga tambah 20 %.", "rangeText": "Dalam ±20 %", "meaning": "Komputer enjin sedang menambah bahan api untuk mengekalkan campuran yang betul. Ini masih dalam julat normal.", "todo": "Tiada apa-apa buat masa ini." },
+      { "id": "warmUp", "name": "Pemanasan", "needsEngine": true, "gate": "warmUp", "reading": null, "range": null, "dot": "hollow", "valueText": "Selepas memandu 15 minit", "stateWord": null, "line": null, "scaleLabel": null, "rangeText": null, "meaning": null, "todo": null }
+    ],
+    "words": {
+      "back": "Kembali",
+      "close": "Tutup",
+      "cancel": "Batal",
+      "connected": "Bersambung",
+      "notConnected": "Tidak bersambung",
+      "on": "Hidup",
+      "off": "Mati",
+      "looking": "Mencari",
+      "notGiven": "Belum diberi",
+      "bluetooth": "Bluetooth",
+      "adapter": "Penyesuai",
+      "car": "Kereta",
+      "permission": "Kebenaran",
+      "faultCodes": "Kod kerosakan",
+      "stepDone": "Selesai",
+      "stepChecking": "Sedang diperiksa",
+      "stepWaiting": "Menunggu",
+      "stepStopped": "Berhenti di sini",
+      "needsEngine": "Memerlukan enjin hidup",
+      "notRead": "Tidak dibaca",
+      "standardTitle": "Tajuk standard",
+      "saw": "Apa yang BYKI lihat",
+      "normalRange": "Julat normal",
+      "meaning": "Maksudnya",
+      "todo": "Langkah anda",
+      "copySummary": "Salin ringkasan",
+      "checkedJustNow": "Disemak sebentar tadi",
+      "checkedEngineOff": "Disemak sebentar tadi, enjin mati",
+      "checkedStopped": "Disemak sebentar tadi, berhenti awal"
+    },
+    "screens": {
+      "home": {
+        "statement": ["Pasang BYKI anda,", "kemudian sambung"],
+        "connect": "Sambung"
+      },
+      "connect": {
+        "title": "Sambung",
+        "looking": ["Mencari", "BYKI anda"],
+        "found": ["Satu penyesuai ditemui,", "pilih penyesuai anda"],
+        "connecting": ["Menyambung ke", "{adapter}"],
+        "lookAgain": "Cari semula"
+      },
+      "connected": {
+        "statement": ["Bersambung dengan", "{car}"],
+        "disconnect": "Putuskan",
+        "check": "Semak kereta saya"
+      },
+      "checking": {
+        "title": "Memeriksa kereta contoh anda",
+        "codes": ["Membaca", "kod kerosakan"],
+        "watch": ["Memerhati enjin,", "dipercepatkan untuk demo ini"],
+        "done": ["Semakan selesai,", "lihat keputusan"],
+        "doneEngineOff": ["Kod kerosakan dibaca,", "enjin mati"],
+        "progress": "Kemajuan semakan",
+        "progressCodes": "Membaca kod kerosakan",
+        "progressWatch": "Memerhati enjin",
+        "progressDone": "Selesai",
+        "stop": "Hentikan semakan",
+        "seeResults": "Lihat keputusan"
+      },
+      "wait": {
+        "statement": ["Kereta tidak menjawab,", "hidupkan suis pencucuh"],
+        "note": "Enjin boleh dibiarkan mati. Butang START: tekan START dua kali tanpa memijak brek.",
+        "itIsOn": "Sudah ON"
+      },
+      "stop": {
+        "title": "Hentikan semakan?",
+        "textWatch": "Kod kerosakan sudah dibaca. Bacaan enjin belum selesai.",
+        "textCodes": "Kod kerosakan belum dibaca.",
+        "stop": "Hentikan",
+        "keep": "Teruskan semakan"
+      },
+      "results": {
+        "title": "Keputusan Semakan",
+        "headline": "1 kod kerosakan ditemui",
+        "light": "Lampu check engine menyala",
+        "stoppedLead": "Anda menghentikan semakan,",
+        "stoppedHeadline": "semakan berhenti awal",
+        "stoppedSub": "Kod kerosakan sudah dibaca",
+        "engineOffLead": "1 kod kerosakan ditemui, tetapi",
+        "engineOffHeadline": "enjin mati",
+        "engineOffSub": "Bacaan tidak diperiksa",
+        "scope": "Enjin dan emisi sahaja. Kerosakan ABS, beg udara dan immobiliser tidak dibaca.",
+        "again": "Semak semula",
+        "ask": "Tanya mekanik"
+      },
+      "code": {
+        "clear": "Padam kod",
+        "ask": "Tanya mekanik"
+      },
+      "clear": {
+        "title": "Padam kod kerosakan?",
+        "rows": [
+          ["Kerosakan", "Belum dibaiki. Jika masih ada, kod akan kembali."],
+          ["Ujian kendiri", "Bermula semula, dan selesai semasa anda memandu."],
+          ["Sekarang", "Letak kereta. Enjin mati, suis pencucuh ON."]
+        ],
+        "cancel": "Batal",
+        "confirm": "Padam kod",
+        "demoRow": ["Demo ini", "Tiada apa-apa dipadam. Kod contoh kekal supaya anda boleh terus meneroka."],
+        "close": "Tutup"
+      },
+      "ask": {
+        "title": "Tanya mekanik",
+        "statement": ["Tanya mekanik", "melalui WhatsApp"],
+        "to": "Kepada",
+        "toValue": "Mekanik",
+        "with": "Bersama",
+        "withValue": "Semakan ini",
+        "withCount": "1 kod kerosakan",
+        "question": "Soalan contoh",
+        "questionText": "Enjin bergegar apabila saya berhenti di lampu isyarat. Apa yang patut saya periksa?",
+        "note": "BYKI membuka WhatsApp dengan mesej ini. Anda yang tekan Hantar di sana.",
+        "demoNote": "Demo ini tidak menghantar apa-apa.",
+        "see": "Lihat mesej"
+      },
+      "message": {
+        "title": "Mesej itu",
+        "note": "Dalam aplikasi, mesej itu juga mengandungi nama anda, dan ia dibuka dalam WhatsApp. Anda yang tekan Hantar di sana. Demo ini tidak menghantar apa-apa.",
+        "close": "Tutup"
+      },
+      "summary": {
+        "title": "Salin ringkasan",
+        "note": "Ditanda sebagai data contoh, supaya tiada sesiapa menyangka ia kereta sebenar.",
+        "copy": "Salin",
+        "copied": "Disalin",
+        "close": "Tutup",
+        "fallback": "Penyalinan tidak tersedia di sini. Pilih teks itu dan salin."
+      },
+      "live": {
+        "title": "Data Langsung",
+        "state": "Langsung",
+        "pause": "Jeda",
+        "groupEngine": "Enjin",
+        "all": "Kesemua {n} bacaan",
+        "normal": "Biasa"
+      }
+    },
+    "branches": {
+      "notFound": {
+        "statement": ["Tiada penyesuai ditemui,", "semak tiga perkara"],
+        "items": ["Ditolak masuk dengan kemas, di bawah papan pemuka", "Suis pencucuh ON", "Telefon dalam jarak dua meter"],
+        "pin": "Jika telefon meminta PIN: 1234.",
+        "lookAgain": "Cari semula"
+      },
+      "bluetoothOff": {
+        "statement": ["Bluetooth dimatikan,", "hidupkan ia"],
+        "turnOn": "Hidupkan Bluetooth"
+      },
+      "permission": {
+        "statement": ["Benarkan BYKI", "mencari penyesuai"],
+        "note": "Telefon anda meminta kebenaran untuk mencari penyesuai. BYKI menggunakannya untuk itu sahaja.",
+        "allow": "Benarkan"
+      }
+    },
+    "summary": {
+      "head": "Semakan BYKI (data contoh, bukan kereta sebenar)",
+      "light": "Lampu check engine: menyala",
+      "readings": "Penyejukan 88 °C · Mengecas 14.1 V · Fuel trim +14 %",
+      "readingsEngineOff": "Penyejukan, bateri dan bahan api: tidak diperiksa, enjin mati",
+      "readingsStopped": "Penyejukan, bateri dan bahan api: tidak dibaca, semakan berhenti awal",
+      "scope": "Enjin dan emisi sahaja."
+    },
+    "freezeFrame": {
+      "code": "P0171",
+      "whenSetTitle": "Bacaan ketika ia disimpan",
+      "allReadings": "Kesemua 11 bacaan",
+      "title": "Freeze Frame",
+      "lead": "Disimpan oleh kereta pada ketika itu. Bukan bacaan langsung.",
+      "thenAndNow": "Sekarang: +14 %. Ketika kod disimpan: +24 %. Kereta menyimpan detik itu supaya mekanik boleh melihatnya.",
+      "rows": [
+        { "label": "Kelajuan", "value": 62, "unit": "speed", "raw": "42 0D 00 3E" },
+        { "label": "Kelajuan enjin", "value": 2150, "unit": "rpm", "raw": "42 0C 00 21 98" },
+        { "label": "Beban enjin", "value": 48, "unit": "percent", "raw": "42 04 00 7A" },
+        { "label": "Pendikit", "value": 31, "unit": "percent", "raw": "42 11 00 4F" },
+        { "label": "Sistem bahan api", "value": "Gelung tertutup", "unit": "", "raw": "42 03 00 02 00" },
+        { "label": "Fuel trim jangka pendek", "value": -1.6, "unit": "percent", "raw": "42 06 00 7E" },
+        { "label": "Fuel trim jangka panjang", "value": 25.8, "unit": "percent", "raw": "42 07 00 A1" },
+        { "label": "Penyejuk", "value": 91, "unit": "celsius", "raw": "42 05 00 83" },
+        { "label": "Suhu udara masuk", "value": 38, "unit": "celsius", "raw": "42 0F 00 4E" },
+        { "label": "Tekanan masukan", "value": 54, "unit": "kpa", "raw": "42 0B 00 36" },
+        { "label": "Timing advance", "value": 12.0, "unit": "degree", "raw": "42 0E 00 98" }
+      ]
+    },
+    "readiness": {
+      "title": "Ujian kendiri emisi",
+      "count": "8 daripada 8",
+      "state": "Sedia",
+      "cleared": "Kod terakhir dipadam 1,240 km yang lalu",
+      "monitors": ["Misfire", "Sistem bahan api", "Komponen", "Pemangkin", "Sistem EVAP", "Sensor oksigen", "Pemanas sensor oksigen", "EGR / VVT"],
+      "done": "Selesai",
+      "notOnCar": "Tiada pada kereta ini: pemangkin berpemanas, udara sekunder, bahan pendingin A/C",
+      "neutral": "Ujian kendiri bermula semula setiap kali kod dipadam. Sehingga ia selesai, sesuatu kerosakan mungkin belum ditemui.",
+      "raw": ["41 01 81 07 E5 00", "41 31 04 D8"]
+    },
+    "unknownCode": {
+      "code": "P1602",
+      "caps": "Enjin",
+      "title": "Kod khas pengeluar kereta",
+      "statusWord": "Disahkan",
+      "answers": [
+        ["Apa itu", "Kod yang ditakrif oleh pengeluar kereta untuk sistemnya sendiri."],
+        ["Maksud", "Belum ada dalam BYKI, jadi BYKI tidak akan meneka."],
+        ["Seterusnya", "Alat imbasan bengkel boleh membacanya pada kereta anda."]
+      ]
+    },
+    "adapterWords": {
+      "toggle": "Tunjukkan kata-kata penyesuai",
+      "caption": "Ilustrasi standard OBD2. Aplikasi melakukannya sendiri dan tidak memaparkannya.",
+      "columns": ["Dihantar", "Jawapan", "Maksud mudah"],
+      "groups": [
+        {
+          "title": "Semasa anda menyambung",
+          "rows": [
+            ["ATZ", "ELM327 v1.5", "Penyesuai dimulakan semula dan menyebut nama cipnya"],
+            ["ATE0", "OK", "Berhenti mengulangi arahan"],
+            ["ATS1", "OK", "Letakkan jarak antara bait"],
+            ["ATSP0", "OK", "Cari protokol kereta secara automatik"],
+            ["0100", "41 00 BE 3E A8 13", "Kereta menjawab dan menyenaraikan bacaan yang disokongnya"],
+            ["ATDPN", "A6", "Ditemui: ISO 15765-4 CAN, 11-bit, 500 kbaud"],
+            ["ATRV", "{volts}", "Voltan di port OBD2, enjin mati"]
+          ]
+        },
+        {
+          "title": "Semasa semakan",
+          "rows": [
+            ["0101", "41 01 81 07 E5 00", "Lampu check engine menyala, 1 kod disahkan"],
+            ["03", "43 01 01 71", "Kod tersimpan: P0171"],
+            ["07", "47 01 03 00", "Kod amaran awal: P0300"],
+            ["0A", "4A 00", "Tiada kod kekal"],
+            ["0105", "41 05 80", "Penyejuk 88 °C"],
+            ["0142", "41 42 37 14", "{voltsRunning} dengan enjin hidup"],
+            ["0106", "41 06 84", "Fuel trim jangka pendek +3.1 %"],
+            ["0107", "41 07 8E", "Fuel trim jangka panjang +10.9 %"],
+            ["010C", "41 0C 0B A4", "Kelajuan enjin 745 rpm"]
+          ]
+        }
+      ]
+    },
+    "page": {
+      "metaTitle": "Cuba aplikasi BYKI dalam pelayar anda",
+      "description": "Simulasi aplikasi BYKI dengan data contoh. Sambung, semak kereta dan buka kod kerosakan untuk melihat paparan BYKI. Ia tidak bersambung ke kereta sebenar.",
+      "title": "Cuba BYKI pada kereta contoh",
+      "lead": "Lihat apa yang aplikasi BYKI lakukan dalam kereta, langkah demi langkah: sambung, semak, baca keputusan dan tentukan langkah seterusnya. Demo ini berjalan dalam pelayar anda dengan data contoh. Tiada apa-apa disambungkan ke kereta.",
+      "method": "Plug in. Scan. Understand.",
+      "langNote": "Anda boleh bertukar antara Bahasa Inggeris dan Bahasa Malaysia pada mana-mana langkah.",
+      "phoneHeading": "Aplikasi BYKI, disimulasikan dengan data contoh",
+      "scope": [
+        ["Kereta", "{fact:cars.yes}. {fact:cars.no} {fact:cars.hybrid}"],
+        ["Membaca", "{fact:scope.reads}. {fact:scope.notRead}"],
+        ["Telefon", "{fact:app.phone}. {fact:app.iphone}"]
+      ],
+      "nav": {
+        "label": "Langkah demo",
+        "back": "Kembali",
+        "next": "Seterusnya",
+        "restart": "Mula semula",
+        "leave": "Keluar daripada demo",
+        "stepOf": "Langkah {n} daripada {total}",
+        "done": "selesai",
+        "current": "langkah semasa",
+        "pause": "Jeda",
+        "resume": "Teruskan",
+        "skip": "Langkau masa menunggu"
+      },
+      "steps": [
+        {
+          "id": "connect",
+          "name": "Sambung",
+          "heading": "Pasang, hidupkan suis pencucuh, sambung",
+          "caption": "Simulasi. Tiada apa-apa disambungkan ke kereta.",
+          "items": [
+            "Pasang BYKI OBD. Port OBD2 terletak di bawah papan pemuka di bahagian pemandu. Penyesuai hanya muat pada satu arah, dan lampu Power akan menyala.",
+            "Hidupkan suis pencucuh. Enjin boleh dibiarkan mati.",
+            "Dalam aplikasi BYKI, tekan Sambung dan pilih {adapter}."
+          ],
+          "notes": [
+            "Kali pertama sahaja, telefon anda meminta kebenaran untuk mencari penyesuai.",
+            "Butang START: tekan START dua kali tanpa memijak brek."
+          ]
+        },
+        {
+          "id": "detect",
+          "name": "Pengesanan",
+          "heading": "Apa yang berlaku semasa anda menyambung",
+          "caption": "Dipermudahkan. Penyesuai dan kereta memilih protokol sendiri, dan aplikasi hanya menunjukkan hasilnya. Kereta anda mungkin menggunakan protokol OBD2 yang lain.",
+          "items": [
+            "Aplikasi tidak menunjukkan bahagian ini. Ia menunjukkan Bersambung.",
+            "BYKI tidak mengesan jenama atau model. Anda memasukkan kereta anda sekali, semasa menyediakan aplikasi."
+          ],
+          "notes": []
+        },
+        {
+          "id": "check",
+          "name": "Semakan",
+          "heading": "Hidupkan enjin, kemudian semak",
+          "caption": "Dipercepatkan untuk demo ini: kira-kira satu minit dalam aplikasi, 8 saat di sini.",
+          "items": [
+            "Dalam kereta anda: hidupkan enjin dan biarkan ia melahu. Kemudian tekan Semak kereta saya.",
+            "BYKI membaca kod kerosakan dahulu, kemudian memerhati enjin selama kira-kira satu minit."
+          ],
+          "notes": [
+            "Dengan enjin mati, BYKI membaca kod kerosakan sahaja. Penyejukan, bateri dan bahan api memerlukan enjin hidup.",
+            "Penyesuai mendapat kuasa walaupun kereta dimatikan. Kebanyakan kereta hanya menjawab apabila suis pencucuh ON."
+          ]
+        },
+        {
+          "id": "results",
+          "name": "Keputusan",
+          "heading": "Keputusan bagi enjin, penyejukan, bateri dan bahan api",
+          "caption": "Enjin dan emisi sahaja. Kerosakan ABS, beg udara dan immobiliser tidak dibaca.",
+          "items": [
+            "Tekan satu baris untuk melihat bacaan di sebaliknya dan julat normalnya.",
+            "Bacaan bahan api berada dalam julat normal sekarang. Kod itu disimpan lebih awal, semasa memandu.",
+            "Bateri menunjukkan voltan pengecasan semasa enjin hidup."
+          ],
+          "notes": []
+        },
+        {
+          "id": "understand",
+          "name": "Faham",
+          "heading": "Baca kod kerosakan dalam bahasa mudah",
+          "caption": "Kod menunjukkan di mana kereta mengesan masalah, bukan bahagian yang rosak. Mekanik boleh mencari puncanya.",
+          "items": [
+            "Buka satu kod untuk membaca maksudnya, tanda-tanda yang mungkin anda perasan dan langkah anda.",
+            "BYKI tidak menggabungkan dua kod menjadi satu diagnosis.",
+            "BYKI membaca lampu check engine sebagai menyala atau padam. Lampu yang berkelip ialah sesuatu yang anda lihat pada papan pemuka."
+          ],
+          "notes": []
+        },
+        {
+          "id": "next",
+          "name": "Langkah seterusnya",
+          "heading": "Apa yang anda boleh buat sekarang",
+          "caption": "Demo ini tidak menghantar apa-apa.",
+          "items": [],
+          "notes": []
+        }
+      ],
+      "detect": {
+        "rows": [
+          ["Penyesuai", "Ditemui: {adapter}"],
+          ["Komputer enjin kereta", "Telah menjawab"],
+          ["Protokol", "ISO 15765-4 CAN, 11-bit, 500 kbaud"],
+          ["Voltan di port OBD2", "{volts}, enjin mati"],
+          ["Bacaan yang dilaporkan oleh kereta ini", "35"],
+          ["Kereta, seperti yang dimasukkan dalam aplikasi", "{model}"]
+        ]
+      },
+      "carControl": {
+        "legend": "Kereta contoh",
+        "options": [["off", "Mati"], ["ignition", "Suis pencucuh ON, enjin mati"], ["running", "Enjin hidup"]],
+        "note": "Dalam demo ini, enjin kereta contoh sudah hidup. Pilih keadaan lain untuk melihat perubahannya.",
+        "busy": "Tunggu sehingga semakan selesai untuk menukar keadaan ini."
+      },
+      "results": {
+        "inWordsTitle": "Keputusan dalam perkataan",
+        "inWords": "Enjin: 1 kod kerosakan dan 1 amaran awal. Penyejukan, bateri dan bahan api: biasa.",
+        "inWordsEngineOff": "Enjin: 1 kod kerosakan dan 1 amaran awal. Penyejukan, bateri dan bahan api: tidak diperiksa, kerana enjin mati.",
+        "inWordsStopped": "Enjin: 1 kod kerosakan dan 1 amaran awal. Penyejukan, bateri dan bahan api: tidak dibaca, kerana semakan berhenti awal."
+      },
+      "compare": {
+        "legend": "Tunjukkan semakan yang sama dengan enjin",
+        "options": [["running", "Hidup"], ["off", "Mati"]],
+        "noteOff": "Dengan enjin mati, BYKI membaca kod kerosakan sahaja. Penyejukan, bateri dan bahan api memerlukan enjin hidup."
+      },
+      "understand": {
+        "decoderTitle": "Cara membaca {code}",
+        "decoderParts": ["Sistem", "Ditakrif oleh", "Kawasan", "Kerosakan"],
+        "decoderLink": "Taip kod anda sendiri"
+      },
+      "next": {
+        "actions": [
+          ["ask", "Tanya mekanik", "BYKI menyediakan mesej bersama semakan ini dan membuka WhatsApp. Anda yang tekan Hantar di sana."],
+          ["copy", "Salin ringkasan", "Salin keputusan sebagai teks, untuk ditunjukkan kepada mana-mana bengkel."],
+          ["clear", "Padam kod", "Memadam kod tidak membaiki kerosakan. Jika kerosakan masih ada, kod akan kembali. Padam selepas dibaiki, dengan enjin mati dan suis pencucuh ON, kemudian semak semula."],
+          ["again", "Semak semula", "Jalankan semakan sekali lagi, contohnya selepas pembaikan."]
+        ],
+        "askPoints": [
+          "Tiada apa-apa dihantar sehingga anda menekan Hantar dalam WhatsApp.",
+          "BYKI tidak pernah menjual maklumat anda."
+        ],
+        "alsoInApp": "Juga dalam aplikasi: Sejarah menyimpan setiap semakan yang selesai dalam telefon anda, dan Servis mengira baki jarak dan masa ke servis seterusnya.",
+        "noPrices": "BYKI tidak menganggar harga pembaikan."
+      },
+      "whatIf": {
+        "title": "Cuba satu masalah",
+        "notFound": "Penyesuai tidak ditemui",
+        "bluetoothOff": "Bluetooth dimatikan",
+        "permission": "Kali pertama: kebenaran",
+        "unknownCode": "Kod yang BYKI tidak kenal",
+        "systemNote": "Pada ketika ini, telefon sebenar memaparkan permintaannya sendiri."
+      },
+      "closing": {
+        "line": "Anda dan mekanik anda bermula dengan maklumat yang sama.",
+        "heading": "Adakah BYKI berfungsi dengan kereta saya?",
+        "text": "BYKI membaca sistem enjin dan emisi kereta petrol yang mempunyai port OBD2, menggunakan telefon yang memenuhi keperluan.",
+        "disclosure": "Semua dalam demo ini ialah data contoh, dan semakan telah dipercepatkan.",
+        "primary": "Semak keserasian",
+        "buy": "Beli BYKI OBD",
+        "join": "Sertai Komuniti BYKI",
+        "code": "Buat pesanan dengan kod anda",
+        "secondary": "Mula semula",
+        "guide": "Baca panduan pengguna",
+        "decoder": "Taip kod anda sendiri"
+      },
+      "noscript": "Demo ini memerlukan JavaScript. Ringkasnya: BYKI membaca kod kerosakan, kemudian memerhati enjin selama kira-kira satu minit, dan menerangkan setiap keputusan dalam bahasa mudah."
+    },
+    "announce": {
+      "step": "Langkah {n} daripada {total}: {name}",
+      "looking": "Mencari penyesuai",
+      "found": "Satu penyesuai ditemui: {adapter}",
+      "connecting": "Menyambung ke {adapter}",
+      "connected": "Bersambung dengan {car}.",
+      "notFound": "Tiada penyesuai ditemui. Semak tiga perkara.",
+      "bluetoothOff": "Bluetooth dimatikan.",
+      "permission": "BYKI memerlukan kebenaran untuk mencari penyesuai.",
+      "codes": "Membaca kod kerosakan",
+      "codesRead": "Kod kerosakan dibaca: 1 kod dan 1 amaran awal",
+      "watching": "Memerhati enjin, dipercepatkan untuk demo ini",
+      "paused": "Semakan dijeda",
+      "resumed": "Semakan diteruskan",
+      "done": "Semakan selesai. 1 kod kerosakan ditemui. Lampu check engine menyala.",
+      "doneEngineOff": "Kod kerosakan dibaca. Enjin mati, jadi penyejukan, bateri dan bahan api tidak diperiksa.",
+      "stopped": "Semakan berhenti awal. Kod kerosakan sudah dibaca.",
+      "notAnswering": "Kereta tidak menjawab. Hidupkan suis pencucuh.",
+      "compareOff": "Menunjukkan semakan yang sama dengan enjin mati",
+      "compareRunning": "Menunjukkan semakan yang sama dengan enjin hidup",
+      "copied": "Ringkasan disalin",
+      "notCleared": "Tiada apa-apa dipadam. Ini ialah demo.",
+      "restarted": "Demo dimulakan semula pada langkah 1"
+    },
+    "teaser": {
+      "caption": "Contoh semakan. Dalam kereta, semakan dijalankan dengan enjin hidup.",
+      "cta": "Cuba demo",
+      "speed": "Dipercepatkan untuk demo ini: kira-kira satu minit dalam aplikasi, 3 saat di sini.",
+      "codeCaption": "Contoh: kod kerosakan yang sama dalam Bahasa Inggeris dan Bahasa Malaysia.",
+      "fullCheck": "Lihat semakan penuh dalam demo",
+      "resultsLabel": "Keputusan semakan",
+      "codeLabel": "Kod kerosakan"
+    }
+  }
+}

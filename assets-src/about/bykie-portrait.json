@@ -1,0 +1,11 @@
+{
+  "id": "K9",
+  "kind": "mascot",
+  "source": "Brand Kit v2.0, p31, row 22, designer file 09-head.png (docs/revamp/brand-kit/images/page-31-img7-736x1100.png), copied unchanged",
+  "job": "Bykie \"Portrait\": the guide's face, once, on paper (06 A8; 03b line 1158).",
+  "usedOn": ["/about (06 §3.11 B2, lazy)"],
+  "alt": { "en": "", "ms": "" },
+  "heights": [400, 560, 800],
+  "prep": { "crop": null, "lift": null, "feather": null, "alphaClean": 2 },
+  "notes": "06 §4.2: no crop, no lift; alpha 1 and 2 cleared to 0. Kit p33 rules as K7. Decorative (06 A13)."
+}

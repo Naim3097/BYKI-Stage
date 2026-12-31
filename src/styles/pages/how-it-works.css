@@ -1,0 +1,174 @@
+/* src/styles/pages/how-it-works.css · layer pages (07 §7.1). Owner: the how-it-works page builder.
+   /how-it-works and /ms/how-it-works, "The diagram" (02 §12.2, §12.3): stage for the path, paper for the plain
+   words and the limits. Every rule sits in @layer pages under .p-how-it-works; colours come only through the
+   surface roles (system colours under forced colours). The shared parts (page head, takes, ledgers, rows, readouts, the port drawing, spec rows,
+   pictures, buttons) are styled in components.css; this file lays them out and draws the path, the ruler and
+   the "not read" words. */
+
+@layer pages {
+  /* One rhythm inside a text column: heading, words and actions 24 px apart. */
+  .p-how-it-works .flow { --flow: var(--space-5); }
+  .p-how-it-works .grid__text > .rows,
+  .p-how-it-works .grid__text > .spec { margin-block-start: var(--space-6); }
+
+  /* ---------------------------------------------------------------- "On this page" (03 §2.6)
+     Phones: at the top, under the lead, in two short columns read down. From 1024 px: a sticky row under the
+     header on the raised surface (it carries .raised and .chapbar), so it reads over the stage and paper. */
+  .p-how-it-works .hiw-nav {
+    position: static; z-index: auto; inline-size: 100%; max-inline-size: var(--w-max); margin-inline: auto;
+    padding: 0 var(--margin) var(--space-4); border-block: 0; background: none;
+  }
+  .p-how-it-works .hiw-nav .onpage__list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: var(--gutter); }
+  /* A short label ("Limits") still gives a 44 x 44 px target in the row. */
+  .p-how-it-works .hiw-nav .onpage__link { min-inline-size: var(--target); }
+  @media (min-width: 64rem) {
+    html:has(.p-how-it-works) { scroll-padding-top: calc(var(--hdr) + 4rem); }
+    .p-how-it-works .hiw-nav {
+      position: sticky; inset-block-start: var(--hdr); z-index: var(--z-sticky);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6);
+      max-inline-size: none; min-block-size: 3rem;
+      padding: var(--space-1) max(var(--margin), calc((100% - var(--w-max)) / 2 + var(--margin)));
+      border-block: var(--hairline) solid var(--hair); background: var(--surface);
+    }
+    .p-how-it-works .hiw-nav .onpage__list { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; }
+  }
+
+  /* ---------------------------------------------------------------- The path (#path)
+     An ordered list on one line: read down on phones, across from 1024 px. A 1 px line joins hollow stations;
+     the last one, the plain-language result, is resolved. No arrows (decision 2): the order is the list's. */
+  .p-how-it-works .path { display: grid; gap: var(--space-5); }
+  .p-how-it-works .path__step {
+    position: relative; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: var(--space-4);
+    padding-block-end: var(--space-5);
+  }
+  .p-how-it-works .path__step::before {
+    content: ""; position: absolute; inset-block: 0.75rem -0.75rem; inset-inline-start: calc(0.75rem - 0.5px);
+    border-inline-start: var(--hairline) solid var(--t3);
+  }
+  .p-how-it-works .path__step:last-child { padding-block-end: 0; }
+  .p-how-it-works .path__step:last-child::before { content: none; }
+  .p-how-it-works .path__node {
+    position: relative; z-index: 1;
+    grid-row: 1 / span 2; justify-self: center; inline-size: 0.875rem; block-size: 0.875rem; margin-block-start: 0.3rem;
+    border: var(--stroke) solid var(--ring); border-radius: 50%; background: var(--surface);
+  }
+  .p-how-it-works .path__step--end .path__node { border-color: var(--ok); background: var(--ok); }
+  .p-how-it-works .path__title { font-weight: 700; line-height: 1.45; color: var(--t1); }
+  .p-how-it-works .path__text { margin-block-start: var(--space-1); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+  .p-how-it-works .path__cap { color: var(--t3); }
+  @media (min-width: 64rem) {
+    .p-how-it-works .path__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .p-how-it-works .path__step { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; padding-block-end: 0; }
+    .p-how-it-works .path__step::before {
+      inset-block: calc(0.4375rem - 0.5px) auto; inset-inline: 0.875rem calc(-1 * var(--gutter));
+      border-inline-start: 0; border-block-start: var(--hairline) solid var(--t3);
+    }
+    .p-how-it-works .path__node { grid-row: auto; justify-self: start; margin: 0 0 var(--space-4); }
+    .p-how-it-works .path__text { padding-inline-end: var(--space-2); }
+  }
+
+  /* ---------------------------------------------------------------- The adapter (#port) and the link to the phone
+     One lit object per view (02 §7.3; ruling C22): the lit pins, the waves (W1) and the sedan (W2) never share a
+     view. Below 1024 px the link step has no picture (02 §11.1: the waves are desktop only), so the lazy waves
+     are never laid out or fetched there. From 1024 px the link step and the check are staggered takes: the words
+     in the text column (8 to 12), the picture a row lower in the proof column (1 to 6), --section apart. The
+     words of each step then stand between one lit object and the next: their midpoints are more than a view
+     apart at 1024 x 768, 1280 x 800 and 1440 x 900 under the header and the sticky row. */
+  .p-how-it-works .hiw-port .port__svg { max-inline-size: 34rem; }
+  .p-how-it-works .hiw-link { margin-block-start: var(--take); }
+  .p-how-it-works .hiw-link > .grid__proof { display: none; }
+  .p-how-it-works .hiw-waves img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  @media (min-width: 64rem) {
+    .p-how-it-works .hiw-link > .grid__proof { display: block; }
+    .p-how-it-works .hiw-stagger { row-gap: var(--section); }
+    .p-how-it-works .hiw-stagger > .grid__text { grid-row: 1; }
+    .p-how-it-works .hiw-stagger > .grid__proof { grid-row: 2; }
+  }
+
+  /* ---------------------------------------------------------------- The check (#check): the sedan, scope as light on
+     a subject (06 §3.5 W2). A 2:1 box without its empty top below 1024 px, 16:9 under the words from 1024 px.
+     Then, on paper, what BYKI reads: the four systems as hairline rows. */
+  .p-how-it-works .hiw-sedan img { inline-size: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 100%; }
+  @media (min-width: 64rem) {
+    .p-how-it-works .hiw-sedan img { aspect-ratio: 16 / 9; }
+  }
+
+  /* ---------------------------------------------------------------- The results (#results) */
+  .p-how-it-works .hiw-intro { max-inline-size: 46rem; }
+  /* "Where, not which part" stands apart from the three statuses, so its ring does not read as a fourth one. */
+  .p-how-it-works .hiw-codes { margin-block-start: var(--space-7); }
+  .p-how-it-works .hiw-why { max-inline-size: 46rem; margin-block-start: var(--take); }
+
+  /* The coolant ruler: the kit's ruler ticks around one real reading (02 §3; kit p25), on paper. */
+  .p-how-it-works .ruler { margin: 0; padding: clamp(1.25rem, 3vw, 2.5rem); }
+  /* The readout spans the ruler (its figure sizes to it); the status sits beside the figure, the label above both. */
+  .p-how-it-works .ruler__ro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-5); }
+  .p-how-it-works .ruler__ro .ro__label { grid-column: 1 / -1; }
+  .p-how-it-works .ruler__state { gap: var(--space-3); font-size: var(--step-sub); font-weight: 700; }
+  .p-how-it-works .ruler__state .dot { inline-size: 0.75rem; block-size: 0.75rem; }
+  .p-how-it-works .scale { position: relative; block-size: 2.125rem; margin-block-start: var(--space-6); overflow-x: clip; }
+  .p-how-it-works .scale__track { position: absolute; inset-inline: 0; inset-block-start: 0.75rem; block-size: 2px; background: var(--hair); }
+  .p-how-it-works .scale__ticks { position: absolute; inset: 0 0 auto; inline-size: 100%; block-size: 1.625rem; }
+  .p-how-it-works .scale__ticks line { stroke: var(--hair); stroke-width: 1; }
+  .p-how-it-works .scale__ticks .is-major { stroke: var(--t3); }
+  .p-how-it-works .scale__band {
+    position: absolute; inset-block-start: calc(0.75rem - 1px); inset-inline-start: 43.75%; inline-size: 43.75%;
+    block-size: 4px; border-radius: 2px; background: var(--ok);
+  }
+  /* The needle: a box from the scale's start to the reading (88 °C, 60%), the needle drawn at its end. M8 moves
+     the box from translateX(-100%) (the needle at the start) to here. ruler.test.js checks the percentages. */
+  .p-how-it-works .scale__needle { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 60%; }
+  .p-how-it-works .scale__needle::before {
+    content: ""; position: absolute; inset-inline-end: -1px; inset-block-start: 0.125rem;
+    inline-size: 2px; block-size: 1.875rem; background: var(--t1);
+  }
+  .p-how-it-works .scale__needle::after {
+    content: ""; position: absolute; inset-inline-end: -0.625rem; inset-block-start: 0.1875rem;
+    inline-size: 1.25rem; block-size: 1.25rem; border: 0.25rem solid var(--surface); border-radius: 50%;
+    background: var(--t1); background-clip: padding-box;
+  }
+  .p-how-it-works .scale__nums {
+    position: relative; block-size: 1.25rem; max-inline-size: none; margin-block-start: var(--space-2);
+    font-size: var(--step-label); line-height: 1.4; color: var(--t3); font-variant-numeric: tabular-nums;
+  }
+  .p-how-it-works .scale__nums span { position: absolute; inset-block-start: 0; transform: translateX(-50%); }
+  .p-how-it-works .scale__nums span:nth-child(1) { inset-inline-start: 0; transform: none; }
+  .p-how-it-works .scale__nums span:nth-child(2) { inset-inline-start: 25%; }
+  .p-how-it-works .scale__nums span:nth-child(3) { inset-inline-start: 50%; }
+  .p-how-it-works .scale__nums span:nth-child(4) { inset-inline-start: 75%; }
+  .p-how-it-works .scale__nums span:nth-child(5) { inset-inline-start: 100%; transform: translateX(-100%); }
+  .p-how-it-works .ruler__cap { margin-block-start: var(--space-4); max-inline-size: 40ch; color: var(--t2); }
+
+  /* ---------------------------------------------------------------- What stays on the phone (#data) and the limits */
+  /* The big words keep one line each: display size, capped by the column's width ("Immobiliser", "Badan kereta"). */
+  .p-how-it-works .notread { container-type: inline-size; }
+  .p-how-it-works .notread__words { border-block-start: var(--hairline) solid var(--hair); }
+  .p-how-it-works .notread__words li {
+    padding-block: var(--space-2) var(--space-3); border-block-end: var(--hairline) solid var(--hair);
+    font-size: min(var(--step-display), 14cqi); font-weight: 800; line-height: 1.05; letter-spacing: var(--track-display);
+    color: var(--t3); overflow-wrap: break-word;
+  }
+  .p-how-it-works .notread__text { margin-block-start: var(--space-5); }
+  .p-how-it-works .hiw-more { max-inline-size: 46rem; }
+  @media (min-width: 64rem) {
+    .p-how-it-works .hiw-limits .grid__half-b { grid-row: 1 / span 2; }
+    .p-how-it-works .hiw-limits .hiw-more { grid-column: 1 / span 6; grid-row: 2; margin-block-start: var(--space-6); }
+  }
+
+  /* ---------------------------------------------------------------- The end: the demo and About OBD2 */
+  .p-how-it-works .hiw-end .flow { max-inline-size: 46rem; }
+
+  /* ---------------------------------------------------------------- Forced colours: the ruler and the resolved
+     station are drawn with fills, which forced colours would blank, so they take system colours instead. */
+  @media (forced-colors: active) {
+    .p-how-it-works .scale,
+    .p-how-it-works .path__step--end .path__node { forced-color-adjust: none; }
+    .p-how-it-works .scale__track { background: GrayText; }
+    .p-how-it-works .scale__ticks line { stroke: GrayText; }
+    .p-how-it-works .scale__ticks .is-major { stroke: CanvasText; }
+    .p-how-it-works .scale__band { background: Highlight; }
+    .p-how-it-works .scale__needle::before { background: CanvasText; }
+    .p-how-it-works .scale__needle::after { border-color: Canvas; background: CanvasText; }
+    .p-how-it-works .path__step--end .path__node { border-color: CanvasText; background: CanvasText; }
+  }
+}

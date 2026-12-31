@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 148" width="584" height="148">
+<!-- Reversed logo (white letters, green K) on black tile, p10. Extracted from BYKI-brand-kit-v2.pdf vector paths; not redrawn. -->
+<path d="M40 91L182 91C184.762 91 187 93.238 187 96L187 103C187 105.762 184.762 108 182 108L40 108ZM0 0L154.5 0L227 58L227 116C227 133.674 212.674 148 195 148L0 148L0 54L182 54C184.762 54 187 51.762 187 49L187 45C187 42.238 184.762 40 182 40L0 40Z" fill="#FCFCFC" fill-rule="evenodd"/>
+<path d="M182.5 0L235.5 0L324 70.8L324 148L284 148L284 81.2Z" fill="#FCFCFC"/>
+<path d="M372 0L425 0L341.5 66.8L315 45.6Z" fill="#FCFCFC"/>
+<path d="M390 76L390 148L350 148L350 108Z" fill="#FCFCFC"/>
+<path d="M485 0L538 0L445.5 74L538 148L485 148L392.5 74Z" fill="#09C771"/>
+<path d="M544 0L584 0L584 148L544 148Z" fill="#FCFCFC"/>
+</svg>

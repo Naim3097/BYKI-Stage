@@ -1,0 +1,75 @@
+/* src/styles/pages/home.css · layer pages (07 §7.1). Owner: the home page builder.
+   / and /ms, "The reveal" (02 §12; key screen direction/final/home.html and the Home block of
+   home-product.css). Every rule sits in @layer pages under .p-home. Colours come only through the surface
+   roles; the shared parts (hero, takes, port, rows, readout, band, buy module, form fields) are styled in
+   components.css and base.css. */
+
+@layer pages {
+  /* One rhythm inside a take's text column: heading, words and link 24 px apart. */
+  .p-home .flow { --flow: var(--space-5); }
+
+  /* One lit object per view (02 principle 5, §7.3) while scrolling, not only at rest: the device in the hero, the
+     corner marks of #why and the lit pins of #plug-in. Twice the chapter gap (112 to 320 px, where --take gave
+     40 to 104 px) above #why, the method line and #plug-in keeps each pair out of one view on phones, and the
+     method line sits between the marks and the pins with equal space on both sides. From 600 px no bar covers
+     the foot of the view (components.md §5), so on tall views (portrait tablets) the two gaps between the marks
+     and the pins are at least a quarter of the view. From 1280 px the device and the marks can still meet for
+     a few scroll steps (polish round, item E; numbers in components.md §7). */
+  .p-home #why,
+  .p-home #why + .stage,
+  .p-home #plug-in { padding-block-start: calc(2 * var(--section)); }
+  @media (min-width: 37.5rem) {
+    .p-home #why + .stage,
+    .p-home #plug-in { padding-block-start: max(calc(2 * var(--section)), 25svh); }
+  }
+
+  /* #scan: the example check from the demo teaser (ruling C6): word and value rows, the label above and
+     the caption below (02 §9.7). */
+  .p-home .check-ex__label { margin-block-end: var(--space-3); }
+  .p-home .check-ex__rows .row__end { font-size: var(--step-body); }
+  .p-home .check-ex__cap { margin-block-start: var(--space-4); }
+
+  /* #understand: what BYKI shows for each fault code. */
+  .p-home .codes__facts { margin-block-start: var(--space-5); }
+
+  /* The ledger on paper: three text sizes at most per view (02 §6.3), so both halves share one body size. */
+  .p-home .ledger__rows { margin-block-start: var(--space-5); }
+  .p-home .ledger__rows .row__desc { font-size: var(--step-body); line-height: var(--lh-body); }
+  .p-home .ledger__h3 { margin-block: var(--space-6) var(--space-3); }
+
+  /* #fits, the quick check: three native selects, then the verdict as a dot plus a word (03b §6.3). */
+  .p-home .qc { display: grid; gap: var(--space-5); container-type: inline-size; }
+  .p-home .qc__fields { display: grid; gap: var(--space-4) var(--gutter); }
+  /* Make and year side by side; fuel takes the whole row, so its longest choice ("Petrol hybrid (not plug-in)",
+     "Hibrid petrol (bukan plug-in)") shows in full. */
+  @container (min-width: 30rem) {
+    .p-home .qc__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .p-home .qc__fields > :last-child { grid-column: 1 / -1; }
+  }
+  .p-home .qc__out { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-block: var(--hairline) solid var(--hair); }
+  .p-home .qc__out:empty { display: none; }
+  .p-home .qc__word { font-size: var(--step-sub); line-height: var(--lh-sub); }
+  .p-home .qc__text { color: var(--t1); }
+  .p-home .qc__more { color: var(--t2); }
+
+  /* Ruling C19: on phones the first view (the claim, its conditions and the primary) fits 360 x 740 in both
+     languages, the longer Malay lead included, through a shorter picture band and tighter hero spacing
+     rather than shorter words. The band keeps the render's 16:9 frame and the H1 still rises into its fade.
+     Measured on the dev server (Malay, 360 x 740): the primary ends at 729 px instead of 792 px. */
+  @media (max-width: 47.99rem) {
+    .p-home .hero__media { block-size: clamp(13rem, 62vw, 27.5rem); }
+    .p-home .hero__copy { margin-block-start: -3.75rem; padding-block-end: var(--space-6); }
+    .p-home .hero__lead { margin-block-start: var(--space-3); }
+    .p-home .hero__req { margin-block-start: var(--space-3); }
+    .p-home .hero__limit { margin-block-start: var(--space-2); }
+    .p-home .hero__actions { margin-block-start: var(--space-3); }
+  }
+  /* One lit object per view (02 principle 5, §7.3): below 1024 px the hero fills at least the first view, as it
+     does from 64rem (components.css), so the corner marks of #why (a take's padding below its top) never share
+     the first view with the device. With C19's shorter phone hero their top corners showed at 390 x 844 in
+     English, and on tablets at 768 x 1024 (polish round, item E). A hero taller than the view (the Malay hero at
+     360 x 740 and 320 x 640) is unchanged. */
+  @media (max-width: 63.99rem) {
+    .p-home .hero { min-block-size: calc(100svh - var(--hdr)); }
+  }
+}

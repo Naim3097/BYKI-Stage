@@ -1,0 +1,12 @@
+{
+  "id": "K6",
+  "kind": "atmosphere",
+  "source": "Brand Kit v2.0, p21 (also p23), row 8, designer file waves.jpg (docs/revamp/brand-kit/images/page-21-img1-2400x1350.jpg), copied unchanged",
+  "job": "The link between adapter and phone (kit p23 signal waves). Wide 16:9 from 768 px; the narrow 4:3 crop on phones (06 A4).",
+  "usedOn": ["/how-it-works Bluetooth step (06 §3.5 W1, lazy)"],
+  "alt": { "en": "", "ms": "" },
+  "widths": [1080, 1440],
+  "prep": { "crop": null, "lift": "#070707", "feather": { "top": 0, "right": 0.1, "bottom": 0.08, "left": 0.1 }, "alphaClean": 0 },
+  "narrow": { "crop": [280, 420, 1520, 1350], "widths": [600, 768] },
+  "notes": "06 §4.2: feather left and right 10% (the waves leave the frame) and the bottom 8%. Narrow: 1240 x 930 source px, 4:3, skipping the empty top third; the same lift and feathers. Render with media=\"(max-width: 767px)\" for the narrow sources (<Picture narrow>). Decorative (06 A13)."
+}

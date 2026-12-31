@@ -1,0 +1,12 @@
+{
+  "id": "K10",
+  "kind": "mascot",
+  "source": "Brand Kit v2.0, p31 (also p33), row 21, designer file 08-thinking.png (docs/revamp/brand-kit/images/page-31-img6-592x1100.png), copied unchanged",
+  "job": "Bykie \"Thinking\": \"The pause\" on the 404, on paper (06 A8; 03b §6.12).",
+  "usedOn": ["404.html and the client 404 (06 §3.15): a plain <picture> with width and height, eager"],
+  "alt": { "en": "", "ms": "" },
+  "heights": [480, 640],
+  "output": "public/img/404/bykie-thinking",
+  "prep": { "crop": null, "lift": null, "feather": null, "alphaClean": 2 },
+  "notes": "06 §4.2: static files, because 404.html loads no app script (07 T5). Writes public/img/404/bykie-thinking-480 and -640 (.avif, .webp): 258 x 480 and 344 x 640. Alpha 1 and 2 cleared to 0. Kit p33 rules as K7. Decorative (06 A13)."
+}

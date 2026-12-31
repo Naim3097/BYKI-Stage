@@ -1,0 +1,1470 @@
+{
+  "id": "obd2-check-engine-light",
+  "kind": "scene",
+  "source": "generated",
+  "page": "/obd2",
+  "slot": {
+    "page": "/obd2",
+    "anchor": "#light",
+    "slot": "one generated figure beside or above the four facts (On steadily, Flashing, At start-up, Goes off again) in \"What the check-engine light means\"; 02 §12.2 and 06 §3.8 list no slot, 01-rulings C22 places it",
+    "aspect": "3:2 at every width",
+    "cssWidth": 800,
+    "cap": "40 KB",
+    "loading": "lazy",
+    "interim": "until a real photograph of an instrument panel replaces it (shot list §2, point 9)",
+    "caption": "required (C22): a short visible caption saying it is an illustration; see \"caption\" below",
+    "prep": {
+      "crop": null,
+      "lift": "#070707",
+      "feather": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "alphaClean": 0
+    }
+  },
+  "job": "Show a driver which light the page is about: the amber engine symbol, lit, on an otherwise dark dashboard. Many drivers do not know which symbol is the check-engine light.",
+  "alt": {
+    "en": "Check-engine light on: an amber engine symbol lit on a dark instrument panel",
+    "ms": "Lampu check engine menyala: simbol enjin berwarna ambar pada panel instrumen yang gelap"
+  },
+  "altStatus": {
+    "en": "final (shot list 3.1)",
+    "ms": "[NR]: a Malay draft that a native speaker must approve before it is published (03b label). The marker is kept here, not in the alt text."
+  },
+  "caption": {
+    "rule": "01-rulings C22: every generated image that carries information has a short visible caption saying it is an illustration (EN \"Illustration\", BM \"Ilustrasi\"), plus the page's own words, for example \"Illustration: a typical position. Ports sit in different places in different cars.\" These are [new] strings (C21). A generated picture never passes as a photo of a real car.",
+    "label": {
+      "en": "Illustration",
+      "ms": "Ilustrasi"
+    },
+    "rest": "the words after the label come from the /obd2 page's own copy and are the page builder's to set as [new] strings (C21), the Malay marked [NR]; no caption text is invented here"
+  },
+  "files": {
+    "master": {
+      "file": "obd2-check-engine-light.jpg",
+      "format": "JPEG quality 92, chroma 4:4:4, baseline, sRGB, no APPn segments at all (no JFIF, ICC, EXIF or XMP); sharp 0.35.6 defaults otherwise (optimised Huffman tables, no trellis or deringing)",
+      "bytes": 1396247,
+      "sha256": "feceaf2b5b19d32e77d47495f73aabbf1843674269ee49050e17123b4e055519",
+      "width": 7500,
+      "height": 5000,
+      "note": "Crop, lamp-hue compression, hue neutralisation, highlight roll-off, lift, shape fills and edge feathers are already applied (postProcessing, prepApplied). Staged in docs/revamp/build/generated/obd2-check-engine-light/ on 29 December 2026, after the independent review of salvage round 2 approved it."
+    },
+    "preview": {
+      "file": "obd2-check-engine-light-1080.avif",
+      "format": "AVIF quality 55, effort 4 (07 §9.1 settings), 8-bit sRGB, no EXIF or XMP; made as tools/images.mjs would make it: the JPEG master decoded, max(c, 7), lanczos3 resize to 1080 x 720, one AVIF encode (byte-identical to reviewer 1's encode.mjs \"lifted\" 1080 output)",
+      "bytes": 6306,
+      "sha256": "35259ba992c6c30871f48aef271978aa9b20534db9a2c89e1b53f11cf8699e6e",
+      "width": 1080,
+      "height": 720,
+      "decodedEdges2pc": {
+        "strip": "2% of the short side (14 px) on all four sides, the accept-check.mjs definition",
+        "top": "8.1,8.1,8.1 p99 15",
+        "right": "7.1,7.1,7.1 p99 10",
+        "bottom": "8.2,8.2,8.2 p99 14",
+        "left": "7.3,7.3,7.3 p99 11"
+      },
+      "decodedEdges2pcOfEachSide": {
+        "strip": "2% of each side: 14 px at top and bottom, 22 px at left and right (reviewer 1's edges.mjs)",
+        "top": "8.1 p99 15 max 16",
+        "right": "7.3 p99 14 max 27",
+        "bottom": "8.2 p99 14 max 24",
+        "left": "7.7 p99 16 max 24"
+      }
+    },
+    "contactSheet": {
+      "file": "<scratch>/work/imagery/salvage/round-2/obd2-check-engine-light-contact.jpg (session scratchpad, not staged)",
+      "format": "JPEG quality 88, 1600 x 1052: the chosen raw r1-1 with the crop box dashed, the processed master, kit rows 9 (page-23-img1-2400x1350) and 37 (page-40-img1-2000x1126); review material, not for the site (<scratch>/work/imagery/salvage/round-2/scripts/contact.mjs)",
+      "bytes": 123688,
+      "sha256": "01ecd6463146082d69b0710703c7ec5815e21b28c264c905ef9b2d9a82dc7496",
+      "width": 1600,
+      "height": 1052
+    }
+  },
+  "widths": [
+    480,
+    768,
+    1080,
+    1440
+  ],
+  "quality": {
+    "avif": 55,
+    "webp": 85
+  },
+  "qualityNote": "AVIF stays at the default 55. WebP is raised from the default 75 to 85 for this image through the sidecar override that tools/images.mjs reads (line 268: quality = { ...QUALITY, ...side.quality }; contracts.md §12.7). At q75 the WebP fallback fails C22's other-hues limit at 480 px (2.153%) and 768 px (0.654%): WebP's 4:2:0 chroma turns the dim glow pixels beside the strokes red (hue 0 to 15). At q85 every pipeline width passes (480 0.364%, 768 0.141%, 1080 0.000%, 1440 0.040%) and the largest WebP is 16,058 B; q80 still fails at 480 (0.815%); smartSubsample makes every width worse (480 px 2.514% at q75). This departs from the 06 §3.0 default of WebP q75: if the reviewer prefers the default, set webp to 75; the AVIF files are unaffected and the WebP fallback only serves browsers without AVIF.",
+  "narrowNote": "no art-directed narrow crop: the full 3:2 frame serves every width (see crops). The key \"narrow\" is left out rather than null because tools/images.mjs validateSidecar rejects null (\"narrow is a file name or an object\").",
+  "prep": {
+    "crop": null,
+    "lift": "#070707",
+    "feather": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "alphaClean": 0
+  },
+  "prepNote": "for tools/images.mjs: the lift is repeated (no change on this master except where JPEG undershoot fell below 7) and the feathers are 0 because they are already in the master (prepApplied); applying them again would darken the edges twice",
+  "prepApplied": {
+    "lift": "lighten blend with a #070707 plate: each channel = max(channel, 7) (06 A2), step c1, after the hue and tone steps (which read each pixel's colour at the lift) and before the fills and feathers",
+    "feather": {
+      "top": "0 to 6% of the height (300 px)",
+      "right": "0 to 4.67% of the width (350 px)",
+      "bottom": "0 to 4% of the height (200 px)",
+      "left": "0 to 6% of the width (450 px)"
+    },
+    "featherShares": {
+      "top": 0.06,
+      "right": 0.0467,
+      "bottom": 0.04,
+      "left": 0.06
+    },
+    "curve": "per side s = smoothstep(t) = t^2 (3 - 2t), t = min(1, (d + 0.5) / D), d = pixel index counted from that edge (0 at the edge pixel), D = the side's feather in px; the four side weights multiply, f = s_top x s_right x s_bottom x s_left; out = 7 + (c - 7) x f per channel, after the fills, before the single rounding",
+    "why": "light meets the edges of the 3:2 crop: the hood rim across the top, the gauge rings at both sides and the lower lip along the bottom. The left feather was widened from 300 to 450 px because round 1's left 2% strip read p99 28, max 76 (reviewer issue 5 asked for about 400 px); the right from 300 to 350 px; top 300 and bottom 200 kept. All within the kit precedents (8 to 12% of a side, 06 A2).",
+    "grain": "none. No banding at 200% on the decoded 1080 px AVIF q55 (glow falloff, gauge rings, hood spill, lip spill). A test with sigma 2% monochrome Gaussian grain (seed 20261229) made the master about 9.7 MB instead of about 1.4 MB and showed AVIF block patches under a x4 boost, so it was not used.",
+    "tool": "sharp 0.35.6 (libvips 8.18.8) under Node v24.19.0, salvage script <scratch>/work/imagery/salvage/round-2/scripts/process2.mjs; no other retouching"
+  },
+  "postProcessing": {
+    "summary": "an edit of one generated candidate (r1-1), no new generation: crop; pull the lamp's red-orange falloff into the amber band; neutralise every other hue; roll off neutral highlights outside the lamp; lift; fill the unlit arrows, a faint arc and dust marks to the panel; feathers. 0 credits, no Higgsfield call.",
+    "order": [
+      "a. crop to 3:2 (box in raw px)",
+      "b1. lampHue: raw hues from -40 to 35 degrees (320-360 and 0-35) compressed into 32.5-35 degrees with their own HSV saturation and value; the lamp core (35 degrees and up) untouched",
+      "b2. neutralise: saturation to zero outside 15 to 50 degrees with 3 degree smoothstep ramps inside the band edges, HSL lightness kept; colour kept only in the lamp's column (colourZone)",
+      "b3. rolloff: neutral highlights outside the lamp rolled off above a brightest channel of 36 toward a ceiling of 84, hue and saturation kept",
+      "b4. dimFloor: off",
+      "c1. 06 A2 lift: max(c, 7)",
+      "c2. fills: 2 ellipses (the unlit turn arrows), 1 polyline (a faint arc), 19 spots and 1 clone (dust and hair-like marks), each laid back to the panel around it",
+      "c3. smoothstep edge feathers",
+      "d. grain: not applied (no banding)",
+      "rounding to 8 bits once, at the end"
+    ],
+    "hueTest": "every hue test reads the pixel's colour at the lift, max(c, 7) per channel: round 1 found that the lift alone raises the blue channel of dark orange pixels and turns them below 15 degrees. The arithmetic of b1 to b3 runs on those lifted values; c1 then makes the lift final.",
+    "input": {
+      "file": "<scratch>/work/imagery/raw/obd2-check-engine-light/retry-r1/obd2-check-engine-light-r1-1.png (session scratchpad, not in the repo)",
+      "bytes": 54750904,
+      "sha256": "ee9e7dc8e6779bbede471ff222ab5f7695b2b994112241ac758e7b52e170dfd0",
+      "width": 9984,
+      "height": 6656
+    },
+    "crop": {
+      "box": {
+        "left": 1246,
+        "top": 812,
+        "width": 7500,
+        "height": 5000
+      },
+      "frame": "raw 9984 x 6656 px; box in raw pixels; output 7500 x 5000 (3:2, at least 4000 px wide); master = raw - (1246, 812)",
+      "symbolBoxRaw": {
+        "x0": 4311,
+        "y0": 2857,
+        "x1": 5680,
+        "y1": 3767
+      },
+      "symbolBoxMaster": {
+        "x0": 3065,
+        "y0": 2045,
+        "x1": 4434,
+        "y1": 2955
+      },
+      "symbolShareOfWidth": "18.27% (1,370 of 7,500 px; the asked range is 16.7 to 20%); 13.72% of the raw width",
+      "centring": "centred on the symbol: its centre sits at 50.0%, 50.0% of the frame",
+      "outsideTheFrame": "the outer hood, the bright orange spill on the lower dash below the lip, the far halves of both gauges, the raw edges",
+      "stillInFrame": "the two unlit turn arrows above the gauges and a faint arc at the upper-right corner of the display recess. They cannot be cropped out with the symbol centred at 1/6 to 1/5 of the width (cutting the top at raw y 2440 or more would leave the symbol 20% from the top at 21.7% of the width), so they are filled to the panel (c2) and measured (checks.round1Issues)."
+    },
+    "lampHue": {
+      "params": {
+        "pivot": 35,
+        "floor": 32.5,
+        "redLimit": -40,
+        "redRamp": 15
+      },
+      "hue": "HSV hue h in degrees from the 8-bit sRGB values after max(c, 7), written u = h - 360 for h > 180 (reds just under 360 become negative)",
+      "formula": "for redLimit <= u < pivot: u' = pivot - (pivot - floor) x tanh((pivot - u) / (pivot - floor)), i.e. 35 - 2.5 tanh((35 - u) / 2.5); the pixel is rebuilt from (u', S, V) with its own HSV saturation S and value V (brightest channel), so u' lies in (32.5, 35)",
+      "magentaFade": "for -40 <= u < -25 the result is also desaturated toward its HSL lightness: out = L + w (c - L), w = smoothstep((u + 40) / 15)",
+      "untouched": "u >= 35 (the lamp core and the yellower glow, and also yellow-green to cyan up to 180 degrees, which b2 neutralises) and u < -40 (180 to 320 degrees: cyan, blue, purple and magenta, also left to b2); skipped where the colourZone weight is 0, since b2 greys those pixels to the same lightness anyway",
+      "why": "reviewer 1 traced round 1's other-hue failure to the 17 to 22 degree fringe that JPEG and AVIF ringing pushed under 15 degrees; greying that fringe (the literal step) caused the grey contour, the blotches and the specks of issues 2a to 2c. Pulling the falloff to 32.5-35 degrees keeps it amber and at least 17.5 degrees inside the band, out of reach of codec ringing.",
+      "pixels": "3,255,981 px changed (8.68% of the frame), 12,229 of them in the magenta fade",
+      "amberCore": "not shifted: every bright stroke pixel (V > 153, raw S > 0.5) with raw hue 35 degrees or more, 94.18% of them, is bit-identical to the lifted raw; the brightest 0.2% of warm pixels read 37.90 degrees in the raw crop and 37.90 after the edit"
+    },
+    "neutralise": {
+      "rule": "01-rulings C22: \"In that image the amber lamp is the only colour: its own glow may span hues 15° to 50°, any green graze is neutralised, and no other lamp or indicator can be seen.\"",
+      "band": [
+        15,
+        50
+      ],
+      "hue": "HSV hue of the b1 result (same formula as accept-check.mjs)",
+      "operation": "out = L + w x (c - L) per channel with L = (max + min) / 2 (HSL lightness): saturation is scaled by w, hue and lightness are kept; w = 0 gives R = G = B = L",
+      "weight": "w = band(h) x zone(x). band: 0 below 15 and above 50 degrees; smoothstep from 0 at 15 to 1 at 18 and from 1 at 47 to 0 at 50; 1 from 18 to 47. Pure greys (max = min) are left as they are.",
+      "ramp": {
+        "degrees": [
+          3,
+          3
+        ],
+        "placement": "inside the band edges (15-18 and 47-50)"
+      },
+      "colourZone": {
+        "x0": 4046,
+        "x1": 5946,
+        "falloff": 120,
+        "unit": "raw px (master x 2800 to 4700, the symbol spans 3065 to 4434)",
+        "weight": "1 for raw x in [4046, 5946], 1 - smoothstep(distance / 120) outside, 0 beyond 120 px",
+        "why": "colour survives only in the column that holds the lamp, its glow and its spill on the hood and the lower lip; the lamp's reflections on the chrome rings (5.5% of round 1's off-band pixels, on the bezels' inner edges) become neutral like the rest of the cluster (C22: the amber lamp is the only colour)"
+      },
+      "pixels": "16,967,090 px (45.25% of the frame) set to grey (w = 0): near-black panel noise, the teal graze and the ring reflections; 192,813 px partly desaturated on the ramps",
+      "graze": "the teal graze (170.6 degrees in the imagery review) on the hood lip above the left gauge is neutral grey; no green remains (C22)"
+    },
+    "rolloff": {
+      "knee": 36,
+      "ceiling": 84,
+      "lampBox": [
+        4311,
+        2857,
+        5680,
+        3767
+      ],
+      "margin": 150,
+      "falloff": 250,
+      "units": "knee and ceiling in 8-bit levels of the brightest channel; lampBox, margin and falloff in raw px (lampBox = the symbol box)",
+      "formula": "V = max(R, G, B); above the knee V' = knee + (ceiling - knee) x (1 - exp(-(V - knee) / (ceiling - knee))): slope 1 at the knee, never above the ceiling; RGB scaled by s = 1 + z x (V'/V - 1), so hue and HSV saturation are kept",
+      "strength": "z = 1 - lampMask; lampMask = 1 inside the lamp box grown by 150 px and 1 - smoothstep(d / 250) beyond it, d = distance to the grown box (rounded corners)",
+      "why": "reviewer issue 3: the chrome ring glints were brighter by luma than the symbol (239 against 192.9) and the chrome went against the prompt's dull dark-grey bezels. The brightest pixel outside the symbol now has luma 90.6 (master), against the symbol's 193.1.",
+      "pixels": "1,462,485 px"
+    },
+    "dimFloor": null,
+    "lift": "#070707 lighten blend (c = max(c, 7)), step c1",
+    "fills": {
+      "formula": "out = c (1 - m) + T m per channel, in list order, after the lift; with T = 7 everywhere this is 7 + (c - 7) x product(1 - m)",
+      "ellipse": "q = sqrt(((x - cx) / rx)^2 + ((y - cy) / ry)^2); m = 1 for q <= 1, else 1 - smoothstep((q - 1) x ((rx + ry) / 2) / falloff); T = 7,7,7 (the plate)",
+      "polyline": "d = distance to the polyline; m = 1 for d <= r, else 1 - smoothstep((d - r) / falloff); T = 7,7,7",
+      "spot": "m as polyline with one point; T = per-channel median (the value at index floor(n / 2) of the sorted, unrounded values) of the a..c1 result over the ring r + falloff + 2 < d <= r + falloff + 8 (the panel right around the mark); the targets are listed with each fill, as computed",
+      "clone": "m as spot; T = the a..c1 result at (x + dx, y + dy), clamped to the frame: a clean patch of the same surface replaces the mark with its own texture (a flat spot showed as a smooth disc on the textured gauge face under a x6 boost)",
+      "coordinates": "raw px; \"master\" gives the centre in master px",
+      "pixels": "351,603 px touched",
+      "why": "reviewer issue 4 (fill the left arrow to the panel level, uniform 7) and the same for the right arrow and the faint arc; the spots and the clone remove dust specks and two hair-like marks so that no dot can read as a sparkle",
+      "list": [
+        {
+          "order": 1,
+          "type": "ellipse",
+          "name": "left turn arrow",
+          "cx": 3323,
+          "cy": 2276,
+          "rx": 160,
+          "ry": 168,
+          "falloff": 60,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            2077,
+            1464
+          ]
+        },
+        {
+          "order": 2,
+          "type": "ellipse",
+          "name": "right turn arrow",
+          "cx": 6651,
+          "cy": 2286,
+          "rx": 160,
+          "ry": 158,
+          "falloff": 60,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            5405,
+            1474
+          ]
+        },
+        {
+          "order": 3,
+          "type": "polyline",
+          "name": "faint arc at the upper-right corner of the display recess",
+          "points": [
+            [
+              6926,
+              2027
+            ],
+            [
+              6962,
+              2062
+            ],
+            [
+              6988,
+              2082
+            ],
+            [
+              7011,
+              2102
+            ],
+            [
+              7031,
+              2122
+            ],
+            [
+              7052,
+              2142
+            ],
+            [
+              7071,
+              2162
+            ],
+            [
+              7090,
+              2182
+            ],
+            [
+              7106,
+              2202
+            ],
+            [
+              7123,
+              2222
+            ],
+            [
+              7136,
+              2242
+            ],
+            [
+              7143,
+              2262
+            ],
+            [
+              7145,
+              2282
+            ],
+            [
+              7143,
+              2304
+            ]
+          ],
+          "r": 22,
+          "falloff": 16,
+          "target": [
+            7,
+            7,
+            7
+          ]
+        },
+        {
+          "order": 4,
+          "type": "spot",
+          "name": "speck 1",
+          "cx": 1807.5,
+          "cy": 4986.5,
+          "r": 7,
+          "falloff": 4,
+          "target": [
+            11.5,
+            11.5,
+            11.5
+          ],
+          "master": [
+            561.5,
+            4174.5
+          ]
+        },
+        {
+          "order": 5,
+          "type": "spot",
+          "name": "speck 2",
+          "cx": 6069,
+          "cy": 4792,
+          "r": 8,
+          "falloff": 4,
+          "target": [
+            8,
+            8,
+            8
+          ],
+          "master": [
+            4823,
+            3980
+          ]
+        },
+        {
+          "order": 6,
+          "type": "spot",
+          "name": "speck 3",
+          "cx": 4472.5,
+          "cy": 4727,
+          "r": 6,
+          "falloff": 4,
+          "target": [
+            12,
+            12,
+            12
+          ],
+          "master": [
+            3226.5,
+            3915
+          ]
+        },
+        {
+          "order": 7,
+          "type": "spot",
+          "name": "speck 4",
+          "cx": 8029.5,
+          "cy": 5577,
+          "r": 9,
+          "falloff": 4,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            6783.5,
+            4765
+          ]
+        },
+        {
+          "order": 8,
+          "type": "spot",
+          "name": "speck 5",
+          "cx": 1626.5,
+          "cy": 4948,
+          "r": 6,
+          "falloff": 4,
+          "target": [
+            11,
+            11,
+            11
+          ],
+          "master": [
+            380.5,
+            4136
+          ]
+        },
+        {
+          "order": 9,
+          "type": "spot",
+          "name": "speck 6",
+          "cx": 5948,
+          "cy": 4805,
+          "r": 5,
+          "falloff": 4,
+          "target": [
+            9,
+            9,
+            9
+          ],
+          "master": [
+            4702,
+            3993
+          ]
+        },
+        {
+          "order": 10,
+          "type": "spot",
+          "name": "speck 7",
+          "cx": 6586.5,
+          "cy": 5022.5,
+          "r": 6,
+          "falloff": 4,
+          "target": [
+            9,
+            9,
+            9
+          ],
+          "master": [
+            5340.5,
+            4210.5
+          ]
+        },
+        {
+          "order": 11,
+          "type": "spot",
+          "name": "speck 8",
+          "cx": 2169,
+          "cy": 4837,
+          "r": 5,
+          "falloff": 4,
+          "target": [
+            13,
+            13,
+            13
+          ],
+          "master": [
+            923,
+            4025
+          ]
+        },
+        {
+          "order": 12,
+          "type": "spot",
+          "name": "speck 9",
+          "cx": 5708,
+          "cy": 5273.5,
+          "r": 6,
+          "falloff": 4,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            4462,
+            4461.5
+          ]
+        },
+        {
+          "order": 13,
+          "type": "spot",
+          "name": "speck 10",
+          "cx": 7444,
+          "cy": 4928,
+          "r": 5,
+          "falloff": 4,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            6198,
+            4116
+          ]
+        },
+        {
+          "order": 14,
+          "type": "spot",
+          "name": "speck 11",
+          "cx": 5935.5,
+          "cy": 4864.5,
+          "r": 5,
+          "falloff": 4,
+          "target": [
+            8.5,
+            8.5,
+            8.5
+          ],
+          "master": [
+            4689.5,
+            4052.5
+          ]
+        },
+        {
+          "order": 15,
+          "type": "spot",
+          "name": "speck 12",
+          "cx": 4070.5,
+          "cy": 5463,
+          "r": 7,
+          "falloff": 4,
+          "target": [
+            7.5,
+            7.5,
+            7.5
+          ],
+          "master": [
+            2824.5,
+            4651
+          ]
+        },
+        {
+          "order": 16,
+          "type": "spot",
+          "name": "speck 13",
+          "cx": 5422.5,
+          "cy": 5292,
+          "r": 9,
+          "falloff": 4,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            4176.5,
+            4480
+          ]
+        },
+        {
+          "order": 17,
+          "type": "spot",
+          "name": "hair-like mark 14",
+          "cx": 6291,
+          "cy": 5333,
+          "r": 18,
+          "falloff": 5,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            5045,
+            4521
+          ]
+        },
+        {
+          "order": 18,
+          "type": "clone",
+          "name": "hair-like mark 15 (left gauge face): cloned from the clean face 80 px above",
+          "cx": 2407,
+          "cy": 4953,
+          "r": 28,
+          "falloff": 6,
+          "dx": 0,
+          "dy": -80,
+          "target": "the a..c1 result at (x + 0, y - 80): the clean gauge face 80 px above",
+          "master": [
+            1161,
+            4141
+          ]
+        },
+        {
+          "order": 19,
+          "type": "spot",
+          "name": "speck 16",
+          "cx": 1790.6,
+          "cy": 5013.6,
+          "r": 6,
+          "falloff": 4,
+          "target": [
+            11.5,
+            11.5,
+            11.5
+          ],
+          "master": [
+            544.6,
+            4201.6
+          ]
+        },
+        {
+          "order": 20,
+          "type": "spot",
+          "name": "speck 17",
+          "cx": 5921.5,
+          "cy": 4869.6,
+          "r": 4,
+          "falloff": 4,
+          "target": [
+            8.5,
+            8.5,
+            8.5
+          ],
+          "master": [
+            4675.5,
+            4057.6
+          ]
+        },
+        {
+          "order": 21,
+          "type": "spot",
+          "name": "speck 18",
+          "cx": 6056.1,
+          "cy": 4859.2,
+          "r": 5,
+          "falloff": 4,
+          "target": [
+            8,
+            8,
+            8
+          ],
+          "master": [
+            4810.1,
+            4047.2
+          ]
+        },
+        {
+          "order": 22,
+          "type": "spot",
+          "name": "speck 19",
+          "cx": 8402.2,
+          "cy": 5545.2,
+          "r": 6,
+          "falloff": 4,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            7156.2,
+            4733.2
+          ]
+        },
+        {
+          "order": 23,
+          "type": "spot",
+          "name": "speck 20",
+          "cx": 4035,
+          "cy": 5315.5,
+          "r": 6,
+          "falloff": 4,
+          "target": [
+            7,
+            7,
+            7
+          ],
+          "master": [
+            2789,
+            4503.5
+          ]
+        }
+      ]
+    },
+    "feathers": {
+      "top": 300,
+      "right": 350,
+      "bottom": 200,
+      "left": 450,
+      "unit": "px in the 7500 x 5000 master",
+      "curve": "see prepApplied.curve"
+    },
+    "grain": null,
+    "grainNote": "step d not triggered: no banding at 200% on the decoded AVIF q55 at 1080 px (see prepApplied.grain for the rejected test)",
+    "encode": {
+      "master": "sharp(raw RGB).jpeg({ quality: 92, chromaSubsampling: '4:4:4' }) (bundled mozjpeg build 0826579 in its libjpeg-turbo-compatible defaults)",
+      "preview": "sharp(JPEG master).raw(), each channel max(c, 7), sharp(...).resize({ width: 1080, kernel: 'lanczos3' }).avif({ quality: 55, effort: 4 }) (aom 3.15.3, libheif 1.23.7)",
+      "losslessCopy": {
+        "file": "<scratch>/work/imagery/salvage/round-2/work/final/obd2-check-engine-light.png (session scratchpad, not delivered)",
+        "bytes": 11309691,
+        "sha256": "620da5384fcd75708d7675054b918d5809af915c15c56bde8372e518d4125f97",
+        "note": "the same 8-bit pixels before JPEG encoding, used for the lossless measurements"
+      }
+    },
+    "script": {
+      "file": "<scratch>/work/imagery/salvage/round-2/scripts/process2.mjs",
+      "sha256": "583e50b41bdb46b6dfef199589c83039097b5ff9d5b6f2fc2ad086480fa3a5eb",
+      "usage": "node process2.mjs <raw r1-1 png> <params json> <out dir>",
+      "outputs": "<name>.png (lossless), <name>.jpg (master), <name>-1080.avif (preview), <name>.params.json (the params plus the raw's sha256 and the computed spot targets)"
+    },
+    "paramsFile": {
+      "file": "<scratch>/work/imagery/salvage/round-2/work/final/obd2-check-engine-light.json (the params input, not this sidecar)",
+      "bytes": 3797,
+      "sha256": "d6623fab01a24929cc9903c462b10275ce16af9b9b97340719059565dc035bb6"
+    },
+    "params": {
+      "name": "obd2-check-engine-light",
+      "crop": {
+        "left": 1246,
+        "top": 812,
+        "width": 7500,
+        "height": 5000
+      },
+      "lampHue": {
+        "pivot": 35,
+        "floor": 32.5,
+        "redLimit": -40,
+        "redRamp": 15
+      },
+      "band": [
+        15,
+        50
+      ],
+      "ramp": [
+        3,
+        3
+      ],
+      "colourZone": {
+        "x0": 4046,
+        "x1": 5946,
+        "falloff": 120
+      },
+      "rolloff": {
+        "knee": 36,
+        "ceiling": 84,
+        "lampBox": [
+          4311,
+          2857,
+          5680,
+          3767
+        ],
+        "margin": 150,
+        "falloff": 250
+      },
+      "dimFloor": null,
+      "lift": 7,
+      "fills": [
+        {
+          "type": "ellipse",
+          "name": "left turn arrow",
+          "cx": 3323,
+          "cy": 2276,
+          "rx": 160,
+          "ry": 168,
+          "falloff": 60
+        },
+        {
+          "type": "ellipse",
+          "name": "right turn arrow",
+          "cx": 6651,
+          "cy": 2286,
+          "rx": 160,
+          "ry": 158,
+          "falloff": 60
+        },
+        {
+          "type": "polyline",
+          "name": "faint arc at the upper-right corner of the display recess",
+          "points": [
+            [
+              6926,
+              2027
+            ],
+            [
+              6962,
+              2062
+            ],
+            [
+              6988,
+              2082
+            ],
+            [
+              7011,
+              2102
+            ],
+            [
+              7031,
+              2122
+            ],
+            [
+              7052,
+              2142
+            ],
+            [
+              7071,
+              2162
+            ],
+            [
+              7090,
+              2182
+            ],
+            [
+              7106,
+              2202
+            ],
+            [
+              7123,
+              2222
+            ],
+            [
+              7136,
+              2242
+            ],
+            [
+              7143,
+              2262
+            ],
+            [
+              7145,
+              2282
+            ],
+            [
+              7143,
+              2304
+            ]
+          ],
+          "r": 22,
+          "falloff": 16
+        },
+        {
+          "type": "spot",
+          "name": "speck 1",
+          "cx": 1807.5,
+          "cy": 4986.5,
+          "r": 7,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 2",
+          "cx": 6069,
+          "cy": 4792,
+          "r": 8,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 3",
+          "cx": 4472.5,
+          "cy": 4727,
+          "r": 6,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 4",
+          "cx": 8029.5,
+          "cy": 5577,
+          "r": 9,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 5",
+          "cx": 1626.5,
+          "cy": 4948,
+          "r": 6,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 6",
+          "cx": 5948,
+          "cy": 4805,
+          "r": 5,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 7",
+          "cx": 6586.5,
+          "cy": 5022.5,
+          "r": 6,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 8",
+          "cx": 2169,
+          "cy": 4837,
+          "r": 5,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 9",
+          "cx": 5708,
+          "cy": 5273.5,
+          "r": 6,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 10",
+          "cx": 7444,
+          "cy": 4928,
+          "r": 5,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 11",
+          "cx": 5935.5,
+          "cy": 4864.5,
+          "r": 5,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 12",
+          "cx": 4070.5,
+          "cy": 5463,
+          "r": 7,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 13",
+          "cx": 5422.5,
+          "cy": 5292,
+          "r": 9,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "hair-like mark 14",
+          "cx": 6291,
+          "cy": 5333,
+          "r": 18,
+          "falloff": 5
+        },
+        {
+          "type": "clone",
+          "name": "hair-like mark 15 (left gauge face): cloned from the clean face 80 px above",
+          "cx": 2407,
+          "cy": 4953,
+          "r": 28,
+          "falloff": 6,
+          "dx": 0,
+          "dy": -80
+        },
+        {
+          "type": "spot",
+          "name": "speck 16",
+          "cx": 1790.6,
+          "cy": 5013.6,
+          "r": 6,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 17",
+          "cx": 5921.5,
+          "cy": 4869.6,
+          "r": 4,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 18",
+          "cx": 6056.1,
+          "cy": 4859.2,
+          "r": 5,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 19",
+          "cx": 8402.2,
+          "cy": 5545.2,
+          "r": 6,
+          "falloff": 4
+        },
+        {
+          "type": "spot",
+          "name": "speck 20",
+          "cx": 4035,
+          "cy": 5315.5,
+          "r": 6,
+          "falloff": 4
+        }
+      ],
+      "feather": {
+        "top": 300,
+        "right": 350,
+        "bottom": 200,
+        "left": 450
+      },
+      "grain": null
+    },
+    "computedSpotTargets": [
+      {
+        "name": "speck 1",
+        "cx": 1807.5,
+        "cy": 4986.5,
+        "target": [
+          11.5,
+          11.5,
+          11.5
+        ]
+      },
+      {
+        "name": "speck 2",
+        "cx": 6069,
+        "cy": 4792,
+        "target": [
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "speck 3",
+        "cx": 4472.5,
+        "cy": 4727,
+        "target": [
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "name": "speck 4",
+        "cx": 8029.5,
+        "cy": 5577,
+        "target": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "speck 5",
+        "cx": 1626.5,
+        "cy": 4948,
+        "target": [
+          11,
+          11,
+          11
+        ]
+      },
+      {
+        "name": "speck 6",
+        "cx": 5948,
+        "cy": 4805,
+        "target": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "name": "speck 7",
+        "cx": 6586.5,
+        "cy": 5022.5,
+        "target": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "name": "speck 8",
+        "cx": 2169,
+        "cy": 4837,
+        "target": [
+          13,
+          13,
+          13
+        ]
+      },
+      {
+        "name": "speck 9",
+        "cx": 5708,
+        "cy": 5273.5,
+        "target": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "speck 10",
+        "cx": 7444,
+        "cy": 4928,
+        "target": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "speck 11",
+        "cx": 5935.5,
+        "cy": 4864.5,
+        "target": [
+          8.5,
+          8.5,
+          8.5
+        ]
+      },
+      {
+        "name": "speck 12",
+        "cx": 4070.5,
+        "cy": 5463,
+        "target": [
+          7.5,
+          7.5,
+          7.5
+        ]
+      },
+      {
+        "name": "speck 13",
+        "cx": 5422.5,
+        "cy": 5292,
+        "target": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "hair-like mark 14",
+        "cx": 6291,
+        "cy": 5333,
+        "target": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "speck 16",
+        "cx": 1790.6,
+        "cy": 5013.6,
+        "target": [
+          11.5,
+          11.5,
+          11.5
+        ]
+      },
+      {
+        "name": "speck 17",
+        "cx": 5921.5,
+        "cy": 4869.6,
+        "target": [
+          8.5,
+          8.5,
+          8.5
+        ]
+      },
+      {
+        "name": "speck 18",
+        "cx": 6056.1,
+        "cy": 4859.2,
+        "target": [
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "speck 19",
+        "cx": 8402.2,
+        "cy": 5545.2,
+        "target": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "speck 20",
+        "cx": 4035,
+        "cy": 5315.5,
+        "target": [
+          7,
+          7,
+          7
+        ]
+      }
+    ],
+    "repeatability": "run twice from the raw with these params (<scratch>/work/imagery/salvage/round-2/work/final and <scratch>/work/imagery/salvage/round-2/work/final-repeat): the JPEG, the AVIF, the lossless PNG and the params echo came out byte-identical (same sha256) with sharp 0.35.6 / libvips 8.18.8 on Node v24.19.0 (Windows 11)"
+  },
+  "crops": {
+    "objectPosition": "50% 50%: the symbol centre sits at x 50.0%, y 50.0% of the 3:2 frame, so any centred crop keeps it",
+    "basis": "viewport ranges in CSS px. Column = viewport minus two page margins from src/styles/tokens.css (--margin: clamp(1.25rem, 5vw, 6rem), so 20 px up to a 400 px viewport, then 5vw); the image is capped at 800 CSS px (cssWidth), which the column reaches at an 889 px viewport; the symbol is 18.27% of the image width. The page layout (figure above or beside the facts) is the page builder's; both are given from 1024 px.",
+    "obd2": {
+      "320-359": "Full 3:2 frame at the column width (280 to 319 px); symbol about 51 to 58 px wide: cap, block, stepped right side and left bar still read (checked on the decoded 480 px AVIF, where it is 88 px). Do not crop tighter: that cuts deeper into both gauges, and new edges would need their own feathers.",
+      "360-414": "Same frame; columns of 320 to 373 px; symbol about 58 to 68 px wide.",
+      "415-767": "Same frame; columns of 374 to 690 px; symbol about 68 to 126 px wide.",
+      "768-1023": "Full frame at the column width up to the 800 px cap (columns of 691 to 921 px): symbol about 126 to 146 px wide.",
+      "1024-1279": "Above the facts: capped at 800 px, symbol about 146 px wide. Beside the facts in about half of the 922 to 1,151 px column: symbol about 84 to 105 px wide.",
+      "1280-1440": "Above the facts: capped at 800 px, symbol about 146 px wide. Beside the facts in about half of the 1,152 to 1,296 px column: about 105 to 118 px. On 2x screens the 1440 px AVIF (8,612 B) stays far under the 40 KB cap."
+    }
+  },
+  "measuredBytes": {
+    "settings": "AVIF quality 55 effort 4; WebP quality 85 effort 6 (this sidecar's quality); each resized with lanczos3 from the master after the #070707 lift, as tools/images.mjs does; 800 px (the cssWidth) is measured too, though the pipeline does not make it",
+    "3:2": {
+      "480": [
+        2812,
+        4336
+      ],
+      "768": [
+        4585,
+        7516
+      ],
+      "800": [
+        4666,
+        7766
+      ],
+      "1080": [
+        6306,
+        11102
+      ],
+      "1440": [
+        8612,
+        16058
+      ]
+    },
+    "webpQ75ForComparison": {
+      "480": 2992,
+      "768": 5272,
+      "800": 5486,
+      "1080": 7878,
+      "1440": 11450
+    },
+    "note": "pairs are [AVIF bytes, WebP q85 bytes]. Limit: 40 KB at 1080 px; target 20 KB (shot list 3.1, item 8)."
+  },
+  "checks": {
+    "reviewer": "self-check by the salvage step (round 2), 2026-12-29; not the independent review",
+    "verdict": "PASS on every measured item of shot list 3.1 (items 4 and 5 replaced by C22's colour rule) for the master, the 1080 px preview and every AVIF width, by this step's own measurements; the WebP fallback passes at q85 (this sidecar's quality) and would fail other hues at 480 and 768 px at the default q75. For the reviewer to judge: the WebP override; the edits beyond the literal steps (editsBeyondTheLiteralSteps); the hood-rim texture and about a dozen dust dots of 1 to 4 px at +6 to +10 levels, visible only under a boost.",
+    "round1Issues": {
+      "1 otherHues": "fixed. Master JPEG at S > 0.15, V > 0.12: 1 px of 936,762 (0.0001%; round 1 1.613%). AVIF after the lift (the page path): 480 px 0.185%, 768 0.020%, 800 0.046%, 1080 0.021%, 1440 0.009% (round 1: 480 9.53%, 800 5.30%, 1080 3.51%, 1440 2.67%). The cause is removed, not masked: b1 moves the 17 to 22 degree fringe to 32.5-35 degrees instead of greying it.",
+      "2a greyContour": "fixed: of 27,548 contour pixels within 3 px of the strokes, 0 are grey while saturated in the raw and 0 have S <= 0.15 (round 1: 226 or 0.82%, and 4,351 or 15.8%), on the lossless result and on the JPEG (<scratch>/work/imagery/salvage/round-2/scripts/seam-check.mjs)",
+      "2b lipSpill": "fixed: the lower-lip spill (master x 2850 to 4250, y 4550 to 4730) is one smooth amber gradient fading into the neutral panel; no orange or grey blotches at 100% (x3 boost) or at 200% on the decoded AVIF",
+      "2c glowSpecks": "fixed: 0 glow pixels with V > 30 and S <= 0.15 around the symbol (round 1: 5,028)",
+      "3 brightestPixel": "fixed: the brightest pixel by V, by luma and by linear Y is in the symbol in the lossless result, the master and every AVIF width; symbol max luma 193.1 against 90.6 outside it (master), and no outside pixel is brighter than the symbol's peak. The chrome glints are rolled off (b3) and the rings read as dull dark grey.",
+      "4 leftArrow": "fixed: both arrow boxes (reviewer 1's 1942,1322 270x285 and 5270,1342 270x265, master px) are uniform 7,7,7 (p05 = p95 = 7) on the master, on the master resized to 1440 px and on the 1440 px AVIF; Otsu finds no shape (reviewer 1's outline.mjs). The 470 px areas around them: median 7, p99 9 (left) and 7 (right), max 10, 0 px more than 4 levels above the median.",
+      "5 leftEdge": "fixed: left feather 450 px (was 300). Left 2% strip of the width (150 px): mean 7.7, p99 16, max 25 (round 1: p99 28, max 76); 2% of the short side (100 px): mean 7.3, p99 11, max 16.",
+      "6 sidecar": "fixed: provenance.settings records generate_image_batch, four items, count 1 each (count 1 per item, no count 4); measuredBytes gives the limit as 40 KB at 1080 px, target 20 KB; checks and verdict are rewritten for this master"
+    },
+    "symbol": "pass: the standard check-engine outline (oil cap on a stem, block, stepped right side, bar on the left), whole and steady; no word CHECK or ENGINE (checked at 100%)",
+    "otherLamps": "pass: no other lamp or indicator can be seen. The two unlit turn arrows and the faint arc at the recess corner are filled to the panel (c2) and measured above (round1Issues, 4). No other unlit outline is in frame. The shapes that remain are the instrument panel itself: the two gauge rings, the display recess frame, the hood and the lower lip, kept as the prompt's cluster (reviewer 1 asked to tone the rings down, not to remove them).",
+    "text": "pass: none. The final master cut into 12 tiles of 2048 px at 100% (<scratch>/work/imagery/salvage/round-2/scripts/tiles.mjs, <scratch>/work/imagery/salvage/round-2/work/final/tiles-g3/), each viewed with a x3 boost at 94 to 100% (the viewer limit): no text, letters, numbers, tick labels or odometer digits; no logo, badge, person, hand, phone, screen or device; no flare, bokeh or sparkles",
+    "gauges": "pass: plain dark faces and dull grey rings; no ticks, scales, needles or hub caps",
+    "amber": "pass: brightest 0.2% of warm pixels 37.91 degrees on the master (37.90 lossless, 37.90 in the raw crop), 38.2 by accept-check.mjs --amber on its 2048 px copy, 37.93 to 38.89 on the AVIFs; 100% of them inside the symbol box",
+    "brightestPixel": "pass: by V 255,154,10 at master 3476,2047 (the cap); by luma 255,189,51 at 3450,2749 (193.1); both in the symbol; accept-check: the single brightest pixel is warm",
+    "otherHues": {
+      "limit": "at most 0.5% of saturated pixels (S > 0.15) outside 15 to 50 degrees (C22, replacing shot list 3.1 items 4 and 5)",
+      "result": "pass for the master, the preview and every AVIF width; WebP passes at q85 (see qualityNote)",
+      "definitions": "HSV from 8-bit sRGB. Primary, as reviewer 1 used it: S > 0.15 and V > 0.12. Also given: S > 0.35, V > 0.12 (accept-check.mjs), S > 0.15, V > 0.05, and S > 0.15 with no floor.",
+      "master": "lossless 0 of 948,807 (0%); JPEG 1 of 936,762 (0.0001%, one pixel on the yellow side of the band); master resized to 800 px 0; accept-check 2048 px copy 0; S > 0.35, V > 0.12: 0.00% (accept-check: 0.00%, 30-40 degrees 97.5% and 40-50 degrees 2.1% of saturated pixels)",
+      "avifAfterLift": {
+        "480": "0.185% (7 of 3,786)",
+        "768": "0.020% (2 of 9,785)",
+        "800": "0.046% (5 of 10,755)",
+        "1080": "0.021% (4 of 19,098)",
+        "1440": "0.009% (3 of 34,782)"
+      },
+      "avifStraight": {
+        "480": "0.079%",
+        "768": "0.030%",
+        "800": "0.037%",
+        "1080": "0.031%",
+        "1440": "0.009%"
+      },
+      "webpAfterLift": {
+        "q75": "480 2.153% FAIL, 768 0.654% FAIL, 800 0.505% FAIL, 1080 0.191%, 1440 0.264%",
+        "q80": "480 0.815% FAIL, 768 0.072%, 800 0.300%, 1080 0.141%, 1440 0.025%",
+        "q85": "480 0.364%, 768 0.141%, 800 0.085%, 1080 0.000%, 1440 0.040% (chosen)",
+        "q90": "480 0.000%, 768 0.040%, 800 0.000%, 1080 0.000%, 1440 0.000%"
+      },
+      "noFloor": "S > 0.15 with no brightness floor: lossless 1.025%, JPEG 7.163%, AVIF 7.9 to 12.7%. All of it sits at a brightest channel of 20 or less: lossless V 0-12 0.547% and 13-20 0.478%, nothing above 20 (8-bit rounding of dim amber just above the 7 floor); JPEG V 0-12 6.187%, 13-20 0.975%, 21-31 one pixel, nothing above; AVIF 1080 V 0-12 7.37%, 13-20 1.56%, 21-31 0.003%, 32-60 0.005%. These are 1 to 2 code-value codec errors at the stage black, not visible colour; the kit itself fails this reading (rows 9 and 37: 6.75% and 9.56%). At S > 0.15, V > 0.05: lossless 0.568%, JPEG 1.204%, AVIF 1.63 to 2.17%, from the same V 13 to 20 pixels.",
+      "kitCalibration": "kit rows 9 and 37 cannot be read against the amber band (their light is green); with their own band (120 to 175 degrees) they read 0.00% and 0.06% at S > 0.35, V > 0.12 (reviewer 1: row 37 0.06% master, 0.10% AVIF), 0.00% and 2.39% at S > 0.15, V > 0.12, and 6.75% and 9.56% with no floor (salvage round 1). This master's 0.0001% (JPEG) and 0.009 to 0.185% (AVIF) sit inside that spread."
+    },
+    "seams": "pass (round1Issues 2a to 2c). The colour column's left edge (master x 2800, 120 px ramp) falls where the hood and lip spill are already at luma 15 or less, and shows no edge at 100% with a x3 boost.",
+    "coreHue": "the lamp core is not shifted: of 341,848 bright stroke pixels (V > 153, raw S > 0.5), 94.18% have raw hue 35 degrees or more and all of those are bit-identical to the lifted raw; 5.82% (0.07% below 20, 2.84% at 20 to 30, 2.91% at 30 to 35 degrees) were moved into 32.5 to 35 by b1; 95.27% bit-identical overall; mean absolute hue change 0.23 degrees, max 16.07 (lossless), 0.48 and 16.88 in the JPEG. b1 keeps HSV V, so the moved red spill pixels gain a little luma.",
+    "edges2pc": {
+      "master": "2% of each side (top and bottom 100 px, left and right 150 px): top 8.2,8.2,8.2 p99 16 max 18 | right 7.4 p99 14 max 34 | bottom 8.3 p99 15 max 28 | left 7.7 p99 16 max 25. 2% of the short side (100 px) on all sides: top 8.2 p99 16 | right 7.2 p99 11 | bottom 8.3 p99 15 | left 7.3 p99 11. Corners 7.0. Every channel mean equal (neutral edges). Pass.",
+      "decodedAvif": {
+        "480": "top 8.1 p99 14 | right 7.4 p99 15 | bottom 8.1 p99 15 | left 7.8 p99 16",
+        "768": "top 8.2 p99 15 | right 7.3 p99 14 | bottom 8.3 p99 15 | left 7.7 p99 16",
+        "800": "top 8.3 p99 17 | right 7.4 p99 15 | bottom 8.5 p99 16 | left 7.8 p99 16",
+        "1080": "top 8.1 p99 15 | right 7.3 p99 14 | bottom 8.2 p99 14 | left 7.7 p99 16",
+        "1440": "top 8.2 p99 16 | right 7.4 p99 15 | bottom 8.3 p99 15 | left 7.7 p99 16"
+      },
+      "decodedAvifNote": "2% of each side; all pass",
+      "limits": "mean at most 10 per channel and p99 of the brightest channel at most 24, after the #070707 lift"
+    },
+    "banding": "pass: none at 200% on the decoded 1080 px AVIF q55; no grain added",
+    "bytes": "pass: 6,306 B at 1080 px (limit 40 KB, target 20 KB); 4,666 B at 800 px; 8,612 B at 1440 px",
+    "specks": "pass, with a flag: dust specks and two hair-like marks were filled (c2, 20 fills). <scratch>/work/imagery/salvage/round-2/scripts/specks.mjs finds 0 specks with a local peak over 12 on surroundings under 20 (symbol box excluded). With looser limits (peak over 7, surroundings under 12) 17 hits remain: ring bevel structure (master 5175-5195, 2041-2062 and 5023-5046, 3734-3783), the recess frame line (4328-4417, 4303-4306) and dots of 1 to 4 px at +8 to +10 levels. A x3 boost of the tiles shows about a dozen such dots on the lower dash and the gauge faces (for example master 2624,4512 and 7139,4717: maxima of 14 to 22 on surroundings of 7 to 13). Invisible at normal brightness, about 1 level or less after the resize to 1080 px. Not sparkles or glints.",
+    "hoodRim": "flag: the hood rim inside the top feather carries soft texture highlights (master 2048,0 1400 x 220 px: p99 23, max luma 27) that read as a row of soft blobs under a boost; at normal brightness they read as the hood's grain",
+    "stockAiLook": "pass: matte textures; no flare, bokeh, sparkles, haze or glossy saturation; the 4 to 6% feathers read as light falloff at normal brightness, not a vignette frame",
+    "stageForOwner": "owner to judge against kit rows 9 and 37 (contact sheet): a #070707 stage with one amber lamp; no green light remains, by C22",
+    "promptDeviations": "the symbol fills 13.7% of the raw width (asked about one eighth, 12.5%); unlit turn arrows, a faint arc and chrome bezels appeared although the prompt excluded them (arrows and arc filled, bezel highlights rolled off); the green graze came out teal (170.6 degrees) and is neutralised by C22; amber 37.9 degrees against the prompt's FF9A00 (36.2 degrees)",
+    "editsBeyondTheLiteralSteps": "the steps asked for crop, neutralise, lift, feathers and optional grain. Added, each deterministic and recorded above: b1 lampHue (changes the hue of the glow's red-orange falloff, not of the core); colourZone (colour only in the lamp's column); b3 rolloff (reviewer issue 3); c2 fills (reviewer issue 4, the arc and dust); the clone (one hair-like mark on the textured left gauge face). The reviewer may reject any of them.",
+    "sidecarValidation": "tools/images.mjs validateSidecar (imported read-only by <scratch>/work/imagery/salvage/round-2/scripts/validate-sidecar.mjs) reports this sidecar valid. To pass it, provenance.seed is the string \"not exposed\" (as shot-list-adapter.md §1 records it) and \"narrow\" is left out; the staged port sidecar, with seed null and narrow null, fails both checks.",
+    "measurementScripts": [
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/measure2.mjs",
+        "sha256": "d54d1687402ad7eff60d5dd5c132f5afdfc28f6e062503853b96c2859d8f0169",
+        "role": "other hues, amber, brightest pixel and edges on the lossless result, the master, resizes and AVIF/WebP encodes"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/rv1-colour.mjs",
+        "sha256": "9c0b96a4d81a81a2f0c263bf0b5ba8ceeeb7ff2f51c26b8df0a0a4b3b49b616e",
+        "role": "reviewer 1's colour.mjs, unchanged except a first comment line"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/rv1-encode.mjs",
+        "sha256": "f48c7280ae58faa193ce72e0410b8545685468c37afab1fa248017c4647656fc",
+        "role": "reviewer 1's encode.mjs (page path), unchanged except a first comment line"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/rv1-edges.mjs",
+        "sha256": "8429a556a9398fb5a808507f0c93e695204e01da857d17bb1bf022c8ee1bfbee",
+        "role": "reviewer 1's edges.mjs, unchanged except a first comment line"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/rv1-outline.mjs",
+        "sha256": "49b272b487aefaa031b53328543f1de4a9e19aee07ff8099f8efd0d390a1fbb2",
+        "role": "reviewer 1's outline.mjs (unlit shapes), unchanged except a first comment line"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/accept-check.mjs",
+        "sha256": "bfadd3e21efe4868d72e15967d38d47e4cf5e0a68a159413ff282ddeeb38cd2c",
+        "role": "shot list §2.4 checker, identical to <scratch>/work/imagery/scripts/accept-check.mjs"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/seam-check.mjs",
+        "sha256": "2585ac178c3c8d74b2b9e086024f8a8b965ad1f9c91c61f9d04fafbd1093dce2",
+        "role": "issues 2a and 2c and the core hue check"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/specks.mjs",
+        "sha256": "6590f262e8e44ec4453a02fc0c20279c8148fac80b3045de0ea4ac5f71600d50",
+        "role": "dust specks"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/dim-hues.mjs",
+        "sha256": "ccede862b26fca9414928daf5a4523f57e7561a872d7da750a93fcfb74a879e2",
+        "role": "off-band share by brightness"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/webp-test.mjs",
+        "sha256": "848a0f9b7c779e73fba69850abfcac08e24b2a3452b2f53eb847e62748cfc00e",
+        "role": "WebP quality sweep on the page path"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/tiles.mjs",
+        "sha256": "8cd92bd57b06784ab6580da50bbf4da0b742d5ae479bd8a4763a946643fe7457",
+        "role": "2048 px tiles for the content check"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/region-stats.mjs",
+        "sha256": "0e96d5ddc86cee5c9dc8d9e92288280446e04d779d8ed45b3761b32b591b32ed",
+        "role": "luma statistics of boxes (arrow surroundings, specks)"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/diff-boxes.mjs",
+        "sha256": "be35901a89b329702a6280db82e5161639838134e23a012a2c7b81001bc291ff",
+        "role": "where two versions differ"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/contact.mjs",
+        "sha256": "aa1eef90d63a28ed6065542f6446423c818d2d9c87195bbe8b8af371cde0c705",
+        "role": "contact sheet"
+      },
+      {
+        "file": "<scratch>/work/imagery/salvage/round-2/scripts/validate-sidecar.mjs",
+        "sha256": "55d0875ec2d8196d21607c43fa2db57b5be80fb0ebc21840da04e16d51f94028",
+        "role": "runs tools/images.mjs validateSidecar on this file"
+      }
+    ]
+  },
+  "provenance": {
+    "tool": "Higgsfield",
+    "model": "nano_banana_3 (requested as auto, the connector default; auto resolved to nano_banana_3)",
+    "date": "2026-12-29",
+    "prompt": "Close photograph of a car's instrument cluster at night, seen from the driver's seat, the cabin in near-total darkness. In the centre of the frame a single warning lamp is lit and steady: the standard check-engine symbol, a simple outline of an engine block seen from the side, about one eighth of the frame width. It glows a deep, saturated amber (hex FF9A00), the amber of a traffic light, neither yellow nor red. The lamp is correctly exposed, not blown out: its lines are amber all the way through, with no white or pale-yellow core, and its soft glow hugs the lines closely and casts almost no light onto the panel around it. The black panel around the symbol is smooth and completely blank: there are no other symbols on it of any kind, lit or unlit, and no turn-signal arrows. To the left and right, two round gauges sit switched off, sinking into shadow: thin, dull, dark-grey bezels around faces of featureless black glass, with no tick marks, scale, numerals, needle, pointer or coloured zone. In the upper third, the curved lower lip of the cluster hood arcs above the symbol. A cool emerald-green light (hex 09C771), a bluish green like jade, never lime or yellow-green, comes from low on the left and makes a soft, clearly visible graze on the left part of the hood's lip only, above the left gauge; it is light falling on the surface, not a lamp or a symbol, and it stays well apart from the amber glow, so the two colours never touch or mix. Everything else falls off to pure black (hex 070707): the outer fifth of the frame on every side is completely black and featureless. Matte black plastics, no chrome, no glossy reflections, no screws or vents, a clear cover with no glare. 100 mm macro lens, f/8, the symbol pin-sharp, low noise, photographic, realistic, restrained, not glossy. No text, letters, numbers or logos anywhere, no people or hands, no phone, screen or device, no lens flare, sparkles or bokeh.",
+    "negativePrompt": "Negative constraints: no object other than the instrument cluster and its hood; no text, letters or numbers (no gauge numerals, scales, tick marks, odometer or trip digits, units, gear letters, and no word CHECK or ENGINE); no logos, badges, emblems or number plates; no steering-wheel hub; no watermark; no people, hands, faces or silhouettes, and no customers; no adapter, phone or other electronic device, and no cables; no app screens or lit displays; no other warning light or indicator of any colour, lit or unlit, and no turn-signal arrows; no needles, pointers or red zones; no arrows, chevrons, shapes, lines or grids beyond the gauges' plain bezels; no lens flare, stars, sparkles or bokeh; no glass panels, no neon tubes, no smoke columns or haze; no blue, teal, cyan or purple cast; no yellow-green or lime light; no orange or red glow; no light reaching the edges of the frame; no vignette frame; no glossy, saturated stock-AI look.",
+    "promptRecord": "log.md §5 (prompt record for the check-engine retry), word for word; <scratch>/work/imagery/jobs/r1-retry-obd2-check-engine-light.json carries the same text",
+    "negativePromptNote": "the model has no negative-prompt field, so this text was appended to the prompt after one space and sent as one prompt (promptSent = prompt + ' ' + negativePrompt)",
+    "seed": "not exposed",
+    "seedNote": "nano_banana_3 has no seed field and the connector exposes none; the job id identifies the generation",
+    "settings": {
+      "tool": "generate_image_batch, four items, count 1 each",
+      "model": "auto",
+      "use_case": "product",
+      "aspect_ratio": "3:2",
+      "resolution": "8k",
+      "thinking_level": "high",
+      "output_format": "png",
+      "count": 1,
+      "countNote": "per item: one generate_image_batch call with four items (indices 0 to 3), count 1 each; this job is index 0",
+      "enable_web_search": false,
+      "enable_image_search": false,
+      "medias": "none (text-to-image only)",
+      "outputSize": "9984 x 6656 PNG, 3 channels, sRGB, no metadata (no ICC, EXIF or XMP)"
+    },
+    "jobId": "1e5da5bf-33b5-4873-a8cb-81b5f646439e",
+    "keptCandidate": "r1-1, candidate 1 of the four in the check-engine retry (r1-1 to r1-4), batch index 0",
+    "batch": "check-engine retry (log.md call C): one generate_image_batch call, four items, count 1 each, quote quote:LMEQha0XZZKhgTz59dyMkw; 25 credits for the four by balance reading (8,715.16 before, 8,690.16 after), 6.25 a job; ledger 03:38:46 to 03:38:48 UTC",
+    "history": "the first round (shot list 3.1 prompt, C1 to C4) and the retry (this prompt, r1-1 to r1-4) were all rejected in the imagery review, mostly on colour; under C22 this master is a salvage edit of r1-1 (salvage round 2, 0 credits, no new generation). Salvage round 1 was rejected by its reviewer on six issues, each answered in checks.round1Issues.",
+    "rawFile": {
+      "bytes": 54750904,
+      "sha256": "ee9e7dc8e6779bbede471ff222ab5f7695b2b994112241ac758e7b52e170dfd0",
+      "width": 9984,
+      "height": 6656,
+      "format": "PNG"
+    },
+    "inputs": "text-to-image only: no Brand Kit image, device picture or app screen was uploaded, and the prompt names no person, business or contact detail",
+    "licence": "generated under the owner's Higgsfield plan; commercial terms to be confirmed by the owner (06 §2.8: only from a plan whose terms give BYKI commercial rights)",
+    "ruling": "01-rulings.md ruling 19 (owner's instruction, 29 December 2026) and C22",
+    "generatedBy": "generated by Claude at the owner's request",
+    "editedBy": "edited by Claude at the owner's request (salvage round 2): crop, lamp-hue compression, hue neutralisation, highlight roll-off, lift, shape fills and feathers, as postProcessing records"
+  }
+}

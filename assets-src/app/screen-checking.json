@@ -1,0 +1,16 @@
+{
+  "kind": "screen",
+  "source": "BYKI app design render (v3), 786 x 1704 WebP: src/assets/screens/checking.webp at commit 772ca36, copied unchanged. BYKI's own app design (06 §2.2 [A])",
+  "verdict": "Keep, interim (06 §2.2; A10). Replaced by path (A), the demo phone prerendered from sample-data.json, or (B), release screenshots in Sample car mode (Q8).",
+  "job": "Interim content on /app, feature row \"Checking\" (06 §3.6 P1). Always with the caption app.screens (03b line 361) while Q8 is open.",
+  "language": "English app UI",
+  "usedOn": [
+    "/app (06 §3.6 P1, lazy; the first screen eager without priority if it is in the first desktop view)"
+  ],
+  "altSource": "772ca36 src/content/en.js and ms.js, screens.checking, with the 06 A13 prefix \"Design image of the BYKI app: \" / \"Imej reka bentuk aplikasi BYKI: \" [NR]. The alt text belongs in the /app words files.",
+  "widths": [
+    600,
+    786
+  ],
+  "review": "Checked on a contact sheet, 29 December 2026: Coolant 98 °C. The app's upward chevron stack beside the car (06 §2.2 kept it; kit p11 forbids a rotated arrow)."
+}

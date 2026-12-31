@@ -4,3 +4,14 @@ dist
 *.log
 .DS_Store
 .claude/
+dist-server/
+.env
+.env.*
+!.env.example
+.vercel
+tools/node_modules/
+tools/qa/out/
+# a BUILD_DIR inside the repo, such as dist-preview and its dist-preview-server (07 §4.1)
+/dist-*/
+# the back end's development file store and log mailer, if STORE_FILE_PATH or a temp folder points here (05b §5)
+byki-commerce-dev/

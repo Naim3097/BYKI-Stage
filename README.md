@@ -76,29 +76,22 @@ src/styles/kit.css      the kit: statement, label, buttons, rows, facts, steps, 
 src/components/kit.jsx  the same kit as React parts
 src/components/         Layout (header, footer, language switch), page shapes, Instrument, Connector, Decoder, Order
 src/pages/              Home, App, Adapter, Compatibility, Guide, OBD2, Support, About, Privacy, 404
-tools/import_assets.py  brings screens, logo, art and the font over from the app repository
+tools/images.mjs        turns the image masters in assets-src/ into the site's AVIF and WebP files
 tools/check_content.mjs the wording check behind `npm run check`
 ```
 
-## Bringing assets over from the app again
+## Images, share cards and icons
 
-The app screens are the app's own picture-test images, so the site shows the app as it is, in each language.
-After the app's look changes, run its picture tests, then:
+`tools/import_assets.py` is gone (request assets-006): it wrote the old art, logos, screens, `public/share.jpg`
+and icons, which the Brand Kit files replace. Nothing imports pictures from the app repository any more.
 
-```
-python tools/import_assets.py "path/to/the app repository"
-```
-
-With no path it looks for a folder named `BYKI 2.0` beside this one.
-
-It rewrites `src/assets/`, `public/fonts/`, `public/share.jpg` and the icons. It needs Python with Pillow and fontTools.
-The Malay screens come from the app's `test/audit/site_ms_test.dart`:
-
-```
-flutter test --run-skipped --update-goldens test/audit/site_ms_test.dart
-```
-
-Screens that name a workshop are left out on purpose.
+- **Pictures:** each master sits in `assets-src/<page>/` with a sidecar JSON. `npm run images` writes
+  `src/assets/img/<page>/` (and `public/img/404/` for the 404). See `docs/revamp/build/contracts.md` §12.7.
+- **Share cards:** `npm run og` renders `public/og/<lang>/<card>.jpg` from the words (`meta.ogLine`).
+- **Icons:** rasterised once from the kit vectors; the recipe is in `docs/revamp/build/assets-log.md`.
+- **The demo phone's font:** `node tools/demo/subset-inter.mjs` writes `src/demo/inter-demo.woff2`.
+- The four held app screens (`freeze`, `readiness` and their Malay twins) and the 13 kept ones stay in
+  `src/assets/screens/`, imported by nothing (06 §2.2).
 
 ## Rules the site keeps
 

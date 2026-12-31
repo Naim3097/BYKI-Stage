@@ -1,0 +1,96 @@
+/* src/styles/pages/legal.css · layer pages (07 §7.1). Owner: the legal page builder.
+   /terms, /shipping, /returns, /warranty, /privacy, /accessibility and /promotions/<offer>, in both languages:
+   "The paper" (02 §12.2). Nothing moves; an "On this page" list, sticky beside the text from 1024 px; the
+   change log last; printed, the page keeps its head and text only. Every rule sits in @layer pages under
+   .p-legal; colours come only through the surface roles. The head and "On this page" are styled in
+   components.css; this file lays them out and sets the text, which arrives as plain HTML from the Markdown
+   (h2, h3, p, ul, ol, li, strong, a: tools/vite/legal.mjs). */
+
+@layer pages {
+  /* ---------------------------------------------------------------- The document
+     Phones and tablets: one column; "On this page" under the head, not sticky (03 §2.6): one column of links
+     below 400 px, where two would wrap the Malay entries to three lines; two columns read down from 400 px.
+     From 1024 px: the list has its own column (1 to 3 of 12) and sticks under the header (components.css);
+     the head and the text take 4 to 12, the text in the reading column (02 §8.2). */
+  .p-legal .doc { padding-block-end: var(--section); }
+  .p-legal .doc__head { padding-block: var(--space-7) var(--space-5); }
+  .p-legal .doc__head > .wrap { padding-inline: 0; }
+  .p-legal .doc__nav .onpage__list { display: block; }
+  .p-legal .doc__nav .onpage__list > li { break-inside: avoid; }
+  @media (min-width: 25rem) {
+    .p-legal .doc__nav .onpage__list { columns: 2; column-gap: var(--gutter); }
+  }
+  .p-legal .doc__body { min-inline-size: 0; max-inline-size: var(--w-read); padding-block-start: var(--space-6); }
+  @media (min-width: 64rem) {
+    .p-legal .doc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .p-legal .doc__head { grid-column: 4 / -1; grid-row: 1; padding-block: var(--space-8) 0; }
+    .p-legal .doc__head .head__lead { max-inline-size: 40rem; }
+    /* A long list (the terms have 19 entries) scrolls inside its column rather than running off the screen.
+       Its box keeps the bottom hairline it has on phones, and (below) stops halfway through a row, so a long
+       list visibly runs on under an edge: the cue that it scrolls, with overlay scrollbars too. Rows stay 44 px
+       (02 §9.15; brief §5.7), and no fade: the only gradient is the kit band (brief §3). */
+    .p-legal .doc__nav {
+      grid-column: 1 / span 3; grid-row: 1 / span 2; align-self: start; margin-block-start: var(--space-8);
+      max-block-size: calc(100svh - var(--hdr) - 2 * var(--space-5)); overflow-y: auto; overscroll-behavior: contain;
+      border-block-end: var(--hairline) solid var(--hair);
+    }
+    .p-legal .doc__nav .onpage__list { columns: auto; }
+    .p-legal .doc__body { grid-column: 4 / -1; grid-row: 2; padding-block-start: var(--space-7); }
+  }
+  /* Where round() exists (Chrome 125, Safari 15.4, Firefox 118; older browsers keep the plain cap above), the
+     box holds a whole number of 44 px rows plus half of the next one, so a list that does not fit is cut
+     through the middle of an entry, never cleanly between two. --onpage-head is the room above the first row
+     in components.css (top hairline, padding, the "On this page" heading, the list's margin). Every list that
+     fits under the plain cap still fits; the box may end up to half a row lower, inside the 24 px margin. */
+  @supports (max-block-size: round(down, 100px, 44px)) {
+    @media (min-width: 64rem) {
+      .p-legal .doc__nav {
+        --onpage-head: calc(var(--hairline) + var(--space-4) + 1.4 * var(--step-note) + var(--space-1));
+        max-block-size: calc(var(--onpage-head) + round(down, 100svh - var(--hdr) - 2 * var(--space-5) - var(--onpage-head), var(--target)) + var(--target) / 2);
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------- The head: version line and the print-only draft line */
+  .p-legal .legal__version { margin-block-start: var(--space-4); }
+  .p-legal .legal__draft { display: none; }
+
+  /* ---------------------------------------------------------------- The text
+     Sections are headings at the subhead size, not the page's chapter size: a policy is read, not staged. */
+  .p-legal .legal__text > * + * { margin-block-start: var(--space-4); }
+  .p-legal .legal__text h2,
+  .p-legal .legal__changes > h2 {
+    font-size: var(--step-sub); font-weight: 700; line-height: var(--lh-sub); letter-spacing: var(--track-sub);
+  }
+  .p-legal .legal__text h3 { font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }
+  .p-legal .legal__text > h2 { margin-block-start: var(--space-7); }
+  .p-legal .legal__text > h3 { margin-block-start: var(--space-6); }
+  .p-legal .legal__text > h2:first-child { margin-block-start: 0; }
+  .p-legal .legal__text > h2 + *,
+  .p-legal .legal__text > h3 + * { margin-block-start: var(--space-3); }
+  .p-legal .legal__text ul,
+  .p-legal .legal__text ol { padding-inline-start: 1.25em; }
+  .p-legal .legal__text li + li { margin-block-start: var(--space-2); }
+  .p-legal .legal__text li::marker { color: var(--t3); }
+  .p-legal .legal__wait { color: var(--t2); }
+
+  /* ---------------------------------------------------------------- The change log (03 §1.2: every legal page) */
+  .p-legal .legal__changes { margin-block-start: var(--space-8); }
+  .p-legal .legal__changes > * + * { margin-block-start: var(--space-3); }
+  .p-legal .legal__log { display: grid; gap: var(--space-4); }
+  .p-legal .legal__changes > .legal__log { margin-block-start: var(--space-5); }
+  .p-legal .legal__when { font-weight: 700; }
+
+  /* ---------------------------------------------------------------- Print (07 §7.6): no navigation; a draft says it is one
+     .ftr__langs: the footer's language links are navigation too. utilities.css hides the footer groups but not
+     these; this page-local rule covers the legal pages until request legal-003 adds them there. */
+  @media print {
+    .p-legal .doc__nav,
+    .p-legal .ftr__langs { display: none; }
+    .p-legal .doc { padding-block-end: 0; }
+    .p-legal .doc__head { padding-block: 0 var(--space-5); }
+    .p-legal .doc__body { padding-block-start: 0; max-inline-size: none; }
+    .p-legal .legal__draft { display: block; margin-block-start: var(--space-3); font-weight: 700; }
+    .p-legal .legal__text > h2 { break-after: avoid; }
+  }
+}

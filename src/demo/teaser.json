@@ -1,0 +1,78 @@
+{
+  "en": {
+    "sample": "Sample data",
+    "scan": {
+      "label": "Check results",
+      "rows": [
+        {
+          "title": "Fault codes",
+          "value": "1 code",
+          "dot": "bad"
+        },
+        {
+          "title": "Cooling",
+          "value": "88 °C",
+          "dot": "ok"
+        },
+        {
+          "title": "Battery",
+          "value": "14.1 V",
+          "dot": "ok"
+        },
+        {
+          "title": "Fuel",
+          "value": "+14 %",
+          "dot": "ok"
+        }
+      ],
+      "caption": "Example check. In a car, the check runs with the engine on."
+    },
+    "understand": {
+      "label": "Fault code",
+      "code": "P0171",
+      "say": "System too lean, bank 1",
+      "other": "Sistem terlalu kurus (lean), bank 1",
+      "caption": "Example: the same fault code in English and Bahasa Malaysia."
+    },
+    "cta": "Try the demo",
+    "fullCheck": "See a full check in the demo"
+  },
+  "ms": {
+    "sample": "Data contoh",
+    "scan": {
+      "label": "Keputusan semakan",
+      "rows": [
+        {
+          "title": "Kod kerosakan",
+          "value": "1 kod",
+          "dot": "bad"
+        },
+        {
+          "title": "Penyejukan",
+          "value": "88 °C",
+          "dot": "ok"
+        },
+        {
+          "title": "Bateri",
+          "value": "14.1 V",
+          "dot": "ok"
+        },
+        {
+          "title": "Bahan api",
+          "value": "+14 %",
+          "dot": "ok"
+        }
+      ],
+      "caption": "Contoh semakan. Dalam kereta, semakan dijalankan dengan enjin hidup."
+    },
+    "understand": {
+      "label": "Kod kerosakan",
+      "code": "P0171",
+      "say": "Sistem terlalu kurus (lean), bank 1",
+      "other": "System too lean, bank 1",
+      "caption": "Contoh: kod kerosakan yang sama dalam Bahasa Inggeris dan Bahasa Malaysia."
+    },
+    "cta": "Cuba demo",
+    "fullCheck": "Lihat semakan penuh dalam demo"
+  }
+}

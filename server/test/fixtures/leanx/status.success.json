@@ -1,0 +1,27 @@
+{
+  "response_code": 2000,
+  "description": "SUCCESS",
+  "app_version": "/api/v1",
+  "talk_to_server_before": "2027-01-01T09:06:00.000000",
+  "data": {
+    "transaction_details": {
+      "invoice_no": "__REF__",
+      "fpx_invoice_no": "FPX-TEST-0000001",
+      "amount": "__AMOUNT__",
+      "invoice_status": "SUCCESS",
+      "providerTypeReference": "FPX",
+      "bank_provider": "Test Bank",
+      "category_code": "WEBPAY",
+      "amount_with_fee": 0,
+      "fee": 0.80,
+      "fee_by_customer": false
+    },
+    "customer_details": {
+      "name": "Test Buyer",
+      "phone_number": "0120000000",
+      "email": "buyer@example.test"
+    }
+  },
+  "breakdown_errors": "",
+  "token": ""
+}

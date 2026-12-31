@@ -1,0 +1,12 @@
+{
+  "id": "K1",
+  "kind": "device",
+  "source": "Brand Kit v2.0, p40, row 37, designer file device.jpg (docs/revamp/brand-kit/images/page-40-img1-2000x1126.jpg), copied unchanged",
+  "job": "The lit object beside the claim. The owner confirmed on 29 December 2026 that this render shows the BYKI OBD adapter buyers receive (ruling 18), so it is not provisional.",
+  "usedOn": ["/ hero (06 §3.2 H1, priority)", "/adapter hero (06 §3.3 A1, priority)", "/demo step 1 (06 §3.4 D2)"],
+  "importVia": "src/data/media.js (device.image); pages never import this module directly (06 A7, ruling C15)",
+  "alt": { "en": "The BYKI OBD adapter", "ms": "Penyesuai BYKI OBD" },
+  "widths": [480, 768, 1080, 1440, 1920],
+  "prep": { "crop": null, "lift": "#070707", "feather": { "top": 0, "right": 0, "bottom": 0, "left": 0 }, "alphaClean": 0 },
+  "notes": "06 §4.2: no feather baked in. Phones use the CSS mask over the lower third and desktop the --hero-shade bottom fade (02 §9.4). The ruler ticks are baked in and count as the layout's one ruler (kit p25)."
+}

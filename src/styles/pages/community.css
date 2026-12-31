@@ -1,0 +1,93 @@
+/* src/styles/pages/community.css · layer pages (07 §7.1). Owner: the community builder.
+   /community and /ms/community, "The invitation" (rulings C29 and C30): one section on the stage. The heading on the
+   left from 1024 px, the invitation on the right; one column below that. Every rule sits in @layer pages under
+   .p-community. Colours come only through the surface roles; the rows, the pills and the type steps are the
+   shared ones from components.css and base.css.
+   Three text sizes in the view (02 §6.3), plus the pills' labels: the display step for the heading, the lead step
+   for the store lines, the join line and the two reasons, and the note step for the note. */
+
+@layer pages {
+  /* From 1024 px the invitation is one view on its own: the stage fills the height under the header, the footer
+     below it. The content hangs from a quarter of the way down, about where the closed wording sat when it was
+     centred, and is not centred: when a store line comes or goes after hydration (commerce hint open), only what
+     is below it moves, never the heading (CLS). Below 1024 px the section keeps the usual section rhythm. */
+  @media (min-width: 64rem) {
+    .p-community .invite {
+      min-block-size: 40rem; min-block-size: clamp(36rem, calc(100svh - var(--hdr)), 56rem);
+      padding-block: var(--space-8);
+      padding-block-start: clamp(var(--space-8), calc((100svh - var(--hdr)) * 0.25), 14rem);
+    }
+  }
+
+  /* One reading column below 1024 px, so the rows do not run across a tablet; from 1024 px the grid's right
+     half is narrower than this anyway. */
+  .p-community .invite__body { max-inline-size: 36rem; }
+
+  /* The heading: display size, like a page title in a hero (components.css .hero__title--page). */
+  .p-community .invite__title {
+    max-inline-size: 14ch; font-size: var(--step-display); font-weight: 800; line-height: var(--lh-display);
+    letter-spacing: var(--track-display); text-wrap: balance;
+  }
+
+  /* The store lines and the join line read as one group: the state in --t1 (the opening time, or early access),
+     then the members line in early access's run-up (C30), then what to do. */
+  .p-community .invite__when { color: var(--t1); font-weight: 600; }
+  .p-community .invite__when,
+  .p-community .invite__first,
+  .p-community .invite__lead { max-inline-size: 34em; text-wrap: pretty; }
+  .p-community .invite__when + .invite__first,
+  .p-community .invite__when + .invite__lead,
+  .p-community .invite__first + .invite__lead { margin-block-start: var(--space-1); }
+
+  /* The owner's two reasons: on hairline rows, at the lead step in bold, so the heading stays the one statement. */
+  .p-community .invite__why { margin-block-start: var(--space-6); }
+  .p-community .invite__why .row__title { font-size: var(--step-lead); font-weight: 700; line-height: var(--lh-lead); }
+
+  /* The actions (the one primary; in early access also the secondary, C30), then the note that says where the
+     primary goes. */
+  .p-community .invite__act { margin-block-start: var(--space-6); }
+  .p-community .invite__note { margin-block-start: var(--space-3); max-inline-size: 34em; }
+
+  /* Held room: only in a build with the commerce hint open (`invite--live`, Community.jsx), only below 1024 px.
+     Before 9 am the answer of /api/store adds a store line above the join line, and in early access the second
+     pill. Unheld, they pushed the reasons, the actions, the note and the footer down once (CLS 0.09 to 0.15 on
+     phones; C14 allows 0.05). So from the first paint `invite__lines` holds the tallest set, before_open with the
+     members line: --held lead lines (the lead step times its line height) plus two 4 px gaps. The actions hold two
+     rows of pills where the second pill would wrap (--held-act). The counts were measured at every width from 320
+     to 1023 px in both languages (the Malay lines are longer); each band ends a few pixels past the last width that
+     needs its count. R1 wave 2 (31 December 2026): the opening line moved to the purchase section below, and it
+     filled at least one lead line at every width, so every count is one less than measured then; checked again at
+     every width from 320 to 1023 px. From 9 am the held room shows as space under the join line (and, on phones,
+     under the green button), until a deploy takes it out. */
+  @media (max-width: 63.99rem) {
+    .p-community .invite--live { --held: 3; --held-act: 1; }
+    .p-community .invite--live:lang(ms) { --held: 5; }
+    .p-community .invite--live .invite__lines { min-block-size: calc(var(--step-lead) * var(--lh-lead) * var(--held) + var(--space-1) * 2); }
+    .p-community .invite--live .invite__act {
+      align-content: flex-start;
+      min-block-size: calc(var(--btn-h) * var(--held-act) + var(--space-3) * (var(--held-act) - 1));
+    }
+  }
+  @media (max-width: 34.75rem) {
+    .p-community .invite--live:lang(ms) { --held-act: 2; }
+  }
+  @media (max-width: 33.5rem) {
+    .p-community .invite--live { --held: 5; }
+    .p-community .invite--live:lang(ms) { --held: 6; }
+  }
+  @media (max-width: 30.375rem) {
+    .p-community .invite--live:lang(en) { --held: 6; }
+  }
+  @media (max-width: 29.99rem) {
+    .p-community .invite--live { --held-act: 2; }
+  }
+  @media (max-width: 26rem) {
+    .p-community .invite--live:lang(ms) { --held: 7; }
+  }
+  @media (max-width: 21.75rem) {
+    .p-community .invite--live:lang(en) { --held: 7; }
+  }
+  @media (max-width: 20.75rem) {
+    .p-community .invite--live:lang(ms) { --held: 8; }
+  }
+}

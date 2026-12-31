@@ -1,0 +1,65 @@
+/* src/styles/pages/guide.css · layer pages (07 §7.1). Owner: the guide and support builder.
+   /guide and /ms/guide, "The paper" (02 §12.2): the user guide, read top to bottom, often on a phone in the car.
+   Every rule sits in @layer pages under .p-guide; colours come only through the surface roles. The shared parts
+   (page head, "On this page", the steps, spec rows, hairline rows, the method line, pictures) are styled in
+   components.css; this file lays them out. */
+
+@layer pages {
+  /* ---------------------------------------------------------------- The document
+     Phones: one column; "On this page" sits under the lead, in two short columns read down, not sticky
+     (03 §2.6). From 1024 px: the list has its own column (1 to 3 of 12) and sticks under the header
+     (components.css); the head and the sections take 4 to 12. */
+  .p-guide .doc { padding-block-end: var(--section); }
+  .p-guide .doc__head { padding-block: var(--space-7) var(--space-5); }
+  .p-guide .doc__head > .wrap { padding-inline: 0; }
+  .p-guide .doc__nav .onpage__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column;
+    column-gap: var(--gutter);
+  }
+  .p-guide .doc__body { min-inline-size: 0; }
+  @media (min-width: 64rem) {
+    .p-guide .doc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .p-guide .doc__head { grid-column: 4 / -1; grid-row: 1; padding-block: var(--space-8) 0; }
+    .p-guide .doc__head .head__lead { max-inline-size: 40rem; }
+    .p-guide .doc__nav { grid-column: 1 / span 3; grid-row: 1 / span 2; align-self: start; margin-block-start: var(--space-8); }
+    .p-guide .doc__nav .onpage__list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+    .p-guide .doc__body { grid-column: 4 / -1; grid-row: 2; max-inline-size: 52rem; }
+  }
+
+  /* ---------------------------------------------------------------- Sections: heading, words, then the rows
+     A guide reads in short steps: --take between sections, not --section. */
+  .p-guide .guide__sec { padding-block-start: var(--take); --flow: var(--space-5); }
+  .p-guide .guide__sub { margin-block-start: var(--space-7); }
+  .p-guide .flow > .spec,
+  .p-guide .flow > .steps,
+  .p-guide .flow > .rows,
+  .p-guide .flow > .trouble { margin-block-start: var(--space-6); }
+  .p-guide .flow > .guide__sub + * { margin-block-start: var(--space-4); }
+  .p-guide .guide__rows .row--text { padding-block: var(--space-4); color: var(--t1); }
+
+  /* ---------------------------------------------------------------- #start, the signature (02 §12.2)
+     Bykie "Hello" above the quick start on phones (200 px tall), beside it from 768 px (240 px) and 1024 px
+     (280 px), with at least 10% of his height clear around him (kit p33). Then the method line once and the
+     three steps as large numbers under it. */
+  .p-guide .start { display: grid; gap: var(--space-5); align-items: start; margin-block-start: var(--space-6); }
+  .p-guide .start__fig { inline-size: 7.8125rem; }
+  .p-guide .start__img { display: block; inline-size: 100%; block-size: auto; }
+  .p-guide .start__body { min-inline-size: 0; }
+  .p-guide .start__steps { margin-block-start: var(--space-6); }
+  .p-guide .start__more { display: grid; gap: var(--space-1); margin-block-start: var(--space-5); }
+  .p-guide .start__note { color: var(--t2); }
+  @media (min-width: 48rem) {
+    .p-guide .start { grid-template-columns: 9.375rem minmax(0, 1fr); column-gap: var(--gutter); }
+    .p-guide .start__fig { inline-size: 100%; }
+  }
+  @media (min-width: 64rem) {
+    .p-guide .start { grid-template-columns: 10.9375rem minmax(0, 1fr); }
+  }
+
+  /* ---------------------------------------------------------------- #trouble: visible items in hairline rows
+     Each problem is a heading with its answer under it, so a link from Support lands on the answer. */
+  .p-guide .trouble { border-block-start: var(--hairline) solid var(--hair); }
+  .p-guide .trouble__item { padding-block: var(--space-5); border-block-end: var(--hairline) solid var(--hair); }
+  .p-guide .trouble__a { margin-block-start: var(--space-2); color: var(--t2); }
+  .p-guide .trouble__item > p + p { margin-block-start: var(--space-1); }
+}
