@@ -8,7 +8,7 @@ import { facts } from '../../content/facts.js';
 
 const data = {
   expectedFrom: 2010,
-  makes: [{ id: 'honda', name: 'Honda' }, { id: 'perodua', name: 'Perodua again' }, { id: 'other', name: 'Nope' }],
+  makes: [{ id: 'honda', name: 'Honda again' }, { id: 'chery', name: 'Chery' }, { id: 'perodua', name: 'Perodua again' }, { id: 'other', name: 'Nope' }],
   models: {
     perodua: [{ id: 'myvi', name: 'Myvi' }, { id: 'kancil', name: 'Kancil', notTested: true }],
   },
@@ -42,10 +42,13 @@ test('answers come only from the form\'s own values', () => {
   assert.equal(answersQuery({ make: 'proton', model: '', year: '2012', fuel: 'petrol', origin: '' }), 'make=proton&year=2012&fuel=petrol');
 });
 
-test('Perodua and Proton come first, then the data\'s makes; unknown makes become Other make', () => {
-  assert.deepEqual(makesFrom(null).map((m) => m.id), ['perodua', 'proton']);
-  assert.deepEqual(makesFrom(data).map((m) => m.id), ['perodua', 'proton', 'honda']);
-  assert.equal(settle(car({ make: 'toyota' }), null).make, 'other');
+test('Perodua and Proton come first, then the other listed makes, then the data\'s makes; unknown makes become Other make', () => {
+  const listed = ['perodua', 'proton', 'bmw', 'honda', 'hyundai', 'kia', 'lexus', 'mazda', 'mercedes-benz', 'mitsubishi', 'nissan', 'subaru', 'suzuki', 'toyota', 'volkswagen'];
+  assert.deepEqual(makesFrom(null).map((m) => m.id), listed);
+  assert.deepEqual(makesFrom(data).map((m) => m.id), [...listed, 'chery']);
+  assert.equal(makesFrom(data).find((m) => m.id === 'honda').name, 'Honda');
+  assert.equal(settle(car({ make: 'toyota' }), null).make, 'toyota'); // a listed make, known before the data loads
+  assert.equal(settle(car({ make: 'tata' }), null).make, 'other');
   assert.equal(settle(car({ make: 'honda' }), data).make, 'honda');
   assert.equal(settle(car({ make: 'perodua', model: 'myvi' }), null).model, '');
   assert.equal(settle(car({ make: 'perodua', model: 'myvi' }), data).model, 'myvi');

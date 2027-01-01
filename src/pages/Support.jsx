@@ -67,6 +67,25 @@ function listed(id) {
 }
 
 const has = (s) => typeof s === 'string' && s !== '';
+// A Malaysian number from its digits with the country code, the way people write it: 60163336301 -> 016-333 6301.
+/**
+ * WhatsApp's mark as an outline in the footer glyphs' line style (24 px grid, 1.75 stroke in the text colour, round
+ * ends; src/components/StoreLinks.jsx), never in WhatsApp's green. Support only, so no other page carries it.
+ */
+function WhatsAppGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  );
+}
+
+const myNumber = (d) => {
+  const n = d.startsWith('60') ? `0${d.slice(2)}` : d;
+  if (n.length === 10) return `${n.slice(0, 3)}-${n.slice(3, 6)} ${n.slice(6)}`;
+  return n.length === 11 ? `${n.slice(0, 3)}-${n.slice(3, 7)} ${n.slice(7)}` : n;
+};
 
 /** A question's answer: the words with their inline links, then an optional link on its own line. */
 function answer(text, more) {
@@ -230,7 +249,7 @@ export default function Support() {
       : null,
     has(c.hoursValue) ? { k: c.hours, v: c.hoursValue } : null,
   ].filter(Boolean);
-  const reachable = contact.some((r) => r.k !== c.hours);
+  const reachable = has(config.whatsapp) || contact.some((r) => r.k !== c.hours);
 
   const b = w.buying;
   const price = taking ? priceAnswer(b.price, store, lang) : null;
@@ -340,7 +359,16 @@ export default function Support() {
 
       <Sec id="contact" title={c.h}>
         <p className="t-lead">{c.lead}</p>
-        <Spec className="contact__rows" rows={contact} />
+        {/* WhatsApp (the owner, 1 January 2027: "Make the number clickable"; then "The Whatsapp, just make it icon"): the
+            mark stands for the word, and the mark and the number are one link that opens a chat with BYKI. */}
+        {has(config.whatsapp) ? (
+          <p className="contact__wa">
+            <ExternalLink className="link" href={`https://wa.me/${config.whatsapp}`} onClick={() => track('contact_click', { method: 'whatsapp', placement: 'support_contact' })}>
+              <WhatsAppGlyph /><span className="u-sr">{c.whatsapp} </span>{myNumber(config.whatsapp)}
+            </ExternalLink>
+          </p>
+        ) : null}
+        {contact.length ? <Spec className="contact__rows" rows={contact} /> : null}
         {reachable ? null : (
           <p className="support__more">
             <Link className="link link--standalone" to="/community">{c.status.action}</Link>

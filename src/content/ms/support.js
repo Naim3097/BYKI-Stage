@@ -264,6 +264,7 @@ export default {
     lead: 'Untuk bantuan berkaitan app, adapter atau pesanan anda.', // [NR] 03b §6.9
     email: 'E-mel', // [NR] [new]
     phone: 'Telefon', // [NR] [new]
+    whatsapp: 'WhatsApp', // label baris; nombor dari site.whatsapp
     hours: 'Waktu operasi', // [NR] [new]
     emailValue: '{fact:company.email}',
     phoneValue: '{fact:company.phone}',

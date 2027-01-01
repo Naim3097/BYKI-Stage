@@ -36,6 +36,9 @@ export default {
     year: 'Year',
     choose: 'Choose',
     otherMake: 'Other make',
+    // The owner's item 9 (1 January 2027): why the make list does not decide the answer. True of the app: its protocol
+    // search has no make of its own (verdict.js FIRST_MAKES).
+    makeNote: 'BYKI reads the standard OBD2 system, not one made for a single brand. So the make does not change the answer: your car’s fuel and year do.',
     otherModel: 'Other model',
     unknownYear: 'I don’t know',
     origin: 'Where was it first sold?',

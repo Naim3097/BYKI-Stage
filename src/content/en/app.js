@@ -58,6 +58,12 @@ export default {
     results: 'Design image of the BYKI app: the Check Results screen, with no fault codes found and the cooling, battery and fuel readings',
     resultsOpen: 'Design image of the BYKI app: the Check Results screen, with the cooling and battery readings opened',
     service: 'Design image of the BYKI app: the Service screen, showing the distance to the next service',
+    // The owner's item 7 (1 January 2027): the old site's alt text for each screen (772ca36 en.js screens), with the prefix.
+    code: 'Design image of the BYKI app: fault code P0171, System Too Lean Bank 1, with its symptoms and common causes',
+    live: 'Design image of the BYKI app: the Live Data screen, coolant temperature on its scale, with battery, fuel trim and engine readings',
+    reading: 'Design image of the BYKI app: the coolant temperature reading, with a graph of the last two minutes',
+    drive: 'Design image of the BYKI app: the Drive Mode screen, showing speed, engine load, engine speed and coolant temperature',
+    ask: 'Design image of the BYKI app: the Ask a mechanic screen, with a WhatsApp message to a mechanic and the check attached',
     other: 'Design image of the BYKI app: the Check Results screen in Bahasa Malaysia',
   },
 
@@ -72,8 +78,11 @@ export default {
       { k: 'Engine off', v: '{fact:check.engineOff}' },
     ],
   },
+  // why (the owner's item 7, 1 January 2027): what each feature is for, under what it does, from what its screen shows.
   results: {
     title: 'Check Results',
+    lead: 'Every part of the check on one screen: engine, cooling, battery and fuel.',
+    why: 'You see in seconds whether the car is fine, and what to look at first if it is not.',
     facts: [
       { k: 'Normal', v: 'No action is needed.' },
       { k: 'Needs a look', v: 'Shown first, and opened for you' },
@@ -83,6 +92,7 @@ export default {
   codes: {
     title: 'Fault codes',
     lead: 'Fault code meanings, symptoms and causes.',
+    why: 'Know what the check-engine light means and how soon to act, before you talk to a mechanic.',
     facts: [
       { k: 'Clear codes', v: '{fact:codes.clear}' },
     ],
@@ -92,6 +102,7 @@ export default {
   live: {
     title: 'Live Data',
     lead: 'Engine readings shown against their normal range.',
+    why: 'Useful when the car feels off but no fault code has appeared: you watch the engine while it runs.',
     facts: [
       { k: 'At the top', v: 'Any reading outside its normal range' },
       { k: 'Tap a reading', v: 'A graph of its last two minutes' },
@@ -100,6 +111,7 @@ export default {
   drive: {
     title: 'Drive Mode',
     lead: 'Speed, engine load and coolant temperature in large type.',
+    why: 'Keep an eye on the engine over a real drive, not only while the car is parked.',
     facts: [
       { k: 'Driving style', v: 'Eco, Normal or Power' },
     ],
@@ -108,6 +120,7 @@ export default {
   ask: {
     title: 'Ask a mechanic',
     lead: 'Send your results to a mechanic on WhatsApp.',
+    why: 'Your mechanic sees what the car reported before you arrive, so you both start from the same facts.',
     facts: [
       { k: 'What is sent', v: 'Your question, your name, and your check if you attach it' },
       { k: 'Sending', v: '{fact:ask.send}' },

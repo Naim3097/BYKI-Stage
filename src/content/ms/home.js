@@ -81,7 +81,7 @@ export default {
       year: 'Tahun', // [NR]
       fuel: 'Bahan api', // [NR]
       choose: 'Pilih', // [NR] [new]
-      makes: ['Perodua', 'Proton'],
+      makes: ['Perodua', 'Proton', 'BMW', 'Honda', 'Hyundai', 'Kia', 'Lexus', 'Mazda', 'Mercedes-Benz', 'Mitsubishi', 'Nissan', 'Subaru', 'Suzuki', 'Toyota', 'Volkswagen'], // the owner's item 9 (1 January 2027): the same names as verdict.js FIRST_MAKES
       otherMake: 'Jenama lain', // [NR]
       unknownYear: 'Saya tidak tahu', // [NR]
       fuels: {

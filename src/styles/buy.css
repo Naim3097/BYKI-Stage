@@ -20,7 +20,6 @@
   .buy__qty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
   .buy__qty-label { font-weight: 600; }
   .buy__hint,
-  .buy__pay { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
 
   /* The price on its baseline; the readout's condition line and the detail rows. */
   .buy .ro__fig { align-items: baseline; }

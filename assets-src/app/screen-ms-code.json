@@ -1,0 +1,16 @@
+{
+  "kind": "screen",
+  "source": "BYKI app design render (v3), 786 x 1704 WebP: src/assets/screens/ms-code.webp at commit 772ca36 (retired in 06 §2.2, back for the owner's item 7). BYKI's own app design (06 §2.2 [A]). Fixed for the site on 1 January 2027 (the owner's item 7: show every app feature with its screen) by moving pixels of the same screen, no image generator and no new words: the row \"Bacaan ketika ia disimpan\" (Freeze Frame, gate 8) is taken out and the rows below it move up 110 px; the buttons stay where they were. Its P0171 name, \"Sistem terlalu kurus (lean) Bank 1\", is the one the site's Malay uses (ms/app.js head.alt, ms/demo.js).",
+  "verdict": "Keep, fixed (1 January 2027).",
+  "job": "/app, feature \"Kod kerosakan\" (Malay).",
+  "language": "Malay app UI",
+  "usedOn": [
+    "/app (the owner's item 7, 1 January 2027): its feature's figure, seen on phones; the desktop tour phone's stack"
+  ],
+  "altSource": "772ca36 src/content/ms.js screens.code, with the prefix \"Imej reka bentuk aplikasi BYKI: \" [NR]. The alt text belongs in the /app words files.",
+  "review": "Checked 1 January 2027 after the fix: no Freeze Frame row; \"Periksakan segera\" is the app's own line (03b noted it is stronger than the English \"Have it checked soon\"), left as the app shows it.",
+  "widths": [
+    600,
+    786
+  ]
+}

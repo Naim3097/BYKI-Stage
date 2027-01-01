@@ -64,4 +64,13 @@
   .p-support .sec .grid { row-gap: var(--space-5); }
   .p-support .support__more { margin-block-start: var(--space-4); }
   .p-support .contact__rows { margin-block-start: var(--space-5); }
+  /* WhatsApp: the mark and the number, one link with no underline at rest (the owner, 1 January 2027), centred on phones. */
+  .p-support .contact__wa { margin-block-start: var(--space-5); }
+  .p-support .contact__wa .link { display: inline-flex; align-items: center; gap: var(--space-3); min-block-size: var(--target); font-size: var(--step-sub); text-decoration-line: none; }
+  .p-support .contact__wa .link:hover,
+  .p-support .contact__wa .link:focus-visible { text-decoration-line: underline; }
+  .p-support .contact__wa svg { flex: none; }
+  @media (max-width: 47.99rem) {
+    .p-support .contact__wa { text-align: center; }
+  }
 }

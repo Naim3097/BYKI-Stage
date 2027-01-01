@@ -42,13 +42,15 @@
     .p-about .about-promise { max-inline-size: none; }
   }
   /* Phones (owner item 2, 1 January 2027): the head is centred (components.css centres the H1) and the promise is
-     its subheading, so it is centred too; Bykie stands centred above #why's heading. Long lead: the lead is three
-     sentences (five to seven lines on a 390 px phone), a description rather than a short introduction, so it stays
-     left; once the words are one or two sentences (request SYSTEM3-to-CLEAN), add .p-about .about-hero .hero__lead
-     to the first rule. */
+     its subheading, so it is centred too; Bykie stands centred above #why's heading. The owner's item 6 (1 January
+     2027, "headlines, section titles and key messaging"): the hero's lead and the short statements of #why and
+     #workshops (two to five lines each) are centred with their headings as well, as Home's hero lead is. */
   @media (max-width: 47.99rem) {
     .p-about .about-promise { margin-inline: auto; text-align: center; }
     .p-about .about-why__bykie { justify-self: center; }
+    .p-about .about-hero .hero__lead,
+    .p-about .about-why__p,
+    .p-about .about-col > p { margin-inline: auto; text-align: center; }
   }
 
   /* ---------------------------------------------------------------- #why with Bykie "Portrait" (06 §3.11 B2)

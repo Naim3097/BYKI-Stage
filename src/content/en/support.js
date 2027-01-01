@@ -283,6 +283,7 @@ export default {
     lead: 'For help with the app, your adapter or an order.',
     email: 'Email', // [new] row label
     phone: 'Phone', // [new] row label
+    whatsapp: 'WhatsApp', // the link's hidden name before the number (site.whatsapp; the owner, 1 January 2027); the mark shows it
     hours: 'Support hours', // [new] row label
     emailValue: '{fact:company.email}',
     phoneValue: '{fact:company.phone}',

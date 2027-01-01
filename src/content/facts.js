@@ -50,7 +50,7 @@ export const facts = {
   'company.email': { site: 'email', source: 'Q2; D20', status: O, checked: D, shown: 'Contact, footer, legal pages, emails' },
   'company.phone': { site: 'phone', source: 'Q2', status: O, checked: D, shown: 'Contact, footer, legal pages' },
   'company.hours': { en: '', ms: '', source: 'Owner', status: O, checked: D, shown: 'Contact. The line reads "Support hours: ..." once set' },
-  'company.whatsapp': { site: 'whatsapp', source: 'D20 (later)', status: O, checked: D, shown: 'Contact only, never ordering' },
+  'company.whatsapp': { site: 'whatsapp', source: 'The owner, 1 January 2027 (016-333 6301)', status: C, checked: '2027-01-01', shown: 'Contact only, never ordering' },
   'company.dpo': { en: '', ms: '', source: 'D29; 08 F8', status: O, checked: D, shown: 'Privacy. "Data protection officer: name or role, email" once set' },
 
   // 4.3 BYKI OBD, the adapter

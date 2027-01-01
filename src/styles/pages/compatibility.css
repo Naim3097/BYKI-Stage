@@ -126,4 +126,7 @@
   /* #help: one secondary action, then the links. */
   .p-compatibility .help__actions { margin-block-start: var(--space-5); }
   .p-compatibility .help__links { margin-block-start: var(--space-3); }
+  @media (max-width: 47.99rem) {
+    .p-compatibility .help__links { justify-content: center; }   /* under the centred action (owner item 6) */
+  }
 }

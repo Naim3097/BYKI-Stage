@@ -33,16 +33,25 @@
     --hf-50: linear-gradient(90deg, #4d987a calc(var(--px) - var(--pw) * 0.6), #509f7f calc(var(--px) - var(--pw) * 0.15), #55a987 var(--px), #62b190 calc(var(--px) + var(--pw) * 0.05), #76bd9d calc(var(--px) + var(--pw) * 0.1), #8ac8ab calc(var(--px) + var(--pw) * 0.15), #9dd0b7 calc(var(--px) + var(--pw) * 0.2), #a4d3bb calc(var(--px) + var(--pw) * 0.25), #abd6c0 calc(var(--px) + var(--pw) * 0.3), #b1d9c4 calc(var(--px) + var(--pw) * 0.35), #b8dcc9 calc(var(--px) + var(--pw) * 0.4), #bfdecd calc(var(--px) + var(--pw) * 0.45), #c6e1d2 calc(var(--px) + var(--pw) * 0.5), #cce4d6 calc(var(--px) + var(--pw) * 0.55), #d3e7db calc(var(--px) + var(--pw) * 0.6), #daeae0 calc(var(--px) + var(--pw) * 0.65), #dceae1 calc(var(--px) + var(--pw) * 0.7), #deebe2 calc(var(--px) + var(--pw) * 0.75), #e0ebe3 calc(var(--px) + var(--pw) * 0.8), #dfeae2 calc(var(--px) + var(--pw) * 0.85), #e0ebe3 calc(var(--px) + var(--pw) * 0.9), #e0ebe4 calc(var(--px) + var(--pw) * 0.95), #dfeae4 calc(var(--px) + var(--pw) * 1));
     --hf-72: linear-gradient(90deg, #489174 calc(var(--px) - var(--pw) * 0.6), #4c9879 calc(var(--px) - var(--pw) * 0.15), #50a180 var(--px), #5cab8b calc(var(--px) + var(--pw) * 0.05), #6cb597 calc(var(--px) + var(--pw) * 0.1), #7fc0a3 calc(var(--px) + var(--pw) * 0.15), #90c8ad calc(var(--px) + var(--pw) * 0.2), #9fd1b8 calc(var(--px) + var(--pw) * 0.25), #a3d2ba calc(var(--px) + var(--pw) * 0.3), #a7d4bd calc(var(--px) + var(--pw) * 0.35), #abd5c0 calc(var(--px) + var(--pw) * 0.4), #aed6c2 calc(var(--px) + var(--pw) * 0.45), #b2d8c5 calc(var(--px) + var(--pw) * 0.5), #b6d9c8 calc(var(--px) + var(--pw) * 0.55), #badacb calc(var(--px) + var(--pw) * 0.6), #bedccd calc(var(--px) + var(--pw) * 0.65), #c2ddd0 calc(var(--px) + var(--pw) * 0.7), #c6ded3 calc(var(--px) + var(--pw) * 0.75), #cae0d5 calc(var(--px) + var(--pw) * 0.8), #cee1d8 calc(var(--px) + var(--pw) * 0.85), #d2e3db calc(var(--px) + var(--pw) * 0.9), #d2e3db calc(var(--px) + var(--pw) * 0.95), #d1e2da calc(var(--px) + var(--pw) * 1));
     --hdr-over: var(--hf-00);   /* the header's over-the-hero background (REST, H-R1): the hero's own top row */
-    --hdr-over-base: #3d8e6d;   /* an opaque colour under it, the row's deepest (ink 5.1:1), if the header wants one (H-R3) */
+    --hdr-over-base: #9cc5af;   /* an opaque colour under it, the row's middle (ink 11:1), if the header wants one (H-R3); iOS tints the status bar with it */
     --hero-end: #cfe2d8;   /* the hero's last row, even across the width; #why's ramp starts from it (the field's bottom row, light end) */
   }
-  /* The page's own base is the hero's deepest top-row colour, not the black stage. Over the hero the header is
+  /* The page's own base is the middle of the hero's top row, not the black stage. Over the hero the header is
      transparent and wears the hero's top row on a layer (REST, chrome.css), so this is what lies behind its words
-     and focus ring as a check walking up the page sees it (ink 5.1:1 on it). Every section paints its own surface,
+     and focus ring as a check walking up the page sees it (ink 11:1 on it). Every section paints its own surface,
      so the colour itself is never seen. The skip link, which opens over that header, takes the ink ring with it (the
      stage's green ring is 1.8:1 on the mint). */
-  .p-home { background-color: #3d8e6d; }
+  .p-home { background-color: #9cc5af; }
   .p-home > .skip { --focus: #070707; }
+  /* iPhone and iPad (owner item 8, 1 January 2027): Safari on iOS 26 paints the strip behind the clock with the sticky
+     header's own opaque colour (theme-color is no longer read), so the deep #3d8e6d that was there showed as a green
+     banner above the lighter hero. The header's colour is now the middle of the hero's top row (#9cc5af), and on iOS
+     only the header's layer starts in that colour and eases into the hero's row by its own bottom edge, so the strip,
+     the header and the hero meet without a line. Everywhere else the hero runs full bleed under the header as
+     before ("why not just full bleed the background includes the header area", the owner). */
+  @supports (-webkit-touch-callout: none) {
+    .p-home { --hdr-over: linear-gradient(#9cc5af, transparent), var(--hf-00); }
+  }
   @media (min-width: 48rem) {
     .p-home { --pw: 100%; --px: 0%; }
   }
@@ -231,7 +240,8 @@
   .p-home .band__aside { align-self: center; margin-block-end: var(--space-6); }
   @media (max-width: 47.99rem) {
     .p-home .band--aside .band__line { margin-inline: auto; }   /* centred on phones (components.css, owner item 2) */
-    .p-home .band--aside .band__words { margin-inline-start: 0; }
+    .p-home .band--aside .band__words { margin-inline-start: 0; text-align: center; }   /* and its sentence (owner item 6) */
+    .p-home .why__pins { grid-template-columns: repeat(2, auto); justify-content: center; }   /* the four systems, a centred two-by-two block (item 6) */
   }
   @media (min-width: 48rem) {
     .p-home .band--aside .wrap { grid-template-rows: 1fr auto auto 1fr; column-gap: calc(2 * var(--gutter)); }

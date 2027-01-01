@@ -30,6 +30,7 @@ export default {
     year: 'Tahun', // [NR]
     choose: 'Pilih', // [NR]
     otherMake: 'Jenama lain', // [NR]
+    makeNote: 'BYKI membaca sistem OBD2 standard, bukan sistem khas untuk satu jenama. Jadi, jenama tidak mengubah jawapan. Bahan api dan tahun kereta anda yang menentukannya.', // [NR] item 9
     otherModel: 'Model lain', // [NR]
     unknownYear: 'Saya tidak tahu', // [NR]
     origin: 'Di mana kereta ini mula-mula dijual?', // [NR]

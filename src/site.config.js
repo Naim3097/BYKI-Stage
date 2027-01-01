@@ -21,22 +21,22 @@ export const site = {
   // Telephone for customers, written the way it should be shown. Footer, Support, legal pages.
   phone: '',
   // WhatsApp number for support: digits only with the country code. Contact only, never ordering.
-  whatsapp: '',
+  whatsapp: '60163336301', // the owner, 1 January 2027: 016-333 6301
   // The app's page on Google Play, once it is published (no sales before that, D21).
   playStore: '',
   // The app's page on the App Store (https://apps.apple.com/...), once it is published (ruling C37; D21 covers
   // both stores, plan §2.8). Empty hides the App Store badge and every App Store link.
   appStore: '',
   // BYKI's social accounts, in the order the footer shows them (rulings C37, C54): { id, name, url } each,
-  // id one of facebook, instagram, tiktok, youtube (each has its glyph in src/components/StoreLinks.jsx), name the
+  // id one of facebook, instagram, threads, tiktok, youtube (each has its glyph in src/components/StoreLinks.jsx), name the
   // network's own name, url its https address. Add each url's host, with and without www., to externalHosts
   // below. An empty url shows the glyph without a link (the owner, 31 December 2026: "Have them ready, we will
   // provide actual link later"). An empty list: no social row.
+  // The owner, 1 January 2027: Facebook, Instagram and Threads (no TikTok or YouTube account yet).
   social: [
-    { id: 'facebook', name: 'Facebook', url: '' },
-    { id: 'instagram', name: 'Instagram', url: '' },
-    { id: 'tiktok', name: 'TikTok', url: '' },
-    { id: 'youtube', name: 'YouTube', url: '' },
+    { id: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/share/1cb94BNeVR/?mibextid=wwXIfr' },
+    { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/byki_malaysia/' },
+    { id: 'threads', name: 'Threads', url: 'https://www.threads.com/@byki_malaysia' },
   ],
   // The purchase section (rulings C38, C39). No price before the store opens (the owner, 31 December 2026).
   // showPriceBeforeOpen may turn true only with the owner's written confirmation of both prices,
@@ -68,4 +68,4 @@ export const whatsappLink = (text) =>
 
 /** Hosts that words files may link to (07 §6.2 rule 2): Google Play, the App Store (ruling C37) and WhatsApp (chats, and the BYKI Community Group's invite, ruling C29; request community-001). Social hosts join once their accounts are set. */
 // threads.com: the beta tester review's "Share to Threads" (src/lib/review.js threadsIntentUrl; owner item 8).
-export const externalHosts = ['play.google.com', 'apps.apple.com', 'wa.me', 'api.whatsapp.com', 'chat.whatsapp.com', 'threads.com', 'www.threads.com'];
+export const externalHosts = ['play.google.com', 'apps.apple.com', 'wa.me', 'api.whatsapp.com', 'chat.whatsapp.com', 'threads.com', 'www.threads.com', 'facebook.com', 'www.facebook.com', 'instagram.com', 'www.instagram.com'];

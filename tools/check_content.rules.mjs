@@ -176,7 +176,7 @@ export const contextRules = [
   },
   {
     id: 'live-on-examples',
-    pattern: { en: /\bLive\b(?!\s+Data)/u, ms: /\bLangsung\b/u },
+    pattern: { en: /\bLive\b(?!\s+Data)/u, ms: /(?<!\bData\s)\bLangsung\b/u },   // the feature's name (Live Data, Data Langsung) is not a claim
     near: { en: /\b(?:example|sample|reading|readings)\b/iu, ms: /\b(?:contoh|bacaan)\b/iu },
     message: '"Live" on example readings: say "Example"',
   },

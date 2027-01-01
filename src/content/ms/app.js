@@ -40,6 +40,11 @@ export default {
     results: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, tiada kod kerosakan ditemui, dengan bacaan penyejukan, bateri dan bahan api', // [NR]
     resultsOpen: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, dengan bacaan penyejukan dan bateri dibuka', // [NR]
     service: 'Imej reka bentuk aplikasi BYKI: skrin Servis, memaparkan baki jarak ke servis seterusnya', // [NR]
+    code: 'Imej reka bentuk aplikasi BYKI: kod kerosakan P0171, Sistem terlalu kurus (lean) Bank 1, dengan tanda-tanda dan punca biasa', // [NR] 772ca36 ms.js screens.code
+    live: 'Imej reka bentuk aplikasi BYKI: skrin Data Langsung, suhu penyejuk pada skalanya, dengan bacaan bateri, fuel trim dan enjin', // [NR]
+    reading: 'Imej reka bentuk aplikasi BYKI: bacaan suhu penyejuk dengan graf dua minit terakhir', // [NR]
+    drive: 'Imej reka bentuk aplikasi BYKI: skrin Mod Pandu, memaparkan kelajuan, beban enjin, kelajuan enjin dan suhu penyejuk', // [NR]
+    ask: 'Imej reka bentuk aplikasi BYKI: skrin Tanya mekanik, dengan mesej WhatsApp kepada mekanik dan semakan dilampirkan', // [NR]
     other: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan dalam Bahasa Inggeris', // [NR]
   },
 
@@ -54,6 +59,8 @@ export default {
   },
   results: {
     title: 'Keputusan Semakan',
+    lead: 'Semua bahagian semakan dalam satu skrin: enjin, penyejukan, bateri dan bahan api.', // [NR] item 7
+    why: 'Dalam beberapa saat, anda tahu sama ada kereta dalam keadaan baik, dan apa yang perlu diperiksa dahulu jika tidak.', // [NR] item 7
     facts: [
       { k: 'Biasa', v: 'Tiada tindakan diperlukan.' }, // [NR] R1+
       { k: 'Perlu diperiksa', v: 'Dipaparkan dahulu dan dibuka untuk anda' }, // [NR] R1+
@@ -63,6 +70,7 @@ export default {
   codes: {
     title: 'Kod kerosakan',
     lead: 'Maksud, tanda-tanda dan punca kod kerosakan.',
+    why: 'Faham maksud lampu check engine dan bila perlu bertindak, sebelum anda berjumpa mekanik.', // [NR] item 7
     facts: [
       { k: 'Padam kod', v: '{fact:codes.clear}' },
     ],
@@ -72,6 +80,7 @@ export default {
   live: {
     title: 'Data Langsung',
     lead: 'Bacaan enjin dibandingkan dengan julat normalnya.', // [NR]
+    why: 'Berguna apabila kereta terasa tidak kena tetapi tiada kod kerosakan: anda boleh pantau enjin semasa ia hidup.', // [NR] item 7
     facts: [
       { k: 'Di bahagian atas', v: 'Mana-mana bacaan di luar julat normalnya' }, // [NR] R1+
       { k: 'Tekan bacaan', v: 'Graf dua minit terakhirnya' }, // [NR] R1+
@@ -80,6 +89,7 @@ export default {
   drive: {
     title: 'Mod Pandu',
     lead: 'Kelajuan, beban enjin dan suhu penyejuk dalam tulisan besar.', // [NR] R1+
+    why: 'Pantau enjin sepanjang pemanduan sebenar, bukan hanya semasa kereta diparkir.', // [NR] item 7
     facts: [
       { k: 'Gaya pemanduan', v: 'Eko, Biasa atau Kuasa' }, // [NR] R1+
     ],
@@ -88,6 +98,7 @@ export default {
   ask: {
     title: 'Tanya mekanik',
     lead: 'Hantar keputusan anda kepada mekanik melalui WhatsApp.',
+    why: 'Mekanik nampak apa yang dilaporkan kereta sebelum anda sampai, jadi anda berdua bermula dengan fakta yang sama.', // [NR] item 7
     facts: [
       { k: 'Apa yang dihantar', v: 'Soalan anda, nama anda, dan keputusan semakan jika anda melampirkannya' },
       { k: 'Penghantaran', v: '{fact:ask.send}' },

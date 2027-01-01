@@ -80,5 +80,8 @@
   .p-adapter .faq-col__more { margin-block-start: var(--space-5); }
   @media (max-width: 47.99rem) {
     .p-adapter .faq-col__more { display: flex; justify-content: center; }
+    .p-adapter .fit__text,
+    .p-adapter .fit__port { margin-inline: auto; text-align: center; }   /* short lines under a centred heading (owner item 6) */
+    .p-adapter .war__links { justify-content: center; }
   }
 }

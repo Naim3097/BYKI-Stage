@@ -11,7 +11,6 @@
   }
   .u-nowrap { white-space: nowrap !important; }
   .u-t2 { color: var(--t2) !important; }
-  .u-t3 { color: var(--t3) !important; }
   html.is-locked { overflow: hidden !important; }
 
   /* The light sweep (07 §10.2): one band of light crosses its host once, parallel to the K arm (141.34deg).

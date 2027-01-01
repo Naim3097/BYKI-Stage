@@ -20,12 +20,15 @@
 //   view; rows without a screen of their own leave it as it is. It is aria-hidden: each feature's figure names
 //   its screens in place (visually hidden from 1024 px), so assistive technology hears each screen once. Server
 //   render and no script: results-open.
-//   Below 1024 px: the head's picture, then one phone per view in the tour, two in all: #check (checking, md) and
-//   #service (service, md), each between its feature's line and its facts, so the phone belongs to its own heading. The #results pair and the #language screen are not shown
+//   Below 1024 px: the head's picture, then one phone per feature in the tour (the owner's item 7, 1 January 2027:
+//   "ensure each feature has its own clear explanation and visual representation"): #check, #results, #codes, #live,
+//   #drive, #ask and #service, each between its feature's lines and its facts, so the phone belongs to its own heading.
+//   Each of those five also says why it is useful (words.why) under what it does. The #results pair and the #language screen are not shown
 //   there (results and results-open repeat the head's screen, and the other language's results screen is the same
 //   composition again); they stay in the page for the desktop phone and for assistive technology from 1024 px.
-// - The screens (ruling C23): eight design images, results, results-open, service and checking in each language,
-//   each with the alt prefix "Design image of the BYKI app: " from the words. The Languages row's screen is the
+// - The screens (ruling C23; the owner's item 7): eighteen design images, checking, results, results-open, code,
+//   live, reading, drive, ask and service in each language (code, live, reading and drive cleaned on 1 January
+//   2027: no "Live" pill, no Freeze Frame row, no unbacked count; assets-src/app/*.json), each with the alt prefix "Design image of the BYKI app: " from the words. The Languages row's screen is the
 //   other language's results screen (06 §3.6).
 // - Type (rule Y): the H1 in the display role, each feature's name an H2 in the head role, its one line in the
 //   lead role, the facts as the spec sheet's rows, captions in the note role.
@@ -67,6 +70,16 @@ import checkingMs from '../assets/img/app/screen-ms-checking.js';
 import resultsMs from '../assets/img/app/screen-ms-results.js';
 import resultsOpenMs from '../assets/img/app/screen-ms-results-open.js';
 import serviceMs from '../assets/img/app/screen-ms-service.js';
+import codeEn from '../assets/img/app/screen-code.js';
+import liveEn from '../assets/img/app/screen-live.js';
+import readingEn from '../assets/img/app/screen-reading.js';
+import driveEn from '../assets/img/app/screen-drive.js';
+import askEn from '../assets/img/app/screen-ask.js';
+import codeMs from '../assets/img/app/screen-ms-code.js';
+import liveMs from '../assets/img/app/screen-ms-live.js';
+import readingMs from '../assets/img/app/screen-ms-reading.js';
+import driveMs from '../assets/img/app/screen-ms-drive.js';
+import askMs from '../assets/img/app/screen-ms-ask.js';
 import appHero from '../assets/img/app/app-hero.js';
 
 /** Old fragments this page still answers to (03 §3.2; ruling C7). #tests returns here once Q8 confirms the feature. */
@@ -74,13 +87,13 @@ export const aliases = { history: '/app#service', tests: '/obd2#tests' };
 
 /** The screens by language. `other` is the other language's results screen, for the Languages row. */
 const SCREENS = {
-  en: { checking: checkingEn, results: resultsEn, 'results-open': resultsOpenEn, service: serviceEn, other: resultsMs },
-  ms: { checking: checkingMs, results: resultsMs, 'results-open': resultsOpenMs, service: serviceMs, other: resultsEn },
+  en: { checking: checkingEn, results: resultsEn, 'results-open': resultsOpenEn, code: codeEn, live: liveEn, reading: readingEn, drive: driveEn, ask: askEn, service: serviceEn, other: resultsMs },
+  ms: { checking: checkingMs, results: resultsMs, 'results-open': resultsOpenMs, code: codeMs, live: liveMs, reading: readingMs, drive: driveMs, ask: askMs, service: serviceMs, other: resultsEn },
 };
 
 /** The desktop phone's screens. The first is the head's: it shows before any feature reaches the middle of the view. */
 const FIRST = 'results-open';
-const STACK = ['results-open', 'checking', 'results', 'service', 'other'];
+const STACK = ['results-open', 'checking', 'results', 'code', 'live', 'reading', 'drive', 'ask', 'service', 'other'];
 
 /**
  * Rendered widths (app.css). The head's phone below 1024 px: min(64vw, 17.5rem); a feature's phone below 1024 px:
@@ -137,6 +150,7 @@ function Feature({ id, screen, shot, words, children }) {
     <section id={id} className="feat" aria-labelledby={`${id}-h`} data-screen={screen}>
       <h2 className="t-head" id={`${id}-h`}>{words.title}</h2>
       {words.lead ? <Text as="p" className="feat__lead t-lead" text={words.lead} /> : null}
+      {words.why ? <Text as="p" className="feat__why" text={words.why} /> : null}
       {shot}
       {children}
     </section>
@@ -227,6 +241,11 @@ export default function AppPage() {
     checking: w.screens.checking,
     results: w.screens.results,
     'results-open': w.screens.resultsOpen,
+    code: w.screens.code,
+    live: w.screens.live,
+    reading: w.screens.reading,
+    drive: w.screens.drive,
+    ask: w.screens.ask,
     service: w.screens.service,
     other: w.screens.other,
   };
@@ -267,28 +286,31 @@ export default function AppPage() {
                 <Facts list={w.check.facts} />
               </Feature>
 
-              <Feature id="results" screen="results" shot={shot(false, 'results', 'results-open')} words={w.results}>
+              <Feature id="results" screen="results" shot={shot(true, 'results')} words={w.results}>
                 <div data-screen="results-open">
                   <Facts list={w.results.facts} label={(f, i) => <Status tone={TONES[i]}>{f.k}</Status>} />
                 </div>
               </Feature>
 
-              <Feature id="codes" words={w.codes}>
+              <Feature id="codes" screen="code" shot={shot(true, 'code')} words={w.codes}>
                 <Facts list={w.codes.facts} />
                 {w.codes.limit ? <Limit className="feat__limit">{w.codes.limit}</Limit> : null}
                 {more('/obd2#codes', w.codes.link)}
               </Feature>
 
-              <Feature id="live" words={w.live}>
-                <Facts list={w.live.facts} />
+              <Feature id="live" screen="live" shot={shot(true, 'live')} words={w.live}>
+                <div data-screen="reading">
+                  <Facts list={w.live.facts} />
+                  {shot(false, 'reading')}
+                </div>
               </Feature>
 
-              <Feature id="drive" words={w.drive}>
+              <Feature id="drive" screen="drive" shot={shot(true, 'drive')} words={w.drive}>
                 <Facts list={w.drive.facts} />
                 <Limit className="feat__limit">{w.drive.note}</Limit>
               </Feature>
 
-              <Feature id="ask" words={w.ask}>
+              <Feature id="ask" screen="ask" shot={shot(true, 'ask')} words={w.ask}>
                 <Facts list={w.ask.facts} />
               </Feature>
 

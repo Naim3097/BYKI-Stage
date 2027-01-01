@@ -14,10 +14,30 @@ export const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) =
 export const FUELS = ['petrol', 'diesel', 'hybrid', 'phev', 'ev'];
 export const ORIGINS = ['new', 'recond', 'unsure'];
 
-/** 03b §6.3: Perodua and Proton first, then the other makes in the data, then "Other make". */
+/**
+ * 03b §6.3: Perodua and Proton first, then the other makes, then "Other make". The owner, 1 January 2027 (item 9):
+ * list the main makes of petrol cars sold in Malaysia too. The make does not change a verdict: BYKI reads the
+ * standard OBD2 system (the app's protocol search, ATSP0, has no make of its own), so fuel and year decide it, and
+ * only the owner's tested cars (src/data/tested-cars.js) ever name a make. Makes whose Malaysian range is diesel
+ * or electric (Isuzu, Ford, BYD) stay under "Other make". Home's quick check lists the same names (home.js
+ * fit.form.makes), and its value is the name in lower case, so each id here is its name in lower case.
+ */
 export const FIRST_MAKES = [
   { id: 'perodua', name: 'Perodua' },
   { id: 'proton', name: 'Proton' },
+  { id: 'bmw', name: 'BMW' },
+  { id: 'honda', name: 'Honda' },
+  { id: 'hyundai', name: 'Hyundai' },
+  { id: 'kia', name: 'Kia' },
+  { id: 'lexus', name: 'Lexus' },
+  { id: 'mazda', name: 'Mazda' },
+  { id: 'mercedes-benz', name: 'Mercedes-Benz' },
+  { id: 'mitsubishi', name: 'Mitsubishi' },
+  { id: 'nissan', name: 'Nissan' },
+  { id: 'subaru', name: 'Subaru' },
+  { id: 'suzuki', name: 'Suzuki' },
+  { id: 'toyota', name: 'Toyota' },
+  { id: 'volkswagen', name: 'Volkswagen' },
 ];
 
 export const EMPTY = { make: '', model: '', year: '', fuel: '', origin: '' };
@@ -52,7 +72,7 @@ export function answersQuery(a) {
 /** True when any answer is given. */
 export const anyAnswer = (a) => Boolean(a && (a.make || a.model || a.year || a.fuel || a.origin));
 
-/** The makes to list: Perodua and Proton, then the data's own makes in name order (never twice). */
+/** The makes to list: FIRST_MAKES, then the data's own makes in name order (never twice). */
 export function makesFrom(data) {
   const seen = new Set([...FIRST_MAKES.map((m) => m.id), 'other']);
   const extra = [];
@@ -74,7 +94,7 @@ export function modelsFor(make, data) {
 /**
  * The answers fitted to the lists the form shows: a make the lists do not have becomes "Other make", and a
  * model is kept only when its make has models in the data. Before the data has loaded, `data` is null and
- * only Perodua, Proton and "Other make" are known.
+ * only FIRST_MAKES and "Other make" are known.
  */
 export function settle(a, data) {
   const makes = makesFrom(data);

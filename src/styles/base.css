@@ -118,9 +118,7 @@
   .t-lead { max-inline-size: var(--m-lead); font-size: var(--step-lead); font-weight: 400; line-height: var(--lh-lead); letter-spacing: 0; color: var(--t2); }
   .t-body { max-inline-size: var(--w-text); font-size: var(--step-body); font-weight: 400; line-height: var(--lh-body); letter-spacing: 0; }
   .t-note { max-inline-size: var(--m-note); font-size: var(--step-note); font-weight: 400; line-height: var(--lh-note); letter-spacing: 0; color: var(--t3); }
-  .t-label { font-size: var(--step-label); font-weight: 600; line-height: var(--lh-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--t3); }
   .t-fig { font-size: var(--step-fig); font-weight: 700; line-height: 1.05; letter-spacing: var(--track-fig); font-variant-numeric: tabular-nums; }
-  .t-xl { font-size: var(--step-xl); font-weight: 700; line-height: 0.9; letter-spacing: var(--track-xl); font-variant-numeric: tabular-nums; }
   .lit { color: var(--lit); }   /* the one emphasised phrase per view: green on black, white on the band, ink on paper */
 }
 

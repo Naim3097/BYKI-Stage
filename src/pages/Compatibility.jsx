@@ -261,7 +261,7 @@ export default function Compatibility() {
                 <legend className="q__legend"><span className="q__n" aria-hidden="true">1</span><span>{f.q1}</span></legend>
                 <div className="q__fields">
                   <Field
-                    as="select" id="q-make" name="make" label={f.make} value={form.make} onChange={fromSelect('make')}
+                    as="select" id="q-make" name="make" label={f.make} hint={f.makeNote} value={form.make} onChange={fromSelect('make')}
                     options={[choose, ...makes.map((m) => ({ value: m.id, label: m.name })), { value: 'other', label: f.otherMake }]}
                   />
                   {models.length ? (

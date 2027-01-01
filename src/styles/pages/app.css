@@ -5,8 +5,8 @@
    - The head (the owner's picture, 31 December 2026): phones, the words then the picture, centred, at most 26rem
      wide, so the H1, the line, the demo and the whole picture fit the first view of a 390 x 844 phone; from 768 px
      the words and the picture side by side, centred on each other; from 1024 px the head fills the first view.
-   - Phones and tablets, the tour: one column, two features with their own phone (md) between their line and their
-     facts. The other figures are not shown here.
+   - Phones and tablets, the tour: one column, each feature with its own phone (md) between its lines and its facts
+     (the owner's item 7); the Languages screen and the opened reading are not shown here.
    - From 1024 px, the tour: the words on columns 1 to 6; one phone (lg) on columns 8 to 12, sticky under the header
      from the first feature to the end of the tour, sized to fit the window. The figures in the words are visually
      hidden there: they stay for assistive technology, and the phone shows the same screens (aria-hidden). */
@@ -49,6 +49,11 @@
   .p-app .feat__lead + .feat__facts { margin-block-start: var(--space-6); }
   .p-app .feat__limit { margin-block-start: var(--space-5); }
   .p-app .feat__more { margin-block-start: var(--space-3); }
+  /* Why it is useful (the owner's item 7, 1 January 2027): one sentence under what the feature does, centred with it on phones. */
+  .p-app .feat__why { margin-block-start: var(--space-3); max-inline-size: 34rem; color: var(--t2); }
+  @media (max-width: 47.99rem) {
+    .p-app .feat__why { margin-inline: auto; text-align: center; }
+  }
 
   /* A feature's figure: one phone, centred, with its note, between the line and the facts; the quiet ones only from
      1024 px (visually hidden). */

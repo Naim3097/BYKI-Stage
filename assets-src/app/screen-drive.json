@@ -1,0 +1,16 @@
+{
+  "kind": "screen",
+  "source": "BYKI app design render (v3), 786 x 1704 WebP: src/assets/screens/drive.webp at commit 772ca36 (retired in 06 §2.2 for its \"Live\" pill and 3.4 km in 1 min; back for the owner's item 7). BYKI's own app design (06 §2.2 [A]). Fixed for the site on 1 January 2027 (the owner's item 7: show every app feature with its screen) by moving pixels of the same screen, no image generator and no new words: the app's \"● Live\" status pill beside the title is covered by the header's own background (03b §2.5: example readings are never labelled live); the drive's time reads \"2 min\" (3.4 km at 103 km/h), the \"2\" taken from \"2,300 rpm\" on the same screen and set on the row's baseline, 9 px before \"min\" as every value sits before its unit.",
+  "verdict": "Keep, fixed (1 January 2027).",
+  "job": "/app, feature \"Drive Mode\" (English).",
+  "language": "English app UI",
+  "usedOn": [
+    "/app (the owner's item 7, 1 January 2027): its feature's figure, seen on phones; the desktop tour phone's stack"
+  ],
+  "altSource": "772ca36 src/content/en.js screens.drive, with the prefix \"Design image of the BYKI app: \". The alt text belongs in the /app words files.",
+  "review": "Checked 1 January 2027 after the fix: no pill; speed 103 km/h, 3.4 km in 2 min; coolant 98 °C. Drive Mode warnings are not claimed (none shows).",
+  "widths": [
+    600,
+    786
+  ]
+}

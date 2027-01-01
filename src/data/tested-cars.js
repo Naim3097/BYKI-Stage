@@ -8,8 +8,8 @@
 //   tests set (Q10); ruling C10 makes it a provisional value that only routes a car to "Not tested yet". No
 //   page prints it. Request compatibility-001 asks for it as a provisional fact, so it shows on the owner's
 //   go-live list; this module keeps it until then.
-// - makes: makes after Perodua and Proton, which the page always lists first (03b §6.3). None yet: every
-//   other car is "Other make".
+// - makes: makes after the page's own list (verdict.js FIRST_MAKES: Perodua, Proton, then the main makes of petrol
+//   cars sold in Malaysia). None yet.
 // - models: per make, the Model question's options. None yet, so the page leaves the question out.
 //   notTested: true marks a model the owner knows needs a test (03b §6.3 rule 3, "for example a model known to
 //   use K-line").
