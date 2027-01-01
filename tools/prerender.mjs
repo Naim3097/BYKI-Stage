@@ -183,7 +183,8 @@ export async function prerender({ root = ROOT, env: processEnv = process.env, ke
   const env = buildEnv({ site, env: processEnv });
   // The order form opens on the payment service's address and a price (src/commerce/ordering.js); the commerce hint
   // above belongs to the earlier store and stays closed.
-  const ordering = site.pay && site.adapter?.price ? `ordering open on ${site.pay}` : 'ordering closed';
+  const pay = env.payUrl || site.pay; // VITE_PAY_URL for one local run (tools/vite/env.mjs), else site.config.js
+  const ordering = pay && site.adapter?.price ? `ordering open on ${pay}` : 'ordering closed';
   env.organizationLogo = fs.existsSync(path.join(root, 'public', 'brand', 'byki-logo-512.png'));
   env.ogVersions = ogVersions(path.join(dirs.client, 'og'));
   if (env.warning) log.warn(`[byki] ${env.warning}`);

@@ -14,7 +14,7 @@
 // 7. It never sends anyone to another origin: Link and navigate accept site paths only.
 // 8. On start, an address with another spelling of the page's path ("//adapter", "/ms//adapter") is
 //    replaced with the clean one (history.replaceState), keeping the query and the fragment (03 §3.1).
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { normalizePath, parseSiteHref, cleanAddress } from './path.js';
 import { languages, splitPath, pathIn } from '../i18n/index.js';
 import { track } from '../lib/track.js';
@@ -198,17 +198,19 @@ export function Link({ to, replace = false, onClick, onPointerEnter, onFocus, ch
  */
 export function LanguageLink({ lang, onClick, children, ...rest }) {
   const loc = useLocation();
-  // After hydration the address comes from the page's own URL, as the click below does: a page served from a shell
-  // (/order/<ref> is the prerendered /order/status) would otherwise offer the shell's address to "open in new tab"
-  // and to copy link (R3, CHECK-FLOW N1). The server render and the first client render keep loc.pathname, so they match.
-  const [live, setLive] = useState(null);
-  useEffect(() => {
-    setLive({ at: loc.pathname, path: normalizePath(window.location.pathname) });
-  }, [loc.pathname]);
-  const { lang: from, path } = splitPath(live?.at === loc.pathname ? live.path : loc.pathname);
+  const { lang: from, path } = splitPath(loc.pathname);
   const href = pathIn(lang, path);
+  // Once mounted, the address is written from the page's own URL, as the click below reads it. A page served from a
+  // shell (/order/<ref> is the prerendered /order/status) hydrates over the shell's href, and React keeps a server
+  // attribute that differs, so "open in new tab" and copy link would lead to the shell (R3, CHECK-FLOW N1).
+  const self = useRef(null);
+  useEffect(() => {
+    const live = pathIn(lang, splitPath(normalizePath(window.location.pathname)).path);
+    if (self.current && self.current.getAttribute('href') !== live) self.current.setAttribute('href', live);
+  }, [lang, loc.pathname]);
   return (
     <a
+      ref={self}
       lang={languages[lang].lang}
       hrefLang={languages[lang].lang}
       {...rest}
