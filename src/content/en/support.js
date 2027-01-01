@@ -191,7 +191,8 @@ export default {
         {
           id: 'download',
           q: 'Where can I download the app?',
-          a: 'The BYKI app is coming to Google Play and the App Store. Join the [BYKI Community](/community) to hear first.', // C55's store line, with its action, while no store link is set (C37: both stores)
+          a: 'The BYKI app is coming to Google Play. Join the [BYKI Community](/community) to hear first.', // C55's store line, with its action, while no store link is set; Google Play only (the owner, 1 January 2027, item 11)
+          iphone: 'On iPhone? The iPhone app is in testing before its App Store release: [join as a tester](/iphone).', // the tester line (item 11): under the answer or the links while site.appStore is empty
           // Once a store link is set (site.appStore, site.playStore), the answer is the links that are set, as text,
           // App Store first, in the badges' own words (docs/revamp/build/badges.md §4 and §8). C47: no badge here.
           stores: {

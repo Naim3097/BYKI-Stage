@@ -24,6 +24,7 @@ const O = 'owner';
 const N = 'never';
 const D = '2026-12-29';
 const D31 = '2026-12-31'; // ruling C37: iOS is ready
+const D1 = '2027-01-01'; // the owner, 1 January 2027, item 11: the iPhone app is in testing, with a tester programme
 
 // The Android requirement (task facts; D25), shared by app.android and its R1 alias app.phone (ruling C37).
 const ANDROID = {
@@ -119,11 +120,16 @@ export const facts = {
   },
   // Ruling C37: the site claims a platform only through these facts. A change of store state (the two-store
   // rule, plan §2.8) is a change of app.platforms and app.iphone (and app.iosDate), never of the words files.
+  // The iPhone tester state (the owner, 1 January 2027, item 11): "BYKI is not yet fully ready for public iOS
+  // release", so iPhone users join a tester programme on /iphone. The phones the app works with today are Android
+  // phones; app.ios and app.iphone carry the iPhone line, each with its link to /iphone. At the App Store launch:
+  // app.platforms and app.iphone go back to the "both" values of plan §2.8 case 1, app.ios becomes the minimum
+  // version (owner input 9), and site.appStore is set (the badges, and the tester calls on /app hide).
   'app.platforms': {
-    en: 'Android phones and iPhone',
-    ms: 'iPhone dan telefon Android', // [NR] Malay editor, R1 (31 December): "iPhone" first, so a table cell that holds only this fact no longer starts in lower case
-    source: 'Owner input 3, answered "Yes, both" at about 09:31 on 31 December 2026: both apps can be installed at launch (plan §2.8 case 1). Owner brief, 30 December 2026, item 1 ("iOS is ready as well"); ruling C37. Malay [NR]',
-    status: C, checked: D31, shown: 'The requirement block "Works with {fact:app.platforms}.": the purchase section, checkout, the checker, the App page and How It Works',
+    en: 'Android phones',
+    ms: 'telefon Android', // [NR] lower case inside a sentence; the tables label it "Works with", so the cell reads as a value
+    source: 'The owner, 1 January 2027, item 11: the iPhone app is in testing, "not yet fully ready for public iOS release", so the app works with Android phones today (plan §2.8: the platforms line names only what can be installed). Before: "Android phones and iPhone" (owner input 3, 31 December 2026; ruling C37). Malay [NR]',
+    status: C, checked: D1, shown: 'The requirement block "Works with {fact:app.platforms}.": the purchase section, checkout, the checker, the App page and How It Works',
   },
   'app.android': {
     ...ANDROID,
@@ -131,10 +137,11 @@ export const facts = {
     shown: 'The requirement block "Android: {fact:app.android}." (ruling C37)',
   },
   'app.ios': {
-    en: '', ms: '',
-    source: 'Owner input 9: the minimum iOS version (ruling C37), written like app.android ("iOS <version> or newer"). Never typed in words: check_content fails on an iOS version',
-    status: O, checked: D31,
-    shown: 'The requirement block "iPhone: {fact:app.ios}.", always on its own line, never inside a required line. Hidden while empty',
+    en: 'In testing before its App Store release. [Join as a tester](/iphone)',
+    ms: 'Sedang diuji sebelum dilancarkan di App Store. [Sertai sebagai penguji](/iphone)', // [NR]
+    source: 'While the iPhone app is in testing (the owner, 1 January 2027, item 11): the tester line, with its link to the tester programme on /iphone. At the App Store launch: the minimum iOS version (owner input 9; ruling C37), written like app.android ("iOS <version> or newer"). Never typed in words: check_content fails on an iOS version. Malay [NR]',
+    status: C, checked: D1,
+    shown: 'The requirement block "iPhone: {fact:app.ios}.", always on its own line, never inside a required line, and the "iPhone" rows of the spec tables (Spec.jsx renders links)',
   },
   // Kept in R1 as working facts, removed in R2 once no file uses them (ruling C37): every {fact:app.phone} and
   // {fact:app.iphone} token in the words files and src/demo/sample-data.json stays true, and a page restored to
@@ -146,11 +153,11 @@ export const facts = {
   },
   'app.bluetooth': { en: 'Bluetooth 4.0 or newer', ms: 'Bluetooth 4.0 ke atas', source: '772ca36 en.js:478 and ms.js:477 (phone requirements, the Bluetooth row); request compatibility-004', status: C, checked: D, shown: 'Checker phone requirements (/compatibility#phone)' }, // [NR] R3: "ke atas", as app.android
   'app.iphone': {
-    en: 'The BYKI app also works on iPhone.',
-    ms: 'App BYKI juga boleh digunakan pada iPhone.', // [NR] R3
-    source: 'Owner input 3, answered "Yes, both" at about 09:31 on 31 December 2026 (plan §2.8 case 1). Ruling C37 (owner brief, 30 December 2026: "iOS is ready as well"). Replaces the Android-only line of en.js:352. Malay [NR]',
-    status: C, checked: D31,
-    shown: 'Beside the phone requirement in lines not yet rewritten (R1 only). With one store, the line of plan §2.8',
+    en: 'The iPhone app is almost ready: it is in testing before its App Store release. [Join as a tester](/iphone) to try it early.',
+    ms: 'App iPhone hampir siap: ia sedang diuji sebelum dilancarkan di App Store. [Sertai sebagai penguji](/iphone) untuk mencubanya lebih awal.', // [NR]
+    source: 'The owner, 1 January 2027, item 11: "clearly communicate that the iOS version is currently preparing for release", "avoid making it sound permanently unavailable", and invite iPhone users to the tester programme (/iphone). The answer to "Is there an iPhone app?". Before: "The BYKI app also works on iPhone." (plan §2.8 case 1, ruling C37), which goes back at the App Store launch. Malay [NR]',
+    status: C, checked: D1,
+    shown: 'The answer to "Is there an iPhone app?" (/adapter#iphone, /support#iphone), and the demo\'s phone row after {fact:app.phone} (check_demo)',
   },
   'app.languages': { en: 'English and Bahasa Malaysia', ms: 'Bahasa Malaysia dan Bahasa Inggeris', source: 'en.js:324', status: C, checked: D, shown: 'Everywhere' }, // [NR] R3: Bahasa Malaysia first on Malay pages (13-malay-voice §2.2 rule 12)
   'app.bmCodes': {

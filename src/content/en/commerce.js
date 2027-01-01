@@ -18,6 +18,9 @@ export default {
       box: 'In the box: {fact:adapter.box}.', // [new] hidden while the box contents are not set (Q7)
       // The platforms line (C37; contracts.md 14.3). The Android and iPhone lines are /checkout's and /adapter's.
       phones: 'Works with {fact:app.platforms}.',
+      // The iPhone line (C37's requirement block), so an iPhone buyer sees where the iPhone app stands before buying
+      // (the owner, 1 January 2027, item 11: in testing, with the tester programme's link).
+      iphone: 'iPhone: {fact:app.ios}.',
     },
     // The one Buy control (C38): its name in every state, locked or live.
     locked: {

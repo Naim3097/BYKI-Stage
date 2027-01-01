@@ -55,7 +55,8 @@ export default {
       appStore: 'Download on the App Store',
       playStore: 'Get it on Google Play',
     },
-    soon: 'The BYKI app is coming to Google Play and the App Store. Join the [BYKI Community](/community) to hear first.', // C55's store line, with its action, while no store link is set (C37: both stores)
+    soon: 'The BYKI app is coming to Google Play. Join the [BYKI Community](/community) to hear first.', // C55's store line, with its action, while no store link is set; Google Play only (the owner, 1 January 2027, item 11)
+    iphone: 'On iPhone? The iPhone app is in testing before its App Store release: [join as a tester](/iphone).', // the tester line (item 11), under the store line or links while site.appStore is empty
     sampleGate: '{fact:app.sample}', // never shown: the line below renders only while this provisional fact is set (Q8)
     sample: 'No adapter yet? Open the app and choose Sample car.',
     link: 'Check if your car is compatible',

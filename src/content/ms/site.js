@@ -10,6 +10,7 @@ export default {
     'how-it-works': 'Cara berfungsi', // [NR]
     demo: 'Demo',
     app: 'App', // [NR] the owner's brief: "App" stays English (13-malay-voice §3 line 3)
+    iphone: 'BYKI untuk iPhone', // [NR] the tester programme (/iphone), as the English
     adapter: 'Adapter', // [NR] the owner's brief: never "penyesuai" (§3 line 2)
     compatibility: 'Keserasian',
     guide: 'Panduan',

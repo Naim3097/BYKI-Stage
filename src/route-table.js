@@ -46,6 +46,11 @@ export const table = [
     indexed: true, inSitemap: true, og: 'demo', jsonld: ['breadcrumbs'], parent: 'home', fonts: ['inter'], quietAction: true },
   { id: 'app', path: '/app', page: 'AppPage', words: ['app'], stage: 'black', personality: 'tour',
     indexed: true, inSitemap: true, og: 'app', jsonld: ['breadcrumbs'], parent: 'home' },
+  // BYKI for iPhone, the tester programme (the owner, 1 January 2027, item 11): while the iPhone app is in testing,
+  // iPhone users sign up here (api/ios-testers.js saves them in the owner's Google Sheet). Every iPhone line on the
+  // site links here. It shares the App page's card.
+  { id: 'iphone', path: '/iphone', page: 'Iphone', words: ['iphone'], stage: 'paper', personality: 'invitation',
+    indexed: true, inSitemap: true, og: 'app', jsonld: ['breadcrumbs'], parent: 'app' },
   { id: 'adapter', path: '/adapter', page: 'Adapter', words: ['adapter', 'commerce', 'buy'], stage: 'black',
     personality: 'object', indexed: true, inSitemap: true, og: 'adapter', jsonld: ['breadcrumbs', 'product'],
     parent: 'home', commerce: true },

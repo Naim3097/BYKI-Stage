@@ -42,7 +42,7 @@ export default {
     title: 'How to start', // [new]
     steps: [
       { title: 'Plug in BYKI OBD', text: 'Step by step in the [guide](/guide#start).' }, // [new]
-      { title: 'Install the BYKI app', text: 'From Google Play or the App Store.' }, // [new] plan §4.6 (C37: both stores)
+      { title: 'Install the BYKI app', text: 'From Google Play. On iPhone, [join as a tester](/iphone) while the iPhone app is in testing.' }, // [new] plan §4.6; the iPhone tester state (the owner, 1 January 2027, item 11)
       { title: 'Connect', text: 'In the BYKI app, choose {fact:adapter.bluetoothName}. Step by step in the [guide](/guide#connect).' }, // [new]
       { title: 'Check your car', text: 'A check takes {fact:check.time}.' }, // [new]
     ],

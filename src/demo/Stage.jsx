@@ -4,7 +4,7 @@
 // keep focus where the visitor is.
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from '../router/index.jsx';
-import { fill } from '../components/Text.jsx';
+import { Text, fill } from '../components/Text.jsx';
 import { Picture } from '../components/Picture.jsx';
 import { Band } from '../components/Band.jsx';
 import { Actions, Button, ButtonLink } from '../components/Button.jsx';
@@ -62,7 +62,7 @@ function ScopeRows({ rows, className }) {
   return (
     <dl className={className}>
       {rows.filter((r) => r[1]).map((r) => (
-        <div className="spec__row" key={r[0]}><dt className="spec__k">{r[0]}</dt><dd className="spec__v">{r[1]}</dd></div>
+        <div className="spec__row" key={r[0]}><dt className="spec__k">{r[0]}</dt><dd className="spec__v"><Text text={r[1]} /></dd></div>
       ))}
     </dl>
   );

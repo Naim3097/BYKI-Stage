@@ -35,7 +35,7 @@ export default {
     title: 'Cara bermula', // [NR] [new]
     steps: [
       { title: 'Pasang BYKI OBD', text: 'Langkah demi langkah dalam [panduan](/guide#start).' }, // [NR] [new]
-      { title: 'Pasang app BYKI', text: 'Daripada Google Play atau App Store.' }, // [NR] [new] plan §4.6 (C37: both stores)
+      { title: 'Pasang app BYKI', text: 'Daripada Google Play. Di iPhone, [sertai sebagai penguji](/iphone) semasa app iPhone sedang diuji.' }, // [NR] [new] plan §4.6; the iPhone tester state (item 11)
       { title: 'Sambung', text: 'Dalam app BYKI, pilih {fact:adapter.bluetoothName}. Langkah demi langkah dalam [panduan](/guide#connect).' }, // [NR] [new]
       { title: 'Semak kereta anda', text: 'Semakan mengambil masa {fact:check.time}.' }, // [NR] [new]
     ],

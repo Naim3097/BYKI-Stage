@@ -33,7 +33,7 @@ const why = {
   drive: 'Drive Mode has no warnings (D12).',
   reads: 'The adapter accepts ELM327 commands from other apps (06 C39). Say "The BYKI app only reads data".',
   refund: 'Unlawful for faulty goods (08 F4). Use the Returns page wording.',
-  iphone: 'iOS is ready: say what is true now; versions and dates only through facts (ruling C37).',
+  iphone: 'The iPhone app exists and is in testing before its App Store release (the owner, 1 January 2027, item 11): say what is true now and point to the tester programme (/iphone); versions and dates only through facts (ruling C37).',
   platforms: 'Platform claims go only through {fact:app.platforms}, never an Android-only line (ruling C37).',
   rivals: 'Owner rule: no competitors, clones or cheap scanners.',
 };

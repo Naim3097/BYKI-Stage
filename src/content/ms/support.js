@@ -176,7 +176,8 @@ export default {
         {
           id: 'download',
           q: 'Di mana saya boleh muat turun app ini?',
-          a: 'App BYKI akan tersedia di Google Play dan App Store. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action (C37: both stores)
+          a: 'App BYKI akan tersedia di Google Play. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action; Google Play only (item 11)
+          iphone: 'Guna iPhone? App iPhone sedang diuji sebelum dilancarkan di App Store: [sertai sebagai penguji](/iphone).', // [NR] the tester line (item 11), as the English
           // Once a store link is set: the links that are set, as text, in the badges' own Malay words (badges.md §4, §8).
           stores: {
             appStore: 'Muat turun pada App Store', // [NR] Apple's Malay badge artwork

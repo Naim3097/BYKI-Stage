@@ -85,7 +85,7 @@ export const navigation = {
   menu: ['how-it-works', 'demo', 'app', 'adapter', 'compatibility', 'guide', 'support'],
   menuMore: ['obd2', 'about'],
   footer: {
-    product: ['how-it-works', 'demo', 'app', 'adapter', 'compatibility'],
+    product: ['how-it-works', 'demo', 'app', 'iphone', 'adapter', 'compatibility'], // iphone: the tester programme (owner, 1 January 2027, item 11)
     help: ['guide', 'obd2', 'support'],
     company: ['about', 'accessibility'],
     legal: ['terms', 'shipping', 'returns', 'warranty', 'privacy'],

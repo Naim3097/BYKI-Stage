@@ -8,6 +8,7 @@ export default {
     'how-it-works': 'How it works',
     demo: 'Demo',
     app: 'App',
+    iphone: 'BYKI for iPhone', // the owner, 1 January 2027, item 11: the tester programme (/iphone); the footer link and the breadcrumb
     adapter: 'Adapter',
     compatibility: 'Compatibility',
     guide: 'Guide',

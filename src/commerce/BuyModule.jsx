@@ -130,6 +130,7 @@ export function BuyFrame({ variant, state, slot, why, act, members, detail = <Li
               <Text as="p" className="buy__lead t-lead" text={p.lead} />
               <Text as="p" className="buy__fact" text={p.box} />
               <Text as="p" className="buy__fact" text={p.phones} />
+              <Text as="p" className="buy__fact" text={p.iphone} />
             </div>
             {slot || state === 'loading' ? <div key={state} className={`buy__slot ${swap}`}>{slot}</div> : null}
             {locked ? (

@@ -14,6 +14,7 @@ export default {
       lead: 'Sebuah {fact:adapter.type}, dengan app BYKI yang percuma.', // [NR] [new] adapter.type starts in lower case in Malay
       box: 'Dalam kotak: {fact:adapter.box}.', // [NR] [new] as adapter.js "Dalam kotak"
       phones: 'Boleh digunakan pada {fact:app.platforms}.', // [NR] C37, contracts.md 14.3
+      iphone: 'iPhone: {fact:app.ios}.', // [NR] C37's iPhone line (item 11), as the English
     },
     locked: {
       label: 'Beli BYKI OBD', // [NR]

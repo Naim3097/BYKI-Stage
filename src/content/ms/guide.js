@@ -47,7 +47,8 @@ export default {
       appStore: 'Muat turun pada App Store', // [NR] Apple's Malay badge artwork
       playStore: 'Dapatkan di Google Play', // [NR] Google's Malay badge words
     },
-    soon: 'App BYKI akan tersedia di Google Play dan App Store. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action (C37: both stores), as in support.js
+    soon: 'App BYKI akan tersedia di Google Play. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action, as in support.js; Google Play only (item 11)
+    iphone: 'Guna iPhone? App iPhone sedang diuji sebelum dilancarkan di App Store: [sertai sebagai penguji](/iphone).', // [NR] the tester line (item 11), as the English
     sampleGate: '{fact:app.sample}',
     sample: 'Belum ada adapter? Buka app dan pilih Kereta contoh.', // [NR] 03b §6.7
     link: 'Semak keserasian kereta anda',

@@ -320,6 +320,9 @@ export function stringsOf(v, out = []) {
 /** The characters the phone can show: every string of the visitor's data in both languages, plus EXTRA_CHARS. */
 export function phoneChars(filledByLang) {
   const set = new Set(EXTRA_CHARS);
-  for (const lang of LANGS) for (const s of stringsOf(filledByLang[lang])) for (const ch of s.replace(/\{[A-Za-z][A-Za-z0-9]*\}/g, '')) set.add(ch);
+  // What is drawn, as src/components/Text.jsx draws it: a [label](/path) link shows its label, **strong** its words
+  // (the iPhone tester link in {fact:app.iphone}, the owner, 1 January 2027, item 11), and {name} tokens are filled.
+  const shown = (s) => s.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\{[A-Za-z][A-Za-z0-9]*\}/g, '');
+  for (const lang of LANGS) for (const s of stringsOf(filledByLang[lang])) for (const ch of shown(s)) set.add(ch);
   return [...set].filter((c) => c !== '\n').sort();
 }

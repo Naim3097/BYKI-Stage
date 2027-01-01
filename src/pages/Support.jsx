@@ -273,7 +273,9 @@ export default function Support() {
   const app = shown(s.app.items.map((it) => {
     if (it.id !== 'download') return ask(it.id, it.q, it.a);
     // Ruling C55: the store line with its Community action until a store link is set; then the links themselves.
-    return config.appStore || config.playStore ? { id: it.id, q: it.q, a: storeLinks(it.stores) } : ask(it.id, it.q, it.a);
+    // Under either, the iPhone tester line while the App Store link is not set (the owner, 1 January 2027, item 11).
+    const ios = !config.appStore && has(it.iphone) ? <Text as="p" text={it.iphone} /> : null;
+    return config.appStore || config.playStore ? { id: it.id, q: it.q, a: <>{storeLinks(it.stores)}{ios}</> } : ask(it.id, it.q, it.a, ios);
   }));
   const adapter = shown(s.adapter.items.map((it) => ask(it.id, it.q, it.a)));
 

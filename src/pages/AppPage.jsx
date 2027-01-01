@@ -265,6 +265,15 @@ export default function AppPage() {
               <StoreLinks lang={lang} words={w.stores} className="app-head__stores">
                 <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>
               </StoreLinks>
+              {/* The iPhone tester call (the owner, 1 January 2027, item 11), while the App Store link is not set. */}
+              {!site.appStore && w.head.ios ? (
+                <div className="app-head__ios">
+                  <p className="app-head__ios-text">{w.head.ios.text}</p>
+                  <Actions>
+                    <ButtonLink to="/iphone" variant="secondary">{w.head.ios.action}</ButtonLink>
+                  </Actions>
+                </div>
+              ) : null}
               {demoOn() ? (
                 <Actions className="app-head__actions">
                   <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>

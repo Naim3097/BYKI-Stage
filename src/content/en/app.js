@@ -13,15 +13,16 @@
 // or "free" (ask.free stays empty, so its row hides). Brief gate 8: nothing about IM Readiness or Freeze Frame,
 // so #tests is not on the page (the alias sends it to /obd2#tests). Gate 7: no readings count.
 export default {
-  // Ruling C37 (wave 1): the title, the description and the share card name both phones. The card cannot read a
-  // fact, so if the owner reports a single store (plan §2.8), these lines and public/og/{en,ms}/app.jpg change.
+  // The iPhone tester state (the owner, 1 January 2027, item 11): the iPhone app is in testing, so the title and the
+  // share card name no platform (as Home's title), and the description says where each phone stands. The card cannot
+  // read a fact, so public/og/{en,ms}/app.jpg was made again from ogLine (npm run og app); /iphone shares it.
   meta: {
-    title: 'BYKI app for iPhone and Android: codes explained | BYKI',
-    description: 'The free BYKI app works with the BYKI OBD adapter to check your car and explain fault codes in English or Malay. For iPhone and Android phones.',
-    ogAlt: 'BYKI. The BYKI app for iPhone and Android. Bykie, the BYKI mascot, lit in green.',
-    ogLine: 'The BYKI app for iPhone and Android',
-    ogLit: 'for iPhone and Android',
-    updated: '2026-12-31',
+    title: 'BYKI app: your car’s fault codes explained | BYKI',
+    description: 'The free BYKI app works with the BYKI OBD adapter to explain your car’s fault codes in English or Malay. For {fact:app.platforms}, with iPhone in testing.',
+    ogAlt: 'BYKI. The free BYKI app for your car. Bykie, the BYKI mascot, lit in green.',
+    ogLine: 'The free BYKI app for your car',
+    ogLit: 'for your car',
+    updated: '2027-01-01',
   },
 
   // 1. Head (R1+, plan §4.3): the H1, one line, the store links, the demo, then one phone with results-open and
@@ -35,9 +36,15 @@ export default {
     // 03 §4.7's adapter requirement in the first screen. The Android and iPhone lines are rows of #specifications.
     lead: 'For {fact:app.platforms}. Free, with nothing locked. Works with the [BYKI OBD adapter](/adapter).',
     // Ruling C55's store line, shown only while neither store link is set: an action, never "soon" alone. R1+: the
-    // H1 above names the app.
-    soon: 'Coming to Google Play and the App Store.',
+    // H1 above names the app. Google Play only: the iPhone app is in testing (the owner, 1 January 2027, item 11).
+    soon: 'Coming to Google Play.',
     updates: 'Join the [BYKI Community](/community) to hear first.', // ruling C55 (C29: interest goes to the community until launch)
+    // The tester call, under the store line while site.appStore is empty (the owner, 1 January 2027, item 11):
+    // what is true for iPhone now, then the button to /iphone.
+    ios: {
+      text: 'On iPhone? The iPhone app is in testing before its App Store release.',
+      action: 'Join as a tester',
+    },
   },
 
   // StoreLinks' words (badges.md §4): the App Store badge's own words (its alt) and the Google Play link's text.

@@ -98,6 +98,8 @@ export default function Guide() {
               ) : (
                 <Text as="p" className="start__note" text={st.soon} />
               )}
+              {/* The iPhone tester line (the owner, 1 January 2027, item 11), while the App Store link is not set. */}
+              {!config.appStore ? <Text as="p" className="start__note" text={st.iphone} /> : null}
               {has(st.sampleGate) ? <p className="start__note">{st.sample}</p> : null}
               <p>
                 <Link className="link link--standalone" to="/compatibility">{st.link}</Link>

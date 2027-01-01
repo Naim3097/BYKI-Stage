@@ -8,22 +8,26 @@
 // that keep lines out (C5, gates 7 and 8) and for ruling C37 (iOS is ready, R1 wave 1). R1 keeps the current
 // terms (aplikasi, penyesuai; plan §5).
 export default {
-  // Ruling C37 (wave 1): both phones, as the English. See the English file for the single-store case.
+  // The iPhone tester state (the owner, 1 January 2027, item 11), as the English: no platform in the title or the card.
   meta: {
-    title: 'App BYKI untuk iPhone dan Android: kod kerosakan | BYKI', // [NR]
-    description: 'App BYKI percuma berfungsi dengan adapter BYKI OBD untuk menyemak kereta anda dan menerangkan kod kerosakan. Untuk iPhone dan telefon Android.', // [NR]
-    ogAlt: 'BYKI. App BYKI untuk iPhone dan Android. Bykie, maskot BYKI, disinari cahaya hijau.', // [NR]
-    ogLine: 'App BYKI untuk iPhone dan Android', // [NR]
-    ogLit: 'untuk iPhone dan Android', // [NR]
-    updated: '2026-12-31',
+    title: 'App BYKI: kod kerosakan kereta anda diterangkan | BYKI', // [NR]
+    description: 'App BYKI percuma berfungsi dengan adapter BYKI OBD untuk menerangkan kod kerosakan kereta anda. Untuk {fact:app.platforms}; app iPhone sedang diuji.', // [NR]
+    ogAlt: 'BYKI. App BYKI percuma untuk kereta anda. Bykie, maskot BYKI, disinari cahaya hijau.', // [NR]
+    ogLine: 'App BYKI percuma untuk kereta anda', // [NR]
+    ogLit: 'untuk kereta anda', // [NR]
+    updated: '2027-01-01',
   },
 
   head: {
     title: 'App BYKI', // [NR] plan §4.3: the H1 names no platform
     alt: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan pada telefon, satu kod kerosakan ditemui, P0171 sistem terlalu kurus (lean), bank 1', // [NR] [new] the owner's head picture (31 December 2026), as Home's code card words
     lead: 'Untuk {fact:app.platforms}. Percuma, tiada apa-apa yang dikunci. Berfungsi dengan [adapter BYKI OBD](/adapter).', // [NR] R1+ plan §4.3's line, as the English
-    soon: 'Akan tersedia di Google Play dan App Store.', // [NR] R1+: the H1 names the app (ruling C55's store line)
+    soon: 'Akan tersedia di Google Play.', // [NR] R1+: the H1 names the app (ruling C55's store line); Google Play only (item 11)
     updates: 'Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] R1 wave 1: ruling C55
+    ios: {
+      text: 'Guna iPhone? App iPhone sedang diuji sebelum dilancarkan di App Store.', // [NR] the tester call (item 11), as the English
+      action: 'Sertai sebagai penguji', // [NR]
+    },
   },
 
   // StoreLinks' words (badges.md §4): Apple's Malay badge artwork, and "Google Play" in both languages (R1.1).
