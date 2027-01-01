@@ -57,6 +57,8 @@ test('headers matrix (07 §5.2)', () => {
   assert.equal(kindOf('/api/store'), 'api');
   assert.equal(kindOf('/assets/x.js'), 'asset');
   assert.equal(kindOf('/checkoutx'), 'page');
+  assert.equal(kindOf('/ms/order/BYKI-QA00000-0123456789AB'), 'checkout');
+  assert.equal(kindOf('/orders'), 'page');
   const base = { 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'permissions-policy': 'camera=()' };
   const csp = "default-src 'self'; script-src 'self'; frame-ancestors 'none'";
   assert.deepEqual(matrixProblems('page', { ...base, 'content-security-policy': csp }), []);

@@ -198,13 +198,18 @@
     --w-field: 32rem;            /* one field */
 
     /* ---------------------------------------------------------- Section ramps (rule T3; base.css draws them)
-       A section that follows a different surface names it in data-from; its top then starts in that colour. */
-    --ramp-short: clamp(4rem, 2rem + 6vw, 8rem);     /* light to light, dark to dark: 64 to 128 px */
-    --ramp-long: clamp(8rem, 4rem + 12vw, 16rem);    /* dark to light, light to dark: 128 to 256 px */
+       A section that follows a different surface names it in data-from; its top then starts in that colour.
+       The spacing rule (visual pass, 31 December, owner: "find the sweet spot"): every ramp sits in the middle of
+       the gap between the two sections' content, with --clear above it (the upper section's bottom padding) and
+       --clear below it (the lower section's top padding is the ramp plus --clear). No words, controls or media
+       on a ramp. The ramps are shorter on phones, so a phone page does not grow. */
+    --clear: clamp(2.5rem, 1rem + 5vw, 6rem);            /* the clear space each side of a ramp: 40 px to 480, 54 at 768, 67 at 1024, 88 at 1440, 96 from 1600 */
+    --ramp-short: clamp(2.5rem, 0.5rem + 7.4vw, 8rem);   /* light to light, dark to dark: 40 px to 432, 65 at 768, 84 at 1024, 115 at 1440, 128 from 1620 */
+    --ramp-long: clamp(5rem, 1rem + 14.8vw, 16rem);      /* dark to light, light to dark: 80 px to 432, 130 at 768, 168 at 1024, 229 at 1440, 256 from 1620 */
     --studio-top: #EFE6DE;       /* the studio surface: top, base, bottom (sampled from buy-studio's backdrop) */
     --studio: #ECE2D9;
     --studio-low: #E3D9D0;
-    --hero-low: #90C2AC;         /* the Home hero's lower edge, its average (HOME, H-S1); see --from-image in base.css */
+    --hero-low: #90C2AC;         /* the Home hero's lower edge, its average (HOME, H-S1); see --from-image in base.css. A light colour: the ramp from it into a light section is the short one */
     --hero-low-end: #90C2AC;
     /* Breakpoints used in media queries (custom media is not available without a build step):
        30rem (480 px) hero actions stop stacking · 37.5rem (600 px) header gains the action

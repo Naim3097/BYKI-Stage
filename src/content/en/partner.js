@@ -21,7 +21,7 @@ export default {
   },
 
   crumbs: 'Breadcrumb', // [new] the visible breadcrumb's name (03 §6.4)
-  lead: '{name} is a BYKI partner workshop. This page shows what BYKI is and how to start.', // [new]
+  lead: '{name} is a BYKI partner workshop.', // [new] R3 (the owner's item 4): "This page shows what BYKI is and how to start." is gone
 
   // What BYKI is: the company's role, then what you need, all from facts.
   what: {

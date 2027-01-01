@@ -21,7 +21,7 @@
      page (/demo). Without :has() (Firefox before 121) every footer is the light one. */
   .ftr {
     --rf: var(--white);
-    padding-block: max(clamp(3rem, 2rem + 3vw, 4.5rem), var(--ramp-short)) var(--space-5);
+    padding-block: calc(var(--ramp-short) + var(--clear)) var(--space-5);   /* the spacing rule (tokens.css): the ramp, then --clear before the first line */
     background-color: var(--surface);
     background-image: linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--surface) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--surface) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--surface) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--surface)) 50%, color-mix(in oklab, var(--rf), var(--surface) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--surface) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--surface) 95.7%) 87.5%, var(--surface));
     background-repeat: no-repeat;
@@ -63,6 +63,7 @@
      store and social rows: 12 px between rows and 24 px between links, more than Apple's 10 px clear space round the
      badge (badges.md §3). */
   .ftr__brand { display: grid; align-content: start; justify-items: start; gap: var(--space-3); }
+  .ftr__logo::after { content: none; }   /* a logo, not an action: no chevron (components.css .link--standalone) */
   .ftr__mark { display: block; inline-size: 7rem; block-size: auto; fill: currentColor; color: var(--t1); }
   .ftr__k { fill: var(--green); }   /* the K stays BYKI Green on both tones (kit p7, p10) */
   /* Forced colours: an inline SVG keeps its own colours there (preserve-parent-color), so the light footer's ink
@@ -98,7 +99,7 @@
   .ftr__h { margin-block-end: var(--space-1); font-size: var(--step-note); font-weight: 700; line-height: 1.4; letter-spacing: 0; color: var(--t1); }
   .ftr__link { display: flex; align-items: center; min-block-size: var(--target); color: var(--t2); font-size: var(--step-note); text-decoration: none; }
   .ftr__link:hover,
-  .ftr__link.is-hover { color: var(--t1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .ftr__link.is-hover { color: var(--t1); }   /* navigation: colour, never an underline (owner item 3) */
   .ftr__base {
     display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6);
     padding-block-start: var(--space-4); border-block-start: var(--hairline) solid var(--hair);

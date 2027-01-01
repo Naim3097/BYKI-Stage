@@ -55,16 +55,25 @@
   }
 
   /* ---------------------------------------------------------------- Links */
-  .link { color: var(--t1); font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  /* A link inside running text (Text.jsx marks every link in the words .link): base.css's quiet underline, declared
+     here too so a button drawn as a link (the order page's Copy) keeps it. Full colour and 2 px on hover, press, focus. */
+  .link { color: var(--t1); font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--t3); text-underline-offset: 0.25em; }
   .link:hover,
   .link.is-hover,
   .link:active,
-  .link.is-active { text-decoration-thickness: 2px; }
+  .link.is-active,
+  .link:focus-visible { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   .link--quiet { color: var(--t2); font-weight: 500; }
-  /* A link on its own line (amending ruling C28, purchase review S10): medium weight and a 44 px target, and the
-     underline at rest like every link, because phones have no hover and without it the link reads as plain text. It
-     thickens on hover and press (.link above). */
-  .link--standalone { display: inline-flex; align-items: center; min-block-size: var(--target); font-weight: 500; }
+  /* A link on its own line or in a group of actions, the "see more" kind (owner item 3, 1 January 2027; it amends
+     ruling C28 and purchase review S10): no underline at rest. It reads as an action by design instead: semibold, a
+     44 px target and a chevron after its words, drawn with two borders, so it takes the link's colour (forced colours
+     too) and says nothing to a screen reader. The underline comes back on hover, press and keyboard focus. */
+  .link--standalone { display: inline-flex; align-items: center; min-block-size: var(--target); font-weight: 600; text-decoration-line: none; }
+  .link--standalone::after {
+    content: ""; flex: none; inline-size: 0.45em; block-size: 0.45em; margin-inline: 0.3em 0.15em;
+    border-block-start: var(--stroke) solid; border-inline-end: var(--stroke) solid; rotate: 45deg;
+  }
+  .link--standalone:is(:hover, :active, :focus-visible, .is-hover, .is-active, .is-focus) { text-decoration-line: underline; }
   .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
 
   /* ---------------------------------------------------------------- Segmented text control (demo engine, language) */
@@ -203,8 +212,6 @@
     list-style: none; cursor: pointer; color: var(--t1); font-size: var(--step-body); font-weight: 600; line-height: 1.45;
   }
   .faq__q::-webkit-details-marker { display: none; }
-  .faq__q:hover,
-  .faq__q.is-hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
   .faq__mark { position: relative; flex: none; inline-size: 1rem; block-size: 1rem; color: var(--t1); }   /* a state mark, plus or minus; not an arrow */
   .faq__mark::before,
   .faq__mark::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: calc(50% - 0.75px); border-block-start: var(--stroke) solid currentColor; }
@@ -290,28 +297,42 @@
   /* ---------------------------------------------------------------- The band: the page's one gradient, with one job (kit p16)
      Below 768 px: .band__light holds the large line, with 12rem of light above it; .band__body follows on the parent surface.
      From 768 px: the whole band is the gradient; the words start at the middle of the layout, so every text box sits at t >= 0.35. */
+  /* The band's foot (the spacing rule, tokens.css): a ramp always follows a band (the next section starts from its
+     lower edge, or the footer does), so the band keeps --clear below its last content, like any `end` section. */
   .band__light { background: var(--surface); color: var(--t1); padding-block: 12rem var(--band-pad); }
+  .band__light:last-child { padding-block-end: var(--clear); }   /* no body under it (an aside band, or a line alone) */
   .band__line { max-inline-size: 14ch; font-size: var(--step-display); font-weight: 700; line-height: var(--lh-display); letter-spacing: var(--track-display); color: var(--t1); text-wrap: balance; }   /* the display role */
-  .band__body { padding-block: var(--space-6) var(--take); color: var(--t1); }
+  .band__body { padding-block: var(--space-6) var(--clear); color: var(--t1); }
   .band__words > * + * { margin-block-start: var(--space-4); }
   .band__words > p { color: var(--t2); }
   @media (min-width: 48rem) {
-    .band { background: var(--surface); color: var(--t1); padding-block: max(var(--band-pad), 10vw) var(--band-pad); }
-    .band__light { background: none; padding-block: 0; }
+    .band { background: var(--surface); color: var(--t1); padding-block: max(var(--band-pad), 10vw) var(--clear); }
+    .band__light,
+    .band__light:last-child { background: none; padding-block: 0; }
     .band__body { padding-block: var(--space-5) 0; }
     .band__line,
     .band__words { margin-inline-start: 50%; }
   }
   /* A band after another surface (data-from, rule T3): that colour fades out over the gradient's top, eased, so the
-     gradient rises out of the section above. The words start below the ramp, where white text has the gradient. */
+     gradient rises out of the section above. The band's first content starts --clear below the ramp's end, as in
+     any section. Below 768 px the band keeps 12rem of light above its first content (white text needs the
+     gradient's lower part there), so the ramp grows to fill that light less --clear: the same clear space each side. */
   .band[data-from] {
     --ramp-fade: linear-gradient(var(--rf), color-mix(in oklab, var(--rf) 95.7%, transparent) 12.5%, color-mix(in oklab, var(--rf) 84.4%, transparent) 25%, color-mix(in oklab, var(--rf) 68.4%, transparent) 37.5%, color-mix(in oklab, var(--rf) 50%, transparent) 50%, color-mix(in oklab, var(--rf) 31.6%, transparent) 62.5%, color-mix(in oklab, var(--rf) 15.6%, transparent) 75%, color-mix(in oklab, var(--rf) 4.3%, transparent) 87.5%, transparent);
     background-image: none;
   }
-  .band[data-from] > .band__light { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); }
+  .band[data-from] > .band__light { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); padding-block-start: max(12rem, var(--ramp) + var(--clear)); }
+  @media (max-width: 47.99rem) {
+    .band[data-from] { --ramp: max(var(--ramp-long), 12rem - var(--clear)); }
+    /* An aside band (Home; VIS:HOME2's H2-S1): the aside comes first below 768 px, so the white words sit low in the
+       gradient anyway (t >= 0.40 at the corner of every text box, 360 to 767 px, EN and MS). The light needs no
+       12rem, only the long ramp plus --clear, as at any dark-to-light edge. */
+    .band--aside[data-from] { --ramp: var(--ramp-long); }
+    .band--aside[data-from] > .band__light { padding-block-start: calc(var(--ramp) + var(--clear)); }
+  }
   @media (min-width: 48rem) {
-    .band[data-from] { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); padding-block-start: max(var(--band-pad), 10vw, var(--ramp)); }
-    .band[data-from] > .band__light { background: none; }
+    .band[data-from] { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); padding-block-start: max(var(--band-pad), 10vw, var(--ramp) + var(--clear)); }
+    .band[data-from] > .band__light { background: none; padding-block-start: 0; }
   }
 
   /* ---------------------------------------------------------------- Hero stage (Home, /adapter head) */
@@ -334,6 +355,11 @@
   .hero__req { margin-block-start: var(--space-4); max-inline-size: 40em; font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
   .hero__limit { margin-block-start: var(--space-3); }
   .hero__actions { margin-block-start: var(--space-6); }   /* rule T4: 32 px before the actions */
+  /* A ramp right under the hero (About): below 1024 px the words are the hero's last content, so they keep --clear
+     above it (the spacing rule). From 1024 px the picture fills the hero and fades to black at its foot. */
+  @media (max-width: 63.99rem) {
+    .hero:has(+ [data-from]) .hero__copy { padding-block-end: var(--clear); }
+  }
   @media (min-width: 64rem) {
     .hero { display: flex; align-items: center; min-block-size: 45rem; min-block-size: clamp(40rem, calc(100svh - var(--hdr)), 62.5rem); }
     .hero__media { position: absolute; inset: 0; block-size: auto; -webkit-mask-image: none; mask-image: none; }
@@ -400,7 +426,7 @@
     color: var(--t2); font-size: var(--step-nav); font-weight: 600; line-height: 1.2; text-align: end; text-decoration: none;
   }
   .hdr__back:hover,
-  .hdr__back.is-hover { color: var(--t1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .hdr__back.is-hover { color: var(--t1); }   /* navigation: colour, never an underline (owner item 3) */
 
   /* Long pages with the desktop chapter row: anchors and focused elements clear the header and the row. */
   @media (min-width: 64rem) {
@@ -499,7 +525,7 @@
     color: var(--t2); font-size: var(--step-note); font-weight: 600; line-height: 1.35; text-decoration: none;
   }
   .onpage__link:hover,
-  .onpage__link.is-hover { color: var(--t1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .onpage__link.is-hover { color: var(--t1); }   /* navigation: colour, never an underline (owner item 3) */
   @media (min-width: 64rem) {
     .onpage { position: sticky; inset-block-start: calc(var(--hdr) + var(--space-5)); border-block-end: 0; }
   }
@@ -511,7 +537,7 @@
   .pic__cap { color: var(--t2); font-size: var(--step-note); line-height: var(--lh-note); max-inline-size: var(--w-text); }
 
   /* ---------------------------------------------------------------- 404, "The pause" (03b §6.12; from home-product.css) */
-  .p-lost .lost { padding-block: var(--take) var(--section); }
+  .p-lost .lost { padding-block: var(--take) var(--clear); }   /* --clear above the footer's ramp (the spacing rule) */
   .lost__in { display: grid; gap: var(--space-5) var(--gutter); align-items: center; }
   .lost__pic { display: contents; }   /* the <img> is the grid item */
   .lost__bykie { inline-size: auto; block-size: clamp(11rem, 44vw, 22rem); margin-block: clamp(1.1rem, 4.4vw, 2.2rem); }   /* clear space 10% of its height (kit p33) */
@@ -526,6 +552,9 @@
   .lost__p { color: var(--t2); }
   .lost__links { display: flex; flex-direction: column; align-items: flex-start; margin-block-start: var(--space-3); }
   /* 404.html's bare footer: src/styles/footer.css (owner CHROME). */
+  @media (max-width: 47.99rem) {
+    .lost__bykie { justify-self: center; }   /* above the centred heading on phones (owner item 2) */
+  }
   @media (min-width: 48rem) {
     .lost__blocks--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -550,5 +579,29 @@
 
   @media (forced-colors: active) {
     .teaser { border-color: CanvasText; }
+  }
+
+  /* ---------------------------------------------------------------- Phones: the head of a page or a section, centred
+     Owner item 2 (1 January 2027): "Section titles. Main headlines. Subheadings. Short introductory statements ...
+     However, do not centre-align everything." Below 768 px every H1 (page heads and heroes), every section's H2, the
+     band's sub-line, the lead role directly under a heading (the short introductory statement: our .t-lead, one or
+     two sentences, balanced; in a ledger, the lead that opens the half beside a lone heading) and the actions, links
+     or requirement line right under them are centred, and so is the block where its measure is narrower than the
+     column. Left, as before: paragraphs, lists, rows, spec sheets, steps, questions and answers, forms, tables,
+     captions, the footer, and the headings that belong to those: "On this page", the legal texts' clauses, the
+     checkout's form sections, the demo's instrument and a section's state heading (its dot hangs; a state H1 is
+     centred, its dot inline). A page whose head sits beside a picture stacks the two (its page CSS). Tablets and
+     desktop are unchanged. */
+  @media (max-width: 47.99rem) {
+    main :is(h1, h2:not(.onpage__h, .stateh, .legal__text *, .legal__changes *, .p-checkout *, .p-demo *)),
+    main :is(h1, h2:not(.onpage__h, .stateh, .legal__text *, .legal__changes *, .p-checkout *, .p-demo *)) + .t-lead,
+    main .grid__half-a:has(> h2:only-child) + .grid__half-b > .t-lead:first-child,
+    .hero__req,
+    .band__words > .t-sub:first-child { margin-inline: auto; text-align: center; }
+    main :is(:is(h1, h2) + .t-lead, .grid__half-a:has(> h2:only-child) + .grid__half-b > .t-lead:first-child) { text-wrap: balance; }
+    main :is(h1, h2:not(.onpage__h, .stateh, .legal__text *, .legal__changes *, .p-checkout *, .p-demo *), h2 + .t-lead, h1 + .t-lead) + :is(.actions, .links),
+    .hero__actions { justify-content: center; }
+    main :is(:is(h1, h2) + .t-lead, .grid__half-a:has(> h2:only-child) + .grid__half-b > .t-lead:first-child) + p:has(> .link--standalone:only-child) { text-align: center; }
+    main h1.stateh { padding-inline-start: 0; text-indent: 0; }
   }
 }

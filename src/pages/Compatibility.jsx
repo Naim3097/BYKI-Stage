@@ -15,7 +15,8 @@
 // - Nothing the visitor chooses is saved or sent. The only event is compatibility_check with the verdict's
 //   kind, never the make, model, year or fuel (03b §6.3; see the builder's report).
 // - Pictures: the kit's sedan opens the page (decorative, the page's one priority image); #port carries the
-//   generated port photo with its "Illustration" caption (ruling C22), lazy, below the verdict.
+//   generated port photo, lazy, below the verdict. No caption and no note under the form (R3, the owner's item 4,
+//   1 January 2027: his own example was this photo's "Illustration" caption).
 // - The header action would point at this page (03 §2.4): compatibility.css hides it here until the header
 //   does so itself (request compatibility-002).
 import '../styles/pages/compatibility.css';
@@ -298,7 +299,6 @@ export default function Compatibility() {
 
             <div className="checker__go">
               <Button type="submit">{f.submit}</Button>
-              <p className="checker__note">{f.note}</p>
             </div>
             {failed && shown ? <p className="field__error checker__failed" role="alert">{f.errors.load}</p> : null}
           </form>
@@ -313,7 +313,7 @@ export default function Compatibility() {
         />
       ) : null}
 
-      {/* 3. Find the OBD2 port: the physical check, with the generated photo and its caption (ruling C22). */}
+      {/* 3. Find the OBD2 port: the physical check, with the generated photo. */}
       <Chapter surface="paper" id="port" data-from="stage" labelledBy="port-h">
         <Ledger
           a={<h2 className="t-head sec__h" id="port-h">{w.port.title}</h2>}
@@ -322,7 +322,7 @@ export default function Compatibility() {
               <p className="t-lead">{w.port.lead}</p>
               <p className="sec__lead u-t2">{w.port.text}</p>
               <div className="port-photo">
-                <Picture image={portPhoto} alt={w.port.alt} sizes={PORT_SIZES} caption={w.port.caption} imgClassName="port-photo__img" />
+                <Picture image={portPhoto} alt={w.port.alt} sizes={PORT_SIZES} imgClassName="port-photo__img" />
               </div>
             </>
           )}

@@ -5,6 +5,32 @@
    their components. One rhythm (rule T4): heading to lead 16 px, lead to body or actions 32 px. */
 
 @layer pages {
+  /* ---------------------------------------------------------------- The hero's picture (owner, 1 January 2027)
+     "Scale down the illustration ... Maintain sufficient whitespace and breathing room around the asset. Follow the
+     homepage's visual proportions" (item 1, for /app and /adapter). K1 no longer fills the hero: the picture is drawn
+     smaller and placed by the device's own centre, which sits at 71 % across and 52 % down the render (the device
+     spans 49 to 93 % and 21 to 83 %). Phones and tablets: the device about 44 % of the screen's width, centred over
+     the words. From 1024 px: the device about 27 % of the window's width, its centre at 73 % across and halfway down,
+     like the Home hero's subject. The render's edges fade into the stage: the picture fades across (its own mask),
+     the image fades down (its own mask), both short of the device. */
+  .p-adapter .hero__media { block-size: clamp(15rem, 70vw, 26rem); -webkit-mask-image: none; mask-image: none; }
+  .p-adapter .hero__media > picture {
+    position: absolute; inset-block-start: 47%; inset-inline-start: 50%; display: block;
+    inline-size: min(100vw, 34rem); aspect-ratio: 1920 / 1081; translate: -71% -52%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 95%, transparent);
+  }
+  .p-adapter .hero__img {
+    object-fit: cover; object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 7%, #000 86%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 7%, #000 86%, transparent);
+  }
+  @media (min-width: 64rem) {
+    .p-adapter .hero__media { block-size: auto; }
+    .p-adapter .hero__media > picture { inset-block-start: 50%; inset-inline-start: 73%; inline-size: min(62vw, 58rem); }
+    .p-adapter .hero__img { object-position: 50% 50%; }
+  }
+
   /* ---------------------------------------------------------------- Why buy BYKI OBD if the app is free? (stage) */
   .p-adapter .why__lead { margin-block-start: var(--space-4); }
   @media (max-width: 63.99rem) {
@@ -27,9 +53,6 @@
     mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 62%, transparent 100%);
   }
   .p-adapter .fit__img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 54%; scale: 1.35; }
-  /* The mask and the scale make the picture a layer of its own, painted after plain text: the caption is lifted
-     above it (position and z-index), so the fade never dims its words. */
-  .p-adapter .fit__cap { position: relative; z-index: 1; justify-self: center; margin-block-start: calc(-1 * var(--space-4)); text-align: center; }
   .p-adapter .fit__words { margin-block-start: var(--space-6); }
   .p-adapter .fit__port { margin-block-start: var(--space-4); color: var(--t2); }
   .p-adapter .fit__actions { margin-block-start: var(--space-6); column-gap: var(--space-5); }
@@ -40,7 +63,6 @@
     .p-adapter .fit__fig { grid-column: 7 / -1; grid-row: 1 / span 2; margin-block-start: 0; margin-inline-end: calc(-1 * var(--margin)); }
     .p-adapter .fit__pic { margin-inline: 0; }
     .p-adapter .fit__img { aspect-ratio: 3 / 2; scale: 1.12; }
-    .p-adapter .fit__cap { margin-block-start: calc(-1 * var(--space-7)); padding-inline: var(--margin); }
   }
 
   /* ---------------------------------------------------------------- What BYKI reads (paper, after the long ramp) */
@@ -54,7 +76,6 @@
   .p-adapter .faq-col { max-inline-size: 60rem; }
   .p-adapter .spec-col__rows,
   .p-adapter .faq-col__list { margin-block-start: var(--space-6); }
-  .p-adapter .war__text { margin-block-start: var(--space-4); }
   .p-adapter .war__links { margin-block-start: var(--space-5); }
   .p-adapter .faq-col__more { margin-block-start: var(--space-5); }
 }

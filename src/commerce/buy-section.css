@@ -29,6 +29,12 @@
   }
   .buy__in { gap: var(--space-2); }
   .buy__photo { margin-inline: calc(-1 * var(--margin)); }
+  /* Below 768 px the photo is the section's first content and its top 14% is a feather (the photo's own backdrop
+     easing in), which is clear space already: after a ramp it starts at the ramp's end, not --clear below it, so the
+     ramp still sits in the middle of the clear space (the spacing rule, tokens.css) and the phone page stays short. */
+  @media (max-width: 47.99rem) {
+    [data-from] > .wrap > .buy .buy__photo { margin-block-start: calc(-1 * var(--clear)); }
+  }
   .buy__photo img {
     inline-size: 100%;
     -webkit-mask-image: var(--fade-r), var(--fade-v); -webkit-mask-composite: source-in;
@@ -42,7 +48,7 @@
       --buy-w: calc(var(--buy-h) * 1080 / 1448);
       --bleed: calc(var(--margin) + max(0px, (100vw - var(--w-max)) / 2));   /* to the screen's left edge, also past 1920 px */
       --halo-x: calc(var(--buy-w) / 2);        /* how far the halo reaches right of the photo */
-      --halo-y: calc(var(--section) * 0.6);    /* above and below it: inside the section's own padding (rule T1) */
+      --halo-y: var(--clear);                  /* above and below it: inside the clear space the section keeps by its ramps (rules T1, T3) */
       /* the photo's fades (right; top and bottom), and the halo's own fade out above and below the photo */
       --fade-r: linear-gradient(to right, #000 78%, #000000d9 83.5%, #00000080 89%, #00000026 94.5%, transparent);
       --fade-v: linear-gradient(transparent, #00000026 4%, #00000080 8%, #000000d9 12%, #000 16%, #000 84%, #000000d9 88%, #00000080 92%, #00000026 96%, transparent);

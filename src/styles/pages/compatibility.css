@@ -11,7 +11,7 @@
      compatibility-002 lets the header leave it out; the open store's "Buy BYKI OBD" stays. */
   .p-compatibility .btn.hdr__act:not(.hdr__act--open) { display: none; }
 
-  .p-compatibility main { padding-block-end: var(--section); }   /* the last section before the footer, whichever is shown */
+  .p-compatibility main { padding-block-end: var(--clear); }   /* the last section before the footer, whichever is shown: --clear above the footer's ramp (the spacing rule, tokens.css) */
 
   /* ---------------------------------------------------------------- 1. The opening on the stage
      The kit's sedan with its scan line (02 §11.1), fading into the stage; the question as H1 over its foot. */
@@ -45,7 +45,7 @@
 
   /* ---------------------------------------------------------------- 2. The checker, on the stage under the opening
      Three numbered questions (one column, three from 1024 px), then one button and the privacy line. */
-  .p-compatibility .checker { padding-block: var(--take); }
+  .p-compatibility .checker { padding-block: var(--take) var(--clear); }   /* --clear above #port's ramp (the spacing rule) */
   /* One lit object per view (02 §4 principle 5): with a verdict under it, the checker is at least one view tall,
      so the opening's scan line and the verdict's lit pins never share a view. Without it, views taller than the
      questions (768 x 1366, and 1680 x 1050 and up) held both. The questions stay at the top: nothing above the
@@ -69,7 +69,6 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5);
     margin-block-start: var(--space-7); padding-block-start: var(--space-5); border-block-start: var(--hairline) solid var(--hair);
   }
-  .p-compatibility .checker__note { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
   .p-compatibility .checker__failed { margin-block-start: var(--space-4); }
   @media (min-width: 64rem) {
     .p-compatibility .checker__qs { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
@@ -113,6 +112,11 @@
   /* #port: the generated photo under the words, with its "Illustration" caption (ruling C22). */
   .p-compatibility .port-photo { margin-block-start: var(--space-6); }
   .p-compatibility .port-photo__img { inline-size: 100%; block-size: auto; }
+  /* Phones: #port's lead is a description that goes on in a second paragraph, not a short introduction, so it stays
+     left under the centred heading (owner item 2: long descriptions and technical content stay left). */
+  @media (max-width: 47.99rem) {
+    .p-compatibility .grid__half-b > .t-lead:has(+ .sec__lead) { margin-inline: 0; text-align: start; text-wrap: pretty; }
+  }
 
   /* #reads: two labelled lists of rows. */
   .p-compatibility .reads__label { margin-block: var(--space-6) var(--space-2); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }

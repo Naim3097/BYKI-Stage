@@ -202,6 +202,19 @@
   /* ---------------------------------------------------------------- The end: the demo and About OBD2, on the stage */
   .p-how-it-works .hiw-end .flow { max-inline-size: 46rem; }
 
+  /* ---------------------------------------------------------------- Phones: the sub-section heads, centred
+     Owner item 2 (1 January 2027) names subheadings and short introductory statements. Below 768 px the three H3s
+     that open a part of a centred section (the adapter's link to the phone, what BYKI reads, why a result can say
+     Not checked) and the one or two short lines under them are centred like the section heads above them; the four
+     systems, the statuses and the reasons stay left (rows). Tablets and desktop are unchanged. */
+  @media (max-width: 47.99rem) {
+    .p-how-it-works .hiw-link .hiw-take__words > h3,
+    .p-how-it-works .hiw-link .hiw-take__words > .u-t2,
+    .p-how-it-works .hiw-reads .grid__half-a > h3,
+    .p-how-it-works .hiw-reads .grid__half-a > .u-t2,
+    .p-how-it-works .hiw-why > h3 { margin-inline: auto; text-align: center; text-wrap: balance; }
+  }
+
   /* ---------------------------------------------------------------- Forced colours: the ruler and the resolved
      station are drawn with fills, which forced colours would blank, so they take system colours instead. */
   @media (forced-colors: active) {

@@ -7,25 +7,18 @@
 
 @layer pages {
   /* ---------------------------------------------------------------- Head and task rows
-     Bykie "Present" opens a hand toward the rows (02 §11.1): beside the H1 on phones, left of the lead and the
-     rows from 768 px, in columns 1 to 3 from 1024 px. Never flipped (06 §3.10), never under 120 px tall (kit p33),
-     so 5.25rem wide on phones. Under 360 px a long Malay word ("Sokongan", 190 px) is wider than the H1's column
-     beside him (180 px at 320 px) and would break: there the H1 takes the whole row and he opens a hand toward
-     the lead instead. */
+     Bykie "Present" opens a hand toward the rows (02 §11.1): centred above the H1 on phones (owner item 2,
+     below), left of the H1, the lead and the rows from 768 px, in columns 1 to 3 from 1024 px. Never flipped
+     (06 §3.10), never under 120 px tall (kit p33), so 5.25rem wide on phones. */
   .p-support .shead { padding-block: var(--space-6) var(--take); }
-  .p-support .shead > .wrap {
-    display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: var(--space-4);
-    max-inline-size: none; padding-inline: 0;
-  }
-  .p-support .shead h1 { grid-column: 1 / -1; grid-row: 1; }
-  .p-support .shead__fig { grid-column: 1; grid-row: 2; align-self: start; margin-block-start: var(--space-5); }
+  .p-support .shead > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); max-inline-size: none; padding-inline: 0; }
   .p-support .shead__img { display: block; inline-size: 100%; block-size: auto; }
-  .p-support .shead .head__lead { grid-column: 2; grid-row: 2; margin-block-start: var(--space-5); max-inline-size: 38em; }
-  .p-support .shead__tasks { grid-column: 1 / -1; grid-row: 3; margin-block-start: var(--space-6); }
-  @media (min-width: 22.5rem) {
-    .p-support .shead h1 { grid-column: 2; align-self: end; }
-    .p-support .shead__fig { grid-row: 1; align-self: end; margin-block-start: 0; }
-    .p-support .shead .head__lead { grid-column: 1 / -1; }
+  .p-support .shead .head__lead { margin-block-start: var(--space-4); max-inline-size: 38em; }
+  .p-support .shead__tasks { margin-block-start: var(--space-6); }
+  /* Phones (owner item 2, 1 January 2027): the head is centred (components.css), so Bykie stands centred above the
+     H1 instead of beside it, still opening a hand toward the rows; nothing centred sits beside him. */
+  @media (max-width: 47.99rem) {
+    .p-support .shead__fig { order: -1; justify-self: center; inline-size: 5.25rem; margin-block-end: var(--space-4); }
   }
   .p-support .tasks { border-block-start: var(--hairline) solid var(--hair); }
   .p-support .tasks > li { border-block-end: var(--hairline) solid var(--hair); }
@@ -40,9 +33,10 @@
   .p-support .tasks__link.is-focus { text-decoration-line: underline; }
   @media (min-width: 48rem) {
     .p-support .shead > .wrap { grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--space-6); }
-    .p-support .shead__fig { grid-row: 1 / span 3; align-self: start; margin-block-start: var(--space-2); }
-    .p-support .shead .head__lead { grid-column: 2; }
-    .p-support .shead__tasks { grid-column: 2; }
+    .p-support .shead h1 { grid-column: 2; grid-row: 1; align-self: end; }
+    .p-support .shead__fig { grid-column: 1; grid-row: 1 / span 3; align-self: start; margin-block-start: var(--space-2); }
+    .p-support .shead .head__lead { grid-column: 2; grid-row: 2; margin-block-start: var(--space-5); }
+    .p-support .shead__tasks { grid-column: 2; grid-row: 3; }
   }
   @media (min-width: 64rem) {
     .p-support .shead { padding-block: var(--space-8) var(--section); }
@@ -61,7 +55,7 @@
   /* ---------------------------------------------------------------- Sections: the heading left, paths and questions right
      Phones rely on space between sections; from 1024 px a hairline opens each one, so hairlines never double. */
   .p-support .sec { padding-block: var(--take); margin-block-start: 0; }
-  .p-support .sec:last-child { padding-block-end: var(--section); }
+  .p-support .sec:last-child { padding-block-end: var(--clear); }   /* --clear above the footer's ramp (the spacing rule, tokens.css) */
   @media (min-width: 64rem) {
     .p-support .sec { border-block-start: var(--hairline) solid var(--hair); }
   }
@@ -69,6 +63,5 @@
   .p-support .sec__h { max-inline-size: 20ch; }
   .p-support .sec .grid { row-gap: var(--space-5); }
   .p-support .support__more { margin-block-start: var(--space-4); }
-  .p-support .contact__rows,
-  .p-support .contact__status { margin-block-start: var(--space-5); }
+  .p-support .contact__rows { margin-block-start: var(--space-5); }
 }

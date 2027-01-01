@@ -5,7 +5,9 @@
 // - Every verdict but Not supported shows the port drawing with its pins lit (M2, once; the key screen).
 // - Tested and Expected carry the buy action for the store's state (03 §1.3; order.js). Until the store opens that
 //   action leads to the BYKI Community (ruling C29); in early access, to the code form on /adapter#order (ruling
-//   C30). It is never offered for Not supported, and Not tested yet offers only the demo.
+//   C30). It is never offered for Not supported, and Not tested yet offers only the demo. Every demo button shows only
+//   while the owner's Demo switch is on (src/lib/demo.js). No small print and no caption under the drawing (R3, the
+//   owner's item 4, 1 January 2027): the verdict's own line says what was and was not tested.
 // - The words come first, for reading order; the drawing shows above them on phones and beside their top from
 //   1024 px (compatibility.css), never at the foot of the section, so the lit pins stay out of the view that
 //   holds the #port photo below (ruling C22).
@@ -17,6 +19,7 @@ import { Actions, ButtonLink } from '../../components/Button.jsx';
 import { Notice } from '../../components/Form.jsx';
 import { Text, fill } from '../../components/Text.jsx';
 import { navigate } from '../../router/index.jsx';
+import { demoOn } from '../../lib/demo.js';
 import { orderFor } from './order.js';
 
 const TONES = { tested: 'ok', expected: undefined, untested: 'warn', no: 'none' };
@@ -93,11 +96,11 @@ export function Verdict({ verdict, answers, car, carLine, store, contact, words:
                 {order.lines.length ? <Notice tone={null} role={null} className="verdict__notice">{order.lines.join(' ')}</Notice> : null}
                 <Actions className="verdict__btns">
                   <ButtonLink to={order.to} yieldTo>{order.label}</ButtonLink>
-                  <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+                  {demoOn() ? <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink> : null}
                 </Actions>
               </div>
             ) : null}
-            {verdict.kind === 'untested' ? (
+            {verdict.kind === 'untested' && demoOn() ? (
               <div className="verdict__actions">
                 <Actions>
                   <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
@@ -111,9 +114,8 @@ export function Verdict({ verdict, answers, car, carLine, store, contact, words:
               <HashLink to="check">{v.links.change}</HashLink>
             </p>
             {verdict.kind === 'tested' ? <p className="verdict__small">{v.testedNote}</p> : null}
-            <p className="verdict__small">{v.small}</p>
           </div>
-          {proof ? <Connector title={v.proof.title} caption={v.proof.caption} className="verdict__proof" /> : null}
+          {proof ? <Connector title={v.proof.title} className="verdict__proof" /> : null}
         </div>
       </div>
     </section>

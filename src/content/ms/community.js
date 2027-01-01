@@ -27,8 +27,8 @@ export default {
     order: 'Buat pesanan dengan kod anda', // [NR] C30
   },
   // The join line, in every state: the purchase section below says when orders open, so there is no "Sebelum itu".
-  after: 'Sertai Kumpulan Komuniti BYKI di WhatsApp.', // [NR] [new]
-  reasons: ['Kemas kini lebih cepat.'], // [NR] 'Keluaran awal.' dropped: no early access (the owner, 31 December 2026)
+  after: 'Sertai Kumpulan Komuniti BYKI di WhatsApp untuk kemas kini lebih cepat.', // [NR] [new] R3: the one reason left is folded in (CHECK-UI F8)
+  reasons: [], // 'Kemas kini lebih cepat.' is in the line above; 'Keluaran awal.' dropped: no early access (the owner, 31 December 2026)
   join: {
     label: 'Sertai di WhatsApp', // [NR]
     href: '{fact:community.whatsappUrl}',

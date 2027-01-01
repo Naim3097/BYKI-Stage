@@ -12,6 +12,8 @@
 //     @neondatabase/serverless, its own files and the site's pure data modules (src/site.config.js,
 //     content/legal/registry.js and, by ruling C3, src/content/facts.js), process.env read outside
 //     server/config/env.js, and any file in api/ other than index.js.
+// The back-end developer's files, copied byte for byte (DEVELOPER_FILES), skip the server rules and the api/ rule,
+// and firebase-admin, which only they use, is on the allow-list (the owner's instruction, 1 January 2027).
 // Node built-ins only (Vercel runs it during the build).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,11 +23,20 @@ import { ROOT, rel, walk, read, isMain, report, lineAt } from './lib/files.mjs';
 import { lex, jsxLines } from './lib/jslex.mjs';
 
 export const ALLOWED = {
-  dependencies: ['react', 'react-dom', '@neondatabase/serverless'],
+  // firebase-admin: the back-end developer's Firestore client, used only by his files in DEVELOPER_FILES below
+  // (api/reviews.js saves the beta tester reviews; the owner's instruction of 1 January 2027, item 8).
+  dependencies: ['react', 'react-dom', '@neondatabase/serverless', 'firebase-admin'],
   devDependencies: ['vite', '@vitejs/plugin-react'],
 };
 export const DANGEROUS_HTML_FILES = ['src/pages/Legal.jsx', 'src/seo/jsonld.js', 'src/seo/head.js', 'src/components/JsonLd.jsx'];
 export const SERVER_MAY_IMPORT = ['src/site.config.js', 'content/legal/registry.js', 'src/content/facts.js'];
+/**
+ * The owner's back-end developer's files, copied byte for byte from the owner's repository (origin/main) and never
+ * edited here (the owner's instruction, 1 January 2027 00:15). They follow his architecture (a Vercel function per
+ * file, firebase-admin, process.env, imports from src/lib), not 07 §11.2, so the server rules and the one-function
+ * rule skip them. One path per file: everything else in api/ and server/ is still checked.
+ */
+export const DEVELOPER_FILES = ['api/reviews.js', 'server/src/index.js', 'server/src/app.js', 'server/src/orders.js', 'server/src/leanx.js', 'server/src/store.js', 'server/src/mail.js', 'server/src/dev.js', 'server/test/pay-orders.test.js'];
 export const IMPORTANT_FILES = ['src/styles/base.css', 'src/styles/utilities.css'];
 export const LAYER_ORDER = '@layer reset, tokens, base, layout, components, pages, utilities;';
 
@@ -230,11 +241,12 @@ export function checkCode({ root = ROOT, runApi = true } = {}) {
         problems.push(`${r}: JSX in server code (07 §11.2)`);
         continue;
       }
+      if (DEVELOPER_FILES.includes(r)) continue;
       problems.push(...checkServerSource(read(f), r, root));
     }
   }
   const apiFiles = walk(path.join(root, 'api'), () => true).map((f) => rel(f, root));
-  for (const f of apiFiles) if (f !== 'api/index.js') problems.push(`${f}: api/ holds only index.js, because Vercel makes every file there its own function (07 §11.2 rule 7)`);
+  for (const f of apiFiles) if (f !== 'api/index.js' && !DEVELOPER_FILES.includes(f)) problems.push(`${f}: api/ holds only index.js, because Vercel makes every file there its own function (07 §11.2 rule 7)`);
 
   // Anywhere else in the repository's own code: no react-router import
   for (const f of walk(path.join(root, 'tools'), (x) => /\.(?:m?js|jsx)$/.test(x))) {

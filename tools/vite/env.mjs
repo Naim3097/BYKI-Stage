@@ -86,6 +86,22 @@ export function siteEnvOf(env = process.env) {
   return pick(env.SITE_ENV) || pick(env.VERCEL_ENV) || 'production';
 }
 
+/**
+ * The payment service's address for one run (server/README.md: VITE_PAY_URL=http://localhost:3001 npm run dev), as an
+ * origin, or '' when unset: src/site.config.js then uses its own `pay`. Only BYKI_PUBLIC_* reaches the browser through
+ * envPrefix, so the plugin defines import.meta.env.VITE_PAY_URL itself. A Vercel build (preview or production) takes
+ * only an https address that is not this computer: the stand-in (server/src/dev.js) is never a deployed site's path.
+ */
+export function payUrlOf(env = process.env) {
+  const origin = cleanOrigin(env.VITE_PAY_URL, 'VITE_PAY_URL');
+  if (!origin || deploymentOf(env) === 'development') return origin;
+  const { protocol, hostname } = new URL(origin);
+  if (protocol !== 'https:' || /^(localhost|127\.|0\.0\.0\.0$|\[::1\]$)/.test(hostname) || hostname.endsWith('.localhost')) {
+    throw new Error(`VITE_PAY_URL (${origin}) is for a build on this computer only. A Vercel build needs the payment service's https address, or no VITE_PAY_URL at all.`);
+  }
+  return origin;
+}
+
 /** Everything the build needs, from the site config and the environment. */
 export function buildEnv({ site, env = process.env, now = new Date() } = {}) {
   const { origin, warning } = siteOrigin(site, env);
@@ -96,6 +112,7 @@ export function buildEnv({ site, env = process.env, now = new Date() } = {}) {
     commerce: commerceHintOf(env),
     siteEnv: siteEnvOf(env),
     year: now.getFullYear(),
+    payUrl: payUrlOf(env),
   };
 }
 
@@ -153,6 +170,8 @@ export function bykiEnv() {
           __COMMERCE_HINT__: JSON.stringify(env.commerce),
           __SITE_ENV__: JSON.stringify(env.siteEnv),
           __BUILD_YEAR__: JSON.stringify(env.year),
+          // Only when set: without it the bundle keeps site.config.js's own `pay` (payUrlOf above).
+          ...(env.payUrl ? { 'import.meta.env.VITE_PAY_URL': JSON.stringify(env.payUrl) } : {}),
         },
       };
       if (command === 'build' || isPreview) {

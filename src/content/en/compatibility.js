@@ -53,7 +53,7 @@ export default {
     },
     vehicles: '{fact:cars.other}', // under the fuel question: the old site's engine table rows (772ca36 en.js:456-457)
     submit: 'Show the result',
-    note: 'Nothing you choose here is saved or sent.',
+    // R3 (the owner's item 4, 1 January 2027): the form's "Nothing you choose here is saved or sent." note is gone.
     noscript: 'The checker needs JavaScript. You can still check the port and the year below.', // [new] shown only without JavaScript, as the demo's line
     errors: {
       heading: 'Check these details', // 02 §9.14
@@ -97,11 +97,12 @@ export default {
       ask: 'Not sure? Ask us',
       change: 'Change your answers',
     },
-    // No "our tests" until the owner's tested-car records arrive (ruling C5, Q10): tested-cars.js has none.
-    small: 'This answer comes from the OBD2 standard and the year and fuel you chose. It is not a promise for each car of this model.', // [every car]
+    // R3 (the owner's item 4, 1 January 2027): the small print under every verdict ("This answer comes from the OBD2
+    // standard and the year and fuel you chose. It is not a promise for each car of this model.") and the drawing's
+    // caption ("The OBD2 port, seen from the front. Pins 4, 5 and 16 ... are connected in every OBD2 car.") are gone:
+    // each verdict's own line says what was and was not tested, and #port says the port is the same in every OBD2 car.
     proof: {
-      title: 'OBD2 port with pins 4, 5 and 16 highlighted',
-      caption: 'The OBD2 port, seen from the front. Pins 4, 5 and 16 (ground and battery power) are connected in every OBD2 car.', // [every car]
+      title: 'OBD2 port with pins 4, 5 and 16 highlighted', // the drawing's accessible name (not shown)
     },
     // The buy action (03 §1.3 and §4.8; rulings C29 and C30; src/pages/compatibility/order.js): until the store
     // opens it leads to the BYKI Community; in early access, to the code form on /adapter#order. {time} and {date}
@@ -127,9 +128,8 @@ export default {
     title: 'Check that your car has an OBD2 port',
     lead: 'Look under the dashboard on the driver’s side, above the pedals or behind a small cover. The OBD2 port has 16 pins in two rows and has the same shape in every OBD2 car.', // [every car]
     text: 'If your car has a round plug or a smaller plug instead, it does not support OBD2.',
-    // The generated picture (generated/manifest.md §1.3; ruling C22).
+    // The generated picture (generated/manifest.md §1.3). R3 (the owner's item 4, his own example): no caption.
     alt: 'The OBD2 port under the dashboard on the driver’s side, beside the steering column and above the pedals',
-    caption: 'Illustration: a typical position. Ports sit in different places in different cars.', // C22
   },
 
   // 4. What BYKI can read (772ca36 en.js:484-499; "On petrol OBD2 cars" from 03b; the self-tests line stays out while gated).

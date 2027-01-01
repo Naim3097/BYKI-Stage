@@ -64,21 +64,16 @@ export default {
   ],
 
   // 4. Ask a mechanic: the page's one band (plan §4.1 §4). Ruling C5: not "a partner workshop", not "free".
-  // card: the MessageCard on the band's bright half (C52), the demo's Ask-a-mechanic message
-  // (src/content/en/demo.js, ask), kept here so Home never loads the demo's words (C50 T3). Its note is left
-  // out: the band's own line already ends with {fact:ask.send}.
+  // screen: the alt text of the app's Ask a mechanic design screen in the band's phone (assets-src/app/
+  // screen-ask.json, C23's prefix). It replaced the MessageCard (owner feedback, 31 December 2026); the card's
+  // words (To, A mechanic, the sample question) are on the screen itself.
   // The ledger (what you get, what BYKI reads) is gone (C51): its content lives on /adapter#reads and
   // /how-it-works#limits, and #get keeps the two limits in every state.
   ask: {
     line: 'Know before you go.',
     title: 'Take your check to your mechanic.',
     text: 'Ask a mechanic in the BYKI app writes a WhatsApp message with your check attached, if you choose. {fact:ask.send}',
-    card: {
-      title: 'Ask a mechanic',
-      rows: [['To', 'A mechanic'], ['With', 'This check']],
-      question: 'Sample question',
-      text: 'The engine shakes when I stop at a light. What should I check?',
-    },
+    screen: 'Design image of the BYKI app: Ask a mechanic, a WhatsApp message to a mechanic with this check attached',
   },
 
   // 5. Will it work (#fits, mist), with the quick check. Fields and verdicts from 03b §6.3. The quick check answers
@@ -106,7 +101,7 @@ export default {
         phev: 'Plug-in hybrid',
         ev: 'Electric',
       },
-      note: 'Nothing you choose here is saved or sent.',
+      // R3 (the owner, 1 January 2027, item 4): the form's "Nothing you choose here is saved or sent." note is gone.
     },
     verdict: {
       notSupported: 'Not supported',

@@ -11,7 +11,8 @@
 //   (data-from="studio"). One change between dark and light before the footer.
 // - Pictures (rules I1 to I3): K1 once, the hero's (device.image through src/data/media.js; ruling 18: no render
 //   note). #fitting shows A4, the adapter in its port, on the stage it was lit for, its edges feathered into the
-//   stage by a mask (nothing baked into the file), with its C22 caption. The purchase section shows the owner's
+//   stage by a mask (nothing baked into the file), with no caption (R3, the owner's item 4, 1 January 2027: his
+//   own example, "Ilustrasi: kedudukan biasa. ..."; the #warranty text line went too). The purchase section shows the owner's
 //   studio photo (SYSTEM's buy module); K1 is never the purchase picture.
 // - R1+ (plan §4.2): #box is gone. Its rows live in the purchase section (BUY's "In the box: {fact:adapter.box}."
 //   line, in every state) and in the sections below; the alias sends /adapter#box to #order. #reads holds the
@@ -48,6 +49,7 @@ import fitted from '../assets/img/adapter/adapter-plugged-three-quarter.js';
 import { site } from '../site.config.js';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
+import { demoOn } from '../lib/demo.js';
 
 /** Old fragments this page still answers to (03 §3.2; ruling C7): care moved to the Guide, box to the purchase section. */
 export const aliases = { care: '/guide#care', box: '/adapter#order' };
@@ -105,7 +107,7 @@ export default function Adapter() {
         {w.hero.limit ? <Limit className="hero__limit">{w.hero.limit}</Limit> : null}
         <Actions stack className="hero__actions">
           <ButtonLink to={action.to}>{action.label}</ButtonLink>
-          <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+          {demoOn() ? <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink> : null}
         </Actions>
       </Hero>
 
@@ -137,7 +139,6 @@ export default function Adapter() {
           <h2 className="t-head fit__h" id="fit-h">{w.fitting.title}</h2>
           <figure className="fit__fig">
             <Picture image={fitted} alt={w.fitting.figure.alt} sizes={FIT_SIZES} className="fit__pic" imgClassName="fit__img" />
-            <figcaption className="pic__cap fit__cap">{w.fitting.figure.caption}</figcaption>
           </figure>
           <div className="fit__words">
             <Text as="p" className="t-lead fit__text" text={w.fitting.text} />
@@ -197,7 +198,6 @@ export default function Adapter() {
       <Chapter id="warranty" surface="paper" take labelledBy="war-h">
         <div className="spec-col">
           <h2 className="t-head" id="war-h">{w.warranty.title}</h2>
-          <Text as="p" className="t-lead war__text" text={w.warranty.text} />
           <p className="links war__links">
             <Link className="link link--standalone" to="/warranty">{w.warranty.terms}</Link>
             <Link className="link link--standalone" to="/warranty#claim">{w.warranty.claim}</Link>

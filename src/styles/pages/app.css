@@ -13,7 +13,7 @@
 
 @layer pages {
   /* ---------------------------------------------------------------- The head and the tour: one stage composition */
-  .p-app .tour { padding-block-end: var(--section); }
+  .p-app .tour { padding-block-end: var(--clear); }   /* --clear above #specifications' ramp (the spacing rule, tokens.css) */
 
   /* The head: the H1, one line, the store links or ruling C55's store line, the demo; then the owner's picture. */
   .p-app .app-head { padding-block: var(--space-7) var(--space-5); }
@@ -22,7 +22,10 @@
   .p-app .app-head__actions { margin-block-start: var(--space-6); }
   .p-app .app-head__soon + .app-head__actions { margin-block-start: var(--space-5); }
   .p-app .app-head__fig { display: block; margin-block-start: var(--space-6); }
-  .p-app .app-head__img { inline-size: min(100%, 26rem); margin-inline: auto; }
+  /* The owner, 1 January 2027: "Treat it as a supporting visual rather than the entire focus of the section ...
+     Follow the homepage's visual proportions". The picture is about two thirds of the column's width on phones and
+     at most 28rem from 768 px, centred, with room round it (the Home hero's subject is the same share of its view). */
+  .p-app .app-head__img { inline-size: min(72%, 17.5rem); margin-inline: auto; }
   .p-app .shot__cap,
   .p-app .tour__cap { max-inline-size: 21rem; text-align: center; }
   /* The store links (R1.1, StoreLinks): only those that are set, App Store first, 24 px apart (more than Apple's
@@ -30,12 +33,18 @@
   .p-app .app-head__stores,
   .p-app .app-band__stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-5); }
   .p-app .app-head__stores { margin-block-start: var(--space-5); }
+  /* Phones (owner item 2, 1 January 2027): the head is centred over its centred picture. components.css centres the
+     H1 and its line; the store line, the store links and the demo follow them. */
+  @media (max-width: 47.99rem) {
+    .p-app .app-head__soon { margin-inline: auto; text-align: center; }
+    .p-app .app-head__actions,
+    .p-app .app-head__stores { justify-content: center; }
+  }
 
   /* A feature: its name, its one line, its phone (two of them, below 1024 px), its facts. Heading to line 16 px,
      line to facts 32 px (rule T4). */
   .p-app .feat { padding-block-start: var(--take); }
   .p-app .feat__lead { margin-block-start: var(--space-4); }
-  .p-app .feat__text { margin-block-start: var(--space-4); color: var(--t2); }
   .p-app .feat__facts { margin-block-start: var(--space-5); }   /* straight under the name (Check Results) */
   .p-app .feat__lead + .feat__facts { margin-block-start: var(--space-6); }
   .p-app .feat__limit { margin-block-start: var(--space-5); }
@@ -55,7 +64,7 @@
   @media (min-width: 48rem) {
     .p-app .app-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: center; }
     .p-app .app-head__fig { margin-block-start: 0; }
-    .p-app .app-head__img { inline-size: 100%; max-inline-size: 40rem; }
+    .p-app .app-head__img { inline-size: min(82%, 28rem); }
   }
 
   @media (min-width: 64rem) {

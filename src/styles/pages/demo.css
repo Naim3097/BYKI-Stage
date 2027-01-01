@@ -30,6 +30,9 @@
   .p-demo .demo__head { padding-block: var(--space-7) var(--space-6); }
   .p-demo .demo__lead { margin-block-start: var(--space-4); }
   .p-demo .demo__intro > p:empty { display: none; }
+  @media (max-width: 47.99rem) {
+    .p-demo .demo__intro > p { margin-inline: auto; text-align: center; text-wrap: balance; }   /* under the centred H1 on phones (owner item 2) */
+  }
   @media (min-width: 64rem) {
     .p-demo .demo__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
     .p-demo .demo__title { grid-column: 1 / span 5; }
@@ -39,7 +42,7 @@
 
   /* Body: one column below 960 px (phone, panel, then the step list); from 960 px the step list is a row of six,
      the label and phone are sticky in the left 5 of 12 columns and the panel takes the right 7 (04 §3.2). */
-  .p-demo .demo__body { display: flex; flex-direction: column; gap: var(--space-6); padding-block: var(--space-4) var(--section); }
+  .p-demo .demo__body { display: flex; flex-direction: column; gap: var(--space-6); padding-block: var(--space-4) var(--clear); }   /* --clear above the next ramp (the spacing rule, tokens.css) */
   .p-demo .demo__panel { order: 2; min-inline-size: 0; }
   .p-demo .demo-rail { order: 3; }   /* phones: the full list after the panel (04 §3.2); in the DOM it stays before the phone */
   .p-demo .demo__label { display: none; }
@@ -187,8 +190,10 @@
 
   /* Step 6: the closing band, the page's one gradient (02 §9.18, §12.3). It rises out of the stage: the gradient's
      bright side is light, so the change takes the long ramp (rule T3), and the band's own top padding keeps its
-     words below it (components.css). */
-  .p-demo .demo__close[data-from] { --ramp: var(--ramp-long); }
+     words --clear below it (components.css). Below 768 px the band's ramp fills its light less --clear (components.css). */
+  @media (min-width: 48rem) {
+    .p-demo .demo__close[data-from] { --ramp: var(--ramp-long); }
+  }
   .p-demo .demo__close .band__words .actions { margin-block-start: var(--space-5); }
   .p-demo .demo__close .band__words .links { margin-block-start: var(--space-2); }
   .p-demo .demo__close .band__words .demo__disclose { font-size: var(--step-note); line-height: var(--lh-note); }

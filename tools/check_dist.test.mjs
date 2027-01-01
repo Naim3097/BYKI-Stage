@@ -156,3 +156,15 @@ test('checkDist: a production build may not point at a local origin', () => {
   const dev = checkDist({ root, env: { BUILD_DIR: dist } });
   assert.ok(!dev.problems.some((p) => /SITE_URL/.test(p)), 'a local build may use the local origin');
 });
+
+test('content: while ordering is open on the payment service, only the site config\'s price and delivery fees may show (R3, PAY)', async () => {
+  const { configAmounts } = await import('./check_dist.mjs');
+  const amounts = configAmounts({ pay: 'https://pay.example', adapter: { price: 89, delivery: { peninsular: 7.3, east: 15.3 } } });
+  assert.deepEqual([...amounts].sort((a, b) => a - b), [730, 1530, 8900]);
+  assert.equal(configAmounts({ pay: '', adapter: { price: 89 } }), null);
+  assert.equal(configAmounts({ pay: 'https://pay.example', adapter: { price: '' } }), null);
+  const open = ctx({ amounts });
+  assert.deepEqual(checkPage(page({ body: '<h1>RM89</h1><p>RM89.00, RM7.30 and RM15.30</p>' }), open), []);
+  assert.match(checkPage(page({ body: '<h1>RM89</h1><p>Now RM79</p>' }), open).join('\n'), /RM79/);
+  assert.match(checkPage(page({ body: '<h1>RM96.30</h1>' }), open).join('\n'), /RM and a digit outside JSON-LD/);
+});

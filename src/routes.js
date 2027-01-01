@@ -14,6 +14,7 @@ import { load } from './lib/modules.js';
 import { loadWords } from './content/index.js';
 import { isProduction, deployment } from './lib/env.js';
 import { table, notFoundEntry } from './route-table.js';
+import { demoOn } from './lib/demo.js';
 
 // Each page is its own chunk.
 const pages = import.meta.glob('./pages/*.jsx');
@@ -50,14 +51,21 @@ function partnerSlugs() {
   return list.filter((p) => p && p.permission && typeof p.slug === 'string').map((p) => p.slug);
 }
 
+/**
+ * The order's page (/order/:ref): one prerendered shell, /order/status, which vercel.json serves for every order
+ * reference; the page reads the reference from the address (src/pages/OrderStatus.jsx, route-table.js paramPattern).
+ */
+const orderShells = () => ['status'];
+
 // Where each ':name' path gets its values (route-table.js paramSource).
-const paramSources = { offers, partners: partnerSlugs };
+const paramSources = { offers, partners: partnerSlugs, orders: orderShells };
 
 const all = table.map((r) => (r.paramSource ? { ...r, params: paramSources[r.paramSource] } : r));
 
 // Unpublished legal pages exist on previews and in development (with a draft bar), never on production.
 export const routes = all
   .filter((r) => !(isProduction && r.publishFlag && !isPublished(r.publishFlag)))
+  .filter((r) => r.id !== 'demo' || demoOn()) // the owner's Demo switch (src/site.config.js demo; src/lib/demo.js)
   .map((r) => {
     const m = /^(.*)\/:([a-z]+)$/.exec(r.path);
     return m ? { ...r, base: m[1], param: m[2] } : r;
@@ -89,6 +97,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function paramAllowed(route, value) {
   if (!SLUG.test(value)) return false;
   if ((route.params?.() ?? []).includes(value)) return true;
+  if (route.paramPattern?.test(value)) return true; // an order reference, never prerendered (route-table.js)
   // Local development only: any slug renders the template, so builders can see it before a real
   // partner or offer exists. Builds (even local ones) accept only the listed values.
   return Boolean(import.meta.env?.DEV) && deployment === 'development';

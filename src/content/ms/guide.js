@@ -20,7 +20,7 @@ export default {
 
   head: {
     h: 'Panduan pengguna BYKI',
-    lead: 'Cara menyediakan BYKI OBD dan menggunakan setiap ciri aplikasi BYKI. Bahagian disusun mengikut urutan anda akan menggunakannya.',
+    lead: 'Cara menyediakan BYKI OBD dan menggunakan setiap ciri aplikasi BYKI.', // R3: the second sentence is gone, as the English
   },
 
   start: {

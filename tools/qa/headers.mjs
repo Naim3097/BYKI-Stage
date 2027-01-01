@@ -27,6 +27,7 @@ import { HEADER_PATHS } from './config.mjs';
 /** The kind of a path, for the matrix. */
 export function kindOf(p) {
   if (/^\/(ms\/)?checkout(\/|$)/.test(p)) return 'checkout';
+  if (/^\/(ms\/)?order(\/|$)/.test(p)) return 'checkout'; // the order form and its status page (R3 PAY)
   if (/^\/admin(\/|$)/.test(p)) return 'admin';
   if (/^\/api(\/|$)/.test(p)) return 'api';
   if (/^\/assets\//.test(p)) return 'asset';

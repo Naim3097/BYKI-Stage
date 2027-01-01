@@ -16,7 +16,7 @@ export default {
   },
 
   crumbs: 'Laluan navigasi', // [NR] [new]
-  lead: '{name} ialah bengkel rakan kongsi BYKI. Halaman ini menerangkan apa itu BYKI dan cara untuk bermula.', // [NR] [new]
+  lead: '{name} ialah bengkel rakan kongsi BYKI.', // [NR] [new] R3: the page's own description is gone, as the English
 
   what: {
     title: 'Apa itu BYKI', // [NR] [new]

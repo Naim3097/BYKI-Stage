@@ -12,6 +12,7 @@
 // - anything else (closed, a waitlist, an unknown state, a failed request): the closed page stays (ruling 11).
 // Never a code, never a secret: the early access code is the buy module's business, not this page's.
 import { useEffect, useState } from 'react';
+import { orderingOpen, storeAnswer } from '../../commerce/ordering.js';
 
 /** The states in which orders are taken, so the price and the ordering answers show. */
 export const TAKING = new Set(['open', 'early_access']);
@@ -77,7 +78,7 @@ export function readStore(body) {
   const launch = product.priceRule === 'launch' && Number.isFinite(until) && sen(product.nextPriceSen)
     ? { until, next: product.nextPriceSen }
     : null;
-  const zone = (z) => (z && sen(z.feeSen) && range(z.days) ? { fee: z.feeSen, days: z.days } : null);
+  const zone = (z) => (z && sen(z.feeSen) ? { fee: z.feeSen, days: range(z.days) ? z.days : null } : null);
   const west = zone(body.shipping?.west);
   const east = zone(body.shipping?.east);
   const methods = Array.isArray(body.payment?.methods) ? body.payment.methods.filter((m) => typeof m === 'string') : [];
@@ -87,8 +88,11 @@ export function readStore(body) {
 
 /** GET /api/store once after hydration. Null until it answers, and null when the answer cannot be read. */
 export function useStore(lang) {
-  const [store, setStore] = useState(null);
+  // Ordering on the developer's payment service (src/commerce/ordering.js): the answer is the site config's, the same
+  // in the prerender and in every render after it, and nothing is asked of /api/store.
+  const [store, setStore] = useState(() => (orderingOpen() ? readStore(storeAnswer()) : null));
   useEffect(() => {
+    if (orderingOpen()) return undefined;
     const ctl = new AbortController();
     fetch(`/api/store?locale=${lang}`, { headers: { accept: 'application/json' }, credentials: 'same-origin', signal: ctl.signal })
       .then((r) => (r.ok ? r.json() : null))

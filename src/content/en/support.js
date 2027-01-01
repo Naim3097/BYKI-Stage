@@ -68,7 +68,7 @@ export default {
       {
         id: 'iphone', // the #iphone anchor stays (Support.jsx)
         q: 'Is there an iPhone app?',
-        a: '{fact:app.iphone} The [BYKI app page](/app) lists what your phone needs.', // C37: answered from the facts, so it follows the store case (plan 2.8; contracts.md 14.3)
+        a: '{fact:app.iphone}', // C37: answered from the facts, so it follows the store case (plan 2.8; contracts.md 14.3). R3 (the owner's item 4): no link to /app; "Which phones" above gives the requirements
       },
       {
         id: 'free',
@@ -140,15 +140,15 @@ export default {
     items: {
       how: {
         q: 'How do I order?',
-        a: 'Order on the [BYKI OBD page](/adapter#order). Choose the quantity, enter your delivery details, then pay.',
+        a: 'Fill in the [order form](/order) with your delivery address, then pay online by FPX online banking or e-wallet. Your receipt is sent by email.',
       },
       methods: {
         q: 'Which payment methods can I use?',
         a: 'You can pay by {methods}. {fact:payment.credentials}',
       },
       delivery: {
-        q: 'How much is delivery, and how long does it take?',
-        a: 'Delivery costs {west} to Peninsular Malaysia and {east} to Sabah, Sarawak and Labuan. After we dispatch your order, it usually arrives in {westDays} working days in Peninsular Malaysia and {eastDays} in Sabah, Sarawak and Labuan.',
+        q: 'How much does delivery cost?',
+        a: 'Delivery costs {west} in Peninsular Malaysia and {east} to Sabah, Sarawak and Labuan, for one order. We deliver across Malaysia.',
       },
       receipt: {
         q: 'Will I get a receipt?',
@@ -156,7 +156,7 @@ export default {
       },
       failed: {
         q: 'My payment failed, or I am not sure it went through.',
-        a: 'Open the link in your order email to see your order status. If money left your account, do not pay again: [contact us](/support#contact) with your order number.',
+        a: 'We email your receipt as soon as your payment is confirmed. If money left your account and no receipt has arrived, do not pay again: [contact us](/support#contact) with your order number.',
       },
       cancel: {
         q: 'Can I cancel my order?',
@@ -171,6 +171,7 @@ export default {
     // Payment methods as /api/store names them. [new]
     methods: {
       FPX: 'FPX online banking',
+      ewallet: 'e-wallet', // [new] the developer's payment service (src/commerce/ordering.js storeAnswer)
       bank_transfer: 'bank transfer',
       duitnow: 'DuitNow',
     },
@@ -287,7 +288,7 @@ export default {
     phoneValue: '{fact:company.phone}',
     hoursValue: '{fact:company.hours}',
     status: {
-      heading: 'Support contact details are not published yet.', // C55, word for word
+      // R3 (the owner's item 4, 1 January 2027): the heading "Support contact details are not published yet." is gone.
       action: 'Join the BYKI Community', // C55: the panel's one action, to /community
     },
   },

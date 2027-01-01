@@ -103,3 +103,28 @@ test('checkCode on a fixture project: tokens.css order, api/ files and every rul
   assert.ok(problems.some((p) => p.startsWith('api/other.js')), problems.join(' | '));
   assert.ok(problems.some((p) => p.includes('does not import cleanly')), problems.join(' | '));
 });
+
+// R3 REVIEWS (owner item 8): the back-end developer's api/reviews.js, byte for byte, with firebase-admin.
+test('the back-end developer\'s api/reviews.js passes as it is; any other api/ file or firebase-admin import still fails', () => {
+  assert.deepEqual(checkDependencies({ dependencies: { react: '1', 'react-dom': '1', 'firebase-admin': '14' } }), []);
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'byki-check-code-'));
+  made.push(root);
+  const write = (rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+  };
+  write('package.json', JSON.stringify({ dependencies: { react: '1', 'firebase-admin': '14' }, devDependencies: { vite: '6' } }));
+  write('src/styles/tokens.css', `${LAYER_ORDER}\n@layer tokens { :root { --a: 1px; } }\n`);
+  write('src/lib/review.js', 'export const LIMITS = { code: 64 };\n');
+  write('api/index.js', 'export default function handler() {}\n');
+  write('api/reviews.js', "import { getFirestore } from 'firebase-admin/firestore';\nimport { LIMITS } from '../src/lib/review.js';\nconst codes = process.env.BETA_REVIEW_CODES;\nexport default async function handler(req, res) {}\n");
+  assert.deepEqual(checkCode({ root, runApi: false }).problems, []);
+
+  write('api/other.js', "import { getFirestore } from 'firebase-admin/firestore';\n");
+  write('server/store/x.js', "import { getFirestore } from 'firebase-admin/firestore';\n");
+  const { problems } = checkCode({ root, runApi: false });
+  assert.ok(problems.some((p) => p.startsWith('api/other.js') && p.includes('holds only index.js')), problems.join(' | '));
+  assert.ok(problems.some((p) => p.startsWith('api/other.js') && p.includes('"firebase-admin/firestore"')), problems.join(' | '));
+  assert.ok(problems.some((p) => p.startsWith('server/store/x.js') && p.includes('"firebase-admin/firestore"')), problems.join(' | '));
+  assert.ok(!problems.some((p) => p.startsWith('api/reviews.js')), problems.join(' | '));
+});

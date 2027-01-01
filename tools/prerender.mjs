@@ -5,7 +5,7 @@
 //   - 404.html: both languages, noindex, the entry CSS, no app script; only /recover.js, with the page list
 //     as <script type="application/json" id="known-paths">;
 //   - sitemap.xml (indexed, published pages, with en, ms and x-default alternates and lastmod) and
-//     robots.txt (production: allow all but /api/; anywhere else: disallow all);
+//     robots.txt (production: allow all but /api/ and the beta tester review; anywhere else: disallow all);
 // then deletes <BUILD_DIR>-server/. Folders come from tools/vite/env.mjs buildDirs(): BUILD_DIR, else dist.
 //
 // It refuses to run when the environment differs from the one the bundles were built with, and on a
@@ -131,10 +131,13 @@ export function sitemapXml(entries, origin) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
-/** robots.txt: production allows everything but /api/ and names the sitemap; anything else disallows all. */
+/**
+ * robots.txt: production allows everything but /api/ and the invite-only beta tester review (as the back-end
+ * developer's robots.txt did, commit d6fdd95) and names the sitemap; anything else disallows all.
+ */
 export function robotsTxt({ deployment, origin }) {
   if (deployment !== 'production') return 'User-agent: *\nDisallow: /\n';
-  return `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /beta-review\nDisallow: /ms/beta-review\n\nSitemap: ${origin}/sitemap.xml\n`;
 }
 
 /** Content hashes of the share cards in the build, { 'en/home': 'a1b2c3d4e5' }, for og:image?v= (06 §8.5). */
@@ -176,7 +179,11 @@ export async function prerender({ root = ROOT, env: processEnv = process.env, ke
   if (!isInside(dirs.server, root)) resolvePackagesFrom(root);
   const server = await import(pathToFileURL(serverEntry).href);
 
-  const env = buildEnv({ site: await loadSite(root), env: processEnv });
+  const site = await loadSite(root);
+  const env = buildEnv({ site, env: processEnv });
+  // The order form opens on the payment service's address and a price (src/commerce/ordering.js); the commerce hint
+  // above belongs to the earlier store and stays closed.
+  const ordering = site.pay && site.adapter?.price ? `ordering open on ${site.pay}` : 'ordering closed';
   env.organizationLogo = fs.existsSync(path.join(root, 'public', 'brand', 'byki-logo-512.png'));
   env.ogVersions = ogVersions(path.join(dirs.client, 'og'));
   if (env.warning) log.warn(`[byki] ${env.warning}`);
@@ -229,7 +236,7 @@ export async function prerender({ root = ROOT, env: processEnv = process.env, ke
   write(dirs.client, 'robots.txt', robotsTxt(env));
   if (!keepServer) fs.rmSync(dirs.server, { recursive: true, force: true });
 
-  log.log(`Prerendered ${written.length} pages into ${path.relative(root, dirs.client) || dirs.client} (${env.deployment}, commerce ${env.commerce}), plus 404.html, sitemap.xml (${sitemap.length} urls) and robots.txt (${env.deployment === 'production' ? 'allow' : 'disallow all'}).`);
+  log.log(`Prerendered ${written.length} pages into ${path.relative(root, dirs.client) || dirs.client} (${env.deployment}, ${ordering}, old store ${env.commerce}), plus 404.html, sitemap.xml (${sitemap.length} urls) and robots.txt (${env.deployment === 'production' ? 'allow' : 'disallow all'}).`);
   return { written, sitemap: sitemap.length, dirs, env };
 }
 

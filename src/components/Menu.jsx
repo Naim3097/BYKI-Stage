@@ -7,7 +7,7 @@
 // - Sheet.jsx traps focus, closes on Escape and locks the page behind.
 import { Link, LanguageLink } from '../router/index.jsx';
 import { languages, langIds } from '../i18n/index.js';
-import { navigation } from '../routes.js';
+import { navigation, routeById } from '../routes.js';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
 import { Sheet, SheetClose } from './Sheet.jsx';
@@ -16,13 +16,14 @@ export function Menu({ open, onClose, opener, action }) {
   const { route, lang } = usePage();
   const site = useWords('site');
 
-  const item = (id, cls) => (
+  // Only routes of this build: the Demo page drops out while its switch is off (src/lib/demo.js).
+  const item = (id, cls) => (!routeById(id) ? null : (
     <li key={id}>
       <Link className={cls} to={`/${id}`} aria-current={route.id === id ? 'page' : undefined} onClick={onClose}>
         {site.pages[id]}
       </Link>
     </li>
-  );
+  ));
 
   return (
     <Sheet id="menu" open={open} onClose={onClose} opener={opener} label={site.chrome.sheet}>

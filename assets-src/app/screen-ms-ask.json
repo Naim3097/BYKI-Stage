@@ -1,0 +1,16 @@
+{
+  "kind": "screen",
+  "source": "BYKI app design image in the v3 renders' style, 786 x 1704 WebP, made for the site on 31 December 2026 (visual pass, VIS:HOME2): the Malay twin of screen-ask, the same HTML page (the demo phone's v3 tokens, src/demo/demo.css; Inter from tools/demo/fonts) rendered at 393 x 852 CSS px and 2x with headless Chrome. Not made with an image generator. Words only: no WhatsApp logo or other trademark artwork. Malay words reused from the site: Tanya mekanik, Kepada, Mekanik, Soalan contoh's question (src/content/ms/home.js ask.card, src/content/ms/demo.js screens.ask); Keputusan Semakan, Diperiksa baru sahaja, Enjin, Tiada kod kerosakan, Penyejukan, Bateri (the Malay results screen); Tiada apa-apa dihantar sehingga anda menekan Hantar dalam WhatsApp. (the fact ask.send). New Malay [NR]: Daripada kenalan anda [NR]; Lampirkan semakan ini [NR]; Mesej [NR]; Buka WhatsApp [NR].",
+  "verdict": "Keep, interim, like the v3 renders (06 §2.2; A10): a design image until release screenshots in Sample car mode replace it (Q8). The four [NR] lines need a native Malay speaker (03b §8).",
+  "job": "Home (/ms), the band: the app's Ask a mechanic screen in the one phone, in place of the hand-built MessageCard (owner feedback, 31 December 2026, about 23:05).",
+  "language": "Malay app UI",
+  "usedOn": [
+    "/ms (Home, the band; lazy)"
+  ],
+  "altSource": "src/content/ms/home.js ask.screen, with C23's prefix \"Imej reka bentuk aplikasi BYKI: \" [NR]. The alt text belongs in the Home words files.",
+  "widths": [
+    600,
+    786
+  ],
+  "review": "Checked on a contact sheet beside screen-ms-results-open and screen-ms-service, 31 December 2026: same field, header, type, rows, card and button; the longest Malay lines wrap inside their boxes."
+}

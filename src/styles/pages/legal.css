@@ -12,7 +12,7 @@
      below 400 px, where two would wrap the Malay entries to three lines; two columns read down from 400 px.
      From 1024 px: the list has its own column (1 to 3 of 12) and sticks under the header (components.css);
      the head and the text take 4 to 12, the text in the reading column (02 §8.2). */
-  .p-legal .doc { padding-block-end: var(--section); }
+  .p-legal .doc { padding-block-end: var(--clear); }   /* --clear above the footer's ramp (the spacing rule, tokens.css) */
   .p-legal .doc__head { padding-block: var(--space-7) var(--space-5); }
   .p-legal .doc__head > .wrap { padding-inline: 0; }
   .p-legal .doc__nav .onpage__list { display: block; }
@@ -53,6 +53,9 @@
 
   /* ---------------------------------------------------------------- The head: version line and the print-only draft line */
   .p-legal .legal__version { margin-block-start: var(--space-4); }
+  @media (max-width: 47.99rem) {
+    .p-legal .legal__version { text-align: center; }   /* under the centred title and lead on phones (owner item 2); the text stays left */
+  }
   .p-legal .legal__draft { display: none; }
 
   /* ---------------------------------------------------------------- The text

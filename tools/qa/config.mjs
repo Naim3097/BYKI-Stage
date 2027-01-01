@@ -136,7 +136,7 @@ export const BROWSER_CASES = [
 /** headers.mjs: the sample paths per kind of path (07 §5.2, §5.3 item 7). */
 export const HEADER_PATHS = {
   page: ['/', '/ms', '/adapter', '/ms/adapter', '/guide', '/promotions/launch'],
-  checkout: ['/checkout', '/checkout/status', '/ms/checkout', '/ms/checkout/status'],
+  checkout: ['/checkout', '/checkout/status', '/ms/checkout', '/ms/checkout/status', '/order/BYKI-QA00000-0123456789AB', '/ms/order/BYKI-QA00000-0123456789AB'],
   admin: ['/admin', '/admin/admin.js'],
   api: ['/api/store', '/api/qa-no-such-route'],
   asset: ['/assets/qa-sample.js'],

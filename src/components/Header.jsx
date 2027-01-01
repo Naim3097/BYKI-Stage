@@ -1,6 +1,7 @@
 // The header (03 §2.1 to §2.4, §2.6, §2.9; 02 §9.1 to §9.3; final direction home.html and product.html).
 // Owner: the design-system builder. Stage black on every page; it never hides on scroll.
-// - Full chrome: logo, five links, the language switch, the one action, and Menu below 1024 px.
+// - Full chrome: logo, five links (four while the Demo page's switch is off), the language switch, the one action,
+//   and Menu below 1024 px.
 // - Minimal chrome (checkout and status, 03 §2.9): logo, "Back to BYKI OBD" and the language switch.
 // - The action is "Check compatibility" while the build's commerce hint is closed, "Buy BYKI OBD" ("Buy"
 //   below 600 px) when it is open. It is an outline, and turns green (hdr--lit, M5, instant) only while no
@@ -21,7 +22,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import logo from '../assets/brand/byki-logo-reversed.svg';
 import { Link, LanguageLink, useLocation } from '../router/index.jsx';
 import { languages, otherLang } from '../i18n/index.js';
-import { navigation } from '../routes.js';
+import { navigation, routeById } from '../routes.js';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
 import { useHydrated } from '../lib/hydrated.js';
@@ -31,15 +32,16 @@ import { Menu } from './Menu.jsx';
 import { Sheet, SheetClose } from './Sheet.jsx';
 
 /**
- * The state action (03 §1.3; ruling C29; request commerce-ui-003, part 2): "Buy BYKI OBD" only while
- * GET /api/store answers open, else "Check compatibility". While the commerce hint is closed useStoreOpen() is a
- * constant false; with it open, false on the server and in the first render, then the live answer.
+ * The state action (03 §1.3; ruling C29; request commerce-ui-003, part 2): "Buy BYKI OBD" while ordering is open,
+ * else "Check compatibility". useStoreOpen() is true while the order form is open (src/commerce/ordering.js), and
+ * "Buy BYKI OBD" then opens the order form itself (R3, the owner's item 5: the header, the hero buttons and the
+ * next-action bars all lead to /order in one step).
  */
 export function useAction() {
   const site = useWords('site');
   const open = useStoreOpen();
   return open
-    ? { to: '/adapter#order', label: site.actions.buy, short: site.actions.buyShort, open: true }
+    ? { to: '/order', label: site.actions.buy, short: site.actions.buyShort, open: true }
     : { to: '/compatibility', label: site.actions.compatibility, short: null, open: false };
 }
 
@@ -143,7 +145,8 @@ export function Header() {
             <Link className="hdr__back" to="/adapter">{site.actions.back}</Link>
           ) : (
             <nav className="hdr__nav" aria-label={site.chrome.nav}>
-              {navigation.header.map((id) => (
+              {/* Only routes of this build: the Demo page drops out while its switch is off (src/lib/demo.js). */}
+              {navigation.header.filter((id) => routeById(id)).map((id) => (
                 <Link
                   key={id}
                   className="hdr__link"

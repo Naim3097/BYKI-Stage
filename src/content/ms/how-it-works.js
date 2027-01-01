@@ -39,14 +39,13 @@ export default {
       { title: 'Aplikasi BYKI', text: 'Membandingkan bacaan dengan julat normalnya.' }, // [NR] text, R1+
       { title: 'Keputusan dalam bahasa mudah', text: 'Satu perkataan bagi setiap sistem.' }, // [NR] 03b title; [NR] text, R1+
     ],
-    caption: 'Dipermudahkan.', // 03b
+    // R3 (the owner's item 4, 1 January 2027): no caption under the path, as the English.
   },
 
   port: {
     title: 'Apa yang dilakukan oleh penyesuai', // [NR]
     text: 'BYKI OBD mendapat kuasa daripada pin 16 dan meminta kod serta bacaan daripada kereta. Pin 4 dan 5 ialah bumi.', // [NR] R1+
     drawing: 'Port OBD2, dengan pin 4, 5 dan 16 ditonjolkan', // [NR] R1+
-    caption: 'Port OBD2: 16 pin dalam dua baris',
     more: 'Lebih lanjut tentang port OBD2', // [NR]
   },
 

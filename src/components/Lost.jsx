@@ -8,11 +8,13 @@
 // No eyebrow label and no promise line. Bykie is decorative (alt="", 06 A13) and comes from the static files
 // the assets step writes with tools/images.mjs (assets-src/404/bykie-thinking.json, output public/img/404/),
 // because 404.html loads no app script and no hashed asset module.
+// The suggestions leave out the Demo page while the owner's Demo switch is off (src/lib/demo.js).
 import logo from '../assets/brand/byki-logo-reversed.svg';
 import { Link } from '../router/index.jsx';
 import { pathIn } from '../i18n/index.js';
 import { useWords } from '../content/index.js';
 import { CompanyLine } from './Footer.jsx';
+import { showLink } from '../lib/demo.js';
 
 const BYKIE = '/img/404/bykie-thinking';
 // Rendered width: its height is clamp(11rem, 44vw, 22rem) and the figure is 0.5375 as wide as tall.
@@ -42,7 +44,7 @@ export function Lost() {
               <div className="lost__block">
                 <p className="lost__p">{w.text}</p>
                 <ul className="lost__links" role="list">
-                  {w.links.map((l) => (
+                  {w.links.filter((l) => showLink(l.to)).map((l) => (
                     <li key={l.to}><Link className="link link--standalone" to={l.to}>{l.label}</Link></li>
                   ))}
                 </ul>
@@ -77,7 +79,7 @@ export function LostBilingual({ words }) {
                 <div className="lost__block" lang={lang} data-lang={lang} data-title={words[lang].meta?.title} key={lang}>
                   <p className="lost__p">{words[lang].text}</p>
                   <ul className="lost__links" role="list">
-                    {words[lang].links.map((l) => (
+                    {words[lang].links.filter((l) => showLink(l.to)).map((l) => (
                       <li key={l.to}><a className="link link--standalone" href={pathIn(lang, l.to)}>{l.label}</a></li>
                     ))}
                   </ul>

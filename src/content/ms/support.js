@@ -57,7 +57,7 @@ export default {
       {
         id: 'iphone', // the #iphone anchor stays
         q: 'Adakah aplikasi untuk iPhone?', // [NR] the key screen
-        a: '{fact:app.iphone} [Halaman aplikasi BYKI](/app) menyenaraikan keperluan telefon anda.', // [NR] C37: answered from the facts (the first sentence is the fact's; contracts.md 14.3)
+        a: '{fact:app.iphone}', // C37: answered from the facts (contracts.md 14.3). R3: no link to /app, as the English
       },
       {
         id: 'free',
@@ -126,15 +126,15 @@ export default {
     items: {
       how: {
         q: 'Bagaimana cara memesan?', // [NR]
-        a: 'Pesan di [halaman BYKI OBD](/adapter#order). Pilih kuantiti, masukkan butiran penghantaran, kemudian bayar.', // [NR] 03b §6.9, without the gateway's name
+        a: 'Isi [borang pesanan](/order) dengan alamat penghantaran anda, kemudian bayar dalam talian melalui perbankan dalam talian FPX atau e-dompet. Resit anda dihantar melalui e-mel.', // [NR] the developer's answer
       },
       methods: {
         q: 'Apakah kaedah pembayaran yang boleh saya gunakan?', // [NR]
         a: 'Anda boleh membayar melalui {methods}. {fact:payment.credentials}', // [NR] [new]
       },
       delivery: {
-        q: 'Berapakah kos penghantaran, dan berapa lama masa yang diambil?', // [NR]
-        a: 'Kos penghantaran ialah {west} ke Semenanjung Malaysia dan {east} ke Sabah, Sarawak dan Labuan. Selepas pesanan anda dihantar keluar, ia biasanya tiba dalam {westDays} hari bekerja di Semenanjung Malaysia dan {eastDays} di Sabah, Sarawak dan Labuan.', // [NR] [new]
+        q: 'Berapakah kos penghantaran?', // [NR] the developer's
+        a: 'Kos penghantaran ialah {west} di Semenanjung Malaysia dan {east} ke Sabah, Sarawak dan Labuan, bagi satu pesanan. Kami menghantar ke seluruh Malaysia.', // [NR] the developer's
       },
       receipt: {
         q: 'Adakah saya akan menerima resit?', // [NR]
@@ -142,7 +142,7 @@ export default {
       },
       failed: {
         q: 'Pembayaran saya gagal, atau saya tidak pasti sama ada ia berjaya.', // [NR]
-        a: 'Buka pautan dalam e-mel pesanan anda untuk melihat status pesanan. Jika wang telah ditolak daripada akaun anda, jangan bayar sekali lagi: [hubungi kami](/support#contact) dengan nombor pesanan anda.', // [NR] 03b §6.9
+        a: 'Kami menghantar resit melalui e-mel sebaik sahaja pembayaran anda disahkan. Jika wang telah ditolak daripada akaun anda dan resit belum diterima, jangan bayar sekali lagi: [hubungi kami](/support#contact) dengan nombor pesanan anda.', // [NR]
       },
       cancel: {
         q: 'Bolehkah saya membatalkan pesanan saya?', // [NR]
@@ -156,6 +156,7 @@ export default {
     },
     methods: {
       FPX: 'perbankan dalam talian FPX', // [NR] [new]
+      ewallet: 'e-dompet', // [NR] [new] the developer's payment service
       bank_transfer: 'pindahan bank', // [NR] [new]
       duitnow: 'DuitNow',
     },
@@ -268,7 +269,7 @@ export default {
     phoneValue: '{fact:company.phone}',
     hoursValue: '{fact:company.hours}',
     status: {
-      heading: 'Butiran hubungan sokongan belum diterbitkan.', // [NR] [new] C55's panel, in the current terms (plan §5)
+      // R3 (the owner's item 4): no heading, as the English.
       action: 'Sertai Komuniti BYKI', // [NR] C55, as commerce.js buy.closed.primary
     },
   },

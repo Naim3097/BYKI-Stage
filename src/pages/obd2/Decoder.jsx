@@ -11,7 +11,8 @@
 // - track(): select_content for a picked example; decoder_use (standard, maker or invalid) for a typed code.
 //   What was typed is never sent (03 §7.3).
 // - The corner marks are the one lit object of this view (02 §9.6). The link goes to the demo's step for the
-//   two codes it explains, otherwise to the demo's start (04 §5.7).
+//   two codes it explains, otherwise to the demo's start (04 §5.7); it shows only while the owner's Demo switch is
+//   on (src/lib/demo.js).
 import { useRef, useState } from 'react';
 import { Seg } from '../../components/Controls.jsx';
 import { useWords } from '../../content/index.js';
@@ -19,6 +20,7 @@ import { Marks } from '../../components/Readout.jsx';
 import { Link } from '../../components/Link.jsx';
 import { fill } from '../../lib/fill.js'; // request obd2-002: fill() without the Text chunk
 import { track } from '../../lib/track.js';
+import { demoOn } from '../../lib/demo.js';
 import { examples, demoCodes, loadTitles, readCode } from '../../data/obd2.js';
 
 const EXAMPLE_TITLES = Object.fromEntries(examples);
@@ -146,11 +148,13 @@ export function Decoder({ t, id = 'obd2-code' }) {
         <p className="decode__say">
           {title ? <><strong lang="en">{`${title}.`}</strong> {t.withTitle}</> : (read.standard ? t.standardOnly : t.makerOnly)}
         </p>
-        <p className="decode__next">
-          <Link className="link link--standalone" to={toDemo ? `/demo?step=understand&code=${read.code}` : '/demo'}>
-            {toDemo ? t.demo : t.demoOther}
-          </Link>
-        </p>
+        {demoOn() ? (
+          <p className="decode__next">
+            <Link className="link link--standalone" to={toDemo ? `/demo?step=understand&code=${read.code}` : '/demo'}>
+              {toDemo ? t.demo : t.demoOther}
+            </Link>
+          </p>
+        ) : null}
       </div>
     </div>
   );

@@ -44,10 +44,10 @@ export function queryFor(search, s) {
 /**
  * The closing band's buy-intent action for a store state (rulings C29 and C30): the community page until the store
  * opens (also for null: no answer yet, or the commerce hint closed), the code form on /adapter#order in early access,
- * and /adapter#order to buy once open. `label` is the key in page.closing.
+ * and the order form (/order) to buy once open. `label` is the key in page.closing.
  */
 export function closingAction(state) {
-  if (state === 'open') return { to: '/adapter#order', label: 'buy' };
+  if (state === 'open') return { to: '/order', label: 'buy' };
   if (state === 'early_access') return { to: '/adapter#order', label: 'code' };
   return { to: '/community', label: 'join' };
 }

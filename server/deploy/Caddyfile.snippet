@@ -1,0 +1,7 @@
+# Add to /etc/caddy/Caddyfile, beside the site that is already there. Caddy gets the HTTPS
+# certificate itself once the name points at this server. Then: caddy validate, and reload (not restart).
+
+pay.byki.example {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3001
+}

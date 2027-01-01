@@ -30,7 +30,8 @@
 // - Type (rule Y): the H1 in the display role, each feature's name an H2 in the head role, its one line in the
 //   lead role, the facts as the spec sheet's rows, captions in the note role.
 // - R1+ word cuts (plan §4.3): each feature is its name, one line and its facts (no paragraph); the specifications
-//   have no lead; the demo is in the head and at the end of #scope.
+//   have no lead; the demo is in the head and at the end of #scope, both only while the owner's Demo switch is on
+//   (src/lib/demo.js; off since 1 January 2027, so neither action row renders).
 // - #tests is not rendered: IM Readiness and Freeze Frame are claimed nowhere (brief gate 8). The alias sends
 //   /app#tests to /obd2#tests while they are gated, and /app#history to #service (03 §3.2; ruling C7).
 // - One primary per view (03 §2.3): "Try the demo" is the secondary action (03 §2.2, D27), so the header's
@@ -57,6 +58,7 @@ import { isPublished } from '../routes.js';
 import { site } from '../site.config.js';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
+import { demoOn } from '../lib/demo.js';
 import checkingEn from '../assets/img/app/screen-checking.js';
 import resultsEn from '../assets/img/app/screen-results.js';
 import resultsOpenEn from '../assets/img/app/screen-results-open.js';
@@ -244,9 +246,11 @@ export default function AppPage() {
               <StoreLinks lang={lang} words={w.stores} className="app-head__stores">
                 <p className="app-head__soon">{w.head.soon} <Text text={w.head.updates} /></p>
               </StoreLinks>
-              <Actions className="app-head__actions">
-                <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
-              </Actions>
+              {demoOn() ? (
+                <Actions className="app-head__actions">
+                  <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+                </Actions>
+              ) : null}
             </div>
             <Picture className="app-head__fig" imgClassName="app-head__img" image={appHero} alt={w.head.alt} sizes={HEAD_SIZES} priority />
           </div>
@@ -255,7 +259,7 @@ export default function AppPage() {
               {w.sample.gate ? (
                 <section id="sample" className="feat feat--sample" aria-labelledby="sample-h">
                   <h2 className="t-head" id="sample-h">{w.sample.title}</h2>
-                  <Text as="p" className="feat__text" text={w.sample.text} />
+                  <Text as="p" className="feat__lead t-lead" text={w.sample.text} />
                 </section>
               ) : null}
 
@@ -338,9 +342,11 @@ export default function AppPage() {
             </>
           )}
         />
-        <Actions className="scope__end">
-          <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
-        </Actions>
+        {demoOn() ? (
+          <Actions className="scope__end">
+            <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+          </Actions>
+        ) : null}
       </Chapter>
 
       {/* The store band once a store link is set: the page's second (and last) change between light and dark,

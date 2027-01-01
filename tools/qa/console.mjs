@@ -9,6 +9,10 @@
 import { isMain, standalone } from './lib/context.mjs';
 import { openPage, settle, scrollThrough, cspViolations, pool } from './lib/browser.mjs';
 import { CHECK_WIDTHS } from './config.mjs';
+import { site } from '../../src/site.config.js';
+
+/** The payment service's origin, the one other origin the pages may call (vercel.json connect-src). */
+const PAY_ORIGIN = (() => { try { return site.pay ? new URL(site.pay).origin : null; } catch { return null; } })();
 
 const HYDRATION = /hydrat|did not match|server rendered HTML|server-rendered|Minified React error #(418|419|421|422|423|425)/i;
 const CSP = /Content Security Policy|Refused to (load|apply|execute|connect|frame|run)/i;
@@ -28,7 +32,12 @@ export function classify(o, { url, lost = false, csp = [] }) {
   }
   for (const e of o.events.pageErrors) out.push({ kind: HYDRATION.test(e) ? 'hydration' : 'page error', text: e });
   for (const f of o.events.failed) out.push({ kind: 'request failed', text: `${f.url} (${f.error})` });
-  for (const u of new Set(o.events.external ?? [])) out.push({ kind: 'request to another origin', text: `${u} (blocked by QA; the CSP allows 'self' only)` });
+  for (const u of new Set(o.events.external ?? [])) {
+    // The order form's payment service (src/site.config.js `pay`; vercel.json connect-src, R3 PAY): QA still blocks it
+    // (nothing outward), and the page shows its "list could not load" line; the call itself is expected.
+    if (PAY_ORIGIN && u.startsWith(`${PAY_ORIGIN}/`)) continue;
+    out.push({ kind: 'request to another origin', text: `${u} (blocked by QA; the CSP allows 'self' only)` });
+  }
   for (const h of o.events.httpErrors) {
     if (isOwn404(h.url) && h.status === 404) continue;
     out.push({ kind: 'http error', text: `${h.status} ${h.url}` });

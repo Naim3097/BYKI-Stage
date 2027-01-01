@@ -18,7 +18,9 @@ export default {
   },
   head: {
     h: 'What is OBD2?',
-    lead: 'OBD2 is the standard system cars use to monitor themselves and report faults. This page explains the OBD2 port, fault codes, the check-engine light and live data. The information applies to any OBD2 scanner.',
+    // R3 (the owner's item 4, 1 January 2027): "This page explains the OBD2 port, fault codes, the check-engine light
+    // and live data. The information applies to any OBD2 scanner." is gone: "On this page" lists the sections.
+    lead: 'OBD2 is the standard system cars use to monitor themselves and report faults.',
   },
   what: {
     nav: 'How OBD2 works',
@@ -133,7 +135,8 @@ export default {
     ],
     after: 'The check-engine light only covers the engine and emissions systems. Brakes, airbags and steering have their own warning lights and are not part of OBD2.',
     alt: 'Check-engine light on: an amber engine symbol lit on a dark instrument panel', // manifest §1
-    caption: 'Illustration: the check-engine light. Its official name is the malfunction indicator lamp (MIL).', // [new] ruling C22
+    // R3 (the owner's item 4): no "Illustration: the check-engine light. Its official name is the malfunction
+    // indicator lamp (MIL)." caption; the glossary gives MIL.
   },
   services: {
     nav: 'OBD2 services',
@@ -142,7 +145,7 @@ export default {
     cols: ['No.', 'Service', 'What it provides', 'In BYKI'],
     yes: 'Yes',
     no: 'No',
-    unknown: 'Not confirmed yet', // [new] C21: service 09 waits on Q8 (03 §5.2), so its cell says so instead of staying blank
+    unknown: 'If the car reports it', // [new] R3 (CHECK-UI F2): service 09, the VIN, as /compatibility ("Depends on your car") and /privacy say
     rows: {
       '01': ['Live data', 'Current engine readings'],
       '02': ['Freeze frame', 'Readings saved when a fault was detected'],
@@ -181,7 +184,7 @@ export default {
       '33': ['Barometric pressure', 'Outside air pressure', ''],
       '46': ['Ambient air temperature', 'Outside air temperature, if the car reports it', ''],
     },
-    note: 'Typical values are for a warm petrol engine in good condition. Check the specifications for your own car.',
+    note: 'Typical values are for a warm petrol engine in good condition.', // R3 (the owner's item 4): "Check the specifications for your own car." is gone
   },
   tests: {
     nav: 'Readiness and freeze frame',

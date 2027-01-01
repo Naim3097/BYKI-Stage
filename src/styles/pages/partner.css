@@ -11,7 +11,11 @@
   .p-partner .crumbs__item { display: inline-flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
   .p-partner .crumbs__link { color: var(--t2); }
   .p-partner .crumbs__link:hover { color: var(--t1); }
+  .p-partner .crumbs__link::after { content: none; }   /* the separator leads on, not a chevron (components.css .link--standalone) */
   .p-partner .crumbs__sep { color: var(--t3); }
+  @media (max-width: 47.99rem) {
+    .p-partner .crumbs__list { justify-content: center; }   /* above the centred H1 on phones (owner item 2) */
+  }
 
   /* The workshop's name can be long: it wraps, and it never runs past the margin. */
   .p-partner .partner-head h1 { max-inline-size: 18ch; }

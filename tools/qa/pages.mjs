@@ -54,6 +54,15 @@ async function routeTable(root) {
   }
 }
 
+/** The owner's Demo switch (src/site.config.js demo, read by src/lib/demo.js): off removes /demo from the build (src/routes.js). */
+async function demoSwitch(root) {
+  try {
+    return (await import(pathToFileURL(path.join(root, 'src', 'lib', 'demo.js')).href)).demoOn();
+  } catch {
+    return true;
+  }
+}
+
 async function legalRegistry(root) {
   try {
     return (await import(pathToFileURL(path.join(root, 'content', 'legal', 'registry.js')).href)).legal ?? {};
@@ -116,10 +125,12 @@ export async function listPages(ctx) {
   // Every route of the route table has its page (parameter routes render only listed values, so they are skipped).
   const rt = await routeTable(ctx.root);
   const legal = await legalRegistry(ctx.root);
+  const demo = await demoSwitch(ctx.root);
   if (rt?.table) {
     for (const r of rt.table) {
       if (r.path.includes(':')) continue;
       if (production && r.publishFlag && !legal[r.publishFlag]?.published) continue;
+      if (r.id === 'demo' && !demo) continue; // the Demo switch is off: src/routes.js leaves the page out
       for (const url of [r.path, r.path === '/' ? '/ms' : `/ms${r.path}`]) {
         if (!byUrl.has(url)) problems.push({ page: url, message: `route "${r.id}" has no page in the build` });
       }

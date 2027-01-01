@@ -10,7 +10,7 @@
      Phones: one column; "On this page" sits under the lead, in two short columns read down, not sticky
      (03 §2.6). From 1024 px: the list has its own column (1 to 3 of 12) and sticks under the header
      (components.css); the head and the sections take 4 to 12. */
-  .p-guide .doc { padding-block-end: var(--section); }
+  .p-guide .doc { padding-block-end: var(--clear); }   /* --clear above the footer's ramp (the spacing rule, tokens.css) */
   .p-guide .doc__head { padding-block: var(--space-7) var(--space-5); }
   .p-guide .doc__head > .wrap { padding-inline: 0; }
   .p-guide .doc__nav .onpage__list {

@@ -48,11 +48,18 @@ test('rewrites: only /api; every page is a prerendered file, so there is no shel
   assert.equal(rewriteFor(conf, '/adapter'), null);
   assert.equal(rewriteFor(conf, '/apiary'), null);
   assert.equal(rewriteFor(conf, '/no-such-page'), null);
-  assert.equal(conf.rewrites.length, 1);
+  // The order's page (R3, PAY): one prerendered shell serves every order number (src/routes.js orderShells).
+  assert.equal(rewriteFor(conf, '/order/byki-mjxyz12-0123456789ab'), '/order/status/index.html');
+  assert.equal(rewriteFor(conf, '/ms/order/byki-mjxyz12-0123456789ab'), '/ms/order/status/index.html');
+  assert.equal(rewriteFor(conf, '/order/BYKI-MJXYZ12-0123456789AB'), '/order/status/index.html'); // as the service sends it
+  assert.equal(rewriteFor(conf, '/order'), null);
+  assert.equal(rewriteFor(conf, '/order/hello'), null); // not an order number: the 404 page
+  // Every rewrite goes to api/ or to the order's shell: never a catch-all page fallback.
+  for (const r of conf.rewrites) assert.match(r.destination, /^\/api(\/|$)|^(\/ms)?\/order\/status\/index\.html$/, r.source);
 });
 
 test('headers: each header name comes from exactly one rule on every path (07 §5.2)', () => {
-  const paths = ['/', '/ms', '/adapter', '/checkout', '/checkout/status', '/ms/checkout/status', '/admin', '/admin/orders', '/api/store', '/assets/index-abc.js', '/no-such-page'];
+  const paths = ['/', '/ms', '/adapter', '/checkout', '/checkout/status', '/ms/checkout/status', '/admin', '/admin/orders', '/api/store', '/assets/index-abc.js', '/no-such-page', '/order', '/order/status', '/ms/order/byki-mjxyz12-0123456789ab'];
   for (const p of paths) {
     const seen = new Map();
     for (const rule of conf.headers) {
@@ -68,7 +75,7 @@ test('headers: each header name comes from exactly one rule on every path (07 §
 });
 
 test('headers: checkout, status and admin are no-store, no-referrer and noindex; /api is locked down', () => {
-  for (const p of ['/checkout', '/checkout/status', '/ms/checkout/status', '/admin']) {
+  for (const p of ['/checkout', '/checkout/status', '/ms/checkout/status', '/admin', '/order', '/ms/order', '/order/status', '/ms/order/byki-mjxyz12-0123456789ab']) {
     const h = headersFor(conf, p);
     assert.equal(h['Cache-Control'], 'no-store', p);
     assert.equal(h['Referrer-Policy'], 'no-referrer', p);
@@ -93,4 +100,13 @@ test('a path starting with // stays a path, and no redirect can name another hos
   assert.equal(sameSiteLocation('//attacker.example'), '/attacker.example');
   assert.equal(sameSiteLocation('/ms/adapter'), '/ms/adapter');
   assert.equal(sameSiteLocation('https://wa.me/1'), 'https://wa.me/1');
+});
+
+test('CSP: every page may call the payment service; no other page gains anything (R3, PAY; the owner\'s items 5 and 7)', () => {
+  // Client-side navigation keeps the first document's CSP, so the order form's calls need the payment service's
+  // origin on every page, not only on /order (src/site.config.js `pay`, server/README.md).
+  for (const p of ['/', '/ms', '/adapter', '/order', '/ms/order', '/order/status', '/order/byki-mjxyz12-0123456789ab', '/no-such-page']) {
+    const csp = headersFor(conf, p)['Content-Security-Policy'];
+    assert.match(csp, /connect-src 'self' https:\/\/pay\.bykiofficial\.com(;|$)/, p);
+  }
 });

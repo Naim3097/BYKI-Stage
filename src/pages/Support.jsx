@@ -11,8 +11,9 @@
 // - Troubleshooting as visible paths into the guide (02 §12.2); questions as native details (02 §9.13). A link to
 //   one question (/support#iphone) opens it.
 // - #contact is always on the page, because the footer and /contact lead to it: its rows come from the owner's
-//   contact facts, and while none is set the status Panel says so, with "Join the BYKI Community" as its one action
-//   (rulings 16 and C55; Status.jsx). Never a placeholder.
+//   contact facts, and while none is set its one action is "Join the BYKI Community" (rulings 16 and C55). Never a
+//   placeholder. R3 (the owner's item 4, 1 January 2027): no "Support contact details are not published yet." line.
+// - #buying's paths: the checker, and the demo only while the owner's Demo switch is on (src/lib/demo.js).
 // - The phones (ruling C37): "Which phones" gives the requirement block in running text, and its iPhone line
 //   ({fact:app.ios}) on its own line, hidden while the fact is empty (contracts.md 14.4). "Where can I download the
 //   app?" gives C55's store line with its Community action until a store link is set in site.config.js, then the
@@ -31,11 +32,11 @@ import { PageHead } from '../components/Sections.jsx';
 import { Questions } from '../components/Questions.jsx';
 import { Spec } from '../components/Spec.jsx';
 import { Picture } from '../components/Picture.jsx';
-import { Panel } from '../components/Status.jsx';
 import { Text, fill } from '../components/Text.jsx';
 import { Link, ExternalLink } from '../components/Link.jsx';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
+import { showLink } from '../lib/demo.js';
 import { useLocation } from '../router/index.jsx';
 import { routeById, isPublished } from '../routes.js';
 import { site as config } from '../site.config.js';
@@ -137,7 +138,7 @@ function list(items, or) {
 
 /** The ordering answers, from the store's open body. A question whose value is missing is left out. */
 function orderItems(o, store) {
-  const days = (d) => (d[0] === d[1] ? String(d[0]) : fill(o.days, { from: d[0], to: d[1] }));
+  const days = (d) => (!d ? '' : d[0] === d[1] ? String(d[0]) : fill(o.days, { from: d[0], to: d[1] }));
   const methods = store.methods.map((m) => o.methods[m]).filter(Boolean);
   const { delivery } = store;
   const i = o.items;
@@ -294,7 +295,7 @@ export default function Support() {
           items={[
             ['compatibility', '/compatibility', b.paths.compatibility],
             ['demo', '/demo', b.paths.demo],
-          ]}
+          ].filter(([, to]) => showLink(to))}
         />
         <Questions items={buying} />
       </Sec>
@@ -341,13 +342,9 @@ export default function Support() {
         <p className="t-lead">{c.lead}</p>
         <Spec className="contact__rows" rows={contact} />
         {reachable ? null : (
-          <Panel
-            as="h3"
-            id="contact-status"
-            className="contact__status"
-            heading={c.status.heading}
-            action={<Link className="link link--standalone" to="/community">{c.status.action}</Link>}
-          />
+          <p className="support__more">
+            <Link className="link link--standalone" to="/community">{c.status.action}</Link>
+          </p>
         )}
       </Sec>
     </div>

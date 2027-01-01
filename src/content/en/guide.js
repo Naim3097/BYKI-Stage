@@ -26,7 +26,7 @@ export default {
 
   head: {
     h: 'BYKI user guide',
-    lead: 'How to set up BYKI OBD and use each feature of the BYKI app. The sections follow the order in which you will use them.',
+    lead: 'How to set up BYKI OBD and use each feature of the BYKI app.', // R3 (the owner's item 4): "The sections follow the order in which you will use them." is gone
   },
 
   // #start: the method line once (03b §3, matching the box's quick-start card), then the three steps.

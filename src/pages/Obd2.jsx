@@ -15,7 +15,7 @@
 //   below 768 px each reading stacks, its PID and name as the row head over label-and-value pairs (02 §9.8,
 //   00 §12: no sideways tables on phones).
 // - A value whose fact is empty is left out (the idle range waits for request obd2-001). Service 09's "In BYKI"
-//   says "Not confirmed yet" while Q8 is open, never a blank cell.
+//   says "If the car reports it" (the VIN; R3), never a blank cell.
 import '../styles/pages/obd2.css';
 import { Fragment } from 'react';
 import { PageHead } from '../components/Sections.jsx';
@@ -121,7 +121,7 @@ export default function Obd2() {
         <Section id="light" title={w.light.h}>
           <div className="lamp">
             <div className="lamp__fig">
-              <Picture image={lamp} alt={w.light.alt} sizes={LAMP_SIZES} caption={w.light.caption} imgClassName="lamp__img" />
+              <Picture image={lamp} alt={w.light.alt} sizes={LAMP_SIZES} imgClassName="lamp__img" />
             </div>
             <Spec className="lamp__facts" rows={pairs(w.light.facts)} />
           </div>

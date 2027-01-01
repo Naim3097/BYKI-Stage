@@ -17,6 +17,7 @@ import { useEffect, useState } from 'react';
 import { usePage } from '../lib/page.js';
 import { useHydrated } from '../lib/hydrated.js';
 import { commerceHint } from '../lib/env.js';
+import { orderingOpen } from './ordering.js';
 
 let last = false;
 
@@ -44,4 +45,8 @@ function useStoreOpenLive() {
   return hydrated && open;
 }
 
-export const useStoreOpen = commerceHint === 'open' ? useStoreOpenLive : () => false;
+// Ordering on the payment service (./ordering.js; R3, the owner's items 5 and 7): open whenever the site config sets the
+// service and a price, in the server render and in every render after it, with nothing asked of /api/store.
+const orderingOpenNow = orderingOpen();
+
+export const useStoreOpen = orderingOpenNow ? () => true : commerceHint === 'open' ? useStoreOpenLive : () => false;

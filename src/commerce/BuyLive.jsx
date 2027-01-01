@@ -47,6 +47,7 @@ import { useStore, refresh } from './store.js';
 import { rm, ringgit, when, windowEnd, dayRange, methodWords } from './format.js';
 import { readAccess, readForm, saveQty } from './session.js';
 import { view, announcement } from './locked.js';
+import { demoOn } from '../lib/demo.js';
 
 /** The launch line, the ended line, or null (03b §6.2 states C and D). */
 export function priceLine(body, w, lang) {
@@ -271,7 +272,7 @@ export function BuyLive({ variant }) {
         {contact ? <Text as="p" className="buy__text" text={halted.contact} /> : null}
         <Actions>
           <ButtonLink to="/compatibility" yieldTo>{c.buy.stateActions.primary}</ButtonLink>
-          <ButtonLink to="/demo" variant="secondary">{c.buy.stateActions.secondary}</ButtonLink>
+          {demoOn() ? <ButtonLink to="/demo" variant="secondary">{c.buy.stateActions.secondary}</ButtonLink> : null}
         </Actions>
       </>
     );
@@ -309,7 +310,7 @@ export function BuyBarLive() {
   return (
     <NextBar>
       <Link className="btn btn--primary" to="/adapter#order">{fill(c.open.bar, { price })}</Link>
-      <Link className="btn btn--secondary" to="/demo">{c.stateActions.secondary}</Link>
+      {demoOn() ? <Link className="btn btn--secondary" to="/demo">{c.stateActions.secondary}</Link> : null}
     </NextBar>
   );
 }

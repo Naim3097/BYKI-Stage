@@ -62,8 +62,8 @@ test('sitemapXml: loc, lastmod and alternates, escaped', () => {
   assert.match(xml, /xmlns:xhtml=/);
 });
 
-test('robotsTxt: production allows all but /api/ and names the sitemap; anything else disallows all', () => {
-  assert.equal(robotsTxt({ deployment: 'production', origin: 'https://byki.example' }), 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://byki.example/sitemap.xml\n');
+test('robotsTxt: production allows all but /api/ and the beta tester review and names the sitemap; anything else disallows all', () => {
+  assert.equal(robotsTxt({ deployment: 'production', origin: 'https://byki.example' }), 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /beta-review\nDisallow: /ms/beta-review\n\nSitemap: https://byki.example/sitemap.xml\n');
   assert.equal(robotsTxt({ deployment: 'preview', origin: 'https://x.vercel.app' }), 'User-agent: *\nDisallow: /\n');
   assert.equal(robotsTxt({ deployment: 'development', origin: 'http://localhost:5180' }), 'User-agent: *\nDisallow: /\n');
 });

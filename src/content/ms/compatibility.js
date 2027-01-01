@@ -47,7 +47,7 @@ export default {
     },
     vehicles: '{fact:cars.other}',
     submit: 'Tunjukkan keputusan', // [NR]
-    note: 'Pilihan anda di sini tidak disimpan atau dihantar.', // [NR]
+    // R3 (the owner's item 4, 1 January 2027): the form's note is gone, as the English.
     noscript: 'Penyemak ini memerlukan JavaScript. Anda masih boleh menyemak port dan tahun kereta di bawah.', // [NR] [new]
     errors: {
       heading: 'Semak butiran ini', // [NR] [new]
@@ -86,10 +86,9 @@ export default {
       ask: 'Tidak pasti? Tanya kami', // [NR]
       change: 'Ubah jawapan anda', // [NR]
     },
-    small: 'Jawapan ini berdasarkan piawaian OBD2 serta tahun dan bahan api yang anda pilih. Ia bukan janji untuk setiap kereta model ini.', // [NR] as the English (C5)
+    // R3 (the owner's item 4): no small print under the verdict and no caption under the drawing, as the English.
     proof: {
-      title: 'Port OBD2 dengan pin 4, 5 dan 16 ditandakan', // [NR]
-      caption: 'Port OBD2, dilihat dari hadapan. Pin 4, 5 dan 16 (bumi dan kuasa bateri) disambungkan pada setiap kereta OBD2.', // [NR] [every car]
+      title: 'Port OBD2 dengan pin 4, 5 dan 16 ditandakan', // [NR] the drawing's accessible name (not shown)
     },
     order: {
       soon: 'Pesanan akan dibuka dalam masa terdekat.', // [NR] [new] 03b §2.2 rule 10 (request community-003)
@@ -111,7 +110,7 @@ export default {
     lead: 'Lihat di bawah papan pemuka di bahagian pemandu, di atas pedal atau di sebalik penutup kecil. Port OBD2 mempunyai 16 pin dalam dua baris dan bentuknya sama pada setiap kereta OBD2.', // [NR] [every car]
     text: 'Jika kereta anda mempunyai palam bulat atau palam yang lebih kecil, ia tidak menyokong OBD2.',
     alt: 'Port OBD2 di bawah papan pemuka di bahagian pemandu, berhampiran batang stereng dan di atas pedal', // [NR]
-    caption: 'Ilustrasi: kedudukan biasa. Kedudukan port berbeza-beza mengikut kereta.', // [NR] [new] C22
+    // R3 (the owner's item 4, his own example): no caption, as the English.
   },
 
   reads: {

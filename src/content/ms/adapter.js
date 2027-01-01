@@ -57,10 +57,9 @@ export default {
     text: 'BYKI berfungsi dengan kereta petrol yang mempunyai port OBD2. Kereta diesel, hibrid plug-in dan kereta elektrik tidak disokong.', // [NR]
     port: 'Port ini terletak di bawah papan pemuka, di sebelah pemandu. BYKI OBD hanya muat satu arah dan mendapat kuasa daripada kereta.', // [NR] R1+
     portLink: 'Cara mencari port OBD2', // [NR]
-    // The A4 picture (06 §3.3; generated/manifest.md §1). The caption is [new] (rulings C21 and C22).
+    // The A4 picture (06 §3.3; generated/manifest.md §1). R3 (the owner's item 4, his own example): no caption.
     figure: {
       alt: 'BYKI OBD dipasang pada port OBD2 di bawah papan pemuka, di sebelah pemandu', // [NR]
-      caption: 'Ilustrasi: kedudukan biasa. Kedudukan port berbeza-beza mengikut kereta.', // [NR] R1+ plan §4.2's caption
     },
   },
 
@@ -100,7 +99,7 @@ export default {
 
   warranty: {
     title: 'Waranti seumur hidup untuk BYKI OBD', // [NR]
-    text: 'Halaman waranti menerangkan janji kami dan cara membuat tuntutan.', // [NR] request legal-002; R1+: the promise is the title
+    // R3 (the owner's item 4): no line about the warranty page, as the English.
     terms: 'Terma waranti',
     claim: 'Buat tuntutan waranti', // [NR]
   },

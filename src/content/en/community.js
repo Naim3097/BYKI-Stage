@@ -27,8 +27,8 @@ export default {
     order: 'Order with your code',
   },
   // The join line, in every state: the purchase section below says when orders open, so there is no "Until then".
-  after: 'Join the BYKI Community Group on WhatsApp.', // [new]
-  reasons: ['Faster updates.'], // 'Early release.' dropped: no early access (the owner, 31 December 2026)
+  after: 'Join the BYKI Community Group on WhatsApp for faster updates.', // [new] R3: the one reason left is folded in (CHECK-UI F8)
+  reasons: [], // 'Faster updates.' is in the line above; 'Early release.' dropped: no early access (the owner, 31 December 2026)
   join: {
     label: 'Join on WhatsApp',
     href: '{fact:community.whatsappUrl}',

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { cleanOrigin, siteOrigin, deploymentOf, commerceHintOf, siteEnvOf, buildEnv, buildDirs } from './env.mjs';
+import { cleanOrigin, siteOrigin, deploymentOf, commerceHintOf, siteEnvOf, buildEnv, buildDirs, payUrlOf } from './env.mjs';
 
 test('cleanOrigin keeps an origin and refuses paths, queries and other schemes', () => {
   assert.equal(cleanOrigin('', 'X'), '');
@@ -68,4 +68,15 @@ test('buildDirs: dist by default, BUILD_DIR for parallel builders, never the rep
   assert.throws(() => buildDirs(repo, { BUILD_DIR: '..' }), /repository/);
   assert.throws(() => buildDirs(repo, { BUILD_DIR: 'src/out' }), /inside src/);
   assert.throws(() => buildDirs(repo, { BUILD_DIR: 'public' }), /inside public/);
+});
+
+test('payUrlOf: VITE_PAY_URL as an origin for one run; a Vercel build takes only an https service that is not this computer', () => {
+  assert.equal(payUrlOf({}), '');
+  assert.equal(payUrlOf({ VITE_PAY_URL: 'http://localhost:3001/' }), 'http://localhost:3001');
+  assert.equal(payUrlOf({ VITE_PAY_URL: 'https://pay.example.com', VERCEL_ENV: 'production' }), 'https://pay.example.com');
+  assert.throws(() => payUrlOf({ VITE_PAY_URL: 'http://localhost:3001', VERCEL_ENV: 'production' }), /this computer only/);
+  assert.throws(() => payUrlOf({ VITE_PAY_URL: 'https://127.0.0.1:3001', VERCEL_ENV: 'preview' }), /this computer only/);
+  assert.throws(() => payUrlOf({ VITE_PAY_URL: 'http://pay.example.com', VERCEL_ENV: 'preview' }), /this computer only/);
+  assert.throws(() => payUrlOf({ VITE_PAY_URL: 'https://pay.example.com/orders' }), /origin only/);
+  assert.equal(buildEnv({ site: {}, env: { VITE_PAY_URL: 'http://localhost:5513' } }).payUrl, 'http://localhost:5513');
 });

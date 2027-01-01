@@ -9,7 +9,7 @@
      Phones: one column; "On this page" sits under the lead, in two short columns read down, not sticky
      (03 §2.6). From 1024 px: the list has its own column (1 to 3 of 12) and sticks under the header
      (components.css); the head and the sections take 4 to 12, up to 64rem. */
-  .p-obd2 .doc { padding-block-end: var(--section); }
+  .p-obd2 .doc { padding-block-end: var(--clear); }   /* --clear above the footer's ramp (the spacing rule, tokens.css) */
   .p-obd2 .doc__head { padding-block: var(--space-7) var(--space-5); }
   .p-obd2 .doc__head > .wrap { padding-inline: 0; }
   .p-obd2 .doc__nav .onpage__list {
@@ -49,13 +49,15 @@
   }
   /* Below 1024 px the chapter spans the screen, so it eases in and out of the paper (visual pass, rule T3): the
      long ramp at its top, from paper into the stage, and at its foot, back into paper, with SYSTEM's eased stops
-     (base.css). Its text keeps to the dark three quarters inside them. From 1024 px it is a plate in the column,
-     with clean edges. */
+     (base.css). The spacing rule (tokens.css): each ramp sits in the middle of its gap, --clear from the words on
+     either side, so the text starts --clear inside the dark and the paper's words stay --clear outside it. From
+     1024 px it is a plate in the column, with clean edges. */
   @media (max-width: 63.99rem) {
+    .p-obd2 .doc__stage + * { margin-block-start: var(--clear); }
     .p-obd2 .doc__stage {
       --rf: var(--white); --rt: var(--black); --ramp: var(--ramp-long);
-      margin-block-start: var(--space-6);
-      padding-block: calc(var(--ramp) * 0.75);
+      margin-block-start: var(--clear);
+      padding-block: calc(var(--ramp) + var(--clear));
       background:
         linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--rt) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--rt) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--rt) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--rt)) 50%, color-mix(in oklab, var(--rf), var(--rt) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--rt) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--rt) 95.7%) 87.5%, var(--rt)) top / 100% var(--ramp) no-repeat,
         linear-gradient(var(--rt), color-mix(in oklab, var(--rt), var(--rf) 4.3%) 12.5%, color-mix(in oklab, var(--rt), var(--rf) 15.6%) 25%, color-mix(in oklab, var(--rt), var(--rf) 31.6%) 37.5%, color-mix(in oklab, var(--rt), var(--rf)) 50%, color-mix(in oklab, var(--rt), var(--rf) 68.4%) 62.5%, color-mix(in oklab, var(--rt), var(--rf) 84.4%) 75%, color-mix(in oklab, var(--rt), var(--rf) 95.7%) 87.5%, var(--rf)) bottom / 100% var(--ramp) no-repeat,

@@ -21,7 +21,7 @@
   }
 
   /* ---------------------------------------------------------------- Checkout (05 §3.2) */
-  .p-checkout .co { padding-block: var(--space-6) var(--section); }
+  .p-checkout .co { padding-block: var(--space-6) var(--clear); }   /* --clear above the footer's ramp (the spacing rule, tokens.css) */
   .p-checkout .co__sumline { margin-block-start: var(--space-3); font-weight: 600; color: var(--t1); font-variant-numeric: tabular-nums; }
   .p-checkout .co__errsum { margin-block-start: var(--space-6); }
   .p-checkout .co__alert-text { margin-block-start: var(--space-2); color: var(--t1); }
@@ -123,11 +123,11 @@
   .p-checkout > main > * > .st__actions,
   .p-checkout > main > * > noscript { margin-inline: max(var(--margin), calc((100% - var(--w-read)) / 2)); }
   .p-checkout > main > * > .st__h { margin-block-start: var(--space-7); }
-  .p-checkout > main > * > .st__actions { margin-block-end: var(--section); }
-  .p-checkout > main > * > noscript { display: block; margin-block-end: var(--section); }
+  .p-checkout > main > * > .st__actions { margin-block-end: var(--clear); }   /* --clear above the footer's ramp */
+  .p-checkout > main > * > noscript { display: block; margin-block-end: var(--clear); }
   .p-checkout .st { padding-block-start: var(--space-7); }
   .p-checkout .st--after { padding-block-start: var(--space-6); }
-  .p-checkout .st-rest { padding-block-end: var(--section); }
+  .p-checkout .st-rest { padding-block-end: var(--clear); }
   /* The H1 of both pages: the reading page role (.t-page, DIRECTION 1.3), set here so the pages keep their markup. */
   .p-checkout .co h1,
   .p-checkout .st__h {
@@ -168,8 +168,13 @@
      it start, not at the band's middle. The band is taller above it, so white large text keeps its 3:1 there:
      the heading's top-left corner sits at gradient position t = (x / width + y / height) / 2 of at least 0.25
      (0.23 is 3:1), at 768 px (x 5%, y 49%), 1024 px (14%, 44%) and 1440 px (24%, 38%). */
+  /* The order's details follow the band with no ramp between them, so the band keeps its own foot (--band-pad), not
+     the clear space a band keeps above a ramp (components.css, the spacing rule). */
+  @media (max-width: 47.99rem) {
+    .p-checkout .st-band > .band__light:last-child { padding-block-end: var(--band-pad); }
+  }
   @media (min-width: 48rem) {
-    .p-checkout .st-band { padding-block-start: max(var(--band-pad), 10vw, 11rem); }
+    .p-checkout .st-band { padding-block: max(var(--band-pad), 10vw, 11rem) var(--band-pad); }
     .p-checkout .st-band .wrap { max-inline-size: calc(var(--w-read) + 2 * var(--margin)); }
     .p-checkout .st-band .band__line { margin-inline-start: 0; }
   }
@@ -177,4 +182,19 @@
   .p-checkout .st-band .band__line .dot {
     --dot: var(--t1); inline-size: 0.3em; block-size: 0.3em; margin-inline-end: 0.32em; vertical-align: 0.14em;
   }
+
+  /* Phones (owner item 2): the order page's head is centred like every page head: components.css centres the state
+     H1 (its dot inline) and the band's line; the short line under them follows, and so do the actions where no order
+     details come between (order not found, offline, checking). The order's details and the actions after them stay
+     left. Tablets and desktop are unchanged. */
+  @media (max-width: 47.99rem) {
+    .p-checkout .st__text { text-align: center; text-wrap: balance; }
+    .p-checkout .st-rest:not(:has(.st__ro)) > .st__actions,
+    .p-checkout > main > * > .st__actions { justify-content: center; }
+  }
+
+  /* The pay bar takes two rows on a phone while the total is not known yet (the order line and its figure, then the
+     pay pill): about 8rem, more than the one-row room html.has-bar keeps (base.css). With this room the browser's own
+     focus scroll keeps a field clear of the bar at once (WCAG 2.4.11); focusClear.js only corrects a frame later. */
+  html.has-bar:has(.p-checkout .paybar:not([hidden])) { scroll-padding-bottom: calc(2 * var(--bar) + 1rem); }
 }

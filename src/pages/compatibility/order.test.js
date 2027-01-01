@@ -36,8 +36,8 @@ test('times are written as the buy module and /community write them, in Malaysia
   }
 });
 
-test('open: Buy BYKI OBD, to the order section, with no line', () => {
-  assert.deepEqual(orderFor(storeFrom({ state: 'open' }), EN, 'en'), { lines: [], to: '/adapter#order', label: 'Buy BYKI OBD' });
+test('open: Buy BYKI OBD, to the order form, with no line', () => {
+  assert.deepEqual(orderFor(storeFrom({ state: 'open' }), EN, 'en'), { lines: [], to: '/order', label: 'Buy BYKI OBD' });
 });
 
 test('early access (C30): the members line and the opening time, then Order with your code, to the code form', () => {

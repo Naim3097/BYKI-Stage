@@ -198,7 +198,14 @@ export function Link({ to, replace = false, onClick, onPointerEnter, onFocus, ch
  */
 export function LanguageLink({ lang, onClick, children, ...rest }) {
   const loc = useLocation();
-  const { lang: from, path } = splitPath(loc.pathname);
+  // After hydration the address comes from the page's own URL, as the click below does: a page served from a shell
+  // (/order/<ref> is the prerendered /order/status) would otherwise offer the shell's address to "open in new tab"
+  // and to copy link (R3, CHECK-FLOW N1). The server render and the first client render keep loc.pathname, so they match.
+  const [live, setLive] = useState(null);
+  useEffect(() => {
+    setLive({ at: loc.pathname, path: normalizePath(window.location.pathname) });
+  }, [loc.pathname]);
+  const { lang: from, path } = splitPath(live?.at === loc.pathname ? live.path : loc.pathname);
   const href = pathIn(lang, path);
   return (
     <a

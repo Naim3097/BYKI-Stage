@@ -128,9 +128,9 @@ export default function Community() {
               {first ? <p className="invite__first t-lead">{first}</p> : null}
               <p className="invite__lead t-lead">{w.after}</p>
             </div>
-            <Rows className="invite__why">
+            {w.reasons.length ? <Rows className="invite__why">
               {w.reasons.map((r) => <Row key={r} title={r} />)}
-            </Rows>
+            </Rows> : null}
             {href ? (
               <>
                 <Actions stack className="invite__act">

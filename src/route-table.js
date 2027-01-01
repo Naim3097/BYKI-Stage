@@ -27,6 +27,8 @@
 //   paramSource  where a ':name' path gets its values: 'offers' (published promotion terms in the
 //                registry) or 'partners' (src/data/partners.js entries with permission). src/routes.js
 //                turns it into params().
+//   paramPattern a value any address may carry besides the listed ones (the order reference of /order/:ref,
+//                lower case as the router writes every path); those values are not prerendered
 
 /** A legal page: Markdown in content/legal/{en,ms}/<id>.md, flags in content/legal/registry.js. */
 export const legalRoute = (id) => ({
@@ -36,7 +38,7 @@ export const legalRoute = (id) => ({
 });
 
 export const table = [
-  { id: 'home', path: '/', page: 'Home', words: ['home', 'commerce'], stage: 'black', personality: 'reveal',
+  { id: 'home', path: '/', page: 'Home', words: ['home', 'commerce', 'buy'], stage: 'black', personality: 'reveal',
     indexed: true, inSitemap: true, og: 'home', jsonld: ['organization', 'website'], commerce: true },
   { id: 'how-it-works', path: '/how-it-works', page: 'HowItWorks', words: ['how-it-works'], stage: 'black',
     personality: 'diagram', indexed: true, inSitemap: true, og: 'how-it-works', jsonld: ['breadcrumbs'], parent: 'home' },
@@ -44,7 +46,7 @@ export const table = [
     indexed: true, inSitemap: true, og: 'demo', jsonld: ['breadcrumbs'], parent: 'home', fonts: ['inter'], quietAction: true },
   { id: 'app', path: '/app', page: 'AppPage', words: ['app'], stage: 'black', personality: 'tour',
     indexed: true, inSitemap: true, og: 'app', jsonld: ['breadcrumbs'], parent: 'home' },
-  { id: 'adapter', path: '/adapter', page: 'Adapter', words: ['adapter', 'commerce'], stage: 'black',
+  { id: 'adapter', path: '/adapter', page: 'Adapter', words: ['adapter', 'commerce', 'buy'], stage: 'black',
     personality: 'object', indexed: true, inSitemap: true, og: 'adapter', jsonld: ['breadcrumbs', 'product'],
     parent: 'home', commerce: true },
   { id: 'compatibility', path: '/compatibility', page: 'Compatibility', words: ['compatibility'], stage: 'paper',
@@ -59,7 +61,7 @@ export const table = [
     indexed: true, inSitemap: true, og: 'about', jsonld: ['breadcrumbs'], parent: 'home' },
   // Ruling C29: the BYKI Community page, where every buy-intent action leads until the store opens. The
   // community builder's entry; it shares the home card until a community card is made.
-  { id: 'community', path: '/community', page: 'Community', words: ['community', 'commerce'], stage: 'paper',
+  { id: 'community', path: '/community', page: 'Community', words: ['community', 'commerce', 'buy'], stage: 'paper',
     personality: 'invitation', indexed: true, inSitemap: true, og: 'home', jsonld: ['breadcrumbs'], parent: 'home',
     commerce: true },
   legalRoute('privacy'),
@@ -70,13 +72,21 @@ export const table = [
   legalRoute('returns'),
   { id: 'promotions', path: '/promotions/:offer', page: 'Legal', legal: 'promotion', words: ['promotions', 'legal'],
     scope: 'legal', stage: 'paper', personality: 'paper', indexed: false, inSitemap: false, og: 'home', paramSource: 'offers' },
-  { id: 'checkout', path: '/checkout', page: 'Checkout', words: ['checkout', 'commerce'], scope: 'checkout',
+  // The order form and the order's page on the payment service (server/src, origin/main 531d404; owner, 1 January
+  // 2027, items 5 and 7). The service sends the buyer back to /order/<ref> (and /ms/order/<ref>): one prerendered
+  // shell, /order/status, which vercel.json serves for every reference. The old /checkout pages redirect here.
+  { id: 'checkout', path: '/order', page: 'Order', words: ['order', 'buy'], scope: 'checkout',
     stage: 'paper', personality: 'counter', indexed: false, inSitemap: false, og: 'home', commerce: true, chrome: 'minimal' },
-  { id: 'checkout-status', path: '/checkout/status', page: 'CheckoutStatus', words: ['checkout-status', 'commerce'],
+  { id: 'checkout-status', path: '/order/:ref', page: 'OrderStatus', words: ['order-status', 'buy'],
     scope: 'checkout', stage: 'paper', personality: 'counter', indexed: false, inSitemap: false, og: 'home',
-    commerce: true, chrome: 'minimal' },
+    commerce: true, chrome: 'minimal', paramSource: 'orders', paramPattern: /^byki-[0-9a-z]{6,12}-[0-9a-f]{12}$/ },
   { id: 'partner', path: '/partner/:slug', page: 'Partner', words: ['partner'], stage: 'paper', personality: 'paper',
     indexed: false, inSitemap: false, og: 'home', paramSource: 'partners' },
+  // The beta tester review (the back-end developer's commit d6fdd95; owner, 1 January 2027, item 8): invited testers
+  // open /beta-review?code=... from their invite link, and api/reviews.js saves the review. Never in a menu, the
+  // footer or the sitemap; noindex, and robots.txt disallows it on production (tools/prerender.mjs).
+  { id: 'beta-review', path: '/beta-review', page: 'BetaReview', words: ['beta-review'], stage: 'paper',
+    personality: 'paper', indexed: false, inSitemap: false, og: 'home' },
 ];
 
 /** The 404 and unknown client paths. Its component is src/components/Lost.jsx. */
@@ -86,4 +96,4 @@ export const notFoundEntry = {
 };
 
 /** Shared words modules: loaded with a route, but not a route's own (they hold no `meta`). */
-export const sharedWords = ['site', 'commerce', 'legal'];
+export const sharedWords = ['site', 'commerce', 'legal', 'buy'];

@@ -38,7 +38,7 @@ const fillIn = (text, values) => String(text ?? '').replace(/\{(\w+)\}/g, (_, k)
  * The order block of a verdict that works (Tested or Expected to work), as { lines, to, label }: the sentences
  * shown above the actions (none when open), the primary's target and its label. `o` holds the verdict's order
  * words plus `buy` (site words actions.buy). `store` is { state, opensAt, earlyAt } (data.js storeFrom).
- * - open: "Buy BYKI OBD", to /adapter#order.
+ * - open: "Buy BYKI OBD", to the order form, /order (R3: every buy action opens the form in one step).
  * - early_access (C30): "Members can order now ...", then when everyone can order; "Order with your code", to
  *   /adapter#order, where the code form is.
  * - before_open: "Orders open at ..." and, while early access is on, the members line (C30); "Join the BYKI
@@ -48,7 +48,7 @@ const fillIn = (text, values) => String(text ?? '').replace(/\{(\w+)\}/g, (_, k)
  */
 export function orderFor(store, o, lang) {
   const state = store?.state;
-  if (state === 'open') return { lines: [], to: '/adapter#order', label: o.buy };
+  if (state === 'open') return { lines: [], to: '/order', label: o.buy };
   if (state === 'early_access') {
     const opens = whenMY(store.opensAt, lang);
     return { lines: [o.now, opens ? fillIn(o.everyone, opens) : null].filter(Boolean), to: '/adapter#order', label: o.code };

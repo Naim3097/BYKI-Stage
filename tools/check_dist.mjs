@@ -20,6 +20,19 @@ import path from 'node:path';
 import { ROOT, walk, read, isMain, report } from './lib/files.mjs';
 import { buildDirs, deploymentOf, commerceHintOf } from './vite/env.mjs';
 import { sourceToRegExp } from './vite/preview.mjs';
+import { site } from '../src/site.config.js';
+
+/**
+ * Ordering on the developer's payment service (R3, PAY; the owner's items 5 and 7): while src/site.config.js sets the
+ * service and a price, the pages show the price and the delivery fees from it, so those amounts (in sen) may appear;
+ * any other amount is still a problem. Null while ordering is not open: then no amount may appear at all.
+ */
+export function configAmounts(config = site) {
+  const sen = (r) => Math.round(Number(r) * 100);
+  const price = sen(config.adapter?.price);
+  if (!config.pay || !(price > 0)) return null;
+  return new Set([price, ...Object.values(config.adapter.delivery ?? {}).map(sen)].filter((v) => v > 0));
+}
 
 const TEXT_FILE = /\.(?:html|js|mjs|css|json|txt|xml|svg|webmanifest|map)$/i;
 const SECRET_NAME = /SECRET|KEY|TOKEN|PASSWORD|DATABASE_URL|AUTH/i;
@@ -100,8 +113,10 @@ export function checkPage(html, ctx) {
   // Content
   if (html.includes('{fact:')) out.push(`${at}: a {fact: token was not filled`);
   const withoutJsonLd = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
-  if (/\bRM\s?\d/.test(withoutJsonLd)) out.push(`${at}: RM and a digit outside JSON-LD (prices come from /api/store at run time)`);
-  else if (ctx.commerce === 'closed' && /\bRM\s?\d/.test(html)) out.push(`${at}: RM and a digit while the commerce hint is closed`);
+  const other = (withoutJsonLd.match(/\bRM\s?\d[\d,]*(?:\.\d+)?/g) ?? [])
+    .filter((a) => !ctx.amounts?.has(Math.round(Number(a.replace(/^RM\s?/, '').replace(/,/g, '')) * 100)));
+  if (other.length) out.push(`${at}: RM and a digit outside JSON-LD (${other[0]}: only the price and delivery fees in src/site.config.js may show)`);
+  else if (ctx.commerce === 'closed' && !ctx.amounts && /\bRM\s?\d/.test(html)) out.push(`${at}: RM and a digit while the commerce hint is closed`);
   if (/"offers"|"@type"\s*:\s*"Offer"/.test(html)) out.push(`${at}: an Offer in JSON-LD (ruling 9: none in any state until the owner answers 07 Q7)`);
   const text = visibleText(html);
   const bracket = /\[[^\]\n]{1,60}\]/.exec(text);
@@ -170,7 +185,7 @@ export function checkDist({ root = ROOT, env = process.env } = {}) {
   for (const f of pages) {
     const relFile = path.relative(dist, f).split(path.sep).join('/');
     const html = read(f);
-    problems.push(...checkPage(html, { url: urlOf(relFile), relFile, entryCss, deployment, commerce, exists, redirect, origin }));
+    problems.push(...checkPage(html, { url: urlOf(relFile), relFile, entryCss, deployment, commerce, exists, redirect, origin, amounts: configAmounts() }));
     const og = /<meta property="og:image" content="([^"]+)"/.exec(html)?.[1];
     if (og) {
       const p = og.replace(/^https?:\/\/[^/]+/, '').split('?')[0];

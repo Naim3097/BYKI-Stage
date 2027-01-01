@@ -49,6 +49,7 @@ import {
   rm, ringgit, when, windowEnd, dayRange, methodWords, checkForm, formZone, postcodeZone, tidy, uuid,
 } from '../commerce/format.js';
 import { readForm, saveForm, readAccess, clearAccess, readOrder, saveOrder } from '../commerce/session.js';
+import { demoOn } from '../lib/demo.js';
 
 const FIELDS = ['name', 'email', 'phone', 'line1', 'line2', 'postcode', 'city', 'state', 'confirm'];
 const SERVER_FIELDS = {
@@ -168,7 +169,7 @@ function Halted({ state, alert, order }) {
         {contact ? <Text as="p" className="co__note" text={s.contact} /> : null}
         <Actions>
           <ButtonLink to="/compatibility">{w.buy.stateActions.primary}</ButtonLink>
-          <ButtonLink to="/demo" variant="secondary">{w.buy.stateActions.secondary}</ButtonLink>
+          {demoOn() ? <ButtonLink to="/demo" variant="secondary">{w.buy.stateActions.secondary}</ButtonLink> : null}
         </Actions>
         <InProgress order={order} w={w} />
       </div>

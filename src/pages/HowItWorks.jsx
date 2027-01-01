@@ -5,7 +5,8 @@
 // port drawing with pins 4, 5 and 16, then the adapter itself, K1, with the link to the phone), #check (what the app
 // does: three design screens in a row, one line under each, then what BYKI reads), #results (the three statuses,
 // the coolant ruler, why a result can say Not checked), #data (what stays on the phone), #limits (the "not read"
-// ledger) and the end (the demo and About OBD2), then the phone's next-action bar.
+// ledger) and the end (the demo and About OBD2, only while the owner's Demo switch is on), then the phone's
+// next-action bar. No captions under the path or the port drawing (R3, the owner's item 4, 1 January 2027).
 //
 // The visual pass (DIRECTION 1.1 to 1.5):
 // - Surfaces, in two groups and two flips: the hardware on the stage (the head, the path, the port and the adapter),
@@ -32,6 +33,7 @@ import { Text } from '../components/Text.jsx';
 import { Link } from '../components/Link.jsx';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
+import { demoOn } from '../lib/demo.js';
 import { isPublished } from '../routes.js';
 import { device } from '../data/media.js';
 import checkingEn from '../assets/img/app/screen-checking.js';
@@ -91,7 +93,6 @@ export default function HowItWorks() {
               </li>
             ))}
           </ol>
-          <figcaption className="path__cap t-note">{w.path.caption}</figcaption>
         </figure>
       </Chapter>
 
@@ -108,7 +109,7 @@ export default function HowItWorks() {
             </Actions>
           </div>
           <div className="hiw-take__fig">
-            <Connector className="hiw-port__drawing" title={w.port.drawing} caption={w.port.caption} />
+            <Connector className="hiw-port__drawing" title={w.port.drawing} />
           </div>
         </div>
         <div className="grid grid--middle hiw-take hiw-take--flip hiw-link">
@@ -215,17 +216,21 @@ export default function HowItWorks() {
         </div>
       </Chapter>
 
-      {/* The end, back on the stage: the demo and About OBD2. It runs into the dark footer. */}
-      <Chapter surface="stage" data-from="paper" end labelledBy="end-h" className="hiw-end">
-        <div className="flow">
-          <h2 id="end-h">{w.end.title}</h2>
-          <Text as="p" className="t-lead" text={w.end.text} />
-          <Actions>
-            <ButtonLink to="/demo">{s.actions.demo}</ButtonLink>
-            <Link className="link link--standalone" to="/obd2">{w.end.obd2}</Link>
-          </Actions>
-        </div>
-      </Chapter>
+      {/* The end, back on the stage: the demo and About OBD2. It runs into the dark footer. Only while the owner's Demo
+          switch is on (src/lib/demo.js): its heading and line are about the demo, and #port already links to /obd2,
+          so with the switch off the page ends with #limits and the light footer. */}
+      {demoOn() ? (
+        <Chapter surface="stage" data-from="paper" end labelledBy="end-h" className="hiw-end">
+          <div className="flow">
+            <h2 id="end-h">{w.end.title}</h2>
+            <Text as="p" className="t-lead" text={w.end.text} />
+            <Actions>
+              <ButtonLink to="/demo">{s.actions.demo}</ButtonLink>
+              <Link className="link link--standalone" to="/obd2">{w.end.obd2}</Link>
+            </Actions>
+          </div>
+        </Chapter>
+      ) : null}
 
       <NextBar />
     </>

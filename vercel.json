@@ -8,7 +8,10 @@
   "regions": ["sin1"],
   "functions": { "api/index.js": { "maxDuration": 20 } },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api" }
+    { "source": "/api/reviews", "destination": "/api/reviews" },
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/order/:ref([Bb][Yy][Kk][Ii]-[0-9A-Za-z]{6,12}-[0-9A-Fa-f]{12})", "destination": "/order/status/index.html" },
+    { "source": "/ms/order/:ref([Bb][Yy][Kk][Ii]-[0-9A-Za-z]{6,12}-[0-9A-Fa-f]{12})", "destination": "/ms/order/status/index.html" }
   ],
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
@@ -36,8 +39,10 @@
     { "source": "/ms/buy", "destination": "/ms/adapter#order", "permanent": false },
     { "source": "/claim", "destination": "/warranty#claim", "permanent": false },
     { "source": "/ms/claim", "destination": "/ms/warranty#claim", "permanent": false },
-    { "source": "/order", "destination": "/checkout/status", "permanent": false },
-    { "source": "/ms/order", "destination": "/ms/checkout/status", "permanent": false }
+    { "source": "/checkout", "destination": "/order", "permanent": false },
+    { "source": "/ms/checkout", "destination": "/ms/order", "permanent": false },
+    { "source": "/checkout/status", "destination": "/order", "permanent": false },
+    { "source": "/ms/checkout/status", "destination": "/ms/order", "permanent": false }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [
@@ -45,8 +50,20 @@
       { "key": "X-Frame-Options", "value": "DENY" },
       { "key": "Permissions-Policy", "value": "accelerometer=(), bluetooth=(), camera=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), payment=(), serial=(), usb=()" }
     ] },
-    { "source": "/:path((?!checkout(?:/|$)|ms/checkout(?:/|$)|admin(?:/|$)|api(?:/|$)).*)", "headers": [
-      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests" }
+    { "source": "/:path((?!checkout(?:/|$)|ms/checkout(?:/|$)|order(?:/|$)|ms/order(?:/|$)|admin(?:/|$)|api(?:/|$)).*)", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://pay.bykiofficial.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests" }
+    ] },
+    { "source": "/order/:path*", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://pay.bykiofficial.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "Cache-Control", "value": "no-store" },
+      { "key": "X-Robots-Tag", "value": "noindex" }
+    ] },
+    { "source": "/ms/order/:path*", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://pay.bykiofficial.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "Cache-Control", "value": "no-store" },
+      { "key": "X-Robots-Tag", "value": "noindex" }
     ] },
     { "source": "/checkout/:path*", "headers": [
       { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests" },
@@ -73,8 +90,5 @@
     { "source": "/assets/:path*", "headers": [
       { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
     ] }
-  ],
-  "crons": [
-    { "path": "/api/cron/daily", "schedule": "0 0 * * *" }
   ]
 }

@@ -94,9 +94,13 @@
   figcaption { font-size: var(--step-note); line-height: var(--lh-note); color: var(--t3); }
   ::selection { background: var(--green); color: var(--black); }
 
-  /* Inline links keep their underline (decision 2). */
-  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
-  a:hover { text-decoration-thickness: 2px; }
+  /* A link inside running text keeps a quiet underline (owner item 3, 1 January 2027: "Only retain underlines where
+     they serve a genuine functional purpose"): 1 px, clear of the letters, in the surface's quietest text colour
+     (t3, 5.2:1 or more on every surface), so a link never relies on colour alone (WCAG 1.4.1). Hover and keyboard
+     focus give it the link's own colour at 2 px. Standalone and navigation links carry none at rest (components.css). */
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--t3); text-underline-offset: 0.25em; }
+  a:hover,
+  a:focus-visible { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 
   /* Focus: 2 px in the surface's focus colour, 3 px away (07 §7.4). Never removed without this replacement. */
   :focus-visible,
@@ -154,11 +158,13 @@
    From docs/revamp/direction/final/home-product.css ("Base candidates") and flows.css ("Base gains"): shared
    by several pages. */
 @layer layout {
-  /* Section rhythm (02 §8.3): --section above a chapter, --take above a take that follows its introduction,
-     --section below the last section before the surface changes. Two sections on one surface never double the gap. */
+  /* Section rhythm (02 §8.3): --section above a chapter, --take above a take that follows its introduction. Two
+     sections on one surface never double the gap. The last section before the surface changes (`end`: a ramp always
+     follows it, in the next section or in the footer) keeps --clear below its content: the space above the ramp,
+     equal to the space below it (the spacing rule, tokens.css). */
   .sec { padding-block-start: var(--section); }
   .sec--take { padding-block-start: var(--take); }
-  .sec--end { padding-block-end: var(--section); }
+  .sec--end { padding-block-end: var(--clear); }
   .sec__lead { margin-block-start: var(--space-4); max-inline-size: var(--m-lead); }
   .sec__body { margin-block-start: var(--space-6); }
   .sec__sub { margin-block: var(--space-6) var(--space-3); font-size: var(--step-body); font-weight: 700; line-height: var(--lh-body); letter-spacing: 0; }   /* flows.css base gain */
@@ -168,7 +174,9 @@
      "forest" | "paper" | "mist" | "studio" | "band" | "hero" (Chapter passes data-* through). Its background then
      starts in that colour and eases into its own surface over --ramp: short between two lights or two darks, long
      between a dark and a light. Drawn as a background, so it is behind every child, adds no height and covers no
-     text; the section's top padding keeps its first half clear of text. Equal surfaces need no data-from.
+     text: the section's top padding is the ramp plus --clear, so its first content starts --clear below the ramp's
+     end, and the section above ends --clear below its own content (.sec--end): the ramp sits in the middle of the
+     gap, with equal clear space above and below it, on every page. Equal surfaces need no data-from.
      Stops: smoothstep, mixed in oklab. A band or the hero leaves a colour that changes across its lower edge, so
      their ramp lays the section's colour, fading in, over that edge's own left-to-right gradient; a page may give
      the exact edge as an image in --from-image, set on that one section (for example a multi-stop
@@ -201,10 +209,12 @@
   @media (max-width: 47.99rem) {
     .band:not(.band--aside) + [data-from="band"] { --rl: var(--root); --rr: var(--root); }   /* a plain band ends in its body, on the page's surface */
   }
-  :is([data-from="stage"], [data-from="graphite"], [data-from="forest"], [data-from="band"], [data-from="hero"]):is(.paper, .mist, .studio),
-  :is([data-from="paper"], [data-from="mist"], [data-from="studio"]):is(.stage, .graphite, .forest, .band) { --ramp: var(--ramp-long); }
-  .sec[data-from] { padding-block-start: max(var(--section), var(--ramp) * 0.5); }
-  .sec--take[data-from] { padding-block-start: max(var(--take), var(--ramp) * 0.5); }
+  /* The long ramp between a dark and a light. The Home hero ends in a light mint (--hero-end), so a ramp from it
+     into a light section is the short one. */
+  :is([data-from="stage"], [data-from="graphite"], [data-from="forest"], [data-from="band"]):is(.paper, .mist, .studio),
+  :is([data-from="paper"], [data-from="mist"], [data-from="studio"], [data-from="hero"]):is(.stage, .graphite, .forest, .band) { --ramp: var(--ramp-long); }
+  .sec[data-from],
+  .sec--take[data-from] { padding-block-start: calc(var(--ramp) + var(--clear)); }
 
   /* Takes alternate sides when two follow each other on stage (02 §8.2). The proof stays first in the DOM. */
   @media (min-width: 64rem) {

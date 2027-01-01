@@ -190,7 +190,7 @@ test('the closing band\'s buy-intent action follows the store state (rulings C29
     assert.deepEqual(closingAction(state), { to: '/community', label: 'join' }, String(state));
   }
   assert.deepEqual(closingAction('early_access'), { to: '/adapter#order', label: 'code' });
-  assert.deepEqual(closingAction('open'), { to: '/adapter#order', label: 'buy' });
+  assert.deepEqual(closingAction('open'), { to: '/order', label: 'buy' });
   for (const words of [en, ms]) {
     for (const key of ['join', 'code', 'buy']) assert.ok(words.page.closing[key], `page.closing.${key}`);
   }

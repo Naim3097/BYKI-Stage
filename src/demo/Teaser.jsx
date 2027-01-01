@@ -8,6 +8,10 @@
 // `className` goes on the <figure> (Home's grid classes). Site font and site classes only (.rows, .row,
 // .code, .say, .subtitle): no phone frame, no Inter, no demo CSS on Home. Always labelled "Sample data".
 // The words come from teaserData() (src/demo/teaser-data.js), generated from the demo's sample data.
+// No captions (R3, the owner's item 4, 1 January 2027): "Example check. In a car, the check runs with the engine on."
+// repeated the label's "Sample data" and the card's own line (a check takes about one minute, with the engine
+// running), and "Example: the same fault code in English and Bahasa Malaysia." explained the picture. They stay in
+// the data (scan.caption, understand.caption) for the demo builder; nothing renders them.
 import { usePage } from '../lib/page.js';
 import { Row, Rows } from '../components/Rows.jsx';
 import { teaserData } from './teaser-data.js';
@@ -26,7 +30,6 @@ export function Teaser({ lang, extract = 'scan', className }) {
         <p className="t-fig">{u.code}</p>
         <p className="say">{u.say}</p>
         <p className="subtitle" lang={l === 'en' ? 'ms' : 'en'}>{u.other}</p>
-        <figcaption className="t-note">{u.caption}</figcaption>
       </figure>
     );
   }
@@ -37,7 +40,6 @@ export function Teaser({ lang, extract = 'scan', className }) {
       <Rows scan className="check-ex__rows">
         {s.rows.map((r) => <Row key={r.title} title={r.title} end={r.value} dot={r.dot} />)}
       </Rows>
-      <figcaption className="t-note check-ex__cap">{s.caption}</figcaption>
     </figure>
   );
 }

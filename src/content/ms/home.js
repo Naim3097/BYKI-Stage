@@ -59,19 +59,15 @@ export default {
   ],
 
   // 4. Ask a mechanic: the band (plan §4.1 §4). Ruling 15 and C16: the Malay line, in the same element as the
-  // English one; it stays the fallback sentence until N-2 is approved (input 21). card: the MessageCard (C52),
-  // the demo's Malay Ask-a-mechanic message (src/content/ms/demo.js, ask), kept here (C50 T3).
+  // English one; it stays the fallback sentence until N-2 is approved (input 21). screen: the alt text of the
+  // app's Malay Ask a mechanic design screen in the band's phone (assets-src/app/screen-ms-ask.json, C23's
+  // prefix). It replaced the MessageCard (owner feedback, 31 December 2026); the card's words are on the screen.
   // The ledger is gone (C51): /adapter#reads and /how-it-works#limits keep it; #get keeps the two limits.
   ask: {
     line: 'Anda dan mekanik anda bermula dengan maklumat yang sama.', // [NR]
     title: 'Bawa semakan anda kepada mekanik.', // [NR] R1+
     text: 'Tanya mekanik dalam aplikasi BYKI menulis mesej WhatsApp dengan semakan anda dilampirkan, jika anda mahu. {fact:ask.send}', // [NR]
-    card: {
-      title: 'Tanya mekanik',
-      rows: [['Kepada', 'Mekanik'], ['Bersama', 'Semakan ini']],
-      question: 'Soalan contoh',
-      text: 'Enjin bergegar apabila saya berhenti di lampu isyarat. Apa yang patut saya periksa?',
-    },
+    screen: 'Imej reka bentuk aplikasi BYKI: Tanya mekanik, mesej WhatsApp kepada mekanik dengan semakan ini dilampirkan', // [NR]
   },
 
   // 5. Will it work (#fits, mist), with the quick check (03b §6.3; rulings C10 and C20).
@@ -95,7 +91,7 @@ export default {
         phev: 'Hibrid plug-in', // [NR]
         ev: 'Elektrik', // [NR]
       },
-      note: 'Pilihan anda di sini tidak disimpan atau dihantar.', // [NR]
+      // R3 (the owner, 1 January 2027, item 4): the form's note is gone, as the English.
     },
     verdict: {
       notSupported: 'Tidak disokong', // [NR]

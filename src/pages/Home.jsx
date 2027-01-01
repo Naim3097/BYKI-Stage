@@ -7,13 +7,14 @@
 //    the left in ink. The hero's primary is the header action for the build's commerce state (03b §6.14):
 //    "Check compatibility" until the store opens, "Buy BYKI OBD" after.
 // 2. #why (mist): the problem, answer first, the four systems a check covers, and the app: one front-on phone
-//    with the results design screen and the app.screens note (it left the hero with the K1 render). Its ramp
+//    with the results design screen (it left the hero with the K1 render), two halves of equal weight. Its ramp
 //    continues the hero's lower edge (data-from="hero" with the hero's own bottom row, home.css).
 // 3. The story (paper): "Plug in. Scan. Understand." as three cards, each an H3 kicker, its line and its proof (the
 //    port drawing, the demo teaser's example check, the code card with the limit line): three columns from 1024 px,
 //    a scroll-snap row below (one card per view, the next one peeking), so the phone page stays short without
 //    losing a word. The old #plug-in, #scan and #understand ids are the cards, so deep links still land.
-// 4. The band (Ask a mechanic): its line is the H2, the MessageCard inside the band.
+// 4. The band (Ask a mechanic): its line is the H2; the app's Ask a mechanic design screen in the one phone, inside
+//    the band (the owner's feedback, 31 December 2026: show the app's own Ask a mechanic screen, not a card).
 // 5. #fits (mist): the question, the honest rule, the guide link and the quick check.
 // 6. #get (studio): SYSTEM's purchase section in every commerce state (no bridge). The section shows the two
 //    limits itself, inside its words column, in every state (H-S2, 20:38), so Home no longer adds its own copy
@@ -37,15 +38,17 @@ import { Text } from '../components/Text.jsx';
 import { Link, localize, navigate } from '../components/Link.jsx';
 import { useAction } from '../components/Header.jsx';
 import { PhoneFrame } from '../components/PhoneFrame.jsx';
-import { MessageCard } from '../components/MessageCard.jsx';
 import { Teaser } from '../demo/Teaser.jsx';
 import { BuyModule } from '../commerce/BuyModule.jsx';
 import heroHand from '../assets/img/home/hero-hand.js';
 import heroHandNarrow from '../assets/img/home/hero-hand-narrow.js';
 import screenEn from '../assets/img/app/screen-results-open.js';
 import screenMs from '../assets/img/app/screen-ms-results-open.js';
+import askEn from '../assets/img/app/screen-ask.js';
+import askMs from '../assets/img/app/screen-ms-ask.js';
 import { useWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
+import { demoOn } from '../lib/demo.js';
 
 /** The story's columns keep the old chapters' ids, so deep links still land (plan §4.1, C51). */
 const STORY = ['plug-in', 'scan', 'understand'];
@@ -135,7 +138,6 @@ function QuickCheck({ w, label, open }) {
           </>
         ) : null}
       </div>
-      <p className="t-note">{f.note}</p>
       <Actions>
         {/* The quick check leads while ordering is closed; once it opens, #get's "Buy BYKI OBD" leads and this
             button is the outline (key screen home.html: data-primary-in="closed soldout paused"). */}
@@ -160,21 +162,21 @@ export default function Home() {
         <Text as="p" className="t-note mhero__req" text={w.hero.req} />
         <Actions stack className="mhero__actions">
           <ButtonLink to={action.to}>{action.label}</ButtonLink>
-          <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>
+          {demoOn() ? <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink> : null}
         </Actions>
       </HomeHero>
 
-      {/* 2. #why (mist): the H2 and its line, the four systems as HTML beside the one phone that shows them (its
-          rows are the same four), and the app.screens note under them. */}
+      {/* 2. #why (mist): two halves of equal weight. The words (the H2, its line and the four systems a check
+          covers, as HTML: the phone's rows are the same four) are centred against the one phone, which stands
+          centred in its own half. On phones one column: the words, the systems, then the phone. */}
       <Chapter id="why" surface="mist" end labelledBy="why-h" data-from="hero">
         <div className="why">
-          <div className="why__words">
+          <div className="why__text">
             <h2 id="why-h">{w.why.title}</h2>
             <Text as="p" className="t-lead" text={w.why.text} />
+            {w.why.pins ? <ul className="why__pins">{w.why.pins.split(' · ').map((p) => <li key={p}>{p}</li>)}</ul> : null}
           </div>
-          {w.why.pins ? <ul className="why__pins">{w.why.pins.split(' · ').map((p) => <li key={p}>{p}</li>)}</ul> : null}
           <PhoneFrame className="why__phone" screen={lang === 'ms' ? screenMs : screenEn} alt={w.why.screen} size="md" />
-          {w.why.note ? <p className="t-note why__note">{w.why.note}</p> : null}
         </div>
       </Chapter>
 
@@ -203,10 +205,11 @@ export default function Home() {
 
       {/* 4. Ask a mechanic: the page's one band; its line is the section's H2 at the H2 role's size (long: the
           head step, DIRECTION 1.3), in both languages (the Malay line is ruling 15's sentence in the same element,
-          C16). The card stays inside the band. */}
+          C16). The aside is the app's Ask a mechanic screen in the one phone family (a design image, C23), centred
+          in its half with the words centred against it, wholly inside the band (rule T1). */}
       <Band
-        line={w.ask.line} lineAs="h2" lineId="ask-h" long labelledBy="ask-h"
-        data-from="paper" aside={<MessageCard words={w.ask.card} className="ask__card" />}
+        line={w.ask.line} lineAs="h2" lineId="ask-h" long labelledBy="ask-h" data-from="paper"
+        aside={<PhoneFrame className="ask__phone" screen={lang === 'ms' ? askMs : askEn} alt={w.ask.screen} size="md" />}
       >
         <h3 className="t-sub">{keepHyphens(w.ask.title)}</h3>
         <Text as="p" text={w.ask.text} />

@@ -14,13 +14,16 @@
     "test:pg": "node --test \"server/test/pg/*.test.js\"",
     "verify": "npm test && npm run build",
     "images": "node tools/images.mjs",
-    "og": "node tools/og.mjs"
+    "og": "node tools/og.mjs",
+    "pay": "node server/src/index.js",
+    "pay:dev": "node server/src/dev.js"
   },
   "engines": {
     "node": "24.x"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "firebase-admin": "^14.7.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

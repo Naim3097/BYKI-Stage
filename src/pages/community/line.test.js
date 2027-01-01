@@ -94,6 +94,7 @@ test('the invitation does not repeat the purchase section\'s state (R1 wave 2, r
     assert.equal(w.opening, undefined);
     assert.equal(w.until, undefined);
   }
-  assert.equal(en.after, 'Join the BYKI Community Group on WhatsApp.');
-  assert.equal(ms.after, 'Sertai Kumpulan Komuniti BYKI di WhatsApp.');
+  assert.equal(en.after, 'Join the BYKI Community Group on WhatsApp for faster updates.'); // R3: the one reason left, folded in
+  assert.equal(ms.after, 'Sertai Kumpulan Komuniti BYKI di WhatsApp untuk kemas kini lebih cepat.');
+  assert.deepEqual([en.reasons, ms.reasons], [[], []]); // so no one-row list is left under it (CHECK-UI F8)
 });

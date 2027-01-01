@@ -71,11 +71,11 @@ export default {
     text: 'BYKI works with petrol cars that have an OBD2 port. Diesel cars, plug-in hybrids and electric cars are not supported.',
     port: 'The port is under the dashboard on the driver’s side. BYKI OBD fits one way only and takes its power from the car.',
     portLink: 'How to find the OBD2 port',
-    // The A4 picture (06 §3.3; generated/manifest.md §1, adapter-plugged-three-quarter). The alt text is 06 A4's;
-    // the caption (rulings C21 and C22): a generated picture always says it is an illustration.
+    // The A4 picture (06 §3.3; generated/manifest.md §1, adapter-plugged-three-quarter). The alt text is 06 A4's.
+    // R3 (the owner's item 4, 1 January 2027, his own example): no caption ("Illustration: a typical position. Ports
+    // sit in different places in different cars."); `port` above says where the port is.
     figure: {
       alt: 'BYKI OBD plugged into the OBD2 port under the dashboard, on the driver’s side',
-      caption: 'Illustration: a typical position. Ports sit in different places in different cars.',
     },
   },
 
@@ -87,7 +87,8 @@ export default {
       title: 'Connects in the app',
       desc: 'It connects by Bluetooth LE inside the app, on {fact:app.platforms}, with no PIN.',
     },
-    // [new] 03b's "Handled by us in Malaysia." is out (ruling C5): the promise in the title, with its link.
+    // [new] 03b's "Handled by us in Malaysia." is out (ruling C5): the promise in the title, with its link (kept in R3:
+    // 03b §2.4 puts the terms link beside every lifetime-warranty claim).
     warranty: { title: 'Lifetime warranty', desc: '[Warranty terms](/warranty)' },
     // Shown once a support contact is set in src/site.config.js (03b §6.2).
     help: { title: 'Help in your language', desc: 'Questions go to the people who make the app, in Bahasa Malaysia or English.' },
@@ -123,7 +124,8 @@ export default {
 
   warranty: {
     title: 'Lifetime warranty on BYKI OBD',
-    text: 'The warranty page gives our promise and how to make a claim.', // request legal-002; R1+: the promise is the title's
+    // R3 (the owner's item 4): "The warranty page gives our promise and how to make a claim." is gone: the two links
+    // below say the same.
     terms: 'Warranty terms',
     claim: 'Make a warranty claim',
   },

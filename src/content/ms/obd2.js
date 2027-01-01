@@ -19,7 +19,7 @@ export default {
   },
   head: {
     h: 'Apa itu OBD2?',
-    lead: 'OBD2 ialah sistem standard yang digunakan oleh kereta untuk memantau dirinya dan melaporkan kerosakan. Halaman ini menerangkan port OBD2, kod kerosakan, lampu check engine dan data langsung. Maklumat ini terpakai untuk mana-mana pengimbas OBD2.',
+    lead: 'OBD2 ialah sistem standard yang digunakan oleh kereta untuk memantau dirinya dan melaporkan kerosakan.', // R3: the page's own description is gone, as the English
   },
   what: {
     nav: 'Cara OBD2 berfungsi',
@@ -134,7 +134,7 @@ export default {
     ],
     after: 'Lampu check engine hanya meliputi sistem enjin dan emisi. Brek, beg udara dan stereng mempunyai lampu amaran sendiri dan bukan sebahagian daripada OBD2.',
     alt: 'Lampu check engine menyala: simbol enjin berwarna ambar pada panel instrumen yang gelap', // [NR] manifest §1
-    caption: 'Ilustrasi: lampu check engine. Nama rasminya ialah malfunction indicator lamp (MIL).', // [new] [NR] ruling C22
+    // R3 (the owner's item 4): no caption, as the English.
   },
   services: {
     nav: 'Mod OBD2', // [NR] 03b §6.8: 761 in BM becomes "Mod OBD2"
@@ -143,7 +143,7 @@ export default {
     cols: ['No.', 'Servis', 'Apa yang diberikan', 'Dalam BYKI'],
     yes: 'Ya',
     no: 'Tidak',
-    unknown: 'Belum disahkan', // [NR] [new] C21
+    unknown: 'Jika kereta melaporkannya', // [NR] [new] R3 (CHECK-UI F2)
     rows: {
       '01': ['Data langsung', 'Bacaan enjin semasa'],
       '02': ['Freeze frame', 'Bacaan yang disimpan semasa kerosakan dikesan'],
@@ -182,7 +182,7 @@ export default {
       '33': ['Tekanan barometrik', 'Tekanan udara luar', ''],
       '46': ['Suhu udara luar', 'Suhu udara luar, jika kereta melaporkannya', ''],
     },
-    note: 'Nilai biasa adalah bagi enjin petrol yang sudah panas dan dalam keadaan baik. Rujuk spesifikasi kereta anda sendiri.',
+    note: 'Nilai biasa adalah bagi enjin petrol yang sudah panas dan dalam keadaan baik.', // R3: the second sentence is gone, as the English
   },
   tests: {
     nav: 'Readiness dan freeze frame',

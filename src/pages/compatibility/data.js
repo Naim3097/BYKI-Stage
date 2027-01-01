@@ -5,6 +5,7 @@
 // Nothing the visitor chooses is sent anywhere: the data is the same file for everyone, and the store request
 // carries no answers (03b §6.3, "Nothing you choose here is saved or sent").
 import { commerceHint } from '../../lib/env.js';
+import { orderingOpen, storeAnswer } from '../../commerce/ordering.js';
 
 let loading = null;
 let loaded = null;
@@ -58,10 +59,11 @@ export function storeFrom(body) {
 }
 
 /** The neutral guess before /api/store answers: the build's commerce hint (src/lib/env.js). */
-export const storeGuess = () => storeFrom({ state: commerceHint === 'open' ? 'open' : 'closed' });
+export const storeGuess = () => storeFrom(orderingOpen() ? storeAnswer() : { state: commerceHint === 'open' ? 'open' : 'closed' });
 
 /** GET /api/store, at most once a minute. Resolves to storeFrom()'s answer, never rejects. */
 export function loadStore() {
+  if (orderingOpen()) return Promise.resolve(storeFrom(storeAnswer())); // the developer's payment service: no /api/store call
   if (asked && Date.now() - asked.at < FRESH_MS) return asked.promise;
   const promise = fetch('/api/store', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
     .then((r) => (r.ok ? r.json() : null))

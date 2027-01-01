@@ -15,3 +15,5 @@ tools/qa/out/
 /dist-*/
 # the back end's development file store and log mailer, if STORE_FILE_PATH or a temp folder points here (05b §5)
 byki-commerce-dev/
+# macOS metadata files on external drives (the developer's line, origin/main)
+._*

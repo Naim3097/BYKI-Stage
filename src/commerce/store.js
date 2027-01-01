@@ -20,6 +20,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { usePage } from '../lib/page.js';
 import { instant } from './format.js';
+import { orderingOpen, storeAnswer } from './ordering.js';
 
 const IDLE = Object.freeze({ status: 'idle', body: null, at: 0 });
 const entries = new Map(); // lang -> { status, body, at }
@@ -71,6 +72,13 @@ function schedule(lang, body, previous, tries) {
  */
 export function refresh(lang, { tries = 0, fresh = false } = {}) {
   if (typeof window === 'undefined') return Promise.resolve(null);
+  // Ordering on the payment service (./ordering.js; R3, the owner's items 5 and 7): the answer is the site config's, in
+  // GET /api/store's shape, and nothing is asked.
+  if (orderingOpen()) {
+    const body = clean(storeAnswer());
+    set(lang, { status: 'ready', body, at: Date.now() });
+    return Promise.resolve(body);
+  }
   const running = inflight.get(lang);
   if (running) return fresh ? running.then(() => refresh(lang, { fresh })) : running;
   const before = entries.get(lang);

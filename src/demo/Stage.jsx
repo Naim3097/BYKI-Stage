@@ -296,7 +296,7 @@ const useStoreState = commerceHint === 'open' ? useStoreStateLive : () => null;
 /**
  * Step 6: the closing, the page's one band (02 §9.18, §12.3), rising out of the stage (data-from, rule T3). No prices. Its primary is a buy-intent action (rulings
  * C29 and C30, checked at integration): "Join the BYKI Community" to /community until the store opens, "Order with
- * your code" to the code form on /adapter#order in early access, and "Buy BYKI OBD" to /adapter#order once open.
+ * your code" to the code form on /adapter#order in early access, and "Buy BYKI OBD" to the order form (/order) once open.
  */
 export function Closing({ ctl }) {
   const c = ctl.D.page.closing;

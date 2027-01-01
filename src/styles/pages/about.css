@@ -41,6 +41,15 @@
   @media (min-width: 64rem) {
     .p-about .about-promise { max-inline-size: none; }
   }
+  /* Phones (owner item 2, 1 January 2027): the head is centred (components.css centres the H1) and the promise is
+     its subheading, so it is centred too; Bykie stands centred above #why's heading. Long lead: the lead is three
+     sentences (five to seven lines on a 390 px phone), a description rather than a short introduction, so it stays
+     left; once the words are one or two sentences (request SYSTEM3-to-CLEAN), add .p-about .about-hero .hero__lead
+     to the first rule. */
+  @media (max-width: 47.99rem) {
+    .p-about .about-promise { margin-inline: auto; text-align: center; }
+    .p-about .about-why__bykie { justify-self: center; }
+  }
 
   /* ---------------------------------------------------------------- #why with Bykie "Portrait" (06 §3.11 B2)
      180 px tall on phones (above the heading), 200 px on tablets and 240 px on desktop (beside the words), with

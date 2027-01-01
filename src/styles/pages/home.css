@@ -80,6 +80,10 @@
   .p-home .mhero__lead { margin-block-start: var(--space-4); color: var(--t1); }
   .p-home .mhero__req { margin-block-start: var(--space-3); color: var(--t1); }
   .p-home .mhero__actions { margin-block-start: var(--space-6); }
+  @media (max-width: 47.99rem) {
+    .p-home .mhero__req { margin-inline: auto; text-align: center; }   /* the hero's head is centred on phones (owner item 2) */
+    .p-home .mhero__actions { justify-content: center; }
+  }
   /* The photo's top 26% is backdrop above the device, so it slides up under the actions (the copy stays above it):
      about 80 px of air between the last button and the device at every phone width. */
   .p-home .mhero__media { position: relative; z-index: 0; aspect-ratio: 785 / 1009; min-block-size: 0; overflow: clip; margin-block-start: -18%; }
@@ -158,40 +162,24 @@
 
   /* ================================================================ #why (mist): the one phone
      The hero's lower edge continues: data-from="hero", the ramp starting from the hero's even last row (--hero-end)
-     and easing into mist over the long ramp (SYSTEM's ramp). The words, the four systems a check covers, and one front-on
-     phone with the results design screen (the app shows here now that it has left the hero): its rows are the same
-     four systems, so on phones (from 384 px) the list stands beside it; the app.screens note under both. From
-     768 px the words and the list are a column beside the phone, centred on it, the note under the phone; from
-     1024 px the phone and its note stand on the hero device's own vertical (--cx of the frame), so the eye drops
-     from the device to the app. */
+     and easing into mist over the long ramp (SYSTEM's ramp). Two halves of equal weight (owner feedback, 31
+     December 2026: no blank half): the words (the H2, its line and the four systems a check covers) centred
+     against one front-on phone with the results design screen, which stands centred in its own half; its rows are
+     the same four systems. On phones one column, designed for the phone: the words, the four systems two by two
+     (compact, without rules), then the phone, centred. */
   .p-home #why { --hero-low: var(--hero-end); --hero-low-end: var(--hero-end); }
-  .p-home .why { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "words" "pins" "phone" "note"; }
-  .p-home .why__words { grid-area: words; }
-  .p-home .why__words > * + * { margin-block-start: var(--space-4); }
-  .p-home .why__pins { grid-area: pins; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); margin-block-start: var(--space-6); }
-  .p-home .why__pins li {
-    display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-3);
-    border-block-start: var(--hairline) solid var(--hair); font-size: var(--step-body); font-weight: 600; line-height: var(--lh-body);
-  }
+  .p-home .why { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); }
+  .p-home .why__text > * + * { margin-block-start: var(--space-4); }
+  .p-home .why__text > .why__pins { margin-block-start: var(--space-5); }
+  .p-home .why__pins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--gutter); }
+  .p-home .why__pins li { display: flex; align-items: center; gap: var(--space-3); font-size: var(--step-body); font-weight: 600; line-height: var(--lh-body); }
   .p-home .why__pins li::before { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; border: var(--stroke) solid var(--ring); border-radius: 50%; }
-  .p-home .why__phone { grid-area: phone; justify-self: center; margin-block-start: var(--space-7); }
-  .p-home .why__note { grid-area: note; justify-self: center; max-inline-size: 24rem; margin-block-start: var(--space-4); text-align: center; }
-  @media (min-width: 24rem) and (max-width: 47.99rem) {
-    .p-home .why { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gutter); grid-template-areas: "words words" "pins phone" "note note"; }
-    .p-home .why__pins { grid-template-columns: minmax(0, 1fr); align-self: center; }
-    .p-home .why__phone { margin-block-start: var(--space-6); }
-  }
+  .p-home .why__phone { justify-self: center; }
   @media (min-width: 48rem) {
-    .p-home .why {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr auto; column-gap: calc(2 * var(--gutter));
-      grid-template-areas: ". phone" "words phone" "pins phone" ". phone" ". note";
-    }
-    .p-home .why__phone { margin-block-start: 0; }
-  }
-  @media (min-width: 64rem) {
-    .p-home .why { grid-template-columns: minmax(0, 1fr) calc(100% - ((100% + 2 * var(--margin)) * var(--cx) - var(--margin))); column-gap: calc(8.5rem + var(--gutter)); }
-    .p-home .why__phone,
-    .p-home .why__note { justify-self: start; translate: -50% 0; }
+    .p-home .why { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(2 * var(--gutter)); align-items: center; }
+    .p-home .why__text > .why__pins { margin-block-start: var(--space-6); }
+    .p-home .why__pins { row-gap: 0; }
+    .p-home .why__pins li { padding-block: var(--space-3); border-block-start: var(--hairline) solid var(--hair); }
   }
 
   /* ================================================================ The story (paper)
@@ -226,10 +214,31 @@
      lead size) and its other-language line at body size, so no line in a proof matches the kicker. */
   .p-home .story__fig .say { font-size: var(--step-lead); line-height: var(--lh-lead); }
   .p-home .story__fig .subtitle { font-size: var(--step-body); line-height: var(--lh-body); }
-  /* The example check from the demo teaser (ruling C6): label, rows, caption. */
+  /* The example check from the demo teaser (ruling C6): label and rows. */
   .p-home .check-ex__label { margin-block-end: var(--space-3); }
   .p-home .check-ex__rows .row__end { font-size: var(--step-body); }
-  .p-home .check-ex__cap { margin-block-start: var(--space-4); }
+
+  /* ================================================================ The band: the app's Ask a mechanic screen
+     The aside is one front-on phone with the Ask a mechanic design screen (it replaced the MessageCard), wholly
+     inside the band (rule T1). Below 768 px it comes first, centred, and the line and the words follow below it,
+     from the page's margin like every other section: the phone puts them in the band's lowest third, where white
+     text keeps the gradient's contrast without SYSTEM's 3rem indent (showcase.css; t = 0.5 (x / w + y / h) is
+     0.41 or more at their top-left corner, measured at 360 to 767 px in both languages). From 768 px two halves:
+     the phone centred in the left half, the line and the words centred against it in the right half (they start
+     at the middle of the layout or later, so t stays at 0.40 or more). */
+  .p-home .band--aside .wrap { row-gap: 0; }
+  .p-home .band--aside .band__words { margin-block-start: var(--space-4); }   /* the H2 to its sub-line (rule T4) */
+  .p-home .band__aside { align-self: center; margin-block-end: var(--space-6); }
+  @media (max-width: 47.99rem) {
+    .p-home .band--aside .band__line { margin-inline: auto; }   /* centred on phones (components.css, owner item 2) */
+    .p-home .band--aside .band__words { margin-inline-start: 0; }
+  }
+  @media (min-width: 48rem) {
+    .p-home .band--aside .wrap { grid-template-rows: 1fr auto auto 1fr; column-gap: calc(2 * var(--gutter)); }
+    .p-home .band--aside .band__line { grid-area: 2 / 2; }
+    .p-home .band--aside .band__words { grid-area: 3 / 2; max-inline-size: 30rem; }   /* about 50 characters a line: three even lines at 1440 */
+    .p-home .band__aside { grid-area: 1 / 1 / -1 / 2; justify-self: center; margin: 0; padding-inline-end: 0; }
+  }
 
   /* ================================================================ #fits (mist): the quick check
      Three native selects, then the verdict as a dot plus a word (03b §6.3). */

@@ -36,17 +36,30 @@
 // open, after hydration, useLive() loads ./BuyLive.jsx and the checkout words; BuyLive asks GET /api/store and renders
 // the answer's state in the same frame (./locked.js maps each state to its view). closed, waitlist (ruling 11),
 // anything unknown and a chunk that fails to load show the closed view. No price before opening (C39).
+//
+// Ordering on the payment service (R3, the owner's items 5 and 7, 1 January 2027): while src/site.config.js sets the
+// payment service and a price (./ordering.js, the developer's rule), the section is open in the server render and in
+// every render after it: the price in the slot, Buy to the order form (/order), and on the full variant the delivery
+// fees and how payment works among the detail rows. Nothing is asked of /api/store; the code below for the store's
+// states stays for later and runs only while ordering is not open.
 import { useEffect, useId, useState } from 'react';
 import { ButtonLink, Actions } from '../components/Button.jsx';
-import { Text } from '../components/Text.jsx';
-import { Limit } from '../components/Rows.jsx';
+import { Text, fill } from '../components/Text.jsx';
+import { Limit, Rows, Row } from '../components/Rows.jsx';
 import { Picture } from '../components/Picture.jsx';
+import { Readout } from '../components/Readout.jsx';
+import { Link } from '../router/index.jsx';
 import { buyStudio } from '../data/media.js';
 import { useWords, loadWords, readWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
 import { useHydrated } from '../lib/hydrated.js';
 import { commerceHint } from '../lib/env.js';
+import { orderingOpen, priceSen, deliverySen } from './ordering.js';
+import { rm } from './format.js';
 import './buy-section.css';
+
+/** Ordering is open (./ordering.js). Fixed when the site is built: the site config does not change in the browser. */
+export const OPEN = orderingOpen();
 
 let live = null; // the BuyLive module once its chunk has loaded; shared by every buy module and bar on the page
 let pending = null;
@@ -181,14 +194,59 @@ export function Loading({ variant }) {
 /** What the server renders, and what the live module shows until the store answers (the hint is fixed at build). */
 const BuyShell = commerceHint === 'open' ? Loading : Closed;
 
+/**
+ * The full section's detail rows while ordering is open: both delivery fees, the total line and how payment works,
+ * then the two limits among them (as the store's price states had them).
+ */
+function OpenDetail() {
+  const b = useWords('buy');
+  const k = useWords('commerce').buy;
+  const fee = (region) => rm(deliverySen(region), { cents: true });
+  const items = [
+    { key: 'peninsular', node: fill(b.delivery.peninsular, { fee: fee('peninsular') }) },
+    { key: 'east', node: fill(b.delivery.east, { fee: fee('east') }) },
+    { key: 'total', node: b.total },
+    { key: 'pay', node: b.pay },
+    { key: 'req', node: k.requirement ? <Text className="limit" text={k.requirement} /> : null },
+    { key: 'scope', node: <Limit as="span">{k.scope}</Limit> },
+  ].filter((i) => i.node);
+  return (
+    <Rows>
+      {items.map((i) => <Row key={i.key} text>{i.node}</Row>)}
+    </Rows>
+  );
+}
+
+/**
+ * Ordering is open: the price in the slot and Buy to the order form, which takes the quantity. The compact section
+ * (Home) also links to /adapter; the full one (/adapter, /community) has the detail rows.
+ */
+export function Open({ variant }) {
+  const b = useWords('buy');
+  const full = variant === 'full';
+  const slot = <Readout xl={full} className="buy__price" label={b.label} figure={rm(priceSen()).slice(2)} unit="RM" unitFirst />;
+  const act = (
+    <Actions>
+      <ButtonLink to="/order" wide={full} yieldTo data-buy="">{b.primary}</ButtonLink>
+      {full ? null : <Link className="link link--standalone" to="/adapter">{b.included}</Link>}
+    </Actions>
+  );
+  return <BuyFrame variant={variant} state="open" slot={slot} act={act} detail={full ? <OpenDetail /> : undefined} />;
+}
+
+/** The store's states (ordering not open): the server's shell, then the live module once its chunk has loaded. */
+function Live({ variant }) {
+  const m = useLive();
+  if (m === 'failed') return <Closed variant={variant} />;
+  return m ? <m.BuyLive variant={variant} /> : <BuyShell variant={variant} />;
+}
+
 export function BuyModule({ lang, variant = 'compact' }) {
   if (import.meta.env?.DEV) {
     // A build-time constant: development builds always make this call, production builds never do.
     const page = usePage(); // eslint-disable-line react-hooks/rules-of-hooks
     if (lang && lang !== page.lang) console.warn(`<BuyModule lang="${lang}"> differs from the page language (${page.lang}); the page language is used`);
   }
-  const m = useLive();
   const v = variant === 'full' ? 'full' : 'compact';
-  if (m === 'failed') return <Closed variant={v} />;
-  return m ? <m.BuyLive variant={v} /> : <BuyShell variant={v} />;
+  return OPEN ? <Open variant={v} /> : <Live variant={v} />;
 }

@@ -52,16 +52,16 @@ export default {
       { title: 'BYKI app', text: 'Compares readings with their normal ranges.' },
       { title: 'Plain-language result', text: 'A word for each system.' },
     ],
-    caption: 'Simplified.',
+    // R3 (the owner's item 4, 1 January 2027): no caption under the path ("Simplified." explained the drawing).
   },
 
   // 3. What the adapter does (#port, the port drawing with pins 4, 5 and 16). text is 03b's, cut; the pins
-  // line is folded into it (obd2.socket.after says it in full on /obd2). caption is the old connector line.
+  // line is folded into it (obd2.socket.after says it in full on /obd2). R3 (the owner's item 4): the drawing's
+  // caption ("OBD2 port: 16 pins in two rows", the old connector line) is gone; /obd2 and /compatibility#port say it.
   port: {
     title: 'What the adapter does',
     text: 'BYKI OBD takes power from pin 16 and asks the car for codes and readings. Pins 4 and 5 are ground.',
     drawing: 'The OBD2 port, pins 4, 5 and 16 highlighted', // [new] the drawing's name
-    caption: 'OBD2 port: 16 pins in two rows',
     more: 'More about the OBD2 port', // [new]
   },
 

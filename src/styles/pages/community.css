@@ -6,7 +6,8 @@
    ones from components.css and base.css (the heading is the H1 role, t-display). */
 
 @layer pages {
-  /* The section keeps the site's rhythm (--section above and below, rule T4); it is as tall as its words, so from
+  /* The section keeps the site's rhythm (--section above, rule T4; --clear below, before the purchase section's
+     ramp: the spacing rule in tokens.css); it is as tall as its words, so from
      1024 px the purchase section's top already shows in the first view and leads on. The content hangs from the
      top, never centred: when a store line comes or goes after hydration (commerce hint open), only what is below it
      moves, never the heading (CLS). */
@@ -24,6 +25,9 @@
   .p-community .invite__when,
   .p-community .invite__first,
   .p-community .invite__lead { max-inline-size: 34em; }   /* the measure the held room below was counted with */
+  @media (max-width: 47.99rem) {
+    .p-community .invite__lines > p { margin-inline: auto; text-align: center; text-wrap: balance; }   /* the H1's lead, centred with it on phones (owner item 2) */
+  }
   .p-community .invite__when + .invite__first,
   .p-community .invite__when + .invite__lead,
   .p-community .invite__first + .invite__lead { margin-block-start: var(--space-1); }
