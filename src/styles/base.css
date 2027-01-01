@@ -191,8 +191,8 @@
   [data-from="stage"] { --rf: var(--black); }
   [data-from="graphite"] { --rf: #181D1B; }
   [data-from="forest"] { --rf: var(--green-dark); }
-  [data-from="paper"] { --rf: var(--white); }
-  [data-from="mist"] { --rf: #EDF2EE; }
+  [data-from="paper"] { --rf: var(--pure-white); }
+  [data-from="mist"] { --rf: var(--off-white); }
   [data-from="studio"] { --rf: var(--studio-low); }
   [data-from="band"] { --rl: var(--deep); --rr: var(--green-dark); }   /* the band's lower edge, 768 px and up or with an aside */
   [data-from="hero"] { --rl: var(--hero-low); --rr: var(--hero-low-end); }

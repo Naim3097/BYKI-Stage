@@ -51,7 +51,11 @@
   :root {
     /* ---------------------------------------------------------- Kit colours (kit p15, p16) */
     --black: #070707;            /* [07] BYKI Black */
-    --white: #FCFCFC;            /* [07] BYKI White */
+    --white: #FCFCFC;            /* [07] BYKI White: ink on dark surfaces */
+    /* The owner's background colours (1 January 2027): Pure White, the primary background of light sections, and
+       Off-White, the secondary surface, in place of the mint mist (cards and calm sections). */
+    --pure-white: #FFFFFF;
+    --off-white: #F5F5F7;
     --green: #09C771;            /* [07] BYKI Green: light, the one primary action, resolved, one phrase on black */
     --deep: #017031;             /* [07] Deep Green: resolved status on paper (6.09:1 on white) */
     --green-bright: #09D974;     /* Bright Green: gradient start, primary hover on black (10.73:1 with black text) */
@@ -282,8 +286,8 @@
   .paper,
   .mist,
   .studio {
-    --surface: var(--white);
-    --t1: #070707;               /* 19.63:1 */
+    --surface: var(--pure-white);
+    --t1: #070707;               /* 20.14:1 on pure white (ratios below were measured on #FCFCFC, a little lower) */
     --t2: #3A413E;               /* 10.21:1 */
     --t3: #59605C;               /* 6.29:1 */
     --hair: #D5DAD7;
@@ -300,13 +304,14 @@
     --edge: #59605C;             /* 6.29:1 */
     --edge-hover: #070707;
     --edge-off: #C4CAC6;
-    --field: #FCFCFC;
+    --field: var(--pure-white);
     --mark: #017031;
-    --lock: #59605C;             /* 6.29:1 on paper, 5.70:1 on mist; never #98A19C on paper (2.59) */
+    --lock: #59605C;             /* 6.46:1 on paper, 5.93:1 on mist; never #98A19C on paper (2.59) */
   }
-  /* Mist, a softer light for figures and calm states: black 17.78, ink 9.24, quiet 5.70, deep 5.51, amber ink
-     4.98, red ink 5.39. Green #09C771 is never text or a thin mark on it (1.97). */
-  .mist { --surface: #EDF2EE; }
+  /* Mist, the Off-White secondary surface for cards, figures and calm states (the owner, 1 January 2027: it
+     replaces the mint #EDF2EE): black 18.50, ink 9.62, quiet 5.93, deep 5.73, amber ink 5.18, red ink 5.61. Green
+     #09C771 is never text or a thin mark on it. */
+  .mist { --surface: var(--off-white); }
   /* Studio, the warm purchase surface (visual pass, DIRECTION 3): buy-studio's own backdrop, a little lighter at the
      top and darker at the bottom (base.css paints --surface-img; under a ramp it holds the top colour until the ramp
      ends, so the two meet without a seam). Paper's roles, four of them a step darker so every
