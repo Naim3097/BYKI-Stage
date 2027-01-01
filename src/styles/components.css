@@ -314,10 +314,10 @@
      any section. Below 768 px the band keeps 12rem of light above its first content (white text needs the
      gradient's lower part there), so the ramp grows to fill that light less --clear: the same clear space each side. */
   .band[data-from] {
-    --ramp-fade: linear-gradient(var(--rf), color-mix(in oklab, var(--rf) 95.7%, transparent) 12.5%, color-mix(in oklab, var(--rf) 84.4%, transparent) 25%, color-mix(in oklab, var(--rf) 68.4%, transparent) 37.5%, color-mix(in oklab, var(--rf) 50%, transparent) 50%, color-mix(in oklab, var(--rf) 31.6%, transparent) 62.5%, color-mix(in oklab, var(--rf) 15.6%, transparent) 75%, color-mix(in oklab, var(--rf) 4.3%, transparent) 87.5%, transparent);
+    --rt: transparent;   /* base.css --ramp-img: the colour above fades out over the gradient */
     background-image: none;
   }
-  .band[data-from] > .band__light { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); padding-block-start: max(12rem, var(--ramp) + var(--clear)); }
+  .band[data-from] > .band__light { margin-block-start: -2px; border-block-start: 2px solid transparent; background: var(--ramp-img) top / 100% var(--ramp) no-repeat border-box, var(--surface) padding-box; padding-block-start: max(12rem, var(--ramp) + var(--clear)); }   /* the join (base.css): the light starts over the band's own clear border */
   @media (max-width: 47.99rem) {
     .band[data-from] { --ramp: max(var(--ramp-long), 12rem - var(--clear)); }
     /* An aside band (Home; VIS:HOME2's H2-S1): the aside comes first below 768 px, so the white words sit low in the
@@ -327,7 +327,7 @@
     .band--aside[data-from] > .band__light { padding-block-start: calc(var(--ramp) + var(--clear)); }
   }
   @media (min-width: 48rem) {
-    .band[data-from] { background: var(--ramp-fade) top / 100% var(--ramp) no-repeat, var(--surface); padding-block-start: max(var(--band-pad), 10vw, var(--ramp) + var(--clear)); }
+    .band[data-from] { background: var(--ramp-img) top / 100% var(--ramp) no-repeat border-box, var(--surface) padding-box; padding-block-start: max(var(--band-pad), 10vw, var(--ramp) + var(--clear)); }
     .band[data-from] > .band__light { background: none; padding-block-start: 0; }
   }
 

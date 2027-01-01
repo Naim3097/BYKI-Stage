@@ -30,10 +30,11 @@
   .buy__in { gap: var(--space-2); }
   .buy__photo { margin-inline: calc(-1 * var(--margin)); }
   /* Below 768 px the photo is the section's first content and its top 14% is a feather (the photo's own backdrop
-     easing in), which is clear space already: after a ramp it starts at the ramp's end, not --clear below it, so the
-     ramp still sits in the middle of the clear space (the spacing rule, tokens.css) and the phone page stays short. */
+     easing in), which is clear space already: after a ramp it starts three quarters of the way down the ramp, where
+     the ramp's eased end and the feather overlap, not --clear below it, so the phone page stays short (the spacing
+     rule, tokens.css: the ramps grew into the clear space on 1 January 2027 and the photo stays where it was). */
   @media (max-width: 47.99rem) {
-    [data-from] > .wrap > .buy .buy__photo { margin-block-start: calc(-1 * var(--clear)); }
+    [data-from] > .wrap > .buy .buy__photo { margin-block-start: calc(-1 * var(--clear) - var(--ramp) / 4); }
   }
   .buy__photo img {
     inline-size: 100%;

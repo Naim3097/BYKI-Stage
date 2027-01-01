@@ -53,15 +53,18 @@
      either side, so the text starts --clear inside the dark and the paper's words stay --clear outside it. From
      1024 px it is a plate in the column, with clean edges. */
   @media (max-width: 63.99rem) {
-    .p-obd2 .doc__stage + * { margin-block-start: var(--clear); }
+    .p-obd2 .doc__stage + * { margin-block-start: calc(var(--clear) - 2px); }
+    /* The join (base.css): a clear 2 px border top and bottom, which the ramps paint and the black stays inside, so
+       the plate's edge rows are the paper's white over white on a scaled screen (the margins give the 2 px back). */
     .p-obd2 .doc__stage {
-      --rf: var(--white); --rt: var(--black); --ramp: var(--ramp-long);
-      margin-block-start: var(--clear);
+      --rf: var(--pure-white); --rt: var(--black); --ramp: var(--ramp-long);
+      margin-block-start: calc(var(--clear) - 2px);
+      border-block: 2px solid transparent;
       padding-block: calc(var(--ramp) + var(--clear));
       background:
-        linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--rt) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--rt) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--rt) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--rt)) 50%, color-mix(in oklab, var(--rf), var(--rt) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--rt) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--rt) 95.7%) 87.5%, var(--rt)) top / 100% var(--ramp) no-repeat,
-        linear-gradient(var(--rt), color-mix(in oklab, var(--rt), var(--rf) 4.3%) 12.5%, color-mix(in oklab, var(--rt), var(--rf) 15.6%) 25%, color-mix(in oklab, var(--rt), var(--rf) 31.6%) 37.5%, color-mix(in oklab, var(--rt), var(--rf)) 50%, color-mix(in oklab, var(--rt), var(--rf) 68.4%) 62.5%, color-mix(in oklab, var(--rt), var(--rf) 84.4%) 75%, color-mix(in oklab, var(--rt), var(--rf) 95.7%) 87.5%, var(--rf)) bottom / 100% var(--ramp) no-repeat,
-        var(--surface);
+        linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--rt) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--rt) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--rt) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--rt)) 50%, color-mix(in oklab, var(--rf), var(--rt) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--rt) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--rt) 95.7%) 87.5%, var(--rt)) top / 100% var(--ramp) no-repeat border-box,
+        linear-gradient(var(--rt), color-mix(in oklab, var(--rt), var(--rf) 4.3%) 12.5%, color-mix(in oklab, var(--rt), var(--rf) 15.6%) 25%, color-mix(in oklab, var(--rt), var(--rf) 31.6%) 37.5%, color-mix(in oklab, var(--rt), var(--rf)) 50%, color-mix(in oklab, var(--rt), var(--rf) 68.4%) 62.5%, color-mix(in oklab, var(--rt), var(--rf) 84.4%) 75%, color-mix(in oklab, var(--rt), var(--rf) 95.7%) 87.5%, var(--rf)) bottom / 100% var(--ramp) no-repeat border-box,
+        padding-box var(--surface);
     }
   }
   @media (min-width: 64rem) {

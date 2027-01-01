@@ -80,7 +80,7 @@
     --edge: #070707; --edge-hover: #070707; --edge-off: rgb(7 7 7 / 0.4); --mark: #070707;
     position: relative; isolation: isolate; overflow: clip;
     margin-block-start: calc(-1 * var(--hdr));
-    background: var(--hf-00); color: var(--t1); color-scheme: light;
+    background: var(--hf-00) 0 0 / 100% calc(100% - 2px) no-repeat; color: var(--t1); color-scheme: light;   /* the photo covers the last 2 px: the field's top-row colours never reach the join (base.css) */
   }
   .p-home .mhero__field { display: none; }
   .p-home .mhero__copy { position: relative; z-index: 1; padding-block: calc(var(--hdr) + var(--space-5)) var(--space-5); }
@@ -106,7 +106,7 @@
      and the hero's last row is one even colour (hidden behind the opaque photo above that). */
   .p-home .mhero__media::after {
     content: ""; position: absolute; inset: auto 0 0; z-index: -1; block-size: 17%;
-    background: linear-gradient(transparent 0%, color-mix(in oklab, var(--hero-end) 4.3%, transparent) 12.5%, color-mix(in oklab, var(--hero-end) 15.6%, transparent) 25%, color-mix(in oklab, var(--hero-end) 31.6%, transparent) 37.5%, color-mix(in oklab, var(--hero-end) 50%, transparent) 50%, color-mix(in oklab, var(--hero-end) 68.4%, transparent) 62.5%, color-mix(in oklab, var(--hero-end) 84.4%, transparent) 75%, color-mix(in oklab, var(--hero-end) 95.7%, transparent) 87.5%, var(--hero-end) 100%), var(--hf-72);
+    background: linear-gradient(transparent 0%, color-mix(in oklab, var(--hero-end) 4.3%, transparent) 12.5%, color-mix(in oklab, var(--hero-end) 15.6%, transparent) 25%, color-mix(in oklab, var(--hero-end) 31.6%, transparent) 37.5%, color-mix(in oklab, var(--hero-end) 50%, transparent) 50%, color-mix(in oklab, var(--hero-end) 68.4%, transparent) 62.5%, color-mix(in oklab, var(--hero-end) 84.4%, transparent) 75%, color-mix(in oklab, var(--hero-end) 95.7%, transparent) 87.5%, var(--hero-end) 100%), var(--hf-72) 0 0 / 100% calc(100% - 2px) no-repeat;   /* the field row stops 2 px short: only the even colour meets the join (base.css) */
   }
 
   /* Tablets: the whole photo, full width, down to 72% of its height, where it has dissolved into the field. */
@@ -121,7 +121,7 @@
   @media (min-width: 64rem) {
     .p-home .mhero { block-size: var(--H); }
     .p-home .mhero__field { display: block; }
-    .p-home .mhero__field > i { position: absolute; inset: 0; z-index: -1; }
+    .p-home .mhero__field > i { position: absolute; inset: 0 0 2px; z-index: -1; }   /* 2 px short of the join (base.css): the even colour below covers it */
     .p-home .mhero__field > :nth-child(1) {
       background: var(--hf-25);
       -webkit-mask-image: linear-gradient(transparent var(--py), #000 calc(var(--py) + var(--ph) * 0.25));

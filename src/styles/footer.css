@@ -20,10 +20,14 @@
      the phone pay bar (.paybar is fixed, so it is not a section), or no surface of its own on a dark
      page (/demo). Without :has() (Firefox before 121) every footer is the light one. */
   .ftr {
-    --rf: var(--white);
+    --rf: var(--pure-white);
+    --rt: var(--surface);   /* base.css --ramp-img */
     padding-block: calc(var(--ramp-short) + var(--clear)) var(--space-5);   /* the spacing rule (tokens.css): the ramp, then --clear before the first line */
+    margin-block-start: -2px; border-block-start: 2px solid transparent;   /* the join (base.css): over the last section by 2 px */
     background-color: var(--surface);
-    background-image: linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--surface) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--surface) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--surface) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--surface)) 50%, color-mix(in oklab, var(--rf), var(--surface) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--surface) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--surface) 95.7%) 87.5%, var(--surface));
+    background-image: var(--ramp-img), none;
+    background-origin: border-box;
+    background-clip: border-box, padding-box;   /* the ramp paints the border; the colour starts under it (the empty second layer sets its clip) */
     background-repeat: no-repeat;
     background-size: 100% var(--ramp-short);
     color: var(--t1);
@@ -51,9 +55,8 @@
     .site:has(> main > .band:not(.band--aside):last-child) > .ftr,
     .site:has(> main > :last-child > .band:not(.band--aside):last-child) > .ftr,
     .site:has(> main > :last-child > .band:not(.band--aside) + .u-sr:last-child) > .ftr {
-      background-image:
-        linear-gradient(transparent, color-mix(in oklab, var(--surface) 4.3%, transparent) 12.5%, color-mix(in oklab, var(--surface) 15.6%, transparent) 25%, color-mix(in oklab, var(--surface) 31.6%, transparent) 37.5%, color-mix(in oklab, var(--surface) 50%, transparent) 50%, color-mix(in oklab, var(--surface) 68.4%, transparent) 62.5%, color-mix(in oklab, var(--surface) 84.4%, transparent) 75%, color-mix(in oklab, var(--surface) 95.7%, transparent) 87.5%, var(--surface)),
-        linear-gradient(to right, var(--deep), var(--green-dark));
+      --rf: transparent;   /* the footer's colour fades in over the band's edge */
+      background-image: var(--ramp-img), linear-gradient(to right, var(--deep), var(--green-dark));
       background-size: 100% var(--ramp-short), 100% calc(var(--ramp-short) - 2px);
     }
   }

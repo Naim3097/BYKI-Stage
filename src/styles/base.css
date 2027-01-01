@@ -178,13 +178,25 @@
      Stops: smoothstep, mixed in oklab. A band or the hero leaves a colour that changes across its lower edge, so
      their ramp lays the section's colour, fading in, over that edge's own left-to-right gradient; a page may give
      the exact edge as an image in --from-image, set on that one section (for example a multi-stop
-     linear-gradient(to right, ...) that repeats the hero's bottom row). A band after another surface: components.css. */
+     linear-gradient(to right, ...) that repeats the hero's bottom row). A band after another surface: components.css.
+     Joins (the owner's "Subtly, seamlessly", 1 Jan): on a scaled screen (125 or 150%, most phones) a section's edge
+     falls between two device pixels, and the browser blends that pixel row from both sides, so the page's own black
+     showed through as a thin line, and a ramp's own surface colour, painted under it, showed at its top. So every
+     section after another one starts 2 px higher, over the one above, with a 2 px clear border in place of that
+     space (no layout moves), and its ramp starts at the border's outer edge while the surface colour starts below
+     it: the join's pixel row is always the ramp's first colour over the same colour. The footer does the same.
+     One ramp for every fade: --ramp-img, from --rf to --rt, either of which may be transparent (a fade-in sets
+     --rf: transparent, a fade-out --rt: transparent). It is declared on each element that paints one, so that
+     element's own --rf and --rt fill it, and a child inherits it (the band's light). */
+  main > * + section { margin-block-start: -2px; border-block-start: 2px solid transparent; }
+  [data-from],
+  .ftr { --ramp-img: linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--rt) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--rt) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--rt) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--rt)) 50%, color-mix(in oklab, var(--rf), var(--rt) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--rt) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--rt) 95.7%) 87.5%, var(--rt)); }
   [data-from] {
     --ramp: var(--ramp-short);
     --rt: var(--ramp-to, var(--surface));
-    background-image:
-      linear-gradient(var(--rf), color-mix(in oklab, var(--rf), var(--rt) 4.3%) 12.5%, color-mix(in oklab, var(--rf), var(--rt) 15.6%) 25%, color-mix(in oklab, var(--rf), var(--rt) 31.6%) 37.5%, color-mix(in oklab, var(--rf), var(--rt)) 50%, color-mix(in oklab, var(--rf), var(--rt) 68.4%) 62.5%, color-mix(in oklab, var(--rf), var(--rt) 84.4%) 75%, color-mix(in oklab, var(--rf), var(--rt) 95.7%) 87.5%, var(--rt)),
-      var(--surface-img, none);
+    background-origin: border-box;
+    background-clip: border-box, padding-box;
+    background-image: var(--ramp-img), var(--surface-img, none);
     background-repeat: no-repeat;
     background-size: 100% var(--ramp), 100% 100%;
   }
@@ -198,11 +210,13 @@
   [data-from="hero"] { --rl: var(--hero-low); --rr: var(--hero-low-end); }
   [data-from="band"],
   [data-from="hero"] {
+    --rf: transparent;   /* the section's colour fades in over the edge layer */
     background-image:
-      linear-gradient(transparent, color-mix(in oklab, var(--rt) 4.3%, transparent) 12.5%, color-mix(in oklab, var(--rt) 15.6%, transparent) 25%, color-mix(in oklab, var(--rt) 31.6%, transparent) 37.5%, color-mix(in oklab, var(--rt) 50%, transparent) 50%, color-mix(in oklab, var(--rt) 68.4%, transparent) 62.5%, color-mix(in oklab, var(--rt) 84.4%, transparent) 75%, color-mix(in oklab, var(--rt) 95.7%, transparent) 87.5%, var(--rt)),
+      var(--ramp-img),
       var(--from-image, linear-gradient(to right, var(--rl), var(--rr))),
       var(--surface-img, none);
     background-size: 100% var(--ramp), 100% calc(var(--ramp) - 2px), 100% 100%;   /* the edge layer ends under the fade's opaque end: no 1 px row (H-S2) */
+    background-clip: border-box, border-box, padding-box;   /* the edge layer paints the join (above) */
   }
   @media (max-width: 47.99rem) {
     .band:not(.band--aside) + [data-from="band"] { --rl: var(--root); --rr: var(--root); }   /* a plain band ends in its body, on the page's surface */

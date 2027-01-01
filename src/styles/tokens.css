@@ -206,10 +206,15 @@
        The spacing rule (visual pass, 31 December, owner: "find the sweet spot"): every ramp sits in the middle of
        the gap between the two sections' content, with --clear above it (the upper section's bottom padding) and
        --clear below it (the lower section's top padding is the ramp plus --clear). No words, controls or media
-       on a ramp. The ramps are shorter on phones, so a phone page does not grow. */
-    --clear: clamp(2.5rem, 1rem + 5vw, 6rem);            /* the clear space each side of a ramp: 40 px to 480, 54 at 768, 67 at 1024, 88 at 1440, 96 from 1600 */
-    --ramp-short: clamp(2.5rem, 0.5rem + 7.4vw, 8rem);   /* light to light, dark to dark: 40 px to 432, 65 at 768, 84 at 1024, 115 at 1440, 128 from 1620 */
-    --ramp-long: clamp(5rem, 1rem + 14.8vw, 16rem);      /* dark to light, light to dark: 80 px to 432, 130 at 768, 168 at 1024, 229 at 1440, 256 from 1620 */
+       on a ramp. Smoother fades (the owner, 1 January 2027: "The fades between section in this site feel rough",
+       "Subtly, seamlessly"): a ramp takes more of its gap and the clear space less, so every gap keeps its height
+       (within 5 px at any width; a gap under a hero whose picture reaches its lower edge, Home's, and About's from
+       768 px, keeps no clear space above its ramp and gains up to 24 px on a phone, 8 at 1440) while a phone's fades
+       are 1.6 times (dark to light) and 2.2 times (light to light) as long. A ramp's eased ends are nearly flat, so
+       they read as clear space. */
+    --clear: clamp(1rem, 6.35vw - 0.71rem, 6rem);           /* the clear space each side of a ramp: 16 px to 432, 37 at 768, 54 at 1024, 80 at 1440, 96 from 1691 */
+    --ramp-short: clamp(5.5rem, 4.35rem + 4.27vw, 8.5rem);  /* light to light, dark to dark: 88 px to 432, 102 at 768, 113 at 1024, 131 at 1440, 136 from 1555 */
+    --ramp-long: clamp(8rem, 4.87rem + 11.61vw, 16.5rem);   /* dark to light, light to dark: 128 px to 432, 167 at 768, 197 at 1024, 245 at 1440, 264 from 1603 */
     --studio-top: #EFE6DE;       /* the studio surface: top, base, bottom (sampled from buy-studio's backdrop) */
     --studio: #ECE2D9;
     --studio-low: #E3D9D0;
