@@ -187,7 +187,7 @@ export default {
 
   // The store band (02 §12): only once a store link is set, with the links that are set (R1.1).
   band: {
-    line: 'Get the BYKI app.', // [new] R1.1: it names no store, so it is true with either link
+    line: 'Get the BYKI app', // [new] R1.1: it names no store, so it is true with either link
     text: '{fact:app.price}',
   },
 };

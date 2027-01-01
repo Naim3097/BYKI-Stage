@@ -29,8 +29,8 @@ export default {
   // launch fixes §9, with the company's country and role from facts (gate 4).
   hero: {
     title: 'About BYKI',
-    promise: 'Kereta anda ada suara.',
-    lit: 'ada suara.',
+    promise: 'Kereta anda ada suara',
+    lit: 'ada suara',
     lead: '{fact:company.country} {fact:company.role} Together, they let drivers read and understand their car’s fault codes and engine data.', // [new] wording around the facts
   },
 

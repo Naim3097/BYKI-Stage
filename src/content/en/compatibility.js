@@ -146,7 +146,7 @@ export default {
     ],
     someLabel: 'Depends on your car',
     some: [
-      'Live readings. Each car reports a different set',
+      'Live Data readings, which vary from car to car',
       'The vehicle identification number (VIN)',
     ],
     note: 'Anything your car does not report is shown in BYKI as Not checked.',

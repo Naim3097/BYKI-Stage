@@ -64,7 +64,7 @@ export default {
   },
 
   why: {
-    title: 'App BYKI percuma. Kenapa perlu beli BYKI OBD?', // [NR]
+    title: 'App BYKI percuma, jadi kenapa perlu beli BYKI OBD?', // [NR]
     lead: 'App ini percuma, dan tiada apa-apa di dalamnya yang dikunci kepada BYKI OBD. Kelebihan adapter ini:', // [NR] R1+ word cut
     connects: {
       title: 'Bersambung dalam app', // [NR]

@@ -124,7 +124,7 @@ export default {
     ],
     someLabel: 'Bergantung pada kereta anda',
     some: [
-      'Bacaan langsung. Setiap kereta melaporkan set yang berbeza',
+      'Bacaan Data Langsung, berbeza ikut kereta',
       'Nombor pengenalan kenderaan (VIN)',
     ],
     note: 'Apa-apa yang tidak dilaporkan kereta anda dipaparkan dalam BYKI sebagai Tidak diperiksa.',

@@ -19,8 +19,8 @@ export default {
   // 1. The opening. The promise is the same on both versions (decision 8; ruling 14).
   hero: {
     title: 'Tentang BYKI', // [NR]
-    promise: 'Kereta anda ada suara.',
-    lit: 'ada suara.',
+    promise: 'Kereta anda ada suara',
+    lit: 'ada suara',
     lead: '{fact:company.country} {fact:company.role} Bersama, kedua-duanya membantu pemandu membaca dan memahami kod kerosakan serta data enjin kereta mereka.', // [NR] [new] wording around the facts
   },
 

@@ -25,8 +25,8 @@ export default {
   // line is plan §4.1's 20 words; the requirement line is C37's; no limit line follows it. alt: the photo's
   // (assets-src/home/hero-hand.json). The phone and its app.screens note moved to #why with the app screen.
   hero: {
-    title: 'Kereta anda ada suara.',
-    lit: 'ada suara.',
+    title: 'Kereta anda ada suara',
+    lit: 'ada suara',
     lead: 'Plug in BYKI OBD and the free app explains what the check-engine light means, in plain English or Bahasa Malaysia.',
     req: '{fact:adapter.cars}\u00A0· Works with {fact:app.platforms}\u00A0· {fact:app.languages}', // a no-break space keeps each dot at the end of its line
     alt: 'A hand holding up the BYKI OBD adapter',
@@ -37,7 +37,7 @@ export default {
   // covers, as HTML. What the light means (and the flashing light) stays on /obd2#light. screen: the one phone's
   // alt (the results-open design screen, C23, C53; it keeps C23's prefix). The design-image note under it is gone.
   why: {
-    title: 'Arrive knowing what your engine’s codes say.',
+    title: 'Arrive knowing what your engine’s codes say',
     text: 'The light gives no reason. BYKI reads the codes and explains common ones.',
     pins: '{fact:check.systems}',
     screen: 'Design image of the BYKI app: the Check Results screen, cooling and battery opened',
@@ -48,16 +48,16 @@ export default {
   // The check's duration comes only from {fact:check.time} (C57); the code card's limit line is codes.limit.
   story: [
     {
-      title: 'Plug in.',
+      title: 'Plug in',
       text: 'BYKI OBD fits the OBD2 port under your dashboard.',
       port: 'OBD2 port with pins 4, 5 and 16 highlighted',
     },
     {
-      title: 'Scan.',
+      title: 'Scan',
       text: 'A check takes {fact:check.time}.',
     },
     {
-      title: 'Understand.',
+      title: 'Understand',
       text: 'Common fault codes in plain words.',
       limit: '{fact:codes.limit}',
     },
@@ -70,8 +70,8 @@ export default {
   // The ledger (what you get, what BYKI reads) is gone (C51): its content lives on /adapter#reads and
   // /how-it-works#limits, and #get keeps the two limits in every state.
   ask: {
-    line: 'Know before you go.',
-    title: 'Take your check to your mechanic.',
+    line: 'Know before you go',
+    title: 'Take your check to your mechanic',
     text: 'Ask a mechanic in the BYKI app writes a WhatsApp message with your check attached, if you choose. {fact:ask.send}',
     screen: 'Design image of the BYKI app: Ask a mechanic, a WhatsApp message to a mechanic with this check attached',
   },

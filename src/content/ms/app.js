@@ -159,7 +159,7 @@ export default {
   },
 
   band: {
-    line: 'Dapatkan app BYKI.', // [NR] R1.1: it names no store, so it is true with either link
+    line: 'Dapatkan app BYKI', // [NR] R1.1: it names no store, so it is true with either link
     text: '{fact:app.price}',
   },
 };

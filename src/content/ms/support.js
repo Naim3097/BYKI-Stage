@@ -66,7 +66,7 @@ export default {
       },
       {
         id: 'why-adapter',
-        q: 'App BYKI percuma. Kenapa perlu beli BYKI OBD?', // [NR] the key screen
+        q: 'App BYKI percuma, jadi kenapa perlu beli BYKI OBD?', // [NR] the key screen
         a: 'App ini membaca kereta anda melalui adapter OBD2, dan BYKI OBD ialah adapter yang kami jual untuknya. Anda menyambung kepadanya dalam app BYKI, tanpa PIN, dan ia disertakan [waranti seumur hidup](/warranty).', // [NR] [C5] [new]
         help: 'Anda boleh mendapatkan bantuan daripada kami dalam Bahasa Malaysia atau Bahasa Inggeris.', // [NR]
       },

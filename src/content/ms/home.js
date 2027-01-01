@@ -24,8 +24,8 @@ export default {
   // (a time would come only from {fact:check.time}). alt: the photo's (assets-src/home/hero-hand.json). The phone
   // and its app.screens note moved to #why with the app screen (the visual pass of 31 December 2026).
   hero: {
-    title: 'Kereta anda ada suara.',
-    lit: 'ada suara.',
+    title: 'Kereta anda ada suara',
+    lit: 'ada suara',
     lead: 'Lampu check engine menyala? Pasang BYKI OBD, dan app BYKI yang percuma menerangkan maksudnya dalam bahasa yang mudah.', // [NR] R1+
     req: '{fact:adapter.cars}\u00A0· Boleh digunakan pada {fact:app.platforms}\u00A0· {fact:app.languages}', // [NR] a no-break space keeps each dot at the end of its line
     alt: 'Tangan memegang adapter BYKI OBD',
@@ -33,7 +33,7 @@ export default {
 
   // 2. #why (graphite, plan §4.1 §2): voice guide rules 1 to 4, short sentences; never that workshops are dishonest.
   why: {
-    title: 'Tahu maksud kod enjin sebelum ke bengkel.', // [NR] R1+
+    title: 'Tahu maksud kod enjin sebelum ke bengkel', // [NR] R1+
     text: 'Lampu itu tidak memberi sebab. BYKI membaca kodnya dan menerangkan kod biasa.', // [NR] R1+
     pins: '{fact:check.systems}',
     screen: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan, dengan bacaan penyejukan dan bateri dibuka', // [NR] as src/content/ms/app.js screens.resultsOpen
@@ -43,16 +43,16 @@ export default {
   // the page marks them lang="en". Time only from {fact:check.time} (C57).
   story: [
     {
-      title: 'Plug in.',
+      title: 'Plug in',
       text: 'BYKI OBD dipasang pada port OBD2 di bawah dashboard anda.', // [NR] R1+
       port: 'Port OBD2 dengan pin 4, 5 dan 16 ditandakan',
     },
     {
-      title: 'Scan.',
+      title: 'Scan',
       text: 'Semakan mengambil masa {fact:check.time}.', // [NR] R1+
     },
     {
-      title: 'Understand.',
+      title: 'Understand',
       text: 'Kod kerosakan biasa dalam bahasa mudah.', // [NR] R1+
       limit: '{fact:codes.limit}',
     },
@@ -64,8 +64,8 @@ export default {
   // prefix). It replaced the MessageCard (owner feedback, 31 December 2026); the card's words are on the screen.
   // The ledger is gone (C51): /adapter#reads and /how-it-works#limits keep it; #get keeps the two limits.
   ask: {
-    line: 'Anda dan mekanik anda bermula dengan maklumat yang sama.', // [NR]
-    title: 'Bawa semakan anda kepada mekanik.', // [NR] R1+
+    line: 'Anda dan mekanik anda bermula dengan maklumat yang sama', // [NR]
+    title: 'Bawa semakan anda kepada mekanik', // [NR] R1+
     text: 'Tanya mekanik dalam app BYKI sediakan mesej WhatsApp, siap dengan semakan anda jika mahu. {fact:ask.send}', // [NR]
     screen: 'Imej reka bentuk aplikasi BYKI: Tanya mekanik, mesej WhatsApp kepada mekanik dengan semakan ini dilampirkan', // [NR]
   },

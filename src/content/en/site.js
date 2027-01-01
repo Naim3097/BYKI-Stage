@@ -60,7 +60,7 @@ export default {
     orderStatus: 'Order status',
     cookies: 'Cookie settings',
     // [new] (ruling C54; plan 3.5): the brand column
-    tagline: 'Kereta anda ada suara.', // the tagline below the logo, in Malay on both languages (lang="ms"); never translated
+    tagline: 'Kereta anda ada suara', // the tagline below the logo, in Malay on both languages (lang="ms"); never translated
     stores: { appStore: 'Download on the App Store', playStore: 'Google Play', playBadge: 'Get it on Google Play' }, // StoreLinks: the App Store badge's own words (its alt) and the Google Play link (badges.md §4)
     follow: 'Follow BYKI', // SocialLinks: the social row's name
     name: '{fact:company.name}',
