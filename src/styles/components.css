@@ -551,6 +551,8 @@
   /* 404.html's bare footer: src/styles/footer.css (owner CHROME). */
   @media (max-width: 47.99rem) {
     .lost__bykie { justify-self: center; }   /* above the centred heading on phones (owner item 2) */
+    .lost__text { text-align: center; }   /* its words and links centred under it (1 January 2027) */
+    .lost__links { align-items: center; }
   }
   @media (min-width: 48rem) {
     .lost__blocks--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -598,7 +600,8 @@
     main :is(:is(h1, h2) + .t-lead, .grid__half-a:has(> h2:only-child) + .grid__half-b > .t-lead:first-child) { text-wrap: balance; }
     main :is(h1, h2:not(.onpage__h, .stateh, .legal__text *, .legal__changes *, .p-checkout *, .p-demo *), h2 + .t-lead, h1 + .t-lead) + :is(.actions, .links),
     .hero__actions { justify-content: center; }
-    main :is(:is(h1, h2) + .t-lead, .grid__half-a:has(> h2:only-child) + .grid__half-b > .t-lead:first-child) + p:has(> .link--standalone:only-child) { text-align: center; }
+    /* A lone "see more" link at the end of a section centres too (1 January 2027); in an answer or legal text it stays with its words. */
+    main p:has(> .link--standalone:only-child):not(.faq__a *, .trouble__item *, .legal__text *) { text-align: center; }
     main h1.stateh { padding-inline-start: 0; text-indent: 0; }
     /* A section's buttons take the full width and a link beside them centres on its own row (the owner's
        screenshots, 1 January 2027: a lone button at the left under a centred heading). */

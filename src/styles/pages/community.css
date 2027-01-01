@@ -27,6 +27,7 @@
   .p-community .invite__lead { max-inline-size: 34em; }   /* the measure the held room below was counted with */
   @media (max-width: 47.99rem) {
     .p-community .invite__lines > p { margin-inline: auto; text-align: center; text-wrap: balance; }   /* the H1's lead, centred with it on phones (owner item 2) */
+    .p-community .invite__note { margin-inline: auto; text-align: center; }   /* the note under the full-width button (1 January 2027) */
   }
   .p-community .invite__when + .invite__first,
   .p-community .invite__when + .invite__lead,
