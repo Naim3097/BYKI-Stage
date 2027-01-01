@@ -10,8 +10,8 @@
   "rewrites": [
     { "source": "/api/reviews", "destination": "/api/reviews" },
     { "source": "/api/:path*", "destination": "/api" },
-    { "source": "/order/:ref([Bb][Yy][Kk][Ii]-[0-9A-Za-z]{6,12}-[0-9A-Fa-f]{12})", "destination": "/order/status/index.html" },
-    { "source": "/ms/order/:ref([Bb][Yy][Kk][Ii]-[0-9A-Za-z]{6,12}-[0-9A-Fa-f]{12})", "destination": "/ms/order/status/index.html" }
+    { "source": "/order/:ref([Bb][Yy][Kk][Ii]-[0-9A-Za-z]{6,12}-[0-9A-Fa-f]{12})", "destination": "/order/status" },
+    { "source": "/ms/order/:ref([Bb][Yy][Kk][Ii]-[0-9A-Za-z]{6,12}-[0-9A-Fa-f]{12})", "destination": "/ms/order/status" }
   ],
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },

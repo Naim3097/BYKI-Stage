@@ -49,13 +49,14 @@ test('rewrites: only /api; every page is a prerendered file, so there is no shel
   assert.equal(rewriteFor(conf, '/apiary'), null);
   assert.equal(rewriteFor(conf, '/no-such-page'), null);
   // The order's page (R3, PAY): one prerendered shell serves every order number (src/routes.js orderShells).
-  assert.equal(rewriteFor(conf, '/order/byki-mjxyz12-0123456789ab'), '/order/status/index.html');
-  assert.equal(rewriteFor(conf, '/ms/order/byki-mjxyz12-0123456789ab'), '/ms/order/status/index.html');
-  assert.equal(rewriteFor(conf, '/order/BYKI-MJXYZ12-0123456789AB'), '/order/status/index.html'); // as the service sends it
+  assert.equal(rewriteFor(conf, '/order/byki-mjxyz12-0123456789ab'), '/order/status');
+  assert.equal(rewriteFor(conf, '/ms/order/byki-mjxyz12-0123456789ab'), '/ms/order/status');
+  assert.equal(rewriteFor(conf, '/order/BYKI-MJXYZ12-0123456789AB'), '/order/status'); // as the service sends it
   assert.equal(rewriteFor(conf, '/order'), null);
   assert.equal(rewriteFor(conf, '/order/hello'), null); // not an order number: the 404 page
   // Every rewrite goes to api/ or to the order's shell: never a catch-all page fallback.
-  for (const r of conf.rewrites) assert.match(r.destination, /^\/api(\/|$)|^(\/ms)?\/order\/status\/index\.html$/, r.source);
+  // The shell is named by its clean address: with cleanUrls, Vercel answers 404 for a destination ending in .html.
+  for (const r of conf.rewrites) assert.match(r.destination, /^\/api(\/|$)|^(\/ms)?\/order\/status$/, r.source);
 });
 
 test('headers: each header name comes from exactly one rule on every path (07 §5.2)', () => {

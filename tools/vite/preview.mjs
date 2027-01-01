@@ -199,8 +199,14 @@ export function vercelLike() {
 
           const target = rewriteFor(conf, p);
           if (target && target !== p) {
+            // As on Vercel with cleanUrls: a page is known by its clean address, so a destination that names the
+            // .html file finds nothing there (the order pages answered 404 on production this way, 1 January 2027).
             const t = target.replace(/^\/+/, '');
-            if (existsExact(dist, t)) { req.url = `/${t}${url.search}`; return next(); }
+            const files = /\.[A-Za-z0-9]+$/.test(t)
+              ? (conf.cleanUrls && t.endsWith('.html') ? [] : [t])
+              : [`${t}.html`, `${t}/index.html`];
+            const file = files.find((c) => existsExact(dist, c));
+            if (file) { req.url = `/${file}${url.search}`; return next(); }
           }
           return notFound();
         } catch (err) {
