@@ -98,6 +98,16 @@ export const facts = {
     ms: 'Waranti seumur hidup untuk adapter', // [NR] R3
     source: 'Owner decision, 29 December 2026; D6', status: C, checked: D, shown: 'Every mention links to /warranty. Terms are the owner\'s (Q4)',
   },
+  // The launch offer (the owner, 1 January 2027, Order page items 1 and 4): the first 1,000 orders get a lifetime
+  // warranty, 1-to-1 replacement, and a refund if BYKI is not compatible with the car. Every offer line carries this
+  // fact, so emptying it takes the offer off every page at once (src/commerce/LaunchOffer.jsx).
+  'launch.orders': {
+    en: '1,000',
+    ms: '1,000',
+    source: 'The owner, 1 January 2027 (Order page, items 1 and 4): the first 1,000 orders get a lifetime warranty, 1-to-1 replacement, and a refund if BYKI is not compatible with the customer car',
+    status: C, checked: D1,
+    shown: 'The launch offer block: the Order page (with the order counter) and the purchase sections (Home, /adapter, /community)',
+  },
   'adapter.parked': {
     en: 'The OBD2 port has power even when the engine is off.',
     ms: 'Port OBD2 tetap ada kuasa walaupun enjin mati.', // [NR] R3 (13-malay-voice §3 line 27)

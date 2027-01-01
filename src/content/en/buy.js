@@ -14,4 +14,14 @@ export default {
   },
   total: 'You see the total, with delivery, before you pay.',
   pay: 'Pay online by FPX online banking or e-wallet. Your receipt is sent by email.',
+  // The launch offer (the owner, 1 January 2027, Order page items 1 and 4), in the same words wherever someone is
+  // about to buy: the Order page and the purchase sections (src/commerce/LaunchOffer.jsx). The title carries
+  // {fact:launch.orders}, so an empty fact hides the block. The perks are the owner's three, in his order.
+  offer: {
+    title: 'Launch offer for the first {fact:launch.orders} orders',
+    perks: ['Lifetime warranty', '1-to-1 replacement', 'A refund if BYKI is not compatible with your car'],
+    terms: '[Warranty terms](/warranty)',
+    row: 'Launch offer: lifetime warranty',
+    included: 'Included',
+  },
 };

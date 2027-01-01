@@ -147,6 +147,12 @@
   .buy__lock.btn[aria-disabled="true"]:active { border-color: var(--lock); box-shadow: none; }
 
   .buy__main > .actions + .actions { margin-block-start: calc(var(--space-3) - var(--space-5)); }   /* the Community action right under the control */
+  /* The launch offer between the price and Buy (the owner, 1 January 2027): its title, the three perks, the terms. */
+  .offer__h { font-weight: 600; color: var(--t1); }
+  .offer__perks { margin-block-start: var(--space-2); }
+  .offer__perk { display: flex; gap: var(--space-3); color: var(--t2); }
+  .offer__perk .dot { margin-block-start: calc(.8em - .25rem); }
+  .offer__terms { margin-block-start: var(--space-2); font-size: var(--step-note); color: var(--t2); }
   .buy__detail { gap: var(--space-3); }   /* the two limits, or the detail rows with a price */
 
 }

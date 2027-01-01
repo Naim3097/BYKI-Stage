@@ -68,6 +68,18 @@
   .p-checkout .co__payrow { margin-block-start: var(--space-5); max-inline-size: var(--w-field); }
   .p-checkout .co__pay { inline-size: 100%; }
   .p-checkout .co__under { margin-block-start: var(--space-3); max-inline-size: var(--w-field); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+  /* The launch offer (the owner, 1 January 2027, Order page item 1): an Off-White panel under the heading, before the
+     form: the title at the sub-heading size, the three perks, the order counter, the terms link. */
+  .p-checkout .co__offer { margin-block-start: var(--space-6); padding: var(--space-5); border-radius: 0.75rem; }
+  .p-checkout .offer__h { max-inline-size: none; font-size: var(--step-sub); font-weight: 600; line-height: var(--lh-sub); letter-spacing: var(--track-sub); color: var(--t1); }
+  .p-checkout .offer__perks { display: grid; gap: var(--space-2); margin-block-start: var(--space-4); }
+  .p-checkout .offer__perk { display: flex; gap: var(--space-3); color: var(--t1); }
+  .p-checkout .offer__perk .dot { margin-block-start: calc(0.8em - 0.25rem); }
+  .p-checkout .offer__terms { margin-block-start: var(--space-4); font-size: var(--step-note); line-height: var(--lh-note); color: var(--t2); }
+  .p-checkout .offer__terms a { color: var(--t1); }
+  @media (min-width: 48rem) {
+    .p-checkout .co__offer { padding: var(--space-6); }
+  }
   .p-checkout .co__hp { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .p-checkout .paybar__fig { font-variant-numeric: tabular-nums; }
 

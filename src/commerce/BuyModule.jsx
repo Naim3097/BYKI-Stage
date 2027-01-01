@@ -51,6 +51,7 @@ import { Readout } from '../components/Readout.jsx';
 import { Link } from '../router/index.jsx';
 import { buyStudio } from '../data/media.js';
 import { useWords, loadWords, readWords } from '../content/index.js';
+import { LaunchOffer } from './LaunchOffer.jsx';
 import { usePage } from '../lib/page.js';
 import { useHydrated } from '../lib/hydrated.js';
 import { commerceHint } from '../lib/env.js';
@@ -111,7 +112,7 @@ const SIZES = '(min-width: 48rem) 36vw, 100vw';
  * (BuyLive); both are keyed on the state, so they mount anew and fade in. The photo is decorative (alt ""): the
  * heading beside it names the product.
  */
-export function BuyFrame({ variant, state, slot, why, act, members, detail = <Limits />, swap = '' }) {
+export function BuyFrame({ variant, state, slot, why, act, members, detail = <Limits />, swap = '', offer = null }) {
   const w = useWords('commerce').buy;
   const p = w.product;
   const id = useId();
@@ -133,6 +134,7 @@ export function BuyFrame({ variant, state, slot, why, act, members, detail = <Li
               <Text as="p" className="buy__fact" text={p.iphone} />
             </div>
             {slot || state === 'loading' ? <div key={state} className={`buy__slot ${swap}`}>{slot}</div> : null}
+            {offer}
             {locked ? (
               <div className="buy__locked">
                 <button type="button" className="btn btn--secondary buy__lock" aria-disabled="true" aria-describedby={id} onClick={() => document.getElementById(id).focus()}>
@@ -232,7 +234,9 @@ export function Open({ variant }) {
       {full ? null : <Link className="link link--standalone" to="/adapter">{b.included}</Link>}
     </Actions>
   );
-  return <BuyFrame variant={variant} state="open" slot={slot} act={act} detail={full ? <OpenDetail /> : undefined} />;
+  // The launch offer between the price and Buy (the owner, 1 January 2027, Order page item 4: the perks wherever
+  // someone is about to buy, in the Order page's words).
+  return <BuyFrame variant={variant} state="open" slot={slot} offer={<LaunchOffer className="buy__offer" />} act={act} detail={full ? <OpenDetail /> : undefined} />;
 }
 
 /** The store's states (ordering not open): the server's shell, then the live module once its chunk has loaded. */

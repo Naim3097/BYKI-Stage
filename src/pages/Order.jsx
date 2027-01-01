@@ -18,6 +18,8 @@
 //   payment page did not open. None of these has taken money, and the words say so.
 // - The details are kept for this tab only (src/commerce/session.js), so a buyer back from the payment page finds them.
 // - On phones the pay bar shows the total and Pay while the form's own button is out of view.
+// - The launch offer (the owner, 1 January 2027, Order page item 1) sits under the heading, before the form, as one
+//   panel with the order counter (src/commerce/LaunchOffer.jsx); the summary repeats it as one row beside the total.
 import '../styles/pages/checkout.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, ButtonLink, Actions } from '../components/Button.jsx';
@@ -35,6 +37,7 @@ import { site } from '../site.config.js';
 import { device } from '../data/media.js';
 import { LIMITS, STATES, parseOrder, priceOf, ringgit } from '../lib/order.js';
 import { orderingOpen, priceSen } from '../commerce/ordering.js';
+import { LaunchOffer } from '../commerce/LaunchOffer.jsx';
 import { readForm, saveForm } from '../commerce/session.js';
 
 // The fields in the form's order, as the payment service names them.
@@ -243,6 +246,7 @@ function OrderForm({ w, b }) {
       <div className="wrap wrap--read">
         <h1>{w.title}</h1>
         <p className="t-lead head__lead co__lead">{w.lead}</p>
+        <LaunchOffer variant="panel" className="mist co__offer" />
         <ServerAlert alert={alert} />
         <ErrorSummary className="co__errsum" heading={w.errors.heading} errors={summaryErrors} focusKey={focusKey} />
 
@@ -306,6 +310,7 @@ function OrderForm({ w, b }) {
               <Rows>
                 <Row title={fill(w.summary.line, { qty })} end={money(price.items)} />
                 <Row title={region ? w.summary.deliveryTo[region] : w.summary.delivery} end={price.delivery === null ? w.summary.later : money(price.delivery)} />
+                {b.offer?.title ? <Row title={b.offer.row} end={b.offer.included} dot="ok" /> : null}
               </Rows>
               {price.total !== null ? <Readout className="co__total" label={w.summary.total} figure={money(price.total)} /> : null}
               <p className="co__payline">{b.pay}</p>

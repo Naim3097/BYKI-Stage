@@ -14,4 +14,11 @@ export default {
   },
   total: 'Anda melihat jumlah, termasuk penghantaran, sebelum membayar.', // [NR]
   pay: 'Bayar dalam talian melalui perbankan dalam talian FPX atau e-dompet. Resit anda dihantar melalui e-mel.', // [NR]
+  offer: {
+    title: 'Tawaran pelancaran untuk {fact:launch.orders} pesanan pertama', // [NR] the launch offer (Order page items 1 and 4)
+    perks: ['Waranti seumur hidup', 'Tukar ganti 1 untuk 1', 'Bayaran balik jika BYKI tidak serasi dengan kereta anda'], // [NR]
+    terms: '[Terma waranti](/warranty)', // [NR] as adapter.js
+    row: 'Tawaran pelancaran: waranti seumur hidup', // [NR]
+    included: 'Termasuk', // [NR]
+  },
 };
