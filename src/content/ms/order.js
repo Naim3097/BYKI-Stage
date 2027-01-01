@@ -90,4 +90,9 @@ export default {
     text: 'Anda tidak boleh memesan BYKI OBD di laman web ini buat masa ini. Anda tidak dicaj apa-apa.', // [NR]
     back: 'Lihat adapter', // [NR] the developer's
   },
+  counter: {
+    ordered: '{count} daripada {fact:launch.orders} sudah ditempah', // [NR] the order counter (Order page item 3)
+    left: 'Tinggal {left} lagi', // [NR]
+    full: 'Kesemua {fact:launch.orders} pesanan tawaran pelancaran sudah habis', // [NR]
+  },
 };

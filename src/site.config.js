@@ -62,6 +62,15 @@ export const site = {
   },
 };
 
+/**
+ * The launch offer's order counter on /order (src/commerce/OrderCounter.jsx; the owner, 1 January 2027). Off until the
+ * payment service answers GET /launch with { orders } (integrations/launch-counter/README.md); while off, nothing is
+ * asked and nothing shows. limit is the offer's size and must match launch.orders in src/content/facts.js (tested).
+ * Kept out of `site`: code that passes `site` around as a value stops the build from dropping the switched-off parts
+ * (the store badges) from every page's entry chunk.
+ */
+export const launch = { counter: false, limit: 1000 };
+
 /** A WhatsApp chat with BYKI, opened with a first message. Empty when no number is set. */
 export const whatsappLink = (text) =>
   (site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '');

@@ -19,7 +19,8 @@
 // - The details are kept for this tab only (src/commerce/session.js), so a buyer back from the payment page finds them.
 // - On phones the pay bar shows the total and Pay while the form's own button is out of view.
 // - The launch offer (the owner, 1 January 2027, Order page item 1) sits under the heading, before the form, as one
-//   panel with the order counter (src/commerce/LaunchOffer.jsx); the summary repeats it as one row beside the total.
+//   panel with the order counter (src/commerce/LaunchOffer.jsx, OrderCounter.jsx: shown only with a real count from
+//   the payment service); the summary repeats it as one row beside the total.
 import '../styles/pages/checkout.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, ButtonLink, Actions } from '../components/Button.jsx';
@@ -38,6 +39,7 @@ import { device } from '../data/media.js';
 import { LIMITS, STATES, parseOrder, priceOf, ringgit } from '../lib/order.js';
 import { orderingOpen, priceSen } from '../commerce/ordering.js';
 import { LaunchOffer } from '../commerce/LaunchOffer.jsx';
+import { OrderCounter } from '../commerce/OrderCounter.jsx';
 import { readForm, saveForm } from '../commerce/session.js';
 
 // The fields in the form's order, as the payment service names them.
@@ -246,7 +248,7 @@ function OrderForm({ w, b }) {
       <div className="wrap wrap--read">
         <h1>{w.title}</h1>
         <p className="t-lead head__lead co__lead">{w.lead}</p>
-        <LaunchOffer variant="panel" className="mist co__offer" />
+        <LaunchOffer variant="panel" className="mist co__offer"><OrderCounter w={w.counter} /></LaunchOffer>
         <ServerAlert alert={alert} />
         <ErrorSummary className="co__errsum" heading={w.errors.heading} errors={summaryErrors} focusKey={focusKey} />
 

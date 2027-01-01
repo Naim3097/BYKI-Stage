@@ -1,0 +1,186 @@
+diff --git a/server/src/app.js b/server/src/app.js
+index 4cf873b..5be79ea 100644
+--- a/server/src/app.js
++++ b/server/src/app.js
+@@ -2,11 +2,13 @@
+ //   GET  /banks         the banks and e-wallets to pay with
+ //   POST /orders        places an order, gives the Lean.x page to pay on
+ //   GET  /orders/:ref   what became of an order
++//   GET  /launch        how many orders have been paid, for the launch offer's counter on /order
+ //   POST /callback      Lean.x saying a bill has changed
+ import { parseCallback } from './leanx.js';
+ import { REF } from './orders.js';
+ 
+ const MINUTE = 60 * 1000;
++const COUNT_FOR = 15 * 1000; // the paid-order count is kept this long, so any number of open Order pages make at most four count queries a minute
+ 
+ /** At most `max` calls for one key in each window. */
+ function limiter(max, windowMs, now) {
+@@ -45,6 +47,19 @@ export function createApp({ orders, origins, now = Date.now, log = console }) {
+   const reading = limiter(90, MINUTE, now);
+   const calling = limiter(120, MINUTE, now);
+ 
++  // The paid-order count, asked for at most once every COUNT_FOR; callers in the meantime share the same answer.
++  let counted = null; // { at, value: Promise<number> }
++  const paidCount = () => {
++    if (!counted || now() - counted.at >= COUNT_FOR) {
++      const value = orders.paidCount();
++      counted = { at: now(), value };
++      value.catch(() => {
++        if (counted?.value === value) counted = null; // a failed count is not kept
++      });
++    }
++    return counted.value;
++  };
++
+   // Caddy sits in front and sets X-Forwarded-For to the caller's own address.
+   const callerOf = (req) => String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() || req.socket.remoteAddress || '';
+ 
+@@ -109,6 +124,17 @@ export function createApp({ orders, origins, now = Date.now, log = console }) {
+         return order ? send(200, order) : send(404, { error: 'not_found' });
+       }
+ 
++      if (req.method === 'GET' && pathname === '/launch') {
++        // The website's launch offer counter: a count only. Readable by the BYKI site (CORS), like /banks.
++        if (!reading(caller)) return send(429, { error: 'too_many' });
++        try {
++          return send(200, { orders: await paidCount() });
++        } catch (err) {
++          log.error('[app] count failed', err?.message);
++          return send(503, { error: 'unavailable' });
++        }
++      }
++
+       if (req.method === 'POST' && pathname === '/callback') {
+         // Always answered with 200, so Lean.x does not keep sending. What is in the body is not
+         // believed: it names an order, and Lean.x is then asked about that order's bill.
+diff --git a/server/src/orders.js b/server/src/orders.js
+index ead333a..d33a5f6 100644
+--- a/server/src/orders.js
++++ b/server/src/orders.js
+@@ -174,6 +174,12 @@ export function createOrders({ store, leanx, mailer, siteUrl, publicUrl, now = D
+       };
+     },
+ 
++    /**
++     * How many orders have been paid, for the launch offer's counter on the website: 'paid', and 'review' (paid, with
++     * an amount for a person to check). A number only: nothing about any order or buyer.
++     */
++    paidCount: () => store.count('status', ['paid', 'review']),
++
+     /** Lean.x's callback named this order: ask Lean.x about it now. */
+     async called(ref) {
+       const order = await store.get(ref);
+diff --git a/server/src/store.js b/server/src/store.js
+index df998d1..4cdaf25 100644
+--- a/server/src/store.js
++++ b/server/src/store.js
+@@ -1,5 +1,5 @@
+ // Where orders are kept: the `orders` collection in Firestore, one document for each order, named by its reference.
+-// The same five actions are given by a store in memory, for the tests and for trying the service on one computer.
++// The same six actions are given by a store in memory, for the tests and for trying the service on one computer.
+ 
+ const clone = (v) => JSON.parse(JSON.stringify(v));
+ 
+@@ -26,6 +26,11 @@ export function firestoreStore(db, collection = 'orders') {
+     }),
+     /** The orders where a field has a value, e.g. every order still 'pending'. */
+     where: (field, value) => list(col.where(field, '==', value)),
++    /**
++     * How many orders have one of these values in a field, e.g. every 'paid' or 'review' order. A Firestore count
++     * query: it reads no documents and has no 200 limit (where() does).
++     */
++    count: async (field, values) => (await col.where(field, 'in', values).count().get()).data().count,
+   };
+ }
+ 
+@@ -55,5 +60,8 @@ export function memoryStore() {
+     async where(field, value) {
+       return [...orders.values()].filter((o) => o[field] === value).map(clone);
+     },
++    async count(field, values) {
++      return [...orders.values()].filter((o) => values.includes(o[field])).length;
++    },
+   };
+ }
+diff --git a/server/test/pay-launch.test.js b/server/test/pay-launch.test.js
+new file mode 100644
+index 0000000..fddb2e4
+--- /dev/null
++++ b/server/test/pay-launch.test.js
+@@ -0,0 +1,75 @@
++// GET /launch: the launch offer's counter on the website. It counts paid orders (and 'review': paid, amount to check),
++// never pending, failed or expired ones; it gives a number and nothing else; it asks the store at most once in
++// 15 seconds; and the BYKI site can read it across origins.
++import assert from 'node:assert/strict';
++import { createServer } from 'node:http';
++import { test } from 'node:test';
++import { createApp } from '../src/app.js';
++import { memoryStore } from '../src/store.js';
++
++const quiet = { info() {}, error() {} };
++
++async function serve({ paidCount, now }) {
++  const orders = { paidCount, banks: async () => [] };
++  const server = createServer(createApp({ orders, origins: ['https://byki.example'], now, log: quiet }));
++  await new Promise((r) => server.listen(0, '127.0.0.1', r));
++  return { server, base: `http://127.0.0.1:${server.address().port}` };
++}
++
++test('the memory store counts only the statuses asked for', async () => {
++  const store = memoryStore();
++  const statuses = ['paid', 'paid', 'review', 'pending', 'failed', 'expired', 'paid'];
++  for (const [i, status] of statuses.entries()) await store.create({ ref: `BYKI-AAAAAA-00000000000${i}`, status });
++  assert.equal(await store.count('status', ['paid', 'review']), 4);
++  assert.equal(await store.count('status', ['paid']), 3);
++  assert.equal(await store.count('status', ['refunded']), 0);
++});
++
++test('GET /launch gives the paid count only, readable by the BYKI site', async () => {
++  const store = memoryStore();
++  for (const [i, status] of ['paid', 'review', 'pending', 'expired'].entries()) await store.create({ ref: `BYKI-BBBBBB-00000000000${i}`, status, customer: { name: 'Aina' } });
++  const { server, base } = await serve({ paidCount: () => store.count('status', ['paid', 'review']), now: Date.now });
++  try {
++    const res = await fetch(`${base}/launch`, { headers: { Origin: 'https://byki.example' } });
++    assert.equal(res.status, 200);
++    assert.deepEqual(await res.json(), { orders: 2 });
++    assert.equal(res.headers.get('access-control-allow-origin'), 'https://byki.example');
++    assert.equal(res.headers.get('cache-control'), 'no-store');
++    const other = await fetch(`${base}/launch`, { headers: { Origin: 'https://evil.example' } });
++    assert.equal(other.headers.get('access-control-allow-origin'), null);
++    assert.equal((await fetch(`${base}/launch`, { method: 'POST' })).status, 404);
++  } finally {
++    server.close();
++  }
++});
++
++test('the count is asked for at most once in 15 seconds, and a failure is not kept', async () => {
++  const clock = { at: 1_800_000_000_000 };
++  let asked = 0;
++  let fail = false;
++  const paidCount = async () => {
++    asked += 1;
++    if (fail) throw new Error('firestore down');
++    return 100 + asked;
++  };
++  const { server, base } = await serve({ paidCount, now: () => clock.at });
++  const get = async () => {
++    const res = await fetch(`${base}/launch`);
++    return [res.status, await res.json()];
++  };
++  try {
++    const first = await Promise.all([get(), get(), get()]);
++    assert.deepEqual(first.map((r) => r[1]), [{ orders: 101 }, { orders: 101 }, { orders: 101 }]);
++    assert.equal(asked, 1);
++    clock.at += 14_999;
++    assert.deepEqual((await get())[1], { orders: 101 });
++    assert.equal(asked, 1);
++    clock.at += 1;
++    fail = true;
++    assert.deepEqual(await get(), [503, { error: 'unavailable' }]);
++    fail = false;
++    assert.deepEqual(await get(), [200, { orders: 103 }]);
++  } finally {
++    server.close();
++  }
++});

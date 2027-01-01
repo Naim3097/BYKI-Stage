@@ -94,4 +94,12 @@ export default {
     text: 'You cannot order BYKI OBD on this website right now. You have not been charged for anything.',
     back: 'See the adapter',
   },
+  // The launch offer's order counter (the owner, 1 January 2027, Order page item 3), inside the offer panel
+  // (src/commerce/OrderCounter.jsx). Shown only with a real count from the payment service. {count} and {left} are
+  // whole numbers written as 1,000.
+  counter: {
+    ordered: '{count} of {fact:launch.orders} ordered',
+    left: '{left} left',
+    full: 'All {fact:launch.orders} launch offer orders are taken',
+  },
 };
