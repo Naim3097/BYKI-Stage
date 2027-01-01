@@ -56,7 +56,7 @@ export default {
 
   // 5. What BYKI does not do (03b §6.10 row 5). The iPhone line is gone, as in the English file (ruling C37).
   limits: {
-    title: 'Apa yang BYKI tidak lakukan', // [NR]
+    title: 'Apa yang BYKI tidak buat', // [NR]
     items: [
       '{fact:scope.notRead}',
       '{fact:codes.limit}',

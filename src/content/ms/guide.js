@@ -20,12 +20,12 @@ export default {
 
   head: {
     h: 'Panduan pengguna BYKI',
-    lead: 'Cara menyediakan BYKI OBD dan menggunakan setiap ciri app BYKI.', // R3: the second sentence is gone, as the English
+    lead: 'Cara setup BYKI OBD dan guna setiap feature dalam app BYKI.', // R3: the second sentence is gone, as the English
   },
 
   start: {
-    nav: 'Mula menggunakan',
-    h: 'Mula menggunakan',
+    nav: 'Mula di sini',
+    h: 'Mula di sini',
     method: 'Plug in. Scan. Understand.', // English until N-1 ("Pasang. Semak. Faham.") is approved (03b §3)
     methodLang: 'en',
     steps: [
@@ -55,7 +55,7 @@ export default {
 
   connect: {
     nav: 'Menyambung',
-    h: 'Menyambung ke adapter',
+    h: 'Sambung ke adapter',
     text: 'Hidupkan ignition, buka app BYKI dan tekan Sambung. Telefon anda menyenaraikan adapter yang ditemui. Pilih {fact:adapter.bluetoothName}. Apabila kereta telah menjawab, skrin utama memaparkan Bersambung dalam warna hijau.',
     facts: [
       { k: 'Nama adapter', v: 'BYKI OBD dipaparkan sebagai {fact:adapter.bluetoothName} dalam app BYKI' }, // launch fixes §7
@@ -67,7 +67,7 @@ export default {
 
   check: {
     nav: 'Menyemak kereta',
-    h: 'Menyemak kereta anda',
+    h: 'Semak kereta anda',
     text: 'Semak kereta saya membaca kod kerosakan yang tersimpan dalam kereta anda, kemudian memerhati enjin. Semakan mengambil masa {fact:check.time}. Biarkan enjin idle sehingga semakan selesai.', // [NR]
     facts: [
       { k: 'Enjin hidup', v: 'Semakan penuh: kod kerosakan, penyejukan, bateri dan bahan api' },
@@ -78,8 +78,8 @@ export default {
   },
 
   results: {
-    nav: 'Memahami keputusan',
-    h: 'Memahami keputusan',
+    nav: 'Faham keputusan',
+    h: 'Faham keputusan',
     text: 'Keputusan menyenaraikan empat sistem: Enjin, Penyejukan, Bateri dan Bahan api. Sistem yang memerlukan perhatian dipindahkan ke atas dan dibuka. Tekan mana-mana sistem untuk melihat bacaan di sebalik keputusan itu dan julat normalnya.',
     facts: [
       { k: 'Biasa', v: 'Bacaan berada dalam julat normalnya' },
@@ -97,8 +97,8 @@ export default {
   },
 
   clear: {
-    nav: 'Memadam kod kerosakan',
-    h: 'Memadam kod kerosakan',
+    nav: 'Padam kod kerosakan',
+    h: 'Padam kod kerosakan',
     text: 'Memadam kod akan membuang kod kerosakan yang tersimpan dan memadamkan lampu check engine, tetapi tidak membaiki kerosakan. Jika kerosakan masih ada, kod dan lampu itu akan muncul semula.',
     steps: [
       { title: 'Letakkan kereta, matikan enjin dan biarkan ignition ON', text: 'BYKI memadam kod kerosakan hanya apabila enjin dimatikan.' }, // launch fixes §16
@@ -109,8 +109,8 @@ export default {
   },
 
   live: {
-    nav: 'Menggunakan Data Langsung',
-    h: 'Menggunakan Data Langsung',
+    nav: 'Guna Data Langsung',
+    h: 'Guna Data Langsung',
     text: 'Data Langsung memaparkan bacaan enjin semasa enjin hidup. Setiap bacaan dilukis pada skala dengan julat normalnya ditanda hijau.',
     facts: [
       { k: 'Bahagian atas', v: 'Mana-mana bacaan yang berada di luar julat normalnya' },
@@ -122,8 +122,8 @@ export default {
   },
 
   drive: {
-    nav: 'Menggunakan Mod Pandu',
-    h: 'Menggunakan Mod Pandu',
+    nav: 'Guna Mod Pandu',
+    h: 'Guna Mod Pandu',
     texts: [
       'Mod Pandu ialah paparan ringkas untuk kegunaan semasa memandu, dengan satu nombor besar, tiga bacaan dan gaya pemanduan anda: Eko, Biasa atau Kuasa. Di bawahnya dipaparkan jarak, masa dan peratus pemanduan Eko bagi perjalanan semasa.',
       'Mod Pandu menerangkan cara anda memandu, bukan semakan kereta, jadi gunakan Semak kereta saya untuk memeriksa sistem penyejukan dan bateri. Lekapkan telefon anda sebelum bertolak, dan tumpukan perhatian pada jalan raya.', // launch fixes §15
@@ -131,8 +131,8 @@ export default {
   },
 
   ask: {
-    nav: 'Bertanya kepada mekanik',
-    h: 'Bertanya kepada mekanik',
+    nav: 'Tanya mekanik',
+    h: 'Tanya mekanik',
     text: 'Tanya mekanik membuka WhatsApp dengan soalan dan semakan anda sedia untuk dihantar.', // [NR] [C5] [new]
     steps: [
       { title: 'Taip soalan anda', text: 'Terangkan apa yang anda lihat, dengar atau rasa.' },

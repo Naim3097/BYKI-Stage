@@ -30,7 +30,7 @@ export default {
     orders: 'Pesanan dan penghantaran', // [NR] 03b §6.9
     setup: 'Setup', // [NR] the key screen
     connection: 'Masalah sambungan', // [NR] the key screen
-    results: 'Membaca keputusan', // [NR] the key screen
+    results: 'Baca keputusan', // [NR] the key screen
     warranty: 'Waranti',
     contact: 'Hubungi kami',
   },
@@ -236,7 +236,7 @@ export default {
   },
 
   results: {
-    h: 'Membaca keputusan', // [NR]
+    h: 'Baca keputusan', // [NR]
     paths: {
       results: 'Memahami keputusan',
       'not-checked': 'Sesetengah sistem memaparkan Tidak diperiksa',

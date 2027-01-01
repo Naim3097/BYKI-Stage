@@ -114,7 +114,7 @@ export default {
   },
 
   limits: {
-    title: 'Apa yang BYKI tidak boleh lakukan', // [NR]
+    title: 'Apa yang BYKI tidak boleh buat', // [NR]
     lead: 'BYKI membaca sistem enjin dan emisi sahaja.', // [NR] R1+, scope.reads in a sentence
     words: ['ABS', 'Beg udara', 'Immobiliser', 'Kotak gear', 'Badan kereta'], // [NR] from scope.notRead
     notRead: '{fact:scope.notRead}',
