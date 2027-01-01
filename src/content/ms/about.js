@@ -21,15 +21,15 @@ export default {
     title: 'Tentang BYKI', // [NR]
     promise: 'Kereta anda ada suara.',
     lit: 'ada suara.',
-    lead: '{fact:company.country} {fact:company.role} Bersama-sama, kedua-duanya membolehkan pemandu membaca dan memahami kod kerosakan serta data enjin kereta mereka.', // [NR] [new] wording around the facts
+    lead: '{fact:company.country} {fact:company.role} Bersama, kedua-duanya membantu pemandu membaca dan memahami kod kerosakan serta data enjin kereta mereka.', // [NR] [new] wording around the facts
   },
 
   // 2. #why (launch fixes §10).
   why: {
     title: 'Kenapa kami membina BYKI', // [NR]
     text: [
-      'Kereta moden mengesan banyak kerosakan lebih awal dan menyimpan kod kerosakan bagi setiap satunya. Kebanyakan pemandu hanya mengetahui tentang sesuatu kerosakan apabila mereka ke bengkel.', // [NR]
-      'BYKI membolehkan pemandu membaca maklumat itu sendiri sebelum ke bengkel, dan menerangkannya dalam bahasa yang mudah difahami. Pemandu dan mekanik kemudian boleh bermula daripada maklumat yang sama apabila berbincang tentang pembaikan.', // [NR]
+      'Kereta moden mengesan banyak kerosakan lebih awal dan menyimpan kod kerosakan untuk setiap satunya. Kebanyakan pemandu hanya mengetahui tentang sesuatu kerosakan apabila mereka ke bengkel.', // [NR]
+      'Dengan BYKI, pemandu boleh membaca maklumat itu sendiri sebelum ke bengkel, dan BYKI menerangkannya dalam bahasa yang mudah difahami. Pemandu dan mekanik kemudian boleh bermula daripada maklumat yang sama apabila berbincang tentang pembaikan.', // [NR]
     ],
   },
 

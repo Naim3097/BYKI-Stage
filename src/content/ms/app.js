@@ -32,7 +32,7 @@ export default {
   sample: {
     gate: '{fact:app.sample}',
     title: 'Cuba app tanpa adapter', // [NR] 03b §6.5 row 2
-    text: 'Kereta contoh membolehkan anda melihat setiap skrin dahulu.', // [NR] R1+ words, as the English
+    text: 'Guna kereta contoh untuk melihat setiap skrin dahulu.', // [NR] R1+ words, as the English
   },
 
   screens: {
@@ -138,12 +138,12 @@ export default {
     title: 'Apa yang BYKI baca', // [NR] R1+
     yesTitle: 'BYKI membaca',
     yes: [
-      'Sistem enjin dan emisi bagi kereta petrol OBD2', // [NR]
+      'Sistem enjin dan emisi untuk kereta petrol OBD2', // [NR]
     ],
     noTitle: 'BYKI tidak membaca',
     no: [
       '{fact:scope.notRead}',
-      'Pengekodan, pengaturcaraan dan set semula servis',
+      'Coding, programming dan reset servis',
     ],
   },
 

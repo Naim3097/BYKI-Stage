@@ -68,10 +68,10 @@ export default {
     why: {
       tested: 'Kami telah menguji BYKI pada {car} pada {date}. BYKI bersambung dan membaca kod kerosakan.', // [NR]
       expected: 'Kereta petrol dari tahun {year} biasanya ada port OBD2 yang boleh dibaca BYKI. Kami belum menguji model ini, jadi pastikan kereta anda ada port 16 pin sebelum membeli.', // [NR] [C10]
-      hybrid: 'Kami belum menguji BYKI pada hibrid petrol, jadi kami tidak dapat memastikan sama ada ia berfungsi dengan kereta anda.', // [NR]
+      hybrid: 'Kami belum menguji BYKI pada hibrid petrol, jadi kami belum pasti sama ada ia berfungsi dengan kereta anda.', // [NR]
       model: 'Model ini mungkin menggunakan protokol OBD2 lama yang belum kami uji bersama BYKI OBD.', // [NR] [new]
       older: 'Banyak kereta dari tahun {year} menggunakan protokol OBD2 lama yang belum kami uji bersama BYKI OBD.', // [NR] [C10]
-      unknown: 'Tanpa tahun, kami tidak dapat mengetahui protokol OBD2 yang digunakan kereta anda. Tahun kereta tertera pada geran kereta anda.', // [NR]
+      unknown: 'Tanpa tahun, kami tidak tahu protokol OBD2 yang digunakan kereta anda. Tahun kereta tertera pada geran kereta anda.', // [NR]
       recond: 'Kereta dari tahun {year} yang diimport secara terpakai mungkin berfungsi secara berbeza daripada kereta yang dijual baharu di Malaysia. Kami belum mengujinya.', // [NR] [C10]
       diesel: 'BYKI hanya untuk kereta petrol. Kereta diesel tidak disokong.', // [NR]
       phev: 'BYKI tidak menyokong hibrid plug-in.', // [NR]

@@ -20,7 +20,7 @@ export default {
   form: {
     rating: 'Penilaian keseluruhan',
     stars: '{n} daripada 5 bintang',
-    platforms: 'Yang mana anda guna? Pilih semua yang berkenaan.',
+    platforms: 'Yang mana anda guna? Pilih semua yang sesuai.',
     platform: { web: 'Web', android: 'App Android', iphone: 'App iPhone' },
     car: 'Kereta anda',
     carHint: 'Jenama, model dan tahun, contohnya Perodua Myvi 2019',

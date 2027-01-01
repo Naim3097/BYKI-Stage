@@ -20,7 +20,7 @@ export default {
 
   what: {
     title: 'Apa itu BYKI', // [NR] [new]
-    text: '{fact:company.role} Bersama-sama, kedua-duanya membolehkan pemandu membaca dan memahami kod kerosakan serta data enjin kereta mereka.', // [NR] [new]
+    text: '{fact:company.role} Bersama, kedua-duanya membantu pemandu membaca dan memahami kod kerosakan serta data enjin kereta mereka.', // [NR] [new]
     rows: [
       { k: 'Kereta anda', v: '{fact:adapter.cars}' }, // [NR]
       { k: 'Berfungsi dengan', v: '{fact:app.platforms}' }, // [NR] C37: the table form of contracts.md 14.3, as /compatibility#phone; Malay editor, R1: one label for "Works with" in every table

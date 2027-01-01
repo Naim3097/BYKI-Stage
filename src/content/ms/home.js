@@ -100,7 +100,7 @@ export default {
       phev: 'BYKI tidak menyokong hibrid plug-in.', // [NR]
       ev: 'Kereta elektrik tiada komputer enjin untuk dibaca BYKI.', // [NR] R1+
       hybrid: 'Kami belum menguji BYKI pada hibrid petrol.', // [NR] R1+
-      unknown: 'Tanpa tahun, kami tidak dapat memastikannya. Tahun kereta tertera pada geran kereta anda.', // [NR] R1+
+      unknown: 'Tanpa tahun, kami tidak pasti. Tahun kereta tertera pada geran kereta anda.', // [NR] R1+
       next: 'Bengkel dengan scanner yang sesuai boleh memeriksa kereta ini.', // [NR] R1+
     },
   },

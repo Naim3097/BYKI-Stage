@@ -25,14 +25,14 @@ export default {
     nav: 'Cara OBD2 berfungsi',
     h: 'Cara OBD2 berfungsi',
     texts: [
-      'OBD bermaksud on-board diagnostics, iaitu diagnostik terbina dalam kereta. Komputer enjin memantau sensornya sepanjang masa. Apabila sesuatu bacaan berada di luar julat, komputer menyimpan kod kerosakan dan, bagi kerosakan yang lebih serius, menyalakan lampu check engine.',
-      'OBD2 ialah generasi kedua sistem ini, dengan port yang sama, format kod yang sama dan arahan yang sama bagi pelbagai jenama kereta. Ia dicipta untuk kawalan emisi, jadi ia terutamanya meliputi sistem enjin dan ekzos.',
+      'OBD bermaksud on-board diagnostics, iaitu diagnostik terbina dalam kereta. Komputer enjin memantau sensornya sepanjang masa. Apabila sesuatu bacaan berada di luar julat, komputer menyimpan kod kerosakan dan, untuk kerosakan yang lebih serius, menyalakan lampu check engine.',
+      'OBD2 ialah generasi kedua sistem ini, dengan port yang sama, format kod yang sama dan arahan yang sama untuk pelbagai jenama kereta. Ia dicipta untuk kawalan emisi, jadi ia terutamanya meliputi sistem enjin dan ekzos.',
     ],
     facts: [
       ['Port', '16 pin, dengan bentuk yang sama pada setiap kereta OBD2'], // [NR] "setiap kereta OBD2", as the English (03b §2.5)
       ['Format kod', 'Satu huruf dan empat aksara, contohnya P0171'],
       ['Arahan', 'Sepuluh servis standard yang boleh digunakan mana-mana scanner'],
-      ['EOBD', 'Versi OBD2 di Eropah. Bagi pemandu, ia berfungsi dengan cara yang sama'],
+      ['EOBD', 'Versi OBD2 di Eropah. Bagi pemandu, fungsinya sama sahaja'],
     ],
   },
   socket: {
@@ -67,12 +67,12 @@ export default {
     text: 'Kod kerosakan ada lima aksara, dan setiap satunya ada maksud. Pilih satu contoh atau masukkan satu kod untuk melihat maksud setiap aksara.', // [NR] the picker joins the field
     kindsH: 'Jenis kod kerosakan',
     facts: [
-      ['Disahkan', 'Kereta telah mengesan kerosakan ini pada beberapa pemanduan dan memastikannya. Lampu check engine biasanya menyala'],
+      ['Disahkan', 'Kereta sudah mengesan kerosakan ini dalam beberapa pemanduan dan mengesahkannya. Lampu check engine biasanya menyala'],
       ['Belum pasti', 'Dikesan pada satu pemanduan. Jika tidak berulang, kereta akan membuangnya'],
       ['Kekal', 'Kekal selepas kod dipadam, sehingga kereta lulus ujiannya sendiri. Scanner tidak boleh memadamnya'],
     ],
     // 703, with the causes of the app's P0171 entry, as the demo's Malay sample data words them (03b §5 row 19).
-    after: 'Kod kerosakan memberitahu di mana kereta mengesan masalah, tetapi tidak memberitahu bahagian mana yang perlu diganti. Sebagai contoh, P0171 bermaksud campuran bahan api terlalu kurus (lean). Puncanya mungkin kebocoran udara, pam bahan api lemah atau injektor kotor, dan mekanik perlu memastikan yang mana satu.', // [NR]
+    after: 'Kod kerosakan memberitahu di mana kereta mengesan masalah, tetapi tidak memberitahu bahagian mana yang perlu diganti. Sebagai contoh, P0171 bermaksud campuran bahan api terlalu kurus (lean). Puncanya mungkin kebocoran udara, pam bahan api lemah atau injektor kotor, dan mekanik perlu memeriksa yang mana satu.', // [NR]
   },
   decoder: {
     pick: 'Contoh',
@@ -115,9 +115,9 @@ export default {
     makerArea: 'Ditakrif pengeluar',
     fault: 'Kerosakan {n} dalam kawasan ini',
     withTitle: 'Dalam app BYKI, anda juga melihat tanda-tanda, punca biasa dan langkah yang perlu diambil.',
-    standardOnly: 'Ini ialah kod standard. Baca kod ini dalam app BYKI untuk melihat maksudnya dan langkah yang perlu diambil.',
+    standardOnly: 'Ini kod standard. Baca kod ini dalam app BYKI untuk melihat maksudnya dan langkah yang perlu diambil.',
     // Qualified as the fact codes.makes is (06 C23): the app explains a maker's codes only for the makes it covers.
-    makerOnly: 'Ini ialah kod khusus pengeluar. Tetapkan jenama kereta anda dalam app BYKI untuk melihat maksudnya bagi kereta anda, jika app meliputi jenama itu.', // [NR]
+    makerOnly: 'Ini kod khusus pengeluar. Tetapkan jenama kereta anda dalam app BYKI untuk melihat maksudnya untuk kereta anda, jika app meliputi jenama itu.', // [NR]
     invalid: 'Kod kerosakan bermula dengan P, B, C atau U, diikuti empat aksara. Contoh: P0171.',
     empty: 'Masukkan kod kerosakan.',
     demo: 'Lihat cara app BYKI menerangkannya', // [NR] 04 §5.7: P0171 and P0300, the demo's two codes
@@ -160,7 +160,7 @@ export default {
   readings: {
     nav: 'Bacaan data langsung',
     h: 'Bacaan data langsung yang biasa (PID)',
-    text: 'Setiap bacaan langsung ada nombor standard yang dipanggil PID. Kereta hanya melaporkan bacaan yang ada sensornya, jadi senarainya berbeza antara kereta. Ini ialah bacaan yang paling kerap digunakan pemandu.',
+    text: 'Setiap bacaan langsung ada nombor standard yang dipanggil PID. Kereta hanya melaporkan bacaan yang ada sensornya, jadi senarainya berbeza antara kereta. Ini bacaan yang paling kerap digunakan pemandu.',
     cols: ['PID', 'Bacaan', 'Unit', 'Apa yang ditunjukkan', 'Nilai biasa'],
     // Unit yang ditulis berbeza dalam bahasa ini, seperti dalam aplikasi. Unit lain seperti dalam standard.
     units: { 'km/h': 'km/j' },
@@ -208,13 +208,13 @@ export default {
     h: 'Glosari OBD2',
     items: [
       ['CAN', 'Controller Area Network. Pendawaian dan protokol yang digunakan kereta moden antara komputernya.'],
-      ['DTC', 'Diagnostic trouble code. Nama standard bagi kod kerosakan seperti P0171.'],
+      ['DTC', 'Diagnostic trouble code. Nama standard untuk kod kerosakan seperti P0171.'],
       ['ECU', 'Electronic control unit. Salah satu komputer kereta. Komputer enjin sering dipanggil ECM atau PCM.'],
       ['EOBD', 'Versi OBD2 di Eropah.'],
       ['Freeze frame', 'Bacaan enjin yang disimpan kereta pada saat sesuatu kerosakan dikesan.'],
       ['Fuel trim', 'Jumlah bahan api yang ditambah atau dikurangkan komputer enjin untuk memastikan campuran betul.'],
-      ['MIL', 'Malfunction indicator lamp. Nama rasmi bagi lampu check engine.'],
-      ['PID', 'Parameter ID. Nombor bagi sesuatu bacaan langsung, seperti 05 untuk suhu penyejuk.'],
+      ['MIL', 'Malfunction indicator lamp. Nama rasmi untuk lampu check engine.'],
+      ['PID', 'Parameter ID. Nombor untuk sesuatu bacaan langsung, seperti 05 untuk suhu penyejuk.'],
       ['Readiness', 'Sama ada ujian kendiri emisi kereta telah selesai sejak kod kerosakan kali terakhir dipadam.'],
       ['VIN', 'Vehicle identification number. Nombor 17 aksara yang mengenal pasti kereta.'],
     ],

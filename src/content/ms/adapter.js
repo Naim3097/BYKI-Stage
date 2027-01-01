@@ -47,7 +47,7 @@ export default {
     noTitle: 'BYKI tidak membaca',
     no: [
       '{fact:scope.notRead}',
-      'Pengekodan, pengaturcaraan dan set semula servis',
+      'Coding, programming dan reset servis',
     ],
   },
 

@@ -16,7 +16,7 @@ export default {
     label: 'Kuantiti', // [NR] the developer's
     fewer: 'Kurang', // [NR]
     more: 'Tambah', // [NR]
-    max: 'Sehingga {max} bagi setiap pesanan', // [NR]
+    max: 'Sehingga {max} unit setiap pesanan', // [NR]
   },
   details: {
     heading: 'Butiran anda', // [NR] the developer's

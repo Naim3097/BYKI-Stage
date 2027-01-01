@@ -73,7 +73,7 @@ export default {
       {
         id: 'other-adapter',
         q: 'Boleh guna app BYKI dengan adapter lain?',
-        a: 'Ya. Tiada apa-apa dalam app yang dikunci kepada BYKI OBD. BYKI OBD ialah adapter yang kami sokong dan lindungi dengan [waranti](/warranty). Adapter lain mungkin boleh bersambung, tetapi kami tidak dapat memastikan sejauh mana ia berfungsi.', // [NR] [C5]
+        a: 'Ya. Tiada apa-apa dalam app yang dikunci kepada BYKI OBD. BYKI OBD ialah adapter yang kami sokong dan lindungi dengan [waranti](/warranty). Adapter lain mungkin boleh bersambung, tetapi kami tidak pasti sejauh mana ia berfungsi.', // [NR] [C5]
       },
       {
         id: 'other-apps',
@@ -115,8 +115,8 @@ export default {
     price: {
       id: 'price',
       q: 'Berapa harga BYKI OBD?',
-      a: 'Harga BYKI OBD ialah {price}.',
-      launch: 'Harga BYKI OBD ialah {price}, iaitu harga pelancaran, sehingga {until}. Selepas itu, harganya {next}.', // [NR] [new]
+      a: 'BYKI OBD berharga {price}.',
+      launch: 'BYKI OBD berharga {price}, harga pelancaran sehingga {until}. Selepas itu, harganya {next}.', // [NR] [new]
       when: '{date}, {time}\u00A0MYT', // [NR] [new] as 03b §2.5 writes it
     },
   },
@@ -134,7 +134,7 @@ export default {
       },
       delivery: {
         q: 'Berapa kos penghantaran?', // [NR] the developer's
-        a: 'Kos penghantaran ialah {west} di Semenanjung Malaysia dan {east} ke Sabah, Sarawak dan Labuan, bagi satu pesanan. Kami menghantar ke seluruh Malaysia.', // [NR] the developer's
+        a: 'Kos penghantaran {west} di Semenanjung Malaysia dan {east} ke Sabah, Sarawak dan Labuan, untuk satu pesanan. Kami menghantar ke seluruh Malaysia.', // [NR] the developer's
       },
       receipt: {
         q: 'Saya akan dapat resit?', // [NR]
@@ -151,7 +151,7 @@ export default {
       },
       workshop: {
         q: 'Bengkel boleh buat pesanan di sini?', // [NR]
-        a: 'Laman web ini menjual kepada pemandu, sehingga {max} unit bagi setiap pesanan. Untuk bengkel, [hubungi kami](/support#contact).', // [NR] 03b §6.9
+        a: 'Laman web ini menjual kepada pemandu, sehingga {max} unit setiap pesanan. Untuk bengkel, [hubungi kami](/support#contact).', // [NR] 03b §6.9
       },
     },
     methods: {

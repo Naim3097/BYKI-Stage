@@ -35,7 +35,7 @@ export default {
       },
       {
         title: 'Buka app BYKI dan tambah kereta anda',
-        text: 'Masukkan jenama, model dan tahun sekali sahaja. BYKI menggunakan jenama untuk memaparkan maksud yang betul bagi kod kerosakan khusus pengeluar.',
+        text: 'Masukkan jenama, model dan tahun sekali sahaja. BYKI menggunakan jenama untuk memaparkan maksud yang betul untuk kod kerosakan khusus pengeluar.',
       },
       {
         title: 'Tekan Semak kereta saya',
@@ -89,7 +89,7 @@ export default {
     codesH: 'Kod kerosakan',
     codesText: 'Tekan sesuatu kod kerosakan untuk membukanya. BYKI menunjukkan maksud kod itu, tanda-tanda yang mungkin anda perasan, punca biasa dan berapa segera perlu bertindak. {fact:codes.limit}', // [NR] launch fixes §13
     codeFacts: [
-      { k: 'Disahkan', v: 'Kereta telah mengesan kerosakan ini cukup kerap untuk memastikannya. Lampu check engine biasanya menyala' },
+      { k: 'Disahkan', v: 'Kereta sudah mengesan kerosakan ini cukup kerap untuk mengesahkannya. Lampu check engine biasanya menyala' },
       { k: 'Belum pasti', v: 'Dikesan sekali. Jika tidak berulang, kereta akan membuangnya' },
       { k: 'Kekal', v: 'Kekal sehingga kereta lulus ujiannya sendiri selepas pembaikan' },
     ],
@@ -125,7 +125,7 @@ export default {
     nav: 'Guna Mod Pandu',
     h: 'Guna Mod Pandu',
     texts: [
-      'Mod Pandu ialah paparan ringkas untuk kegunaan semasa memandu, dengan satu nombor besar, tiga bacaan dan gaya pemanduan anda: Eko, Biasa atau Kuasa. Di bawahnya dipaparkan jarak, masa dan peratus pemanduan Eko bagi perjalanan semasa.',
+      'Mod Pandu ialah paparan ringkas untuk kegunaan semasa memandu, dengan satu nombor besar, tiga bacaan dan gaya pemanduan anda: Eko, Biasa atau Kuasa. Di bawahnya dipaparkan jarak, masa dan peratus pemanduan Eko untuk perjalanan semasa.',
       'Mod Pandu menerangkan cara anda memandu, bukan semakan kereta, jadi gunakan Semak kereta saya untuk memeriksa sistem penyejukan dan bateri. Lekapkan telefon anda sebelum bertolak, dan tumpukan perhatian pada jalan raya.', // launch fixes §15
     ],
   },
@@ -209,7 +209,7 @@ export default {
       'Pasang dan tanggalkan adapter hanya semasa kereta diparkir.',
       'Port OBD2 ada kuasa walaupun enjin dimatikan, jadi adapter menggunakan sedikit kuasa bateri semasa kereta diparkir. Jika kereta akan diparkir lebih daripada beberapa hari, cabut adapter.', // [NR] 03b §5 row 22
       'Pastikan adapter kekal kering. Adapter ini dibuat untuk kegunaan di dalam kabin.',
-      'Tanggalkan adapter sebelum bengkel memasang alat imbasnya sendiri.',
+      'Cabut adapter sebelum bengkel memasang scanner mereka sendiri.',
     ],
   },
 
