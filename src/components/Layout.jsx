@@ -14,7 +14,10 @@
 //   with focus on the H1;
 // - Back and Forward: the stored scroll position, focus untouched;
 // - a fragment link on the same page: scroll to the target, focus as above.
-// It also runs reveal() for the new page (src/lib/reveal.js).
+// It also runs reveal() for the new page (src/lib/reveal.js). Motion (the owner, 1 January 2027): the page's
+// content fades in after a client navigation (opacity only, so nothing fixed inside it moves), a fragment link
+// on the same page glides to its target, and startSmoothScroll() (src/lib/smoothScroll.js) eases the wheel.
+// With reduced motion all three are instant.
 import { useEffect } from 'react';
 import { useLocation } from '../router/index.jsx';
 import { languages } from '../i18n/index.js';
@@ -22,6 +25,8 @@ import { isPublished, offerKey } from '../routes.js';
 import { useWords, usePageWords } from '../content/index.js';
 import { usePage } from '../lib/page.js';
 import { reveal } from '../lib/reveal.js';
+import { startSmoothScroll } from '../lib/smoothScroll.js';
+import { prefersReducedMotion } from '../lib/motion.js';
 import { testBar } from '../lib/env.js';
 import { startView } from '../lib/view.js';
 import { startFocusClear } from '../lib/focusClear.js';
@@ -43,9 +48,9 @@ function targetOf(hash) {
   return document.getElementById(id);
 }
 
-/** Scrolls to a fragment's target and focuses it, or the first heading inside it. */
-function goToTarget(el) {
-  el.scrollIntoView({ block: 'start' });
+/** Scrolls to a fragment's target (gliding on the same page) and focuses it, or the first heading inside it. */
+function goToTarget(el, glide) {
+  el.scrollIntoView({ block: 'start', behavior: glide && !prefersReducedMotion() ? 'smooth' : 'auto' });
   focusWithoutScroll(el.matches(FOCUSABLE) || /^H[1-6]$/.test(el.tagName) ? el : el.querySelector('h1, h2, h3, h4, h5, h6') ?? el);
 }
 
@@ -57,6 +62,7 @@ export function Layout({ children }) {
 
   useEffect(() => startView(), []);
   useEffect(() => startFocusClear(), []);
+  useEffect(() => startSmoothScroll(), []);
 
   useEffect(() => {
     document.documentElement.lang = languages[lang].lang;
@@ -68,7 +74,7 @@ export function Layout({ children }) {
     } else if (action === 'push' || action === 'replace' || action === 'hash') {
       if (loc.scroll !== false) {
         const target = targetOf(loc.hash);
-        if (target) goToTarget(target);
+        if (target) goToTarget(target, action === 'hash');
         else if (action !== 'hash') {
           window.scrollTo(0, 0);
           focusWithoutScroll(main?.querySelector('h1'));
@@ -76,6 +82,10 @@ export function Layout({ children }) {
       }
     }
     // 'first' and 'native' (the skip link): the browser has already put the page where it belongs.
+    const moved = action === 'pop' || ((action === 'push' || action === 'replace') && loc.scroll !== false);
+    if (main && moved && !prefersReducedMotion() && main.animate) {
+      main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+    }
     return reveal(main ?? document);
   }, [loc.key]); // eslint-disable-line react-hooks/exhaustive-deps
 

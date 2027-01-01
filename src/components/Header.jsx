@@ -58,6 +58,19 @@ function useChapterWords() {
   };
 }
 
+/**
+ * The menu button's mark (the owner, 1 January 2027: "a minimalist hamburger-style menu"): two lines that turn
+ * into a cross while the menu is open (chrome.css, from aria-expanded). The words stay for screen readers.
+ */
+function Burger() {
+  return (
+    <span className="hdr__burger" aria-hidden="true">
+      <span />
+      <span />
+    </span>
+  );
+}
+
 export function Header() {
   const { route, lang, path } = usePage();
   const site = useWords('site');
@@ -180,10 +193,11 @@ export function Header() {
                   aria-controls="menu"
                   onClick={() => toggle('menu')}
                 >
-                  {sheet === 'menu' ? site.chrome.close : site.chrome.menu}
+                  <Burger />
+                  <span className="u-sr">{sheet === 'menu' ? site.chrome.close : site.chrome.menu}</span>
                 </button>
               ) : (
-                <a className="hdr__menu" href="#footer">{site.chrome.menu}</a>
+                <a className="hdr__menu" href="#footer"><Burger /><span className="u-sr">{site.chrome.menu}</span></a>
               )}
             </>
           )}

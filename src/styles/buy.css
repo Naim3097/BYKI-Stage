@@ -32,5 +32,7 @@
      controls, the reason line and the limits stay left. */
   @media (max-width: 47.99rem) {
     .buy__intro > .buy__fact { text-align: center; }
+    .buy__slot .ro { align-items: center; text-align: center; }   /* the owner's screenshots: the price sat left under a centred heading */
+    .buy__slot .ro__fig { justify-content: center; }
   }
 }

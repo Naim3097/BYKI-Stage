@@ -228,4 +228,13 @@
     .p-how-it-works .scale__needle::after { border-color: Canvas; background: CanvasText; }
     .p-how-it-works .path__step--end .path__node { border-color: CanvasText; background: CanvasText; }
   }
+
+  /* Phones: "On this page" as centred chips (the owner's screenshots, 1 January 2027: the list in columns read
+     ragged). */
+  @media (max-width: 47.99rem) {
+    .p-how-it-works .onpage { text-align: center; }
+    .p-how-it-works .onpage__h { margin-inline: auto; }
+    .p-how-it-works .onpage__list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-block-start: var(--space-3); }
+    .p-how-it-works .onpage__link { min-block-size: 2.5rem; padding-inline: var(--space-4); border: var(--hairline) solid var(--hair); border-radius: 999px; white-space: nowrap; }
+  }
 }

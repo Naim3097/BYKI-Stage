@@ -17,7 +17,7 @@
      the last section's colour (--rf: paper white, studio's bottom colour, black; a closing band's own lower edge)
      into the footer's over the short ramp, with SYSTEM's eased stops (base.css), and the first line of text starts
      below it. :has() finds the last section: a dark surface last, or just before
-     the phone bar (.nextbar and .paybar are fixed, so they are not sections), or no surface of its own on a dark
+     the phone pay bar (.paybar is fixed, so it is not a section), or no surface of its own on a dark
      page (/demo). Without :has() (Firefox before 121) every footer is the light one. */
   .ftr {
     --rf: var(--white);
@@ -29,12 +29,12 @@
     color: var(--t1);
   }
   .site:has(> main > .studio:last-child) > .ftr,
-  .site:has(> main > .studio + :is(.nextbar, .paybar):last-child) > .ftr { --rf: var(--studio-low); }
+  .site:has(> main > .studio + .paybar:last-child) > .ftr { --rf: var(--studio-low); }
   .site:has(> main > .mist:last-child) > .ftr,
-  .site:has(> main > .mist + :is(.nextbar, .paybar):last-child) > .ftr { --rf: var(--surface); }   /* mist into mist: no ramp */
+  .site:has(> main > .mist + .paybar:last-child) > .ftr { --rf: var(--surface); }   /* mist into mist: no ramp */
   .site:has(> main > :is(.stage, .graphite, .forest):last-child) > .ftr,
-  .site:has(> main > :is(.stage, .graphite, .forest) + :is(.nextbar, .paybar):last-child) > .ftr,
-  .site.stage:has(> main > :not(.paper, .mist, .studio, .nextbar, .paybar):last-child) > .ftr {
+  .site:has(> main > :is(.stage, .graphite, .forest) + .paybar:last-child) > .ftr,
+  .site.stage:has(> main > :not(.paper, .mist, .studio, .paybar):last-child) > .ftr {
     --rf: var(--black);
     /* .raised's roles (tokens.css), from the kit's tokens */
     --surface: var(--raised);

@@ -1,5 +1,5 @@
-// The phone bars (02 §9.11). Owner: the design-system builder. Both are fixed to the bottom and hidden from
-// 1024 px (CSS); the next-action bar also stays hidden from 600 px (below). While one shows, <html> has has-bar,
+// The phone bars (02 §9.11). Owner: the design-system builder. The pay bar is fixed to the bottom on phones; the
+// next-action bar is retired (1 January 2027, below) and renders nothing. While one shows, <html> has has-bar,
 // which adds scroll-padding-bottom so a focused element is never hidden behind it (WCAG 2.4.11) and gives the
 // footer room.
 //
@@ -20,23 +20,11 @@
 //   <PayBar label="Total" figure="RM99.00" watch={payButtonRef}><Button ...>Pay RM99.00</Button></PayBar>
 //     /checkout on phones (paper): the total at left, the pay pill at right; a long busy label wraps onto its
 //     own row. It hides while the in-form pay button (`watch`) is in view.
-import { Children, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Link } from '../router/index.jsx';
+import { useEffect, useState } from 'react';
 import { useHydrated } from '../lib/hydrated.js';
-import { useViewValue, setBar } from '../lib/view.js';
-import { useAction } from './Header.jsx';
+import { useViewValue } from '../lib/view.js';
 
-// From 600 px (the header's 37.5rem step, where its action pill shows in every state) the next-action bar stays
-// hidden. Read from matchMedia, not CSS alone, so has-bar and the view's bar state follow what shows.
-const WIDE = '(min-width: 37.5rem)';
-const onWide = (fn) => {
-  const mq = window.matchMedia(WIDE);
-  mq.addEventListener('change', fn);
-  return () => mq.removeEventListener('change', fn);
-};
-const isWide = () => window.matchMedia(WIDE).matches;
-
-// <html> has has-bar while any bar shows (counted, so one bar hiding never clears another's).
+// <html> has has-bar while a bar shows (counted, so one bar hiding never clears another's).
 let showing = 0;
 function useHasBar(shows) {
   useEffect(() => {
@@ -50,45 +38,13 @@ function useHasBar(shows) {
   }, [shows]);
 }
 
-export function NextBar({ className, children }) {
-  const hydrated = useHydrated();
-  const action = useAction();
-  const ref = useRef(null);
-  const [filled, setFilled] = useState(true);
-  const [holdsFocus, setHoldsFocus] = useState(false);
-  const wide = useSyncExternalStore(onWide, isWide, () => false);
-  const wanted = useViewValue((s) => s.ready && s.phone && s.heroGone && !s.asideIn && !s.sheet) && !wide;
-  const shows = hydrated && filled && (wanted || holdsFocus);
-
-  // A bar whose pills are all hidden (a commerce state with nothing to offer) does not show. A focused pill that
-  // was replaced (a store change) gives up the hold.
-  useEffect(() => {
-    const el = ref.current;
-    const has = Boolean(el) && Array.from(el.children).some((c) => !c.hidden);
-    if (has !== filled) setFilled(has);
-    if (holdsFocus && !el?.contains(document.activeElement)) setHoldsFocus(false);
-  });
-  useEffect(() => {
-    const primary = shows && Boolean(ref.current?.querySelector('.btn--primary:not([hidden])'));
-    setBar(shows, primary);
-  });
-  useEffect(() => () => setBar(false, false), []);
-  useHasBar(shows);
-
-  const content = Children.count(children) > 0
-    ? children
-    : <Link className="btn btn--secondary" to={action.to}>{action.label}</Link>;
-  return (
-    <div
-      className={['nextbar', 'raised', className].filter(Boolean).join(' ')}
-      ref={ref}
-      hidden={!shows}
-      onFocus={() => setHoldsFocus(true)}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHoldsFocus(false); }}
-    >
-      {content}
-    </div>
-  );
+/**
+ * The next-action bar is retired: the owner, 1 January 2027, "Remove the sticky 'Buy BYKI OBD' button from the
+ * mobile view". It only ever showed below 600 px, so it now renders nothing; the pages that place it (and
+ * commerce/BuyBar.jsx) keep working unchanged, and the header, the hero and the menu carry the action.
+ */
+export function NextBar() {
+  return null;
 }
 
 export function PayBar({ label, figure, watch, className, children }) {

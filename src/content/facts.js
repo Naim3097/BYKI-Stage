@@ -28,7 +28,7 @@ const D31 = '2026-12-31'; // ruling C37: iOS is ready
 // The Android requirement (task facts; D25), shared by app.android and its R1 alias app.phone (ruling C37).
 const ANDROID = {
   en: 'Android 7.0 or newer, with Google Play and Bluetooth LE',
-  ms: 'Android 7.0 atau lebih baharu, dengan Google Play dan Bluetooth LE',
+  ms: 'Android 7.0 ke atas, dengan Google Play dan Bluetooth LE', // [NR] R3 Malay rewrite (13-malay-voice): "ke atas", as Malaysians state a minimum
 };
 
 export const facts = {
@@ -36,7 +36,7 @@ export const facts = {
   'company.name': { site: 'company', source: 'src/site.config.js (company); task facts', status: C, checked: D, shown: 'Footer, About, legal pages, receipts' },
   'company.role': {
     en: 'We sell the BYKI OBD adapter and make the BYKI app.',
-    ms: 'Kami menjual penyesuai BYKI OBD dan membangunkan aplikasi BYKI.',
+    ms: 'Kami menjual adapter BYKI OBD dan membina app BYKI.', // [NR] R3 Malay rewrite: the owner's terms (13-malay-voice §3 line 48)
     source: 'Owner (D5); launch fixes §9', status: C, checked: D, shown: 'About, meta descriptions',
   },
   'company.country': {
@@ -55,13 +55,13 @@ export const facts = {
 
   // 4.3 BYKI OBD, the adapter
   'adapter.name': { en: 'BYKI OBD', ms: 'BYKI OBD', source: 'Owner', status: C, checked: D, shown: 'Everywhere' },
-  'adapter.type': { en: 'Bluetooth OBD2 adapter', ms: 'penyesuai OBD2 Bluetooth', source: 'en.js:364', status: C, checked: D, shown: 'Product H1, meta' },
-  'adapter.cars': { en: 'For petrol cars with an OBD2 port', ms: 'Untuk kereta petrol yang mempunyai port OBD2', source: 'Task facts', status: C, checked: D, shown: 'Product, buy module, checker' },
+  'adapter.type': { en: 'Bluetooth OBD2 adapter', ms: 'adapter OBD2 Bluetooth', source: 'en.js:364', status: C, checked: D, shown: 'Product H1, meta' }, // [NR] R3 Malay rewrite: the owner's word (13-malay-voice §3 line 11)
+  'adapter.cars': { en: 'For petrol cars with an OBD2 port', ms: 'Untuk kereta petrol yang ada port OBD2', source: 'Task facts', status: C, checked: D, shown: 'Product, buy module, checker' }, // [NR] R3: "ada", not "mempunyai"
   'adapter.connector': { en: 'OBD2, 16-pin (SAE J1962)', ms: 'OBD2, 16 pin (SAE J1962)', source: 'en.js:395; the OBD2 standard', status: C, checked: D, shown: 'Spec table' },
   // Ruling C5: "No battery and no cable" stays out until confirmed; the old site's line is used.
   'adapter.power': {
     en: 'It takes power from the car.',
-    ms: 'Ia mendapat kuasa daripada kereta.',
+    ms: 'Adapter ini mendapat kuasa daripada kereta.', // [NR] R3: no sentence starts with "Ia"
     proposed: { en: 'From the car’s OBD2 port. No battery and no cable', ms: 'Daripada port OBD2 kereta. Tiada bateri dan tiada kabel' },
     source: '772ca36 src/content/en.js:172 and ms.js:171 (ruling C5); 03b §4.3 wording proposed', status: C, checked: D, shown: 'Product, spec table',
   },
@@ -73,11 +73,11 @@ export const facts = {
   },
   'adapter.appName': {
     en: 'Shows as OBDBLE in the BYKI app',
-    ms: 'Dipaparkan sebagai OBDBLE dalam aplikasi BYKI',
+    ms: 'Muncul sebagai OBDBLE dalam app BYKI', // [NR] R3
     source: 'Task facts', status: C, checked: D, shown: "Fitting, Guide, Support, spec. Recheck the release app's connect list (Q8)",
   },
   'adapter.bluetoothName': { en: 'OBDBLE', ms: 'OBDBLE', source: 'Task facts (as adapter.appName)', status: C, checked: D, shown: "The demo's connect list and connect steps. Recheck the release app's connect list (Q8)" },
-  'adapter.pin': { en: 'No PIN needed in the BYKI app', ms: 'Tiada PIN diperlukan dalam aplikasi BYKI', source: 'Task facts', status: C, checked: D, shown: 'Home chapter 1, fitting' },
+  'adapter.pin': { en: 'No PIN needed in the BYKI app', ms: 'Tiada PIN diperlukan dalam app BYKI', source: 'Task facts', status: C, checked: D, shown: 'Home chapter 1, fitting' }, // [NR] R3
   'adapter.classic': {
     en: 'Classic Bluetooth name OBDII, PIN 1234 or 0000',
     ms: 'Nama Bluetooth Klasik OBDII, PIN 1234 atau 0000',
@@ -94,12 +94,12 @@ export const facts = {
   'adapter.certification': { en: '', ms: '', source: 'Q1; 08 F6, F7', status: O, checked: D, shown: 'Buy module, spec table, Support. Never before issue, and no marks' },
   'adapter.warranty': {
     en: 'Lifetime warranty on the adapter',
-    ms: 'Waranti seumur hidup untuk penyesuai',
+    ms: 'Waranti seumur hidup untuk adapter', // [NR] R3
     source: 'Owner decision, 29 December 2026; D6', status: C, checked: D, shown: 'Every mention links to /warranty. Terms are the owner\'s (Q4)',
   },
   'adapter.parked': {
     en: 'The OBD2 port has power even when the engine is off.',
-    ms: 'Port OBD2 mempunyai kuasa walaupun enjin dimatikan.',
+    ms: 'Port OBD2 tetap ada kuasa walaupun enjin mati.', // [NR] R3 (13-malay-voice §3 line 27)
     source: 'en.js:417, 674', status: C, checked: D, shown: 'Care, Support',
   },
   'adapter.standby': { en: '', ms: '', source: '06 C9; Q10', status: O, checked: D, shown: 'Support. Needs a measurement of the current drawn while parked' },
@@ -109,12 +109,12 @@ export const facts = {
   'app.price': {
     en: 'Free. Nothing is locked.',
     ms: 'Percuma. Tiada apa-apa yang dikunci.',
-    proposed: { en: 'Free, with no subscription and no in-app purchases', ms: 'Percuma, tanpa langganan dan tanpa pembelian dalam aplikasi' },
+    proposed: { en: 'Free, with no subscription and no in-app purchases', ms: 'Percuma, tanpa langganan dan tanpa pembelian dalam app' }, // [NR] R3: proposed only, never rendered
     source: 'Ruling C5 (the wording); app.open (task facts). Malay is new [NR]', status: C, checked: D, shown: 'Home, App, product',
   },
   'app.open': {
     en: 'Free for everyone. Nothing in the app is locked to BYKI OBD.',
-    ms: 'Percuma untuk semua. Tiada apa-apa dalam aplikasi yang dikunci kepada BYKI OBD.',
+    ms: 'Percuma untuk semua. Tiada apa-apa dalam app yang dikunci kepada BYKI OBD.', // [NR] R3
     source: 'Task facts', status: C, checked: D, shown: 'Product "Why", Support',
   },
   // Ruling C37: the site claims a platform only through these facts. A change of store state (the two-store
@@ -144,15 +144,15 @@ export const facts = {
     source: 'Alias of app.android, with the same value (ruling C37). Task facts; D25', status: C, checked: D31,
     shown: 'Lines not yet rewritten to the requirement block, and the demo\'s phone row (check_demo) until R2',
   },
-  'app.bluetooth': { en: 'Bluetooth 4.0 or newer', ms: 'Bluetooth 4.0 atau lebih baharu', source: '772ca36 en.js:478 and ms.js:477 (phone requirements, the Bluetooth row); request compatibility-004', status: C, checked: D, shown: 'Checker phone requirements (/compatibility#phone)' },
+  'app.bluetooth': { en: 'Bluetooth 4.0 or newer', ms: 'Bluetooth 4.0 ke atas', source: '772ca36 en.js:478 and ms.js:477 (phone requirements, the Bluetooth row); request compatibility-004', status: C, checked: D, shown: 'Checker phone requirements (/compatibility#phone)' }, // [NR] R3: "ke atas", as app.android
   'app.iphone': {
     en: 'The BYKI app also works on iPhone.',
-    ms: 'Aplikasi BYKI juga boleh digunakan pada iPhone.',
+    ms: 'App BYKI juga boleh digunakan pada iPhone.', // [NR] R3
     source: 'Owner input 3, answered "Yes, both" at about 09:31 on 31 December 2026 (plan §2.8 case 1). Ruling C37 (owner brief, 30 December 2026: "iOS is ready as well"). Replaces the Android-only line of en.js:352. Malay [NR]',
     status: C, checked: D31,
     shown: 'Beside the phone requirement in lines not yet rewritten (R1 only). With one store, the line of plan §2.8',
   },
-  'app.languages': { en: 'English and Bahasa Malaysia', ms: 'Bahasa Inggeris dan Bahasa Malaysia', source: 'en.js:324', status: C, checked: D, shown: 'Everywhere' },
+  'app.languages': { en: 'English and Bahasa Malaysia', ms: 'Bahasa Malaysia dan Bahasa Inggeris', source: 'en.js:324', status: C, checked: D, shown: 'Everywhere' }, // [NR] R3: Bahasa Malaysia first on Malay pages (13-malay-voice §2.2 rule 12)
   'app.bmCodes': {
     en: 'The most common fault codes are explained in Bahasa Malaysia. Some less common codes are shown in English.',
     ms: 'Kod kerosakan yang paling biasa diterangkan dalam Bahasa Malaysia. Sesetengah kod yang kurang biasa dipaparkan dalam Bahasa Inggeris.',
@@ -162,11 +162,11 @@ export const facts = {
   'app.offline': { en: '', ms: '', proposed: { en: 'No internet needed to check your car', ms: 'Tiada internet diperlukan untuk menyemak kereta anda' }, source: 'en.js:334. Ruling C5: "without internet" stays out until the owner confirms (Q8)', status: P, checked: D, shown: 'App spec, once confirmed' },
   'app.storage': {
     en: 'Check results stay on your phone unless you send them',
-    ms: 'Keputusan semakan kekal dalam telefon anda melainkan anda menghantarnya',
+    ms: 'Keputusan semakan kekal dalam telefon, melainkan anda menghantarnya', // [NR] R3: one "anda" per sentence
     source: 'en.js:310-311', status: P, checked: D, shown: 'App, Privacy. Must match the Play Data safety form',
   },
   'app.delete': { en: 'One button in Settings deletes all BYKI data', ms: 'Satu butang dalam Tetapan memadam semua data BYKI', source: 'en.js:312', status: P, checked: D, shown: 'App, Privacy (Q8)' },
-  'app.sample': { en: 'Sample car: try the app without an adapter', ms: 'Kereta contoh: cuba aplikasi tanpa penyesuai', source: '02 N_HomeSample; D14', status: P, checked: D, shown: 'App, Guide (Q8)' },
+  'app.sample': { en: 'Sample car: try the app without an adapter', ms: 'Kereta contoh: cuba app tanpa adapter', source: '02 N_HomeSample; D14', status: P, checked: D, shown: 'App, Guide (Q8)' }, // [NR] R3
   'app.play': { site: 'playStore', source: 'Q3', status: O, checked: D, shown: 'App, header after launch. No sales until the app is on Google Play (D21)' },
   'app.appStore': { site: 'appStore', source: 'Owner input 3 (ruling C37)', status: O, checked: D31, shown: 'The App Store badge and links (footer, the App page), each hidden while empty. D21 covers both stores (plan §2.8)' },
   'app.iosDate': {
@@ -176,14 +176,14 @@ export const facts = {
   },
 
   // 4.5 The check and its results
-  'check.time': { en: 'about one minute, with the engine running', ms: 'kira-kira satu minit, dengan enjin hidup', source: 'App screens (02:236); en.js:219', status: C, checked: D, shown: 'Home, App, Guide, demo. Recheck on the release build (Q8)' },
-  'check.engineOff': { en: 'With the engine off, BYKI reads fault codes only.', ms: 'Dengan enjin mati, BYKI membaca kod kerosakan sahaja.', source: 'en.js:222, 547', status: C, checked: D, shown: 'App, Guide, demo' },
+  'check.time': { en: 'about one minute, with the engine running', ms: 'kira-kira seminit, dengan enjin hidup', source: 'App screens (02:236); en.js:219', status: C, checked: D, shown: 'Home, App, Guide, demo. Recheck on the release build (Q8)' }, // [NR] R3: "seminit"
+  'check.engineOff': { en: 'With the engine off, BYKI reads fault codes only.', ms: 'Semasa enjin mati, BYKI hanya membaca kod kerosakan.', source: 'en.js:222, 547', status: C, checked: D, shown: 'App, Guide, demo' }, // [NR] R3
   'check.count': { en: 'eight checks', ms: 'lapan semakan', source: 'App results group eight named checks (02:80)', status: C, checked: D, shown: 'App spec. Do not list the eight by name until Q8' },
   'check.systems': { en: 'Engine · Cooling · Battery · Fuel', ms: 'Enjin · Penyejukan · Bateri · Bahan api', source: 'en.js:110-115, 555', status: C, checked: D, shown: 'Home, App, Guide' },
   'check.status': { en: 'Normal · Needs a look · Not checked', ms: 'Biasa · Perlu diperiksa · Tidak diperiksa', source: 'en.js:230-232', status: C, checked: D, shown: 'App, Guide, demo' },
   'check.notChecked': {
     en: 'If BYKI could not check something, it says why and does not guess.',
-    ms: 'Jika BYKI tidak dapat memeriksa sesuatu, ia memberitahu sebabnya dan tidak meneka.',
+    ms: 'Jika ada yang tidak dapat diperiksa, BYKI memberitahu sebabnya dan tidak meneka.', // [NR] R3: no "sesuatu", names BYKI
     source: 'en.js:232, 940', status: C, checked: D, shown: 'App, About, Technology',
   },
   'codes.types': { en: 'Confirmed · Pending · Permanent', ms: 'Disahkan · Belum pasti · Kekal', source: 'en.js:240-242', status: C, checked: D, shown: 'App, Guide, OBD2' },
@@ -194,24 +194,24 @@ export const facts = {
   },
   'codes.makes': {
     en: 'What the code means on your make of car, if the app covers that make',
-    ms: 'Maksud kod itu bagi jenama kereta anda, jika aplikasi meliputi jenama tersebut',
+    ms: 'Maksud kod itu untuk jenama kereta anda, jika app meliputi jenama itu', // [NR] R3
     source: '06 C23; launch fixes §13', status: P, checked: D, shown: 'Home chapter 3',
   },
   'codes.library': {
     en: 'Standard and manufacturer-specific fault codes, stored in the app',
-    ms: 'Kod kerosakan standard dan khusus pengeluar, disimpan dalam aplikasi',
+    ms: 'Kod kerosakan standard dan khusus pengeluar, disimpan dalam app', // [NR] R3
     source: 'Launch fixes §11', status: C, checked: D, shown: 'App spec, Technology (no count)',
   },
   'codes.counts': { en: '', ms: '', source: 'No source (06 C22, C25; D15). Publish only with a source (Q11)', status: O, checked: D, shown: 'Nowhere' },
   'codes.clear': {
     en: 'BYKI clears fault codes only with the engine off. Clearing does not repair the fault.',
-    ms: 'BYKI memadam kod kerosakan hanya apabila enjin dimatikan. Memadam kod tidak membaiki kerosakan.',
+    ms: 'BYKI hanya memadam kod kerosakan semasa enjin mati. Memadam kod tidak membaiki kerosakan.', // [NR] R3
     source: 'Launch fixes §16; en.js:243', status: C, checked: D, shown: 'App, Guide, demo',
   },
-  'live.readings': { en: 'The readings your car reports', ms: 'Bacaan yang dilaporkan oleh kereta anda', source: 'Launch fixes §11', status: C, checked: D, shown: 'App (no count)' },
+  'live.readings': { en: 'The readings your car reports', ms: 'Bacaan yang dilaporkan kereta anda', source: 'Launch fixes §11', status: C, checked: D, shown: 'App (no count)' }, // [NR] R3: no "oleh"
   'live.coolant': { en: '75 to 110 °C when warm', ms: '75 hingga 110 °C apabila panas', source: 'en.js:69, 786', status: P, checked: D, shown: "Instrument, OBD2. Match the app's range table" },
   'live.voltage': { en: '12.8 to 15.0 V with the engine running', ms: '12.8 hingga 15.0 V dengan enjin hidup', source: 'en.js:797', status: P, checked: D, shown: 'OBD2' },
-  'live.idle': { en: '600 to 1,000 rpm at idle', ms: '600 hingga 1,000 rpm semasa melahu', source: 'en.js:787; request obd2-001', status: P, checked: D, shown: 'OBD2' },
+  'live.idle': { en: '600 to 1,000 rpm at idle', ms: '600 hingga 1,000 rpm semasa idle', source: 'en.js:787; request obd2-001', status: P, checked: D, shown: 'OBD2' }, // [NR] R3: "idle", not "melahu"
   'live.trim': { en: 'within ±20 %', ms: 'dalam lingkungan ±20 %', source: 'en.js:791-792', status: P, checked: D, shown: 'OBD2' },
   'service.interval': {
     en: 'Every 10,000 km or 6 months. Your service book comes first.',
@@ -222,7 +222,7 @@ export const facts = {
   'features.never': { en: '', ms: '', source: 'Summary §4; D12. Drive Mode warnings, accounts, a health score, a notification bell, more than one car', status: N, checked: D, shown: 'Nowhere' },
 
   // 4.6 Your car: what BYKI covers
-  'cars.yes': { en: 'Petrol cars with an OBD2 port', ms: 'Kereta petrol yang mempunyai port OBD2', source: 'Task facts', status: C, checked: D, shown: 'Checker, product' },
+  'cars.yes': { en: 'Petrol cars with an OBD2 port', ms: 'Kereta petrol yang ada port OBD2', source: 'Task facts', status: C, checked: D, shown: 'Checker, product' }, // [NR] R3
   'cars.no': {
     en: 'Diesel cars, plug-in hybrids and electric cars are not supported.',
     ms: 'Kereta diesel, hibrid plug-in dan kereta elektrik tidak disokong.',
@@ -244,7 +244,7 @@ export const facts = {
   'scope.reads': { en: 'Engine and emissions systems only', ms: 'Sistem enjin dan emisi sahaja', source: 'Task facts; en.js:342', status: C, checked: D, shown: 'Product, buy module, Home' },
   'scope.notRead': {
     en: 'ABS, airbag, immobiliser, gearbox and body faults are not read. These need a workshop scan tool.',
-    ms: 'Kerosakan ABS, beg udara, immobiliser, kotak gear dan badan kereta tidak dibaca. Ini memerlukan alat imbas bengkel.',
+    ms: 'Kerosakan ABS, beg udara, immobiliser, gearbox dan badan kereta tidak dibaca. Ini memerlukan scanner bengkel.', // [NR] R3: "scanner bengkel" (13-malay-voice §4.2 step 1), "gearbox" as mechanics say it
     source: 'Task facts; en.js:349', status: C, checked: D, shown: 'How it works, product, Home',
   },
   'cars.tested': { en: '', ms: '', source: 'Q10. src/data/tested-cars.js holds the list', status: O, checked: D, shown: 'Checker. Empty at launch, so no "Tested" verdicts until data exists' },
@@ -253,7 +253,7 @@ export const facts = {
   // Ruling C5: Ask a mechanic is not described as "a partner workshop" or as "free" until the owner confirms.
   'ask.what': {
     en: '', ms: '',
-    proposed: { en: 'BYKI writes a WhatsApp message to a partner workshop, with your check attached if you choose.', ms: 'BYKI menulis mesej WhatsApp kepada bengkel rakan kongsi, dengan semakan anda dilampirkan jika anda mahu.' },
+    proposed: { en: 'BYKI writes a WhatsApp message to a partner workshop, with your check attached if you choose.', ms: 'BYKI menyediakan mesej WhatsApp kepada bengkel rakan kongsi, siap dengan semakan anda jika mahu.' }, // [NR] R3: proposed only, as home ask.text
     source: 'en.js:270; 02 N_Ask. Ruling C5: stays out until the owner confirms', status: P, checked: D, shown: 'Home, App, once confirmed',
   },
   'ask.send': {

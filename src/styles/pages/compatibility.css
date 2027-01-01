@@ -116,6 +116,7 @@
      left under the centred heading (owner item 2: long descriptions and technical content stay left). */
   @media (max-width: 47.99rem) {
     .p-compatibility .grid__half-b > .t-lead:has(+ .sec__lead) { margin-inline: 0; text-align: start; text-wrap: pretty; }
+    .p-compatibility .checker__go > .btn { flex: 1 1 100%; }   /* full width, as every section's button on phones */
   }
 
   /* #reads: two labelled lists of rows. */

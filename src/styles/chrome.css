@@ -31,6 +31,10 @@
     color: var(--t1); font-size: var(--step-nav); font-weight: 600;
   }
   .hdr__chap-now { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hdr__chap::after {   /* a chevron: it opens the chapter list (the owner's screenshots read the name as a button) */
+    content: ""; flex: none; inline-size: 0.4em; block-size: 0.4em; margin-inline-start: 0.5em;
+    border-inline-end: 2px solid; border-block-end: 2px solid; opacity: 0.7; transform: translateY(-20%) rotate(45deg);
+  }
   .hdr--chap .hdr__chap { display: inline-flex; align-items: center; justify-content: center; }
   .hdr--chap .hdr__logo { margin-inline-end: 0; }
   @media (max-width: 37.49rem) {
@@ -44,15 +48,31 @@
   .hdr__lang:hover,
   .hdr__lang.is-hover { color: var(--t1); }
   .hdr__lang-long { display: none; }
-  .btn.hdr__act { display: none; white-space: nowrap; }
-  .btn.hdr__act--open { display: inline-flex; }          /* below 600 px the action shows only when ordering is open (03 §2.4) */
+  .btn.hdr__act { display: none; white-space: nowrap; }   /* below 600 px the action lives in the menu (the owner, 1 January 2027) */
   .hdr--lit .hdr__act { background: var(--act); border-color: var(--act); color: var(--act-ink); }
   .hdr--lit .hdr__act:hover,
   .hdr--lit .hdr__act.is-hover { background: var(--act-hover); border-color: var(--act-hover); }
   .hdr__menu {
     display: inline-flex; align-items: center; justify-content: flex-end;
     min-block-size: var(--target); min-inline-size: var(--target); padding-inline: var(--space-2) 0;
-    border: 0; background: none; color: var(--t1); font-size: var(--step-nav); font-weight: 600;
+    border: 0; background: none; color: var(--t1);
+  }
+  /* The menu button's mark: two 2 px lines, 22 px wide and 10 px apart, that cross while the menu is open. Only
+     transform moves (no layout), over the sheet's own time; at once with reduced motion. */
+  .hdr__burger { position: relative; display: block; inline-size: 1.375rem; block-size: 0.75rem; }
+  .hdr__burger > span {
+    position: absolute; inset-inline: 0; block-size: 2px; border-radius: 1px; background: currentColor;
+    transition: transform var(--dur-sheet) var(--ease-out);
+  }
+  .hdr__burger > span:first-child { inset-block-start: 0; }
+  .hdr__burger > span:last-child { inset-block-end: 0; }
+  .hdr__menu[aria-expanded="true"] .hdr__burger > span:first-child { transform: translateY(0.3125rem) rotate(45deg); }
+  .hdr__menu[aria-expanded="true"] .hdr__burger > span:last-child { transform: translateY(-0.3125rem) rotate(-45deg); }
+  @media (max-width: 37.49rem) {
+    .hdr:not(.hdr--checkout) .hdr__lang { display: none; }   /* in the menu on phones */
+  }
+  @media (forced-colors: active) {
+    .hdr__burger > span { background: CanvasText; }
   }
   @media (min-width: 37.5rem) {
     .hdr__logo img { inline-size: 6rem; }
@@ -134,13 +154,15 @@
     overflow: auto; overscroll-behavior: contain; background: var(--surface); color: var(--t1);
   }
   .sheet.is-opening { animation: sheet-in var(--dur-sheet) var(--ease-out) both; }
+  .sheet.is-closing { animation: sheet-in 180ms var(--ease-out) reverse both; pointer-events: none; }   /* Sheet.jsx CLOSE_MS */
+  .sheet.is-opening .sheet__main { animation: sheet-rise 320ms var(--ease-out) both; }
   .sheet__in {
-    display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-5);
-    min-block-size: 100%; padding: var(--space-5) var(--margin) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: var(--space-6);
+    min-block-size: 100%; padding: var(--space-6) var(--margin) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
   }
   .sheet__main { display: flex; flex-direction: column; }
   .sheet__link {
-    display: flex; align-items: center; min-block-size: 3rem;
+    display: flex; align-items: center; min-block-size: 3.25rem;
     color: var(--t2); font-size: var(--step-menu); font-weight: 600; line-height: 1.15; letter-spacing: var(--track-head); text-decoration: none;
   }
   .sheet__link:hover,
@@ -156,7 +178,10 @@
   .sheet__small:hover { color: var(--t1); }
   .sheet__small[aria-current="true"],
   .sheet__small[aria-current="page"] { color: var(--t1); font-weight: 700; }
-  .sheet__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .sheet__foot {   /* a grid, so the action stretches to the full width */
+    display: grid; gap: var(--space-4);
+    margin-block-start: auto; padding-block-start: var(--space-5); border-block-start: var(--hairline) solid var(--hair);
+  }
   .sheet__close {
     min-block-size: var(--target); min-inline-size: var(--target); padding-inline: var(--space-4) 0;
     border: 0; background: none; color: var(--t1); font-size: var(--step-body); font-weight: 600;
@@ -165,6 +190,7 @@
     .sheet { display: none; }
   }
   @keyframes sheet-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sheet-rise { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
 
   /* ---------------------------------------------------------------- Chapter row (desktop, long pages) and demo label bar */
   .chapbar {

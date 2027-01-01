@@ -275,22 +275,19 @@
 
   /* Buy module: src/styles/buy.css (owner BUY; plan 9.2 S0). */
 
-  /* ---------------------------------------------------------------- Phone bars: next action (stage pages) and pay (checkout) */
-  .nextbar,
+  /* ---------------------------------------------------------------- Phone bar: pay (the order form; the next-action bar is retired) */
   .paybar {
     position: fixed; inset-inline: 0; inset-block-end: 0; z-index: var(--z-bar);
     display: flex; align-items: center; gap: var(--space-3);
     padding: var(--space-3) var(--margin) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
     background: var(--surface); color: var(--t1); border-block-start: var(--hairline) solid var(--hair);
   }
-  .nextbar .btn { flex: 1 1 auto; min-inline-size: 0; padding-inline: var(--space-4); }   /* sized to their words, so "Buy" with its price and "Try the demo" share one row down to 320 px */
   .paybar { flex-wrap: wrap; justify-content: space-between; }
   .paybar .btn { flex: 1 1 auto; max-inline-size: 24rem; }   /* a long busy label wraps onto its own row */
   .paybar__total { display: flex; flex-direction: column; }
   .paybar__label { font-size: var(--step-note); line-height: 1.3; color: var(--t2); }
   .paybar__fig { font-size: var(--step-sub); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
   @media (min-width: 64rem) {
-    .nextbar,
     .paybar { display: none; }
   }
 
@@ -603,5 +600,9 @@
     .hero__actions { justify-content: center; }
     main :is(:is(h1, h2) + .t-lead, .grid__half-a:has(> h2:only-child) + .grid__half-b > .t-lead:first-child) + p:has(> .link--standalone:only-child) { text-align: center; }
     main h1.stateh { padding-inline-start: 0; text-indent: 0; }
+    /* A section's buttons take the full width and a link beside them centres on its own row (the owner's
+       screenshots, 1 January 2027: a lone button at the left under a centred heading). */
+    main .actions { justify-content: center; }
+    main .actions > .btn { flex: 1 1 100%; }
   }
 }

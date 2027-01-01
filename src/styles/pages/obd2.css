@@ -165,4 +165,13 @@
     .p-obd2 .doc__table:not(.doc__stack) th:not(:last-child),
     .p-obd2 .doc__table:not(.doc__stack) td:not(:last-child) { padding-inline-end: 0.375rem; }
   }
+
+  /* Phones: "On this page" as centred chips (the owner's screenshots, 1 January 2027: the list in columns read
+     ragged). */
+  @media (max-width: 47.99rem) {
+    .p-obd2 .onpage { text-align: center; }
+    .p-obd2 .onpage__h { margin-inline: auto; }
+    .p-obd2 .onpage__list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-block-start: var(--space-3); }
+    .p-obd2 .onpage__link { min-block-size: 2.5rem; padding-inline: var(--space-4); border: var(--hairline) solid var(--hair); border-radius: 999px; white-space: nowrap; }
+  }
 }

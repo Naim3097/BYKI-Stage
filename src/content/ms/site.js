@@ -2,17 +2,19 @@
 // Plain data only. {fact:id} is filled at build time from src/content/facts.js; {name} at run time.
 // Lines marked [NR] need a native Malay speaker (03b §8).
 // Source: 03b §6.0 and 03 §2 (navigation labels). Labels per route id are pages.<id>.
+// Malay rewritten under 13-malay-voice.md (R3, the owner's item 1, 1 January 2027): the term switch (App, Adapter,
+// Support stay English, as the owner asked) and the voice rules of §2.2. Every changed line is [NR].
 export default {
   pages: {
     home: 'Laman utama',
     'how-it-works': 'Cara berfungsi', // [NR]
     demo: 'Demo',
-    app: 'Aplikasi',
-    adapter: 'Penyesuai',
+    app: 'App', // [NR] the owner's brief: "App" stays English (13-malay-voice §3 line 3)
+    adapter: 'Adapter', // [NR] the owner's brief: never "penyesuai" (§3 line 2)
     compatibility: 'Keserasian',
     guide: 'Panduan',
     obd2: 'OBD2',
-    support: 'Sokongan',
+    support: 'Support', // [NR] the owner's brief: "Sokongan" reads as "backing" (§3 line 1)
     about: 'Tentang BYKI', // [NR]
     community: 'Komuniti BYKI', // [NR] ruling C29, word for word: the footer link and the breadcrumb
     privacy: 'Dasar privasi',
@@ -38,7 +40,7 @@ export default {
     languages: 'Bahasa',
     // [new] (ruling C21; request design-system-000): read by the shared components
     chapters: 'Bab', // [NR] the chapter row's and the chapter sheet's accessible name
-    chapter: 'Bab: {name}. Tunjukkan semua bab', // [NR] the phone header's chapter button
+    chapter: 'Bab: {name}. Lihat semua bab', // [NR] the phone header's chapter button
     error: 'Ralat:', // [NR] the hidden prefix of a field error
     optional: '(pilihan)', // [NR] after an optional field's label
   },
@@ -70,7 +72,7 @@ export default {
     phone: '{fact:company.phone}',
   },
   bars: {
-    test: 'Mod ujian. Pembayaran adalah simulasi dan tiada pesanan dihantar.', // [NR]
+    test: 'Mod ujian. Bayaran hanya simulasi dan tiada pesanan dihantar.', // [NR] no "adalah" (§3 line 47)
     draft: 'Draf, belum berkuat kuasa.', // [NR]
   },
   media: {
@@ -82,6 +84,6 @@ export default {
     orderNumber: 'nombor pesanan',
     launchPrice: 'harga pelancaran', // [NR]
     soldOut: 'Habis dijual',
-    paused: 'Pesanan ditangguhkan', // [NR]
+    paused: 'Pesanan ditutup sementara', // [NR] paused, not postponed (§3 line 4); one name for this state site-wide
   },
 };
