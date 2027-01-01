@@ -10,18 +10,18 @@
 export default {
   // Ruling C37 (wave 1): both phones, as the English. See the English file for the single-store case.
   meta: {
-    title: 'Aplikasi BYKI untuk iPhone dan Android: kod kerosakan | BYKI', // [NR]
-    description: 'Aplikasi BYKI percuma berfungsi dengan penyesuai BYKI OBD untuk menyemak kereta anda dan menerangkan kod kerosakan. Untuk iPhone dan telefon Android.', // [NR]
-    ogAlt: 'BYKI. Aplikasi BYKI untuk iPhone dan Android. Bykie, maskot BYKI, disinari cahaya hijau.', // [NR]
-    ogLine: 'Aplikasi BYKI untuk iPhone dan Android', // [NR]
+    title: 'App BYKI untuk iPhone dan Android: kod kerosakan | BYKI', // [NR]
+    description: 'App BYKI percuma berfungsi dengan adapter BYKI OBD untuk menyemak kereta anda dan menerangkan kod kerosakan. Untuk iPhone dan telefon Android.', // [NR]
+    ogAlt: 'BYKI. App BYKI untuk iPhone dan Android. Bykie, maskot BYKI, disinari cahaya hijau.', // [NR]
+    ogLine: 'App BYKI untuk iPhone dan Android', // [NR]
     ogLit: 'untuk iPhone dan Android', // [NR]
     updated: '2026-12-31',
   },
 
   head: {
-    title: 'Aplikasi BYKI', // [NR] plan §4.3: the H1 names no platform
+    title: 'App BYKI', // [NR] plan §4.3: the H1 names no platform
     alt: 'Imej reka bentuk aplikasi BYKI: skrin Keputusan Semakan pada telefon, satu kod kerosakan ditemui, P0171 sistem terlalu kurus (lean), bank 1', // [NR] [new] the owner's head picture (31 December 2026), as Home's code card words
-    lead: 'Untuk {fact:app.platforms}. Percuma, tiada apa-apa yang dikunci. Berfungsi dengan [penyesuai BYKI OBD](/adapter).', // [NR] R1+ plan §4.3's line, as the English
+    lead: 'Untuk {fact:app.platforms}. Percuma, tiada apa-apa yang dikunci. Berfungsi dengan [adapter BYKI OBD](/adapter).', // [NR] R1+ plan §4.3's line, as the English
     soon: 'Akan tersedia di Google Play dan App Store.', // [NR] R1+: the H1 names the app (ruling C55's store line)
     updates: 'Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] R1 wave 1: ruling C55
   },
@@ -31,7 +31,7 @@ export default {
 
   sample: {
     gate: '{fact:app.sample}',
-    title: 'Cuba aplikasi tanpa penyesuai', // [NR] 03b §6.5 row 2
+    title: 'Cuba app tanpa adapter', // [NR] 03b §6.5 row 2
     text: 'Kereta contoh membolehkan anda melihat setiap skrin dahulu.', // [NR] R1+ words, as the English
   },
 
@@ -120,14 +120,14 @@ export default {
   },
 
   spec: {
-    title: 'Spesifikasi aplikasi BYKI',
+    title: 'Spesifikasi app BYKI',
     rows: [
       // C37's requirement block as rows, labelled as on /compatibility: the iPhone row hides while app.ios is
       // empty (owner input 9).
       { k: 'Berfungsi dengan', v: '{fact:app.platforms}' }, // [NR] R1 wave 1
       { k: 'Android', v: '{fact:app.android}' },
       { k: 'iPhone', v: '{fact:app.ios}' },
-      { k: 'Sambungan', v: 'Bluetooth Low Energy', note: 'Kali pertama anda menyambung, benarkan BYKI mencari penyesuai apabila telefon memintanya.' }, // [NR] R1 wave 1: C37's neutral permission line; Malay editor, R1: one "anda" per sentence (13-malay-voice §2.2 rule 1)
+      { k: 'Sambungan', v: 'Bluetooth Low Energy', note: 'Kali pertama anda menyambung, benarkan BYKI mencari adapter apabila telefon memintanya.' }, // [NR] R1 wave 1: C37's neutral permission line; Malay editor, R1: one "anda" per sentence (13-malay-voice §2.2 rule 1)
       { k: 'Kod kerosakan', v: '{fact:codes.types}', note: 'Status lampu check engine · Padam kod' },
       { k: 'Akaun', v: '{fact:app.account}' },
       { k: 'Internet', v: '{fact:app.offline}' },
@@ -135,7 +135,7 @@ export default {
   },
 
   scope: {
-    title: 'Apa yang dibaca oleh BYKI', // [NR] R1+
+    title: 'Apa yang BYKI baca', // [NR] R1+
     yesTitle: 'BYKI membaca',
     yes: [
       'Sistem enjin dan emisi bagi kereta petrol OBD2', // [NR]
@@ -148,7 +148,7 @@ export default {
   },
 
   band: {
-    line: 'Dapatkan aplikasi BYKI.', // [NR] R1.1: it names no store, so it is true with either link
+    line: 'Dapatkan app BYKI.', // [NR] R1.1: it names no store, so it is true with either link
     text: '{fact:app.price}',
   },
 };

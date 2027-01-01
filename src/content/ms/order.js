@@ -5,13 +5,13 @@
 export default {
   meta: {
     title: 'Pesan BYKI OBD | BYKI', // [NR]
-    description: 'Pesan penyesuai BYKI OBD dalam talian. Bayar melalui perbankan dalam talian (FPX) atau e-dompet. Penghantaran ke seluruh Malaysia.', // [NR] the developer's
+    description: 'Pesan adapter BYKI OBD dalam talian. Bayar melalui perbankan dalam talian (FPX) atau e-dompet. Penghantaran ke seluruh Malaysia.', // [NR] the developer's
     ogAlt: 'BYKI. Kereta anda ada suara. Anak panah cahaya hijau di atas latar hitam.', // [NR]
     updated: '2027-01-01',
   },
   title: 'Pesan BYKI OBD', // [NR] the developer's
   lead: 'Isi butiran penghantaran anda dan bayar dalam talian. Resit anda dihantar melalui e-mel.', // [NR] the developer's
-  product: 'Penyesuai BYKI OBD', // [NR]
+  product: 'Adapter BYKI OBD', // [NR]
   qty: {
     label: 'Kuantiti', // [NR] the developer's
     fewer: 'Kurang', // [NR]
@@ -48,7 +48,7 @@ export default {
   },
   summary: {
     heading: 'Pesanan anda', // [NR] the developer's
-    line: 'Penyesuai BYKI OBD × {qty}', // [NR] the developer's
+    line: 'Adapter BYKI OBD × {qty}', // [NR] the developer's
     delivery: 'Penghantaran', // [NR] the developer's
     deliveryTo: {
       peninsular: 'Penghantaran di Semenanjung Malaysia', // [NR] the developer's
@@ -72,13 +72,13 @@ export default {
     postcode: 'Masukkan poskod 5 digit.', // [NR] the developer's
     city: 'Masukkan bandar atau pekan anda.', // [NR] the developer's
     state: 'Pilih negeri anda.', // [NR] the developer's
-    qty: 'Pilih bilangan penyesuai yang hendak dipesan.', // [NR]
+    qty: 'Pilih bilangan adapter yang hendak dipesan.', // [NR]
     bank: 'Pilih bank atau e-dompet untuk membayar.', // [NR] the developer's
   },
   server: {
     send: {
       heading: 'Halaman pembayaran tidak dibuka', // [NR]
-      text: 'Anda tidak dicaj. Sila cuba lagi sebentar lagi.', // [NR]
+      text: 'Anda tidak dicaj. Cuba lagi sebentar lagi.', // [NR]
     },
     busy: {
       heading: 'Terlalu banyak percubaan', // [NR] the developer's
@@ -88,6 +88,6 @@ export default {
   closed: {
     heading: 'Pesanan belum dibuka', // [NR]
     text: 'Anda tidak boleh memesan BYKI OBD di laman web ini buat masa ini. Anda tidak dicaj apa-apa.', // [NR]
-    back: 'Lihat penyesuai', // [NR] the developer's
+    back: 'Lihat adapter', // [NR] the developer's
   },
 };

@@ -12,11 +12,11 @@ export default {
   title: 'Pesanan anda', // [NR] the developer's
   checking: {
     heading: 'Menyemak bayaran anda', // [NR] the developer's
-    text: 'Ini mengambil masa beberapa saat. Sila biarkan halaman ini terbuka.', // [NR] the developer's
+    text: 'Ini mengambil masa beberapa saat. Biarkan halaman ini terbuka.', // [NR] the developer's
   },
   paid: {
     heading: 'Bayaran diterima', // [NR] the developer's
-    text: 'Terima kasih. Resit anda sedang dihantar ke e-mel anda, dan kami akan menghantar penyesuai anda ke alamat yang anda berikan.', // [NR]
+    text: 'Terima kasih. Resit anda sedang dihantar ke e-mel anda, dan kami akan menghantar adapter anda ke alamat yang anda berikan.', // [NR]
   },
   pending: {
     heading: 'Bayaran belum disahkan', // [NR] the developer's
@@ -39,7 +39,7 @@ export default {
     text: 'Semak sambungan internet anda, kemudian tekan Semak lagi.', // [NR]
   },
   ref: 'Nombor pesanan', // [NR] the developer's
-  line: 'Penyesuai BYKI OBD × {qty}', // [NR] the developer's
+  line: 'Adapter BYKI OBD × {qty}', // [NR] the developer's
   delivery: 'Penghantaran', // [NR] the developer's
   total: 'Jumlah', // [NR] the developer's
   actions: {
@@ -47,7 +47,7 @@ export default {
     check: 'Semak lagi', // [NR] the developer's
     again: 'Pesan semula', // [NR] the developer's
     home: 'Kembali ke halaman utama', // [NR]
-    support: 'Hubungi sokongan', // [NR] the developer's
+    support: 'Hubungi kami', // [NR] the developer's
   },
   whatsapp: 'Tanya tentang pesanan ini melalui WhatsApp', // [NR]
   whatsappText: 'Hai BYKI, saya ada soalan tentang pesanan {ref}.', // [NR]

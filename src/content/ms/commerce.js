@@ -11,7 +11,7 @@ export default {
   buy: {
     product: {
       heading: 'Dapatkan BYKI OBD', // [NR] audit 14 §3.9
-      lead: 'Sebuah {fact:adapter.type}, dengan aplikasi BYKI yang percuma.', // [NR] [new] adapter.type starts in lower case in Malay
+      lead: 'Sebuah {fact:adapter.type}, dengan app BYKI yang percuma.', // [NR] [new] adapter.type starts in lower case in Malay
       box: 'Dalam kotak: {fact:adapter.box}.', // [NR] [new] as adapter.js "Dalam kotak"
       phones: 'Boleh digunakan pada {fact:app.platforms}.', // [NR] C37, contracts.md 14.3
     },
@@ -24,7 +24,7 @@ export default {
     },
     loading: {
       text: 'Menyemak sama ada pesanan sudah dibuka.', // [NR] [new]
-      noscript: 'Membuat pesanan memerlukan JavaScript. Hidupkan JavaScript dalam pelayar anda, atau [hubungi sokongan](/support#contact).', // [NR] [new]
+      noscript: 'Membuat pesanan memerlukan JavaScript. Hidupkan JavaScript dalam browser anda, atau [hubungi kami](/support#contact).', // [NR] [new]
     },
     requirement: '{fact:adapter.cars}.', // C37
     scope: 'Membaca sistem enjin dan emisi sahaja.', // [NR]

@@ -11,16 +11,16 @@
 // .stores). The App Store link's words follow Apple's Malay badge (docs/revamp/build/badges.md §4).
 export default {
   meta: {
-    title: 'Sokongan BYKI: bantuan dan hubungi kami | BYKI', // [NR]
+    title: 'Support BYKI: bantuan dan hubungi kami | BYKI', // [NR]
     description: 'Jawapan sebelum membeli, bantuan memasang BYKI OBD, masalah sambungan, tuntutan waranti dan cara menghubungi BYKI Auto Tech Sdn Bhd.', // [NR]
-    ogAlt: 'BYKI. Sokongan BYKI.',
-    ogLine: 'Sokongan BYKI', // [NR] request assets-002
-    ogLit: 'Sokongan', // [NR] request assets-002
+    ogAlt: 'BYKI. Support BYKI.',
+    ogLine: 'Support BYKI', // [NR] request assets-002
+    ogLit: 'Support', // [NR] request assets-002
     updated: '2026-12-31',
   },
 
   head: {
-    h: 'Sokongan BYKI',
+    h: 'Support BYKI',
     lead: 'Jawapan untuk sebelum membeli, selepas membeli dan apabila berlaku masalah. Untuk arahan langkah demi langkah, lihat [panduan pengguna](/guide).', // [NR] 03b §6.9
     tasks: 'Topik bantuan', // [NR] the key screen
   },
@@ -28,7 +28,7 @@ export default {
   tasks: {
     buying: 'Sebelum membeli', // [NR] 03b §6.9
     orders: 'Pesanan dan penghantaran', // [NR] 03b §6.9
-    setup: 'Persediaan', // [NR] the key screen
+    setup: 'Setup', // [NR] the key screen
     connection: 'Masalah sambungan', // [NR] the key screen
     results: 'Membaca keputusan', // [NR] the key screen
     warranty: 'Waranti',
@@ -44,65 +44,65 @@ export default {
     items: [
       {
         id: 'works',
-        q: 'Adakah BYKI berfungsi dengan kereta saya?',
+        q: 'BYKI sesuai untuk kereta saya?',
         a: 'BYKI berfungsi dengan kereta petrol yang menyokong OBD2. Kereta diesel, hibrid plug-in dan kereta elektrik tidak disokong, dan kami belum menguji hibrid lain. Anda boleh menyemak kereta anda dalam tiga langkah.', // launch fixes §3
         link: 'Semak keserasian',
       },
       {
         id: 'phones',
-        q: 'Telefon manakah yang boleh menggunakan aplikasi BYKI?',
-        a: 'Aplikasi BYKI boleh digunakan pada {fact:app.platforms}. Android: {fact:app.android}.', // [NR] C37: the requirement block's first two lines
+        q: 'Telefon apa yang boleh guna app BYKI?',
+        a: 'App BYKI boleh digunakan pada {fact:app.platforms}. Android: {fact:app.android}.', // [NR] C37: the requirement block's first two lines
         ios: 'iPhone: {fact:app.ios}.', // C37: the block's iPhone line, on its own line, hidden while app.ios is empty (as in the English file)
       },
       {
         id: 'iphone', // the #iphone anchor stays
-        q: 'Adakah aplikasi untuk iPhone?', // [NR] the key screen
+        q: 'Ada app untuk iPhone?', // [NR] the key screen
         a: '{fact:app.iphone}', // C37: answered from the facts (contracts.md 14.3). R3: no link to /app, as the English
       },
       {
         id: 'free',
-        q: 'Adakah aplikasi BYKI percuma?',
+        q: 'App BYKI percuma?',
         a: 'Ya. {fact:app.open}', // [NR] [C5]
       },
       {
         id: 'why-adapter',
-        q: 'Mengapa membeli BYKI OBD jika aplikasinya percuma?', // [NR] the key screen
-        a: 'Aplikasi ini membaca kereta anda melalui penyesuai OBD2, dan BYKI OBD ialah penyesuai yang kami jual untuknya. Anda menyambung kepadanya dalam aplikasi BYKI, tanpa PIN, dan ia disertakan [waranti seumur hidup](/warranty).', // [NR] [C5] [new]
+        q: 'App BYKI percuma. Kenapa perlu beli BYKI OBD?', // [NR] the key screen
+        a: 'App ini membaca kereta anda melalui adapter OBD2, dan BYKI OBD ialah adapter yang kami jual untuknya. Anda menyambung kepadanya dalam app BYKI, tanpa PIN, dan ia disertakan [waranti seumur hidup](/warranty).', // [NR] [C5] [new]
         help: 'Anda boleh mendapatkan bantuan daripada kami dalam Bahasa Malaysia atau Bahasa Inggeris.', // [NR]
       },
       {
         id: 'other-adapter',
-        q: 'Bolehkah saya menggunakan aplikasi BYKI dengan penyesuai lain?',
-        a: 'Ya. Tiada apa-apa dalam aplikasi yang dikunci kepada BYKI OBD. BYKI OBD ialah penyesuai yang kami sokong dan lindungi dengan [waranti](/warranty). Penyesuai lain mungkin boleh bersambung, tetapi kami tidak dapat memastikan sejauh mana ia berfungsi.', // [NR] [C5]
+        q: 'Boleh guna app BYKI dengan adapter lain?',
+        a: 'Ya. Tiada apa-apa dalam app yang dikunci kepada BYKI OBD. BYKI OBD ialah adapter yang kami sokong dan lindungi dengan [waranti](/warranty). Adapter lain mungkin boleh bersambung, tetapi kami tidak dapat memastikan sejauh mana ia berfungsi.', // [NR] [C5]
       },
       {
         id: 'other-apps',
-        q: 'Bolehkah saya menggunakan BYKI OBD dengan aplikasi lain?',
-        a: 'BYKI OBD adalah {fact:adapter.commandSet}, jadi banyak aplikasi OBD2 boleh bersambung kepadanya. Kami hanya memberikan sokongan untuk penggunaan bersama aplikasi BYKI.', // [NR] [C5]
+        q: 'Boleh guna BYKI OBD dengan app lain?',
+        a: 'BYKI OBD ialah {fact:adapter.commandSet}, jadi banyak app OBD2 boleh bersambung kepadanya. Kami hanya membantu untuk penggunaan bersama app BYKI.', // [NR] [C5]
       },
       {
         id: 'car-warranty',
-        q: 'Adakah BYKI menjejaskan waranti kereta saya?', // [NR] the key screen
-        a: 'BYKI OBD dipasang pada port OBD2 standard, dan aplikasi BYKI hanya membaca data melainkan anda memilih untuk memadam kod kerosakan. Terma waranti kereta anda ditetapkan oleh pengeluar atau pengedar kereta, jadi jika anda tidak pasti, tanya mereka sebelum menggunakan mana-mana penyesuai OBD2.', // [NR] 03b §6.9
+        q: 'BYKI menjejaskan waranti kereta saya?', // [NR] the key screen
+        a: 'BYKI OBD dipasang pada port OBD2 standard, dan app BYKI hanya membaca data melainkan anda memilih untuk memadam kod kerosakan. Terma waranti kereta anda ditetapkan pengeluar atau pengedar kereta, jadi jika anda tidak pasti, tanya mereka sebelum menggunakan mana-mana adapter OBD2.', // [NR] 03b §6.9
       },
       {
         id: 'damage',
-        q: 'Bolehkah BYKI merosakkan kereta saya?',
-        a: 'Aplikasi BYKI hanya membaca data daripada kereta. Satu-satunya perubahan yang boleh dibuatnya ialah memadam kod kerosakan, dan hanya apabila anda memilih untuk berbuat demikian.', // launch fixes §17
+        q: 'BYKI boleh rosakkan kereta saya?',
+        a: 'App BYKI hanya membaca data daripada kereta. Satu-satunya perubahan yang boleh dibuatnya ialah memadam kod kerosakan, dan hanya apabila anda memilih untuk berbuat demikian.', // launch fixes §17
       },
       {
         id: 'abs',
-        q: 'Bolehkah BYKI membaca kerosakan ABS dan beg udara?',
-        a: 'Tidak. BYKI membaca komputer enjin dan emisi, iaitu sistem yang diliputi oleh OBD2. {fact:scope.notRead}', // [NR]
+        q: 'BYKI boleh baca kerosakan ABS dan beg udara?',
+        a: 'Tidak. BYKI membaca komputer enjin dan emisi, iaitu sistem yang diliputi OBD2. {fact:scope.notRead}', // [NR]
       },
       {
         id: 'mechanic',
-        q: 'Adakah BYKI menggantikan mekanik?',
-        a: 'Tidak. BYKI menunjukkan apa yang dilaporkan oleh kereta anda dan menerangkannya. Mekanik masih diperlukan untuk mencari punca dan membaikinya.',
+        q: 'BYKI boleh ganti mekanik?',
+        a: 'Tidak. BYKI menunjukkan apa yang dilaporkan kereta anda dan menerangkannya. Mekanik masih diperlukan untuk mencari punca dan membaikinya.',
       },
       {
         id: 'certified',
-        q: 'Adakah BYKI OBD diperakui?', // [NR] [new]
+        q: 'BYKI OBD ada pensijilan?', // [NR] [new]
         a: '{fact:adapter.certification}',
       },
     ],
@@ -114,7 +114,7 @@ export default {
     },
     price: {
       id: 'price',
-      q: 'Berapakah harga BYKI OBD?',
+      q: 'Berapa harga BYKI OBD?',
       a: 'Harga BYKI OBD ialah {price}.',
       launch: 'Harga BYKI OBD ialah {price}, iaitu harga pelancaran, sehingga {until}. Selepas itu, harganya {next}.', // [NR] [new]
       when: '{date}, {time}\u00A0MYT', // [NR] [new] as 03b §2.5 writes it
@@ -129,15 +129,15 @@ export default {
         a: 'Isi [borang pesanan](/order) dengan alamat penghantaran anda, kemudian bayar dalam talian melalui perbankan dalam talian FPX atau e-dompet. Resit anda dihantar melalui e-mel.', // [NR] the developer's answer
       },
       methods: {
-        q: 'Apakah kaedah pembayaran yang boleh saya gunakan?', // [NR]
+        q: 'Boleh bayar dengan cara apa?', // [NR]
         a: 'Anda boleh membayar melalui {methods}. {fact:payment.credentials}', // [NR] [new]
       },
       delivery: {
-        q: 'Berapakah kos penghantaran?', // [NR] the developer's
+        q: 'Berapa kos penghantaran?', // [NR] the developer's
         a: 'Kos penghantaran ialah {west} di Semenanjung Malaysia dan {east} ke Sabah, Sarawak dan Labuan, bagi satu pesanan. Kami menghantar ke seluruh Malaysia.', // [NR] the developer's
       },
       receipt: {
-        q: 'Adakah saya akan menerima resit?', // [NR]
+        q: 'Saya akan dapat resit?', // [NR]
         a: 'Ya. Kami menghantar resit melalui e-mel sebaik sahaja pembayaran anda disahkan. Simpan resit itu kerana ia bukti untuk tuntutan waranti.', // [NR] 03b §6.9
       },
       failed: {
@@ -145,13 +145,13 @@ export default {
         a: 'Kami menghantar resit melalui e-mel sebaik sahaja pembayaran anda disahkan. Jika wang telah ditolak daripada akaun anda dan resit belum diterima, jangan bayar sekali lagi: [hubungi kami](/support#contact) dengan nombor pesanan anda.', // [NR]
       },
       cancel: {
-        q: 'Bolehkah saya membatalkan pesanan saya?', // [NR]
+        q: 'Boleh batalkan pesanan?', // [NR]
         a: 'Ya, sebelum pesanan dihantar keluar, dengan bayaran balik penuh.', // [NR] 03b §6.9
         link: 'Pemulangan dan bayaran balik',
       },
       workshop: {
-        q: 'Bolehkah bengkel membuat pesanan di sini?', // [NR]
-        a: 'Laman web ini menjual kepada pemandu, sehingga {max} unit bagi setiap pesanan. Bengkel, sila [hubungi kami](/support#contact).', // [NR] 03b §6.9
+        q: 'Bengkel boleh buat pesanan di sini?', // [NR]
+        a: 'Laman web ini menjual kepada pemandu, sehingga {max} unit bagi setiap pesanan. Untuk bengkel, [hubungi kami](/support#contact).', // [NR] 03b §6.9
       },
     },
     methods: {
@@ -165,18 +165,18 @@ export default {
   },
 
   setup: {
-    h: 'Persediaan', // [NR]
+    h: 'Setup', // [NR]
     paths: {
       start: 'Mula menggunakan',
-      connect: 'Menyambung ke penyesuai',
+      connect: 'Menyambung ke adapter',
     },
     app: {
-      h: 'Aplikasi BYKI',
+      h: 'App BYKI',
       items: [
         {
           id: 'download',
-          q: 'Di manakah saya boleh memuat turun aplikasi ini?',
-          a: 'Aplikasi BYKI akan tersedia di Google Play dan App Store. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action (C37: both stores)
+          q: 'Di mana saya boleh muat turun app ini?',
+          a: 'App BYKI akan tersedia di Google Play dan App Store. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action (C37: both stores)
           // Once a store link is set: the links that are set, as text, in the badges' own Malay words (badges.md §4, §8).
           stores: {
             appStore: 'Muat turun pada App Store', // [NR] Apple's Malay badge artwork
@@ -185,33 +185,33 @@ export default {
         },
         {
           id: 'account',
-          q: 'Adakah saya memerlukan akaun atau sambungan internet?',
+          q: 'Perlu akaun atau internet?',
           a: '{fact:app.account}. {fact:app.offline}. Anda hanya memerlukan internet untuk menghantar soalan melalui WhatsApp.', // [C5]
         },
         {
           id: 'languages',
-          q: 'Bahasa apakah yang disokong oleh aplikasi ini?',
+          q: 'App ini ada dalam bahasa apa?',
           a: '{fact:app.languages}. Anda boleh menukar bahasa dalam Tetapan.',
         },
         {
           id: 'storage',
-          q: 'Di manakah keputusan semakan saya disimpan?',
+          q: 'Di mana keputusan semakan saya disimpan?',
           a: '{fact:app.storage}. {fact:app.delete}.',
         },
       ],
     },
     adapter: {
-      h: 'Penyesuai BYKI OBD',
+      h: 'Adapter BYKI OBD',
       items: [
         {
           id: 'plugged-in',
-          q: 'Bolehkah penyesuai dibiarkan terpasang?',
-          a: 'Port OBD2 mempunyai kuasa walaupun enjin dimatikan, jadi penyesuai menggunakan sedikit kuasa bateri semasa kereta diparkir. Jika kereta akan diparkir lebih daripada beberapa hari, cabut penyesuai.', // [NR] 03b §5 row 22
+          q: 'Boleh biarkan adapter terpasang?',
+          a: 'Port OBD2 ada kuasa walaupun enjin dimatikan, jadi adapter menggunakan sedikit kuasa bateri semasa kereta diparkir. Jika kereta akan diparkir lebih daripada beberapa hari, cabut adapter.', // [NR] 03b §5 row 22
         },
         {
           id: 'two-phones',
-          q: 'Bolehkah dua telefon menggunakan penyesuai pada masa yang sama?',
-          a: 'Tidak. Penyesuai bersambung dengan satu telefon pada satu masa. Putuskan sambungan telefon pertama sebelum menyambungkan telefon lain.',
+          q: 'Boleh dua telefon guna adapter serentak?',
+          a: 'Tidak. Adapter bersambung dengan satu telefon pada satu masa. Putuskan sambungan telefon pertama sebelum menyambungkan telefon lain.',
         },
       ],
     },
@@ -228,8 +228,8 @@ export default {
     items: [
       {
         id: 'not-found',
-        q: 'Telefon saya tidak menemui penyesuai. Apa yang perlu dilakukan?',
-        a: 'Tanggalkan penyesuai, pasang semula, tunggu lima saat dan cari sekali lagi dalam aplikasi BYKI, bukan dalam tetapan Bluetooth telefon anda. Penyesuai dipaparkan di situ sebagai {fact:adapter.bluetoothName}.', // launch fixes §7
+        q: 'Telefon saya tidak menemui adapter. Apa yang perlu dilakukan?',
+        a: 'Tanggalkan adapter, pasang semula, tunggu lima saat dan cari sekali lagi dalam app BYKI, bukan dalam tetapan Bluetooth telefon anda. Adapter dipaparkan di situ sebagai {fact:adapter.bluetoothName}.', // launch fixes §7
         link: 'Penyelesaian masalah',
       },
     ],
@@ -247,7 +247,7 @@ export default {
     items: [
       {
         id: 'clearing',
-        q: 'Adakah memadam kod kerosakan akan membaiki kereta saya?',
+        q: 'Padam kod kerosakan akan baiki kereta saya?',
         a: 'Tidak. Memadam kod membuang kod itu dan memadamkan lampu check engine. Jika kerosakan masih ada, kedua-duanya akan muncul semula.',
       },
     ],
@@ -261,10 +261,10 @@ export default {
 
   contact: {
     h: 'Hubungi kami',
-    lead: 'Untuk bantuan berkaitan aplikasi, penyesuai atau pesanan anda.', // [NR] 03b §6.9
+    lead: 'Untuk bantuan berkaitan app, adapter atau pesanan anda.', // [NR] 03b §6.9
     email: 'E-mel', // [NR] [new]
     phone: 'Telefon', // [NR] [new]
-    hours: 'Waktu sokongan', // [NR] [new]
+    hours: 'Waktu operasi', // [NR] [new]
     emailValue: '{fact:company.email}',
     phoneValue: '{fact:company.phone}',
     hoursValue: '{fact:company.hours}',

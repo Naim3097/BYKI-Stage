@@ -10,8 +10,8 @@
 // gone. R1 keeps the current terms (aplikasi, penyesuai) until the R2 term switch (plan §5, ruling C56).
 export default {
   meta: {
-    title: 'BYKI OBD | Scanner kereta OBD2 dan aplikasi percuma', // [NR]
-    description: 'Pasang BYKI OBD pada port OBD2 kereta anda. Aplikasi BYKI percuma membaca kod kerosakan enjin dan menerangkannya dalam bahasa mudah. Untuk kereta petrol.', // [NR]
+    title: 'BYKI OBD | Scanner kereta OBD2 dan app percuma', // [NR]
+    description: 'Pasang BYKI OBD pada port OBD2 kereta anda. App BYKI percuma membaca kod kerosakan enjin dan menerangkannya dalam bahasa mudah. Untuk kereta petrol.', // [NR]
     ogAlt: 'BYKI. Kereta anda ada suara. Anak panah cahaya hijau di atas latar hitam.', // [NR]
     ogLine: 'Kereta anda ada suara.',
     ogLit: 'ada suara.',
@@ -26,9 +26,9 @@ export default {
   hero: {
     title: 'Kereta anda ada suara.',
     lit: 'ada suara.',
-    lead: 'Lampu check engine menyala? Pasang BYKI OBD, dan aplikasi BYKI yang percuma menerangkan maksudnya dalam bahasa yang mudah.', // [NR] R1+
+    lead: 'Lampu check engine menyala? Pasang BYKI OBD, dan app BYKI yang percuma menerangkan maksudnya dalam bahasa yang mudah.', // [NR] R1+
     req: '{fact:adapter.cars}\u00A0· Boleh digunakan pada {fact:app.platforms}\u00A0· {fact:app.languages}', // [NR] a no-break space keeps each dot at the end of its line
-    alt: 'Tangan memegang penyesuai BYKI OBD',
+    alt: 'Tangan memegang adapter BYKI OBD',
   },
 
   // 2. #why (graphite, plan §4.1 §2): voice guide rules 1 to 4, short sentences; never that workshops are dishonest.
@@ -44,7 +44,7 @@ export default {
   story: [
     {
       title: 'Plug in.',
-      text: 'BYKI OBD dipasang pada port OBD2 di bawah papan pemuka anda.', // [NR] R1+
+      text: 'BYKI OBD dipasang pada port OBD2 di bawah dashboard anda.', // [NR] R1+
       port: 'Port OBD2 dengan pin 4, 5 dan 16 ditandakan',
     },
     {
@@ -66,15 +66,15 @@ export default {
   ask: {
     line: 'Anda dan mekanik anda bermula dengan maklumat yang sama.', // [NR]
     title: 'Bawa semakan anda kepada mekanik.', // [NR] R1+
-    text: 'Tanya mekanik dalam aplikasi BYKI menulis mesej WhatsApp dengan semakan anda dilampirkan, jika anda mahu. {fact:ask.send}', // [NR]
+    text: 'Tanya mekanik dalam app BYKI sediakan mesej WhatsApp, siap dengan semakan anda jika mahu. {fact:ask.send}', // [NR]
     screen: 'Imej reka bentuk aplikasi BYKI: Tanya mekanik, mesej WhatsApp kepada mekanik dengan semakan ini dilampirkan', // [NR]
   },
 
   // 5. Will it work (#fits, mist), with the quick check (03b §6.3; rulings C10 and C20).
   fit: {
-    title: 'BYKI berfungsi dengan kereta saya?', // [NR] R1+: the question without -kah (audit 13's voice guide)
+    title: 'BYKI sesuai untuk kereta saya?', // [NR] R1+: the question without -kah (audit 13's voice guide)
     // The phone sentences follow C37's requirement block; the iPhone line ({fact:app.ios}) is never inside it.
-    text: 'BYKI berfungsi dengan kereta petrol yang mempunyai port OBD2.', // R1+: the rule only, as the English
+    text: 'BYKI berfungsi dengan kereta petrol yang ada port OBD2.', // R1+: the rule only, as the English
     guide: 'Baca panduan penuh', // the old site's home.start.link (772ca36 src/content/ms.js), kept by 03 §5.2
     form: {
       make: 'Jenama', // [NR]
@@ -98,10 +98,10 @@ export default {
       notTested: 'Belum diuji', // [NR]
       diesel: 'BYKI untuk kereta petrol sahaja.', // [NR] R1+: shorter, as the English
       phev: 'BYKI tidak menyokong hibrid plug-in.', // [NR]
-      ev: 'Kereta elektrik tiada komputer enjin untuk dibaca oleh BYKI.', // [NR] R1+
+      ev: 'Kereta elektrik tiada komputer enjin untuk dibaca BYKI.', // [NR] R1+
       hybrid: 'Kami belum menguji BYKI pada hibrid petrol.', // [NR] R1+
       unknown: 'Tanpa tahun, kami tidak dapat memastikannya. Tahun kereta tertera pada geran kereta anda.', // [NR] R1+
-      next: 'Bengkel dengan alat imbas yang sesuai boleh memeriksa kereta ini.', // [NR] R1+
+      next: 'Bengkel dengan scanner yang sesuai boleh memeriksa kereta ini.', // [NR] R1+
     },
   },
 };

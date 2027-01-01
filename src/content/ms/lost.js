@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'Halaman tidak ditemui | BYKI',
-    description: 'Pautan itu mungkin lama, atau halaman itu mungkin telah dipindahkan. Dari sini anda boleh ke laman utama BYKI, panduan pengguna atau sokongan.', // [NR]
+    description: 'Pautan itu mungkin lama, atau halaman itu mungkin telah dipindahkan. Dari sini anda boleh ke laman utama BYKI, panduan pengguna atau Support.', // [NR]
     ogAlt: 'BYKI. Kereta anda ada suara. Anak panah cahaya hijau di atas latar hitam.', // [NR]
     updated: '2026-12-29',
   },
@@ -29,7 +29,7 @@ export default {
       to: '/guide',
     },
     {
-      label: 'Sokongan',
+      label: 'Support',
       to: '/support',
     },
   ],

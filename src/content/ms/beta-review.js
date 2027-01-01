@@ -14,14 +14,14 @@ export default {
 
   head: {
     h: 'Ulasan jujur anda',
-    lead: 'Terima kasih kerana menguji BYKI di web dan aplikasi. Beritahu kami pendapat jujur anda, yang baik dan yang tidak. Ia mengambil masa kira-kira 2 minit.',
+    lead: 'Terima kasih kerana menguji BYKI di web dan app. Beritahu kami pendapat jujur anda, yang baik dan yang tidak. Cuma ambil masa kira-kira 2 minit.',
   },
 
   form: {
     rating: 'Penilaian keseluruhan',
     stars: '{n} daripada 5 bintang',
     platforms: 'Yang mana anda guna? Pilih semua yang berkenaan.',
-    platform: { web: 'Web', android: 'Aplikasi Android', iphone: 'Aplikasi iPhone' },
+    platform: { web: 'Web', android: 'App Android', iphone: 'App iPhone' },
     car: 'Kereta anda',
     carHint: 'Jenama, model dan tahun, contohnya Perodua Myvi 2019',
     liked: 'Apa yang berfungsi dengan baik?',
@@ -34,7 +34,7 @@ export default {
     consent: 'BYKI boleh memetik ulasan saya secara terbuka, contohnya di laman web atau media sosial.',
     submit: 'Hantar ulasan',
     sending: 'Menghantar…',
-    noscript: 'Menghantar ulasan memerlukan JavaScript. Hidupkannya dalam pelayar anda, kemudian buka semula pautan jemputan anda.', // [NR] [new]
+    noscript: 'Menghantar ulasan memerlukan JavaScript. Hidupkannya dalam browser anda, kemudian buka semula pautan jemputan anda.', // [NR] [new]
   },
 
   errors: {
@@ -45,8 +45,8 @@ export default {
     improve: 'Jawapan itu terlalu panjang.',
     name: 'Nama terlalu panjang.',
     text: 'Tulis jawapan untuk sekurang-kurangnya satu soalan.',
-    code: 'Pautan jemputan ini tidak sah. Sila guna pautan yang kami hantar kepada anda.',
-    send: 'Ulasan tidak dapat dihantar. Sila cuba lagi sebentar lagi.',
+    code: 'Pautan jemputan ini tidak sah. Guna pautan yang kami hantar kepada anda.',
+    send: 'Ulasan tidak dapat dihantar. Cuba lagi sebentar lagi.',
     media: {
       tooMany: 'Threads membenarkan sehingga 20 gambar atau video dalam satu post.',
       tooLong: 'Video melebihi 5 minit tidak boleh disiarkan di Threads.',
@@ -56,7 +56,7 @@ export default {
 
   noCode: {
     h: 'Pautan jemputan diperlukan',
-    text: 'Halaman ini hanya untuk penguji beta BYKI. Sila buka pautan penuh yang kami hantar kepada anda.',
+    text: 'Halaman ini hanya untuk penguji beta BYKI. Buka pautan penuh yang kami hantar kepada anda.',
   },
 
   done: {
@@ -73,7 +73,7 @@ export default {
   },
 
   share: {
-    heading: 'Ulasan saya untuk BYKI, pengimbas kereta OBD2:',
+    heading: 'Ulasan saya untuk BYKI, scanner kereta OBD2:',
     improve: 'Boleh diperbaiki:',
   },
 };

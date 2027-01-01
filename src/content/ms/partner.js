@@ -10,7 +10,7 @@
 export default {
   meta: {
     title: 'Bengkel rakan kongsi | BYKI', // [NR]
-    description: 'Halaman bengkel rakan kongsi BYKI: apa itu BYKI, cara mendapatkan aplikasi BYKI dan cara memasang BYKI OBD pada kereta anda.', // [NR] [new] ruling C8
+    description: 'Halaman bengkel rakan kongsi BYKI: apa itu BYKI, cara mendapatkan app BYKI dan cara memasang BYKI OBD pada kereta anda.', // [NR] [new] ruling C8
     ogAlt: 'BYKI. Kereta anda ada suara. Anak panah cahaya hijau di atas latar hitam.', // [NR]
     updated: '2026-12-31',
   },
@@ -26,7 +26,7 @@ export default {
       { k: 'Berfungsi dengan', v: '{fact:app.platforms}' }, // [NR] C37: the table form of contracts.md 14.3, as /compatibility#phone; Malay editor, R1: one label for "Works with" in every table
       { k: 'Android', v: '{fact:app.android}' }, // C37
       { k: 'iPhone', v: '{fact:app.ios}' }, // C37: hidden while app.ios is empty
-      { k: 'Aplikasi BYKI', v: '{fact:app.price}' },
+      { k: 'App BYKI', v: '{fact:app.price}' },
       { k: 'Bahasa', v: '{fact:app.languages}' },
     ],
   },
@@ -35,16 +35,16 @@ export default {
     title: 'Cara bermula', // [NR] [new]
     steps: [
       { title: 'Pasang BYKI OBD', text: 'Langkah demi langkah dalam [panduan](/guide#start).' }, // [NR] [new]
-      { title: 'Pasang aplikasi BYKI', text: 'Daripada Google Play atau App Store.' }, // [NR] [new] plan §4.6 (C37: both stores)
-      { title: 'Sambung', text: 'Dalam aplikasi BYKI, pilih {fact:adapter.bluetoothName}. Langkah demi langkah dalam [panduan](/guide#connect).' }, // [NR] [new]
+      { title: 'Pasang app BYKI', text: 'Daripada Google Play atau App Store.' }, // [NR] [new] plan §4.6 (C37: both stores)
+      { title: 'Sambung', text: 'Dalam app BYKI, pilih {fact:adapter.bluetoothName}. Langkah demi langkah dalam [panduan](/guide#connect).' }, // [NR] [new]
       { title: 'Semak kereta anda', text: 'Semakan mengambil masa {fact:check.time}.' }, // [NR] [new]
     ],
-    play: 'Aplikasi BYKI di Google Play', // [NR] [new]
-    app: 'Tentang aplikasi BYKI', // [NR] [new]
+    play: 'App BYKI di Google Play', // [NR] [new]
+    app: 'Tentang app BYKI', // [NR] [new]
   },
 
   more: {
-    compatibility: 'Adakah BYKI OBD sesuai dengan kereta anda?', // [NR] [new]
+    compatibility: 'BYKI OBD sesuai untuk kereta anda?', // [NR] [new]
     warranty: 'Waranti BYKI OBD', // [NR] [new]
     workshops: 'Cara BYKI bekerjasama dengan bengkel', // [NR] [new]
   },

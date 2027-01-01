@@ -11,7 +11,7 @@
 export default {
   meta: {
     title: 'Panduan pengguna BYKI: pasang dan guna BYKI OBD | BYKI', // [NR]
-    description: 'Pasang BYKI OBD, sambungkan dalam aplikasi BYKI, semak kereta anda, baca keputusan dan atasi masalah sambungan, langkah demi langkah.', // [NR]
+    description: 'Pasang BYKI OBD, sambungkan dalam app BYKI, semak kereta anda, baca keputusan dan atasi masalah sambungan, langkah demi langkah.', // [NR]
     ogAlt: 'BYKI. Panduan pengguna BYKI.',
     ogLine: 'Panduan pengguna BYKI', // [NR] request assets-002
     ogLit: 'Panduan pengguna', // [NR] request assets-002
@@ -20,7 +20,7 @@ export default {
 
   head: {
     h: 'Panduan pengguna BYKI',
-    lead: 'Cara menyediakan BYKI OBD dan menggunakan setiap ciri aplikasi BYKI.', // R3: the second sentence is gone, as the English
+    lead: 'Cara menyediakan BYKI OBD dan menggunakan setiap ciri app BYKI.', // R3: the second sentence is gone, as the English
   },
 
   start: {
@@ -31,10 +31,10 @@ export default {
     steps: [
       {
         title: 'Pasang BYKI OBD',
-        text: 'Port OBD2 terletak di bawah papan pemuka di bahagian pemandu: [lihat cara mencarinya](/compatibility#port). Penyesuai hanya muat pada satu arah.', // [NR] [Q7] [new] the port link
+        text: 'Port OBD2 terletak di bawah dashboard di bahagian pemandu: [lihat cara mencarinya](/compatibility#port). Adapter hanya muat pada satu arah.', // [NR] [Q7] [new] the port link
       },
       {
-        title: 'Buka aplikasi BYKI dan tambah kereta anda',
+        title: 'Buka app BYKI dan tambah kereta anda',
         text: 'Masukkan jenama, model dan tahun sekali sahaja. BYKI menggunakan jenama untuk memaparkan maksud yang betul bagi kod kerosakan khusus pengeluar.',
       },
       {
@@ -47,20 +47,20 @@ export default {
       appStore: 'Muat turun pada App Store', // [NR] Apple's Malay badge artwork
       playStore: 'Dapatkan di Google Play', // [NR] Google's Malay badge words
     },
-    soon: 'Aplikasi BYKI akan tersedia di Google Play dan App Store. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action (C37: both stores), as in support.js
+    soon: 'App BYKI akan tersedia di Google Play dan App Store. Sertai [Komuniti BYKI](/community) untuk tahu lebih awal.', // [NR] C55's store line, with its action (C37: both stores), as in support.js
     sampleGate: '{fact:app.sample}',
-    sample: 'Belum ada penyesuai? Buka aplikasi dan pilih Kereta contoh.', // [NR] 03b §6.7
+    sample: 'Belum ada adapter? Buka app dan pilih Kereta contoh.', // [NR] 03b §6.7
     link: 'Semak keserasian kereta anda',
   },
 
   connect: {
     nav: 'Menyambung',
-    h: 'Menyambung ke penyesuai',
-    text: 'Hidupkan suis pencucuh, buka aplikasi BYKI dan tekan Sambung. Telefon anda menyenaraikan penyesuai yang ditemui. Pilih {fact:adapter.bluetoothName}. Apabila kereta telah menjawab, skrin utama memaparkan Bersambung dalam warna hijau.',
+    h: 'Menyambung ke adapter',
+    text: 'Hidupkan ignition, buka app BYKI dan tekan Sambung. Telefon anda menyenaraikan adapter yang ditemui. Pilih {fact:adapter.bluetoothName}. Apabila kereta telah menjawab, skrin utama memaparkan Bersambung dalam warna hijau.',
     facts: [
-      { k: 'Nama penyesuai', v: 'BYKI OBD dipaparkan sebagai {fact:adapter.bluetoothName} dalam aplikasi BYKI' }, // launch fixes §7
-      { k: 'Sambungan pertama', v: 'Benarkan BYKI mencari penyesuai apabila telefon anda memintanya' }, // [NR] C37's neutral permission line (contracts.md 14.3); Malay editor, R1: "memintanya", as on /app
-      { k: 'Sambungan seterusnya', v: 'BYKI mengingati penyesuai anda. Tekan Sambung dan ia bersambung semula' },
+      { k: 'Nama adapter', v: 'BYKI OBD dipaparkan sebagai {fact:adapter.bluetoothName} dalam app BYKI' }, // launch fixes §7
+      { k: 'Sambungan pertama', v: 'Benarkan BYKI mencari adapter apabila telefon anda memintanya' }, // [NR] C37's neutral permission line (contracts.md 14.3); Malay editor, R1: "memintanya", as on /app
+      { k: 'Sambungan seterusnya', v: 'BYKI mengingati adapter anda. Tekan Sambung dan ia bersambung semula' },
       { k: 'PIN', v: 'Tidak diperlukan untuk {fact:adapter.bluetoothName}. Jika telefon anda meminta PIN, lihat [Penyelesaian masalah](/guide#trouble-pin) di bawah' }, // launch fixes §7
     ],
   },
@@ -68,12 +68,12 @@ export default {
   check: {
     nav: 'Menyemak kereta',
     h: 'Menyemak kereta anda',
-    text: 'Semak kereta saya membaca kod kerosakan yang tersimpan dalam kereta anda, kemudian memerhati enjin. Semakan mengambil masa {fact:check.time}. Biarkan enjin melahu sehingga semakan selesai.', // [NR]
+    text: 'Semak kereta saya membaca kod kerosakan yang tersimpan dalam kereta anda, kemudian memerhati enjin. Semakan mengambil masa {fact:check.time}. Biarkan enjin idle sehingga semakan selesai.', // [NR]
     facts: [
       { k: 'Enjin hidup', v: 'Semakan penuh: kod kerosakan, penyejukan, bateri dan bahan api' },
       { k: 'Enjin mati', v: 'Kod kerosakan sahaja. Semakan lain memerlukan enjin hidup' },
       { k: 'Enjin sejuk', v: 'Semakan penyejukan memerlukan enjin yang sudah panas. BYKI memberitahu jika enjin masih sejuk' },
-      { k: 'Masa terbaik', v: 'Selepas memandu, dengan kereta diletakkan dan enjin melahu' },
+      { k: 'Masa terbaik', v: 'Selepas memandu, dengan kereta diparkir dan enjin idle' },
     ],
   },
 
@@ -99,9 +99,9 @@ export default {
   clear: {
     nav: 'Memadam kod kerosakan',
     h: 'Memadam kod kerosakan',
-    text: 'Memadam kod akan membuang kod kerosakan yang tersimpan dan memadamkan lampu check engine. Ia tidak membaiki kerosakan. Jika kerosakan masih ada, kod dan lampu itu akan muncul semula.',
+    text: 'Memadam kod akan membuang kod kerosakan yang tersimpan dan memadamkan lampu check engine, tetapi tidak membaiki kerosakan. Jika kerosakan masih ada, kod dan lampu itu akan muncul semula.',
     steps: [
-      { title: 'Letakkan kereta, matikan enjin dan biarkan suis pencucuh ON', text: 'BYKI memadam kod kerosakan hanya apabila enjin dimatikan.' }, // launch fixes §16
+      { title: 'Letakkan kereta, matikan enjin dan biarkan ignition ON', text: 'BYKI memadam kod kerosakan hanya apabila enjin dimatikan.' }, // launch fixes §16
       { title: 'Buka keputusan semakan dan tekan Padam kod', text: 'BYKI meminta pengesahan anda terlebih dahulu.' },
       { title: 'Pandu seperti biasa', text: 'Kereta mengulangi ujian kendirinya dalam beberapa hari berikutnya.' },
     ],
@@ -115,7 +115,7 @@ export default {
     facts: [
       { k: 'Bahagian atas', v: 'Mana-mana bacaan yang berada di luar julat normalnya' },
       { k: 'Tekan bacaan', v: 'Memaparkan dua minit terakhir, julat normalnya, dan maksud nilai tinggi dan rendah' },
-      { k: 'Semua bacaan', v: 'Menyenaraikan setiap bacaan yang dilaporkan oleh kereta anda, mengikut kumpulan' },
+      { k: 'Semua bacaan', v: 'Menyenaraikan setiap bacaan yang dilaporkan kereta anda, mengikut kumpulan' },
       { k: 'Jeda', v: 'Menghentikan paparan seketika supaya anda boleh membaca nilainya' },
     ],
     link: 'Maksud setiap bacaan',
@@ -125,8 +125,8 @@ export default {
     nav: 'Menggunakan Mod Pandu',
     h: 'Menggunakan Mod Pandu',
     texts: [
-      'Mod Pandu ialah paparan ringkas untuk kegunaan semasa memandu. Ia memaparkan satu nombor besar, tiga bacaan dan gaya pemanduan anda: Eko, Biasa atau Kuasa. Di bawahnya dipaparkan jarak, masa dan peratus pemanduan Eko bagi perjalanan semasa.',
-      'Mod Pandu menerangkan cara anda memandu. Ia bukan semakan kereta, jadi gunakan Semak kereta saya untuk memeriksa sistem penyejukan dan bateri. Lekapkan telefon anda sebelum bertolak, dan tumpukan perhatian pada jalan raya.', // launch fixes §15
+      'Mod Pandu ialah paparan ringkas untuk kegunaan semasa memandu, dengan satu nombor besar, tiga bacaan dan gaya pemanduan anda: Eko, Biasa atau Kuasa. Di bawahnya dipaparkan jarak, masa dan peratus pemanduan Eko bagi perjalanan semasa.',
+      'Mod Pandu menerangkan cara anda memandu, bukan semakan kereta, jadi gunakan Semak kereta saya untuk memeriksa sistem penyejukan dan bateri. Lekapkan telefon anda sebelum bertolak, dan tumpukan perhatian pada jalan raya.', // launch fixes §15
     ],
   },
 
@@ -160,28 +160,28 @@ export default {
       {
         id: 'not-found',
         q: '{fact:adapter.bluetoothName} tidak muncul dalam senarai',
-        a: 'Tanggalkan penyesuai, pasang semula, tunggu lima saat dan cari sekali lagi dalam aplikasi BYKI, bukan dalam tetapan Bluetooth telefon anda. Pastikan Bluetooth dihidupkan dan BYKI dibenarkan mencari penyesuai.', // [NR] [Q7] C37: the permission without a platform's name
+        a: 'Tanggalkan adapter, pasang semula, tunggu lima saat dan cari sekali lagi dalam app BYKI, bukan dalam tetapan Bluetooth telefon anda. Pastikan Bluetooth dihidupkan dan BYKI dibenarkan mencari adapter.', // [NR] [Q7] C37: the permission without a platform's name
       },
       {
         id: 'pin',
-        q: 'Telefon saya meminta PIN, atau memaparkan penyesuai dengan nama lain', // [NR] [new]
-        a: 'Anda tidak perlu menggandingkan penyesuai dalam tetapan Bluetooth telefon anda. Tetapan itu memaparkan mod lain penyesuai, yang tidak digunakan oleh aplikasi BYKI ({fact:adapter.classic}). Jika anda telah menggandingkannya di situ, nyahgandingkannya. Kemudian buka aplikasi BYKI, tekan Sambung dan pilih {fact:adapter.bluetoothName}.', // [NR]
+        q: 'Telefon saya meminta PIN, atau memaparkan adapter dengan nama lain', // [NR] [new]
+        a: 'Anda tidak perlu menggandingkan adapter dalam tetapan Bluetooth telefon anda. Tetapan itu memaparkan mod lain adapter, yang tidak digunakan app BYKI ({fact:adapter.classic}). Jika anda telah menggandingkannya di situ, nyahgandingkannya. Kemudian buka app BYKI, tekan Sambung dan pilih {fact:adapter.bluetoothName}.', // [NR]
       },
       {
         id: 'no-response',
         q: 'BYKI bersambung, tetapi kereta tidak menjawab',
-        a: 'Hidupkan suis pencucuh. Kebanyakan kereta hanya menjawab apabila suis pencucuh dihidupkan atau enjin hidup. Jika kereta masih tidak menjawab, ia mungkin tidak menyokong OBD2.',
+        a: 'Hidupkan ignition. Kebanyakan kereta hanya menjawab apabila ignition dihidupkan atau enjin hidup. Jika kereta masih tidak menjawab, ia mungkin tidak menyokong OBD2.',
         link: 'Semak keserasian',
       },
       {
         id: 'drops',
         q: 'Sambungan terputus semasa memandu',
-        a: 'Tolak penyesuai sepenuhnya ke dalam port dan pastikan telefon berada di dalam kereta. Tutup aplikasi lain yang menggunakan penyesuai, kerana penyesuai hanya berfungsi dengan satu aplikasi pada satu masa.',
+        a: 'Tolak adapter sepenuhnya ke dalam port dan pastikan telefon berada di dalam kereta. Tutup app lain yang menggunakan adapter, kerana adapter hanya berfungsi dengan satu app pada satu masa.',
       },
       {
         id: 'not-checked',
         q: 'Sesetengah sistem memaparkan Tidak diperiksa',
-        a: 'Dengan enjin mati, BYKI hanya boleh membaca kod kerosakan. Hidupkan enjin dan semak semula. Sesuatu sistem juga memaparkan Tidak diperiksa jika kereta anda tidak melaporkan bacaan yang diperlukan oleh semakan itu.',
+        a: 'Dengan enjin mati, BYKI hanya boleh membaca kod kerosakan. Hidupkan enjin dan semak semula. Sesuatu sistem juga memaparkan Tidak diperiksa jika kereta anda tidak melaporkan bacaan yang diperlukan semakan itu.',
       },
       {
         id: 'code-returns',
@@ -191,25 +191,25 @@ export default {
       {
         id: 'permanent',
         q: 'Kod kerosakan tidak boleh dipadam',
-        a: 'Ia ialah kod kekal. Kereta membuangnya sendiri selepas pembaikan, apabila ujiannya sendiri lulus. Ini biasanya mengambil masa beberapa hari pemanduan biasa.',
+        a: 'Itu kod kekal. Kereta membuangnya sendiri selepas pembaikan, apabila ujiannya sendiri lulus. Ini biasanya mengambil masa beberapa hari pemanduan biasa.',
       },
       {
         id: 'light-no-code',
         q: 'Lampu check engine menyala tetapi BYKI tidak menemui kod kerosakan',
-        a: 'Semak semula dengan enjin hidup. Jika lampu terus menyala dan tiada kod ditemui, kerosakan itu mungkin berada dalam sistem yang tidak diliputi oleh OBD2. Alat imbas bengkel boleh membaca sistem tersebut.',
+        a: 'Semak semula dengan enjin hidup. Jika lampu terus menyala dan tiada kod ditemui, kerosakan itu mungkin berada dalam sistem yang tidak diliputi OBD2. Scanner bengkel boleh membaca sistem itu.',
       },
     ],
-    link: 'Bantuan lanjut di halaman Sokongan',
+    link: 'Bantuan lanjut di halaman Support',
   },
 
   care: {
-    nav: 'Menjaga penyesuai', // [NR] 03b §6.7
-    h: 'Menjaga penyesuai', // [NR] 03b §6.7
+    nav: 'Menjaga adapter', // [NR] 03b §6.7
+    h: 'Menjaga adapter', // [NR] 03b §6.7
     items: [
-      'Pasang dan tanggalkan penyesuai hanya semasa kereta diletakkan.',
-      'Port OBD2 mempunyai kuasa walaupun enjin dimatikan, jadi penyesuai menggunakan sedikit kuasa bateri semasa kereta diparkir. Jika kereta akan diparkir lebih daripada beberapa hari, cabut penyesuai.', // [NR] 03b §5 row 22
-      'Pastikan penyesuai kekal kering. Ia dibuat untuk kegunaan di dalam kabin.',
-      'Tanggalkan penyesuai sebelum bengkel memasang alat imbasnya sendiri.',
+      'Pasang dan tanggalkan adapter hanya semasa kereta diparkir.',
+      'Port OBD2 ada kuasa walaupun enjin dimatikan, jadi adapter menggunakan sedikit kuasa bateri semasa kereta diparkir. Jika kereta akan diparkir lebih daripada beberapa hari, cabut adapter.', // [NR] 03b §5 row 22
+      'Pastikan adapter kekal kering. Adapter ini dibuat untuk kegunaan di dalam kabin.',
+      'Tanggalkan adapter sebelum bengkel memasang alat imbasnya sendiri.',
     ],
   },
 
@@ -218,9 +218,9 @@ export default {
     h: 'Keselamatan',
     items: [
       'Jangan gunakan telefon semasa memandu. Lekapkan telefon, atau minta penumpang menggunakannya.',
-      'Hidupkan enjin hanya di tempat yang mempunyai pengudaraan baik, jangan sekali-kali di dalam garaj tertutup.',
-      'Jika lampu amaran merah muncul pada papan pemuka, berhenti dengan selamat dahulu, kemudian semak.',
-      'BYKI memberikan maklumat. Ia tidak menggantikan pemeriksaan oleh mekanik.',
+      'Hidupkan enjin hanya di tempat yang ada pengudaraan baik, jangan sekali-kali di dalam garaj tertutup.',
+      'Jika lampu amaran merah muncul pada dashboard, berhenti dengan selamat dahulu, kemudian semak.',
+      'BYKI memberi maklumat, bukan pengganti pemeriksaan mekanik.',
     ],
   },
 };

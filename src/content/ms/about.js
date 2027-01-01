@@ -10,9 +10,9 @@
 export default {
   meta: {
     title: 'Tentang BYKI Auto Tech Sdn Bhd | BYKI', // [NR]
-    description: 'BYKI Auto Tech Sdn Bhd menjual penyesuai BYKI OBD dan membina aplikasi BYKI percuma, supaya pemandu tahu apa yang disimpan kereta sebelum ke bengkel.', // [NR]
-    ogAlt: 'BYKI. Kami menjual penyesuai BYKI OBD dan membangunkan aplikasi BYKI. Anak panah kaca hijau.', // [NR]
-    ogLine: 'Kami menjual penyesuai BYKI OBD dan membangunkan aplikasi BYKI.', // [NR] request assets-002, word for word
+    description: 'BYKI Auto Tech Sdn Bhd menjual adapter BYKI OBD dan membina app BYKI percuma, supaya pemandu tahu apa yang disimpan kereta sebelum ke bengkel.', // [NR]
+    ogAlt: 'BYKI. Kami menjual adapter BYKI OBD dan membina app BYKI. Anak panah kaca hijau.', // [NR]
+    ogLine: 'Kami menjual adapter BYKI OBD dan membina app BYKI.', // [NR] request assets-002, word for word
     updated: '2026-12-31',
   },
 
@@ -26,7 +26,7 @@ export default {
 
   // 2. #why (launch fixes §10).
   why: {
-    title: 'Mengapa kami membina BYKI', // [NR]
+    title: 'Kenapa kami membina BYKI', // [NR]
     text: [
       'Kereta moden mengesan banyak kerosakan lebih awal dan menyimpan kod kerosakan bagi setiap satunya. Kebanyakan pemandu hanya mengetahui tentang sesuatu kerosakan apabila mereka ke bengkel.', // [NR]
       'BYKI membolehkan pemandu membaca maklumat itu sendiri sebelum ke bengkel, dan menerangkannya dalam bahasa yang mudah difahami. Pemandu dan mekanik kemudian boleh bermula daripada maklumat yang sama apabila berbincang tentang pembaikan.', // [NR]
@@ -37,8 +37,8 @@ export default {
   values: {
     title: 'Cara kami bekerja', // [NR] [new]
     items: [
-      { word: 'Telus', text: 'Kami menyampaikan apa yang dilaporkan oleh kereta, dalam bahasa yang mudah difahami. {fact:check.notChecked}' }, // [NR]
-      { word: 'Mudah', text: 'Satu palam, satu semakan, satu jawapan. Aplikasi BYKI: {fact:app.price}' }, // [NR] ruling C5
+      { word: 'Telus', text: 'Kami menyampaikan apa yang dilaporkan kereta, dalam bahasa yang mudah difahami. {fact:check.notChecked}' }, // [NR]
+      { word: 'Mudah', text: 'Satu palam, satu semakan, satu jawapan. App BYKI: {fact:app.price}' }, // [NR] ruling C5
       { word: 'Pantas', text: 'Semakan mengambil masa {fact:check.time}, dan apa-apa yang perlu diperiksa dipaparkan dahulu.' }, // [NR]
       { word: 'Dipercayai', text: 'Angka yang jujur, tanpa gembar-gembur. Kami hanya menyiarkan apa yang boleh kami buktikan.' }, // [NR] Q4 holds back the warranty clause
     ],
@@ -48,7 +48,7 @@ export default {
   workshops: {
     title: 'Cara kami bekerjasama dengan bengkel', // [NR]
     text: [
-      'Kami bekerjasama dengan bengkel rakan kongsi. Pembaikan, harga pembaikan dan waranti pembaikan adalah antara anda dengan bengkel. [Waranti BYKI OBD](/warranty) diberikan oleh kami.', // [NR] [new] first sentence (ruling C5)
+      'Kami bekerjasama dengan bengkel rakan kongsi. Pembaikan, harga dan waranti pembaikan ialah urusan antara anda dan bengkel. [Waranti BYKI OBD](/warranty) pula daripada kami.', // [NR] [new] first sentence (ruling C5)
       '{fact:ask.details} BYKI juga tidak menyerahkannya sebagai prospek jualan.', // [NR] [new] wording around the fact
     ],
     start: 'Cara bermula dengan BYKI OBD', // [NR] [new]
@@ -71,7 +71,7 @@ export default {
     title: 'Produk kami', // [NR]
     rows: {
       adapter: { title: 'BYKI OBD', desc: '{fact:adapter.type}' },
-      app: { title: 'Aplikasi BYKI', desc: 'Untuk {fact:app.platforms}, dalam {fact:app.languages}.' }, // [NR] C37
+      app: { title: 'App BYKI', desc: 'Untuk {fact:app.platforms}, dalam {fact:app.languages}.' }, // [NR] C37
       guide: { title: 'Panduan pengguna', desc: 'Cara menyediakan dan menggunakan BYKI' }, // [NR]
       obd2: { title: 'Tentang OBD2', desc: 'Port, kod kerosakan dan data langsung diterangkan' }, // [NR]
     },
@@ -86,7 +86,7 @@ export default {
       address: { k: 'Alamat', v: '{fact:company.address}' },
       email: { k: 'E-mel', v: '{fact:company.email}' },
       phone: { k: 'Telefon', v: '{fact:company.phone}' },
-      hours: { k: 'Waktu sokongan', v: '{fact:company.hours}' }, // [NR] [new]
+      hours: { k: 'Waktu operasi', v: '{fact:company.hours}' }, // [NR] [new]
       country: { k: 'Negara pendaftaran', v: 'Malaysia' }, // [NR] [new]
     },
   },
